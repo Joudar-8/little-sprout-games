@@ -134,6 +134,8 @@ function renderWelcomePage() {
           <h1 class="welcome-title">${wr(state.lang, 'welcomeTitle')}</h1>
           <p class="welcome-sub">${wr(state.lang, 'welcomeSub')}</p>
 
+          ${renderLearningRoad()}
+
           <div class="welcome-step">
             <label class="step-label" for="welcome-lang">${wr(state.lang, 'chooseLang')}</label>
             <div class="welcome-lang-row">
@@ -360,7 +362,7 @@ function openParentsModal() {
             (v) => `
           <div class="voice-row">
             <span class="voice-lang">${v.flag} ${v.native}</span>
-            <span class="voice-status is-ok">✓ ${pl(state.lang, 'voiceReady')}</span>
+            <span class="voice-status ${v.hasNativeVoice ? 'is-ok' : 'is-fallback'}">${v.hasNativeVoice ? `✓ ${pl(state.lang, 'voiceReady')}` : `🔔 ${pl(state.lang, 'voiceFallback')}`}</span>
             <button type="button" class="voice-test-btn" data-lang="${v.code}">${pl(state.lang, 'voiceTest')}</button>
           </div>
         `
