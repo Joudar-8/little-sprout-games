@@ -124,7 +124,7 @@ function renderWelcomePage() {
     <main class="welcome-main">
       <div class="welcome-card">
         <div class="welcome-hero">
-          <img src="/hero-meadow.jpg" alt="${pl(state.lang, 'brandName')}" class="hero-img" />
+          <img src="${(import.meta.env && import.meta.env.BASE_URL) || '/'}hero-meadow.jpg" alt="${pl(state.lang, 'brandName')}" class="hero-img" />
           <div class="hero-badge-row">
             <span class="title-pill">🌱 ${pl(state.lang, 'brandName')} <span class="age-chip">${pl(state.lang, 'tagline')}</span></span>
           </div>

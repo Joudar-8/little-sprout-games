@@ -213,9 +213,11 @@ class SoundEngine {
     this.stopSpeech();
 
     const cleanText = String(text).trim();
-    const audioUrl =
+    const rawUrl =
       audioManifest?.[`${langCode}::${text}`] ||
       audioManifest?.[`${langCode}::${cleanText}`];
+    const base = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
+    const audioUrl = rawUrl ? `${base}${rawUrl.replace(/^\//, '')}` : null;
 
     if (audioUrl && typeof Audio !== 'undefined') {
       try {
