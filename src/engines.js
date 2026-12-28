@@ -1,5 +1,6 @@
 import { sound } from './audio.js';
-import { UI_STRINGS, t, gc } from './i18n.js';
+import { UI_STRINGS, t, gc, normalizeLang } from './i18n.js';
+import { runSignatureEngine } from './signatureEngines.js';
 
 const COLOR_HEX = {
   red: '#EF4444',
@@ -32,13 +33,15 @@ function pickRandom(arr, count) {
   return shuffle(arr).slice(0, count);
 }
 
-export function mountGame({ game, lang, container, onRoundProgress, onComplete }) {
+export function mountGame({ game, lang, audioLang, level = 1, container, onRoundProgress, onComplete }) {
   let round = 1;
   const totalRounds = 3;
   let cleanupFns = [];
 
-  const dict = UI_STRINGS[lang] || UI_STRINGS.en;
-  const content = gc(lang);
+  const normLang = normalizeLang(lang);
+  const speakLang = normalizeLang(audioLang || lang);
+  const dict = UI_STRINGS[normLang] || UI_STRINGS['en-US'];
+  const content = gc(normLang);
 
   function numGlyph(n) {
     return content.numGlyphs[n] ?? String(n);
@@ -95,9 +98,9 @@ export function mountGame({ game, lang, container, onRoundProgress, onComplete }
   function attachSpeak(text) {
     const btn = container.querySelector('.speak-btn');
     if (btn) {
-      btn.addEventListener('click', () => sound.speak(text, lang));
+      btn.addEventListener('click', () => sound.speak(text, speakLang));
     }
-    sound.speak(text, lang);
+    sound.speak(text, speakLang);
   }
 
   function renderChoiceGrid(promptText, visualHtml, options, onPick) {
@@ -128,6 +131,19 @@ export function mountGame({ game, lang, container, onRoundProgress, onComplete }
   function renderRound() {
     clearStage();
     const eng = game.engine;
+
+    if (
+      runSignatureEngine({
+        engine: eng,
+        lang: normLang,
+        audioLang: speakLang,
+        level,
+        container,
+        helpers: { renderChoiceGrid, renderPromptBar, attachSpeak, showFeedback, nextRoundOrWin, numGlyph }
+      })
+    ) {
+      return;
+    }
 
     // 1. Bubble Letters (#1) — uses language-specific alphabet & starter words!
     if (eng === 'bubble-letters') {
@@ -374,7 +390,7 @@ export function mountGame({ game, lang, container, onRoundProgress, onComplete }
           if (Number(b.dataset.n) === clamped) {
             b.classList.add('is-correct');
             showFeedback(true, `${numGlyph(clamped)} — ${numWord(clamped)}!`);
-            sound.speak(numWord(clamped), lang);
+            sound.speak(gc(speakLang).numWords[clamped], speakLang);
             nextRoundOrWin();
           } else {
             sound.playOops();
@@ -680,7 +696,7 @@ export function mountGame({ game, lang, container, onRoundProgress, onComplete }
           const val = Number(btn.dataset.n);
           if (val === nextExpected) {
             sound.playNote(val - 1);
-            sound.speak(numWord(val), lang);
+            sound.speak(gc(speakLang).numWords[val], speakLang);
             btn.classList.add('is-done');
             nextExpected++;
             if (nextExpected > 5) {
@@ -782,7 +798,7 @@ export function mountGame({ game, lang, container, onRoundProgress, onComplete }
         sound.playPop();
         dots[taps].classList.add('filled');
         taps++;
-        sound.speak(numWord(taps), lang);
+        sound.speak(gc(speakLang).numWords[taps], speakLang);
         eggBtn.classList.add('wobble');
         setTimeout(() => eggBtn.classList.remove('wobble'), 250);
         if (taps === targetTaps) {

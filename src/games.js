@@ -1,4 +1,7 @@
-export const GAMES = [
+import { GAME_META, SIGNATURE_GAMES, resolveGameTitle, resolveGameSkill } from './gameCatalogMeta.js';
+export { resolveGameTitle, resolveGameSkill };
+
+const BASE_GAMES = [
   // === PAGE 1: FIRST 5 FREE ===
   {
     id: 1,
@@ -484,4 +487,37 @@ export const GAMES = [
       en: 'Bedtime Routine', sk: 'Večerný rituál', hu: 'Esti rutin', de: 'Schlafenszeit', es: 'Rutina de noche', it: 'Nanna', ar: 'روتين النوم'
     }
   }
+];
+
+export const GAMES = [
+  ...BASE_GAMES.map((g) => {
+    const meta = GAME_META[g.id] || {};
+    return {
+      ...g,
+      category: meta.category || 'logic',
+      minLevel: meta.minLevel || 1,
+      beyondId: meta.beyondId || 'beyond_colors',
+      titles: {
+        ...g.titles,
+        'en-US': g.titles.en,
+        'en-GB': g.titles.en,
+        'sk-SK': g.titles.sk,
+        'de-DE': g.titles.de,
+        'hu-HU': g.titles.hu,
+        'fr-FR': meta['fr-FR']?.[0] || g.titles.en,
+        'cs-CZ': meta['cs-CZ']?.[0] || g.titles.sk
+      },
+      skills: {
+        ...g.skills,
+        'en-US': g.skills.en,
+        'en-GB': g.skills.en,
+        'sk-SK': g.skills.sk,
+        'de-DE': g.skills.de,
+        'hu-HU': g.skills.hu,
+        'fr-FR': meta['fr-FR']?.[1] || g.skills.en,
+        'cs-CZ': meta['cs-CZ']?.[1] || g.skills.sk
+      }
+    };
+  }),
+  ...SIGNATURE_GAMES
 ];

@@ -1,4 +1,4 @@
-import { LANGUAGES } from './i18n.js';
+import { LANGUAGES, getLangMeta, normalizeLang } from './i18n.js';
 import audioManifest from './audioManifest.json';
 
 class SoundEngine {
@@ -29,23 +29,36 @@ class SoundEngine {
     if (!this.voices.length) {
       this.voices = window.speechSynthesis.getVoices() || [];
     }
-    const langObj = LANGUAGES.find((l) => l.code === langCode);
-    const targetBcp = (langObj ? langObj.speech : 'en-US').toLowerCase();
-    const prefix = langCode.toLowerCase();
+    const langObj = getLangMeta(langCode);
+    const targetBcp = langObj.speech.toLowerCase();
+    const prefix = targetBcp.split('-')[0];
     const normalize = (tag) => (tag || '').toLowerCase().replace(/_/g, '-');
+    const isFemale = (v) => /female|woman|zira|hazel|samantha|victoria|amelie|amélie|anna|katja|zuzana|iveta|laura|sara|salma|laila|hoda|mariska|szilvia/i.test(v.name || '');
 
-    return (
-      this.voices.find((v) => normalize(v.lang) === targetBcp) ||
-      this.voices.find((v) => {
-        const vl = normalize(v.lang);
-        return vl.startsWith(prefix + '-') || vl === prefix;
-      }) ||
-      null
-    );
+    const exactMatches = this.voices.filter((v) => normalize(v.lang) === targetBcp);
+    if (exactMatches.length) {
+      return exactMatches.find(isFemale) || exactMatches[0];
+    }
+
+    // For en-GB vs en-US, do NOT cross-match another English variant
+    if (langObj.code === 'en-GB' || langObj.code === 'en-US') {
+      return null;
+    }
+
+    const prefixMatches = this.voices.filter((v) => {
+      const vl = normalize(v.lang);
+      return vl.startsWith(prefix + '-') || vl === prefix;
+    });
+    if (prefixMatches.length) {
+      return prefixMatches.find(isFemale) || prefixMatches[0];
+    }
+    return null;
   }
 
   hasManifestAudio(langCode) {
-    const prefix = `${langCode}::`;
+    const meta = getLangMeta(langCode);
+    if (!meta.legacyAudio) return false;
+    const prefix = `${meta.legacyAudio}::`;
     return Object.keys(audioManifest || {}).some((k) => k.startsWith(prefix));
   }
 
@@ -59,7 +72,7 @@ class SoundEngine {
         flag: l.flag,
         bcp47: l.speech,
         hasNativeVoice: Boolean(voice || hasMp3),
-        voiceName: hasMp3 ? 'Bundled Audio' : voice ? voice.name : 'Bell Cue Fallback'
+        voiceName: hasMp3 ? 'Bundled Neural Audio' : voice ? voice.name : 'Device TTS / Bell Cue'
       };
     });
   }
@@ -183,9 +196,9 @@ class SoundEngine {
     const speakNow = () => {
       try {
         const utter = new SpeechSynthesisUtterance(text);
-        const langObj = LANGUAGES.find((l) => l.code === langCode);
-        const matchedVoice = this.findVoiceForLang(langCode);
-        utter.lang = matchedVoice ? matchedVoice.lang : (langObj ? langObj.speech : 'en-US');
+        const langObj = getLangMeta(langCode);
+        const matchedVoice = this.findVoiceForLang(langObj.code);
+        utter.lang = matchedVoice ? matchedVoice.lang : langObj.speech;
         if (matchedVoice) utter.voice = matchedVoice;
         utter.rate = 0.88;
         utter.pitch = 1.05;
@@ -212,10 +225,15 @@ class SoundEngine {
     if (this.muted || !text) return { spoken: false, reason: 'muted' };
     this.stopSpeech();
 
+    const meta = getLangMeta(normalizeLang(langCode));
     const cleanText = String(text).trim();
-    const rawUrl =
-      audioManifest?.[`${langCode}::${text}`] ||
-      audioManifest?.[`${langCode}::${cleanText}`];
+    const manifestPrefix = meta.legacyAudio;
+    const rawUrl = manifestPrefix
+      ? (audioManifest?.[`${meta.code}::${text}`] ||
+         audioManifest?.[`${meta.code}::${cleanText}`] ||
+         audioManifest?.[`${manifestPrefix}::${text}`] ||
+         audioManifest?.[`${manifestPrefix}::${cleanText}`])
+      : null;
     const base = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
     const audioUrl = rawUrl ? `${base}${rawUrl.replace(/^\//, '')}` : null;
 
@@ -230,7 +248,7 @@ class SoundEngine {
           if (fellBack || this.muted) return;
           fellBack = true;
           this.currentAudio = null;
-          this.speakWithTTS(cleanText, langCode);
+          this.speakWithTTS(cleanText, meta.code);
         };
 
         audio.onerror = fallbackToTTS;
@@ -244,7 +262,7 @@ class SoundEngine {
       }
     }
 
-    const ok = this.speakWithTTS(cleanText, langCode);
+    const ok = this.speakWithTTS(cleanText, meta.code);
     return { spoken: ok, source: ok ? 'tts' : 'fallback' };
   }
 }
