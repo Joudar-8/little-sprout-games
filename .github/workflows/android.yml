@@ -1,0 +1,43 @@
+name: Build Android APK & Google Play AAB
+
+on:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Build Debug APK and Release AAB
+        working-directory: android
+        run: ./gradlew assembleDebug bundleRelease
+      - name: Rename outputs
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk montisprout.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab montisprout-release.aab
+      - name: Publish Release with APK & AAB
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: MontiSprout Android (APK + Google Play AAB)
+          files: |
+            montisprout.apk
+            montisprout-release.aab
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
