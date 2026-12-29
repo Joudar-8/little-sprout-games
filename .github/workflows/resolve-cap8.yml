@@ -1,0 +1,47 @@
+name: Resolve Capacitor 8.x Lockfile
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Inspect available Capacitor 8.x versions
+        run: |
+          echo "node=" > capacitor-versions.txt
+          echo "npm=" >> capacitor-versions.txt
+          echo "core_8=" >> capacitor-versions.txt
+          echo "android_8=" >> capacitor-versions.txt
+          echo "cli_8=" >> capacitor-versions.txt
+          cat capacitor-versions.txt
+      - name: Align Capacitor packages to latest mutually compatible 8.x
+        run: |
+          CORE_VER=
+          ANDROID_VER=
+          CLI_VER=
+          echo "Installing @capacitor/core@, @capacitor/android@, @capacitor/cli@"
+          npm install --no-audit --no-fund "@capacitor/core@"
+          npm install -D --no-audit --no-fund "@capacitor/android@" "@capacitor/cli@"
+          echo "--- Installed versions ---"
+          npm ls @capacitor/core @capacitor/android @capacitor/cli vite
+          npm ls --all --depth=0
+          npx cap --version
+          npx cap sync android
+          npm run build
+      - name: Upload resolved package.json and package-lock.json
+        uses: actions/upload-artifact@v4
+        with:
+          name: capacitor-8-lockfile
+          path: |
+            package.json
+            package-lock.json
+            capacitor-versions.txt
+          retention-days: 7

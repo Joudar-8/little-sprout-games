@@ -1,0 +1,33 @@
+name: CI Verification (Phase Branch)
+
+on:
+  pull_request:
+    branches: [master, main]
+  push:
+    branches: ['phase-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: node --version && npm --version
+      - run: npm ls @capacitor/core @capacitor/android @capacitor/cli vite
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Compile Android Debug APK & Unit Tests
+        working-directory: android
+        run: ./gradlew assembleDebug testDebugUnitTest
