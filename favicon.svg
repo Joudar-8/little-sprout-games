@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="MontiSprout">
+  <circle cx="50" cy="50" r="46" fill="#7ED356" stroke="#FFFFFF" stroke-width="5"/>
+  <ellipse cx="50" cy="76" rx="22" ry="8" fill="#8B5E34"/>
+  <path d="M50 74 C50 56 50 48 50 42" stroke="#166534" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M50 54 C36 52 24 44 26 28 C40 28 50 38 50 54 Z" fill="#DCFCE7" stroke="#166534" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M50 48 C64 46 76 38 74 22 C60 22 50 32 50 48 Z" fill="#BBF7D0" stroke="#166534" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>
