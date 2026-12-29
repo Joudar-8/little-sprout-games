@@ -1,6 +1,8 @@
 name: Resolve Capacitor 8.x Lockfile
 
 on:
+  push:
+    branches: [phase-4-tech-foundation]
   workflow_dispatch:
 
 permissions:
@@ -16,26 +18,26 @@ jobs:
           node-version: 22
       - name: Inspect available Capacitor 8.x versions
         run: |
-          echo "node=" > capacitor-versions.txt
-          echo "npm=" >> capacitor-versions.txt
-          echo "core_8=" >> capacitor-versions.txt
-          echo "android_8=" >> capacitor-versions.txt
-          echo "cli_8=" >> capacitor-versions.txt
+          echo "node=$(node --version)" > capacitor-versions.txt
+          echo "npm=$(npm --version)" >> capacitor-versions.txt
+          echo "core_8=$(npm view @capacitor/core@8 version)" >> capacitor-versions.txt
+          echo "android_8=$(npm view @capacitor/android@8 version)" >> capacitor-versions.txt
+          echo "cli_8=$(npm view @capacitor/cli@8 version)" >> capacitor-versions.txt
+          echo "vite=$(npm view vite version)" >> capacitor-versions.txt
           cat capacitor-versions.txt
       - name: Align Capacitor packages to latest mutually compatible 8.x
         run: |
-          CORE_VER=
-          ANDROID_VER=
-          CLI_VER=
-          echo "Installing @capacitor/core@, @capacitor/android@, @capacitor/cli@"
-          npm install --no-audit --no-fund "@capacitor/core@"
-          npm install -D --no-audit --no-fund "@capacitor/android@" "@capacitor/cli@"
+          CORE_VER=$(npm view @capacitor/core@8 version)
+          ANDROID_VER=$(npm view @capacitor/android@8 version)
+          CLI_VER=$(npm view @capacitor/cli@8 version)
+          echo "Installing @capacitor/core@${CORE_VER}, @capacitor/android@${ANDROID_VER}, @capacitor/cli@${CLI_VER}"
+          npm install --no-audit --no-fund "@capacitor/core@${CORE_VER}"
+          npm install -D --no-audit --no-fund "@capacitor/android@${ANDROID_VER}" "@capacitor/cli@${CLI_VER}"
           echo "--- Installed versions ---"
           npm ls @capacitor/core @capacitor/android @capacitor/cli vite
-          npm ls --all --depth=0
           npx cap --version
-          npx cap sync android
           npm run build
+          npx cap sync android
       - name: Upload resolved package.json and package-lock.json
         uses: actions/upload-artifact@v4
         with:
