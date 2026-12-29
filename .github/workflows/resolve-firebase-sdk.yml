@@ -1,0 +1,36 @@
+name: Resolve Firebase JS SDK Lockfile
+
+on:
+  push:
+    branches: [phase-4-tech-foundation]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  resolve:
+    if: "!contains(github.event.head_commit.message, '[skip firebase-lock]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase-4-tech-foundation
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install exact Firebase modular SDK
+        run: npm install --save-exact --no-audit --no-fund firebase@13.5.1
+      - name: Commit the generated lockfile
+        run: |
+          if git diff --quiet -- package.json package-lock.json; then
+            echo "Firebase SDK and lockfile already resolved."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "build: pin Firebase JS SDK and lockfile [skip firebase-lock]"
+          git push origin HEAD:phase-4-tech-foundation
