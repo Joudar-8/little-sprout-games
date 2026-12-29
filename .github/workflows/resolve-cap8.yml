@@ -16,18 +16,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
       - name: Align Capacitor packages to exact 8.7.2
         run: |
           echo "node=$(node --version)" > capacitor-versions.txt
           echo "npm=$(npm --version)" >> capacitor-versions.txt
+          echo "java=$(java -version 2>&1 | head -n 1)" >> capacitor-versions.txt
           npm install --no-audit --no-fund --save-exact @capacitor/core@8.7.2
           npm install -D --no-audit --no-fund --save-exact @capacitor/android@8.7.2 @capacitor/cli@8.7.2
-          echo "--- Installed versions ---" | tee -a capacitor-versions.txt
           npm ls @capacitor/core @capacitor/android @capacitor/cli vite | tee -a capacitor-versions.txt
           echo "cap_cli=$(npx cap --version)" >> capacitor-versions.txt
           npm run build
           npx cap sync android
-          echo "--- Android Gradle Debug Build Check ---"
           cd android && ./gradlew assembleDebug testDebugUnitTest
       - name: Upload resolved package.json and package-lock.json
         uses: actions/upload-artifact@v4
