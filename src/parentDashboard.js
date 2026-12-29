@@ -1,10 +1,62 @@
-import { LANGUAGES, AGE_LEVELS, CATEGORIES, ps, pl, getLangMeta } from './i18n.js';
+import { LANGUAGES, AGE_LEVELS, CATEGORIES, t, ps, pl, getLangMeta } from './i18n.js';
 import { GAMES, resolveGameTitle } from './games.js';
 import { BEYOND_SCREEN_ACTIVITIES, getBeyondActivityText } from './beyondScreen.js';
 import { store } from './store.js';
 import { sound } from './audio.js';
 import { PRODUCTS, executePurchase, executeLanguageUpgrade, restorePurchases } from './billing.js';
 import { PRINTABLE_TEMPLATES, renderPrintablePreviewHtml, printWorksheet } from './printables.js';
+import { escapeHtml } from './utils.js';
+
+function askDestructiveConfirm({ title, description, confirmLabel, cancelLabel, onConfirm }) {
+  const dialog = document.getElementById('confirm-dialog');
+  const body = document.getElementById('confirm-content');
+  if (!dialog || !body || typeof dialog.showModal !== 'function') {
+    // Fail closed: never bypass or fall back to an unreviewed browser confirm() dialog.
+    return false;
+  }
+
+  let handled = false;
+  let submitted = false;
+  dialog.returnValue = '';
+  dialog.setAttribute('aria-describedby', 'confirm-desc');
+  body.innerHTML = `
+    <h1 id="confirm-title" class="modal-title">⚠️ ${escapeHtml(title)}</h1>
+    <p class="modal-desc" id="confirm-desc">${escapeHtml(description)}</p>
+    <form method="dialog" id="confirm-form" class="entry-auth-row">
+      <button type="submit" id="confirm-no-btn" value="cancel" class="pill-btn" autofocus>${escapeHtml(cancelLabel)}</button>
+      <button type="submit" id="confirm-yes-btn" value="confirm" class="pill-btn is-danger">${escapeHtml(confirmLabel)}</button>
+    </form>
+  `;
+
+  const form = document.getElementById('confirm-form');
+  const yesBtn = document.getElementById('confirm-yes-btn');
+  const noBtn = document.getElementById('confirm-no-btn');
+
+  const finish = (choice) => {
+    if (handled) return;
+    handled = true;
+    dialog.returnValue = '';
+    dialog.removeAttribute('aria-describedby');
+    dialog.onclose = null;
+    if (choice === 'confirm') {
+      onConfirm();
+    }
+  };
+
+  dialog.onclose = () => finish(dialog.returnValue);
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (submitted) return;
+    submitted = true;
+    const choice = e.submitter?.value === 'confirm' ? 'confirm' : 'cancel';
+    if (yesBtn) yesBtn.disabled = true;
+    if (noBtn) noBtn.disabled = true;
+    dialog.close(choice);
+  });
+
+  dialog.showModal();
+  return true;
+}
 
 function getRecommendations(child) {
   const level = child?.age_level || 1;
@@ -59,12 +111,12 @@ export function renderParentDashboard({
       <div class="pd-section">
         <div class="pd-account-banner">
           <div>
-            <strong>${isReg ? `✅ ${ps(uiLang, 'accountSignedInAs')}: ${parent.email}` : `🌱 ${ps(uiLang, 'accountGuestMode')}`}</strong>
+            <strong>${isReg ? `✅ ${escapeHtml(ps(uiLang, 'accountSignedInAs'))}: ${escapeHtml(parent?.email || '')}` : `🌱 ${escapeHtml(ps(uiLang, 'accountGuestMode'))}`}</strong>
           </div>
-          ${!isReg ? `<button type="button" id="pd-upgrade-guest" class="pill-btn is-gold">${ps(uiLang, 'upgradeGuestBtn')}</button>` : ''}
+          ${!isReg ? `<button type="button" id="pd-upgrade-guest" class="pill-btn is-gold">${escapeHtml(ps(uiLang, 'upgradeGuestBtn'))}</button>` : ''}
         </div>
 
-        <h3 class="pd-heading">${ps(uiLang, 'tabProfiles')}</h3>
+        <h3 class="pd-heading">${escapeHtml(ps(uiLang, 'tabProfiles'))}</h3>
         <div class="pd-cards-grid">
           ${children
             .map((c) => {
@@ -76,26 +128,26 @@ export function renderParentDashboard({
               return `
                 <div class="pd-card ${isActive ? 'is-active-card' : ''}">
                   <div class="pd-card-head">
-                    <strong>${c.nickname}</strong>
-                    <span class="age-chip">${lvl.name} (${lvl.ages})</span>
+                    <strong>${escapeHtml(c.nickname)}</strong>
+                    <span class="age-chip">${escapeHtml(lvl.name)} (${escapeHtml(lvl.ages)})</span>
                   </div>
                   <div class="pd-meta-list">
-                    <div>⭐ ${c.stars || 0}</div>
-                    <div>🖥️ ${iMeta.flag} ${iMeta.native}</div>
-                    <div>📖 ${lMeta.flag} ${lMeta.native}</div>
-                    <div>🔊 ${aMeta.flag} ${aMeta.native}</div>
+                    <div>⭐ ${escapeHtml(c.stars || 0)}</div>
+                    <div>🖥️ ${iMeta.flag} ${escapeHtml(iMeta.native)}</div>
+                    <div>📖 ${lMeta.flag} ${escapeHtml(lMeta.native)}</div>
+                    <div>🔊 ${aMeta.flag} ${escapeHtml(aMeta.native)}</div>
                   </div>
                   <div class="pd-level-locks">
                     ${AGE_LEVELS.map((al) => {
                       const unlocked = store.isLevelUnlocked(c, al.id);
                       return unlocked
-                        ? `<span class="mini-badge is-ok">${al.icon} L${al.id} ${ps(uiLang, 'levelUnlockedBadge')}</span>`
-                        : `<button type="button" class="mini-btn unlock-lvl-btn" data-cid="${c.child_id}" data-lvl="${al.id}">🔓 ${ps(uiLang, 'unlockHigherLevel')} ${al.id}</button>`;
+                        ? `<span class="mini-badge is-ok">${al.icon} L${al.id} ${escapeHtml(ps(uiLang, 'levelUnlockedBadge'))}</span>`
+                        : `<button type="button" class="mini-btn unlock-lvl-btn" data-cid="${escapeHtml(c.child_id)}" data-lvl="${escapeHtml(al.id)}">🔓 ${escapeHtml(ps(uiLang, 'unlockHigherLevel'))} ${escapeHtml(al.id)}</button>`;
                     }).join('')}
                   </div>
                   <div class="pd-card-actions">
-                    <button type="button" class="pill-btn switch-child-btn" data-cid="${c.child_id}">${isActive ? '✓ Active' : ps(uiLang, 'switchProfileBtn')}</button>
-                    ${children.length > 1 ? `<button type="button" class="pill-btn is-danger del-child-btn" data-cid="${c.child_id}">🗑️</button>` : ''}
+                    <button type="button" class="pill-btn switch-child-btn" data-cid="${escapeHtml(c.child_id)}">${isActive ? '✓ Active' : escapeHtml(ps(uiLang, 'switchProfileBtn'))}</button>
+                    ${children.length > 1 ? `<button type="button" class="pill-btn is-danger del-child-btn" data-cid="${escapeHtml(c.child_id)}" aria-label="${escapeHtml(ps(uiLang, 'deleteChildBtn'))}: ${escapeHtml(c.nickname)}">🗑️</button>` : ''}
                   </div>
                 </div>
               `;
@@ -107,52 +159,52 @@ export function renderParentDashboard({
           activeChild
             ? `
           <form id="edit-child-form" class="pd-form">
-            <h4>${ps(uiLang, 'editProfileTitle')}: ${activeChild.nickname}</h4>
-            <p class="demo-note">${ps(uiLang, 'langIndependenceHint')}</p>
+            <h4>${escapeHtml(ps(uiLang, 'editProfileTitle'))}: ${escapeHtml(activeChild.nickname)}</h4>
+            <p class="demo-note">${escapeHtml(ps(uiLang, 'langIndependenceHint'))}</p>
             <div class="pd-form-grid">
-              <label>${ps(uiLang, 'childNicknameLabel')}
-                <input type="text" id="edit-nickname" value="${activeChild.nickname}" maxlength="24" required />
+              <label>${escapeHtml(ps(uiLang, 'childNicknameLabel'))}
+                <input type="text" id="edit-nickname" value="${escapeHtml(activeChild.nickname)}" maxlength="24" required />
               </label>
-              <label>${ps(uiLang, 'ageLevelLabel')}
+              <label>${escapeHtml(ps(uiLang, 'ageLevelLabel'))}
                 <select id="edit-age-level">
-                  ${AGE_LEVELS.map((al) => `<option value="${al.id}" ${activeChild.age_level === al.id ? 'selected' : ''}>${al.icon} ${levelsObj[al.id].name} (${levelsObj[al.id].ages})</option>`).join('')}
+                  ${AGE_LEVELS.map((al) => `<option value="${al.id}" ${activeChild.age_level === al.id ? 'selected' : ''}>${al.icon} ${escapeHtml(levelsObj[al.id].name)} (${escapeHtml(levelsObj[al.id].ages)})</option>`).join('')}
                 </select>
               </label>
-              <label>${ps(uiLang, 'interfaceLangLabel')}
+              <label>${escapeHtml(ps(uiLang, 'interfaceLangLabel'))}
                 <select id="edit-lang-interface">
-                  ${LANGUAGES.map((l) => `<option value="${l.code}" ${activeChild.interface_language === l.code ? 'selected' : ''}>${l.flag} ${l.native}</option>`).join('')}
+                  ${LANGUAGES.map((l) => `<option value="${l.code}" ${activeChild.interface_language === l.code ? 'selected' : ''}>${l.flag} ${escapeHtml(l.native)}</option>`).join('')}
                 </select>
               </label>
-              <label>${ps(uiLang, 'learningLangLabel')}
+              <label>${escapeHtml(ps(uiLang, 'learningLangLabel'))}
                 <select id="edit-lang-learning">
-                  ${LANGUAGES.map((l) => `<option value="${l.code}" ${activeChild.learning_language === l.code ? 'selected' : ''}>${l.flag} ${l.native}</option>`).join('')}
+                  ${LANGUAGES.map((l) => `<option value="${l.code}" ${activeChild.learning_language === l.code ? 'selected' : ''}>${l.flag} ${escapeHtml(l.native)}</option>`).join('')}
                 </select>
               </label>
-              <label>${ps(uiLang, 'audioLangLabel')}
+              <label>${escapeHtml(ps(uiLang, 'audioLangLabel'))}
                 <select id="edit-lang-audio">
-                  ${LANGUAGES.map((l) => `<option value="${l.code}" ${activeChild.audio_language === l.code ? 'selected' : ''}>${l.flag} ${l.native}</option>`).join('')}
+                  ${LANGUAGES.map((l) => `<option value="${l.code}" ${activeChild.audio_language === l.code ? 'selected' : ''}>${l.flag} ${escapeHtml(l.native)}</option>`).join('')}
                 </select>
               </label>
             </div>
-            <button type="submit" class="pill-btn is-gold">${ps(uiLang, 'saveProfileBtn')}</button>
+            <button type="submit" class="pill-btn is-gold">${escapeHtml(ps(uiLang, 'saveProfileBtn'))}</button>
           </form>
         `
             : ''
         }
 
         <form id="add-child-form" class="pd-form">
-          <h4>${ps(uiLang, 'addChildBtn')}</h4>
+          <h4>${escapeHtml(ps(uiLang, 'addChildBtn'))}</h4>
           <div class="pd-form-grid">
-            <label>${ps(uiLang, 'childNicknameLabel')}
-              <input type="text" id="new-nickname" placeholder="${ps(uiLang, 'childNicknamePlaceholder')}" maxlength="24" required />
+            <label>${escapeHtml(ps(uiLang, 'childNicknameLabel'))}
+              <input type="text" id="new-nickname" placeholder="${escapeHtml(ps(uiLang, 'childNicknamePlaceholder'))}" maxlength="24" required />
             </label>
-            <label>${ps(uiLang, 'ageLevelLabel')}
+            <label>${escapeHtml(ps(uiLang, 'ageLevelLabel'))}
               <select id="new-age-level">
-                ${AGE_LEVELS.map((al) => `<option value="${al.id}">${al.icon} ${levelsObj[al.id].name} (${levelsObj[al.id].ages})</option>`).join('')}
+                ${AGE_LEVELS.map((al) => `<option value="${al.id}">${al.icon} ${escapeHtml(levelsObj[al.id].name)} (${escapeHtml(levelsObj[al.id].ages)})</option>`).join('')}
               </select>
             </label>
           </div>
-          <button type="submit" class="pill-btn">${ps(uiLang, 'addChildBtn')}</button>
+          <button type="submit" class="pill-btn">${escapeHtml(ps(uiLang, 'addChildBtn'))}</button>
         </form>
       </div>
     `;
@@ -164,26 +216,26 @@ export function renderParentDashboard({
 
     tabBody = `
       <div class="pd-section">
-        <h3 class="pd-heading">📊 ${ps(uiLang, 'weeklyReportTitle')} — ${activeChild?.nickname || ''}</h3>
-        <p class="demo-note">${ps(uiLang, 'weeklyDisclaimer')}</p>
+        <h3 class="pd-heading">📊 ${escapeHtml(ps(uiLang, 'weeklyReportTitle'))} — ${escapeHtml(activeChild?.nickname || '')}</h3>
+        <p class="demo-note">${escapeHtml(ps(uiLang, 'weeklyDisclaimer'))}</p>
         <div class="pd-stats-row">
-          <div class="stat-box"><strong>${report.activitiesCompleted}</strong><span>${ps(uiLang, 'activitiesCompleted')}</span></div>
-          <div class="stat-box"><strong>${report.minutesSpent} ${ps(uiLang, 'minutesUnit')}</strong><span>${ps(uiLang, 'timeSpent')}</span></div>
-          <div class="stat-box"><strong>⭐ ${report.starsEarned}</strong><span>${ps(uiLang, 'starsEarned')}</span></div>
-          <div class="stat-box"><strong>${Object.keys(report.categoryCounts).length}</strong><span>${ps(uiLang, 'categoriesExplored')}</span></div>
+          <div class="stat-box"><strong>${escapeHtml(report.activitiesCompleted)}</strong><span>${escapeHtml(ps(uiLang, 'activitiesCompleted'))}</span></div>
+          <div class="stat-box"><strong>${escapeHtml(report.minutesSpent)} ${escapeHtml(ps(uiLang, 'minutesUnit'))}</strong><span>${escapeHtml(ps(uiLang, 'timeSpent'))}</span></div>
+          <div class="stat-box"><strong>⭐ ${escapeHtml(report.starsEarned)}</strong><span>${escapeHtml(ps(uiLang, 'starsEarned'))}</span></div>
+          <div class="stat-box"><strong>${escapeHtml(Object.keys(report.categoryCounts).length)}</strong><span>${escapeHtml(ps(uiLang, 'categoriesExplored'))}</span></div>
         </div>
 
         <div class="pd-chart-box">
-          <h4>${ps(uiLang, 'categoriesExplored')}</h4>
+          <h4>${escapeHtml(ps(uiLang, 'categoriesExplored'))}</h4>
           ${CATEGORIES.filter((c) => c.id !== 'all')
             .map((c) => {
               const count = report.categoryCounts[c.id] || 0;
               const pct = Math.round((count / maxCat) * 100);
               return `
                 <div class="bar-row">
-                  <span class="bar-label">${c.icon} ${cats[c.id]}</span>
+                  <span class="bar-label">${c.icon} ${escapeHtml(cats[c.id])}</span>
                   <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-                  <span class="bar-val">${count}</span>
+                  <span class="bar-val">${escapeHtml(count)}</span>
                 </div>
               `;
             })
@@ -191,26 +243,26 @@ export function renderParentDashboard({
         </div>
 
         <div class="pd-recs-box">
-          <h4>💡 ${ps(uiLang, 'recommendationsTitle')}</h4>
+          <h4>💡 ${escapeHtml(ps(uiLang, 'recommendationsTitle'))}</h4>
           <ul>
-            <li>🎮 <strong>${resolveGameTitle(recs.nextGame, uiLang)}</strong> (${cats[recs.nextGame.category]})</li>
-            <li>🔄 <strong>${resolveGameTitle(recs.revisionGame, uiLang)}</strong> (${cats[recs.revisionGame.category]})</li>
-            <li>🌿 <strong>${getBeyondActivityText(recs.realWorld, uiLang).title}</strong></li>
+            <li>🎮 <strong>${escapeHtml(resolveGameTitle(recs.nextGame, uiLang))}</strong> (${escapeHtml(cats[recs.nextGame.category])})</li>
+            <li>🔄 <strong>${escapeHtml(resolveGameTitle(recs.revisionGame, uiLang))}</strong> (${escapeHtml(cats[recs.revisionGame.category])})</li>
+            <li>🌿 <strong>${escapeHtml(getBeyondActivityText(recs.realWorld, uiLang).title)}</strong></li>
           </ul>
         </div>
 
         <div class="pd-recent-box">
-          <h4>${ps(uiLang, 'recentActivity')}</h4>
+          <h4>${escapeHtml(ps(uiLang, 'recentActivity'))}</h4>
           ${
             report.recent.length
               ? `<ul>${report.recent
                   .map((h) => {
                     const g = GAMES.find((x) => x.id === h.game_id);
                     const gName = g ? resolveGameTitle(g, uiLang) : `#${h.game_id}`;
-                    return `<li>${gName} · ⭐+${h.stars} · ${new Date(h.timestamp).toLocaleDateString()}</li>`;
+                    return `<li>${escapeHtml(gName)} · ⭐+${escapeHtml(h.stars)} · ${escapeHtml(new Date(h.timestamp).toLocaleDateString())}</li>`;
                   })
                   .join('')}</ul>`
-              : `<p class="demo-note">${ps(uiLang, 'noActivityYet')}</p>`
+              : `<p class="demo-note">${escapeHtml(ps(uiLang, 'noActivityYet'))}</p>`
           }
         </div>
       </div>
@@ -324,9 +376,9 @@ export function renderParentDashboard({
               .map(
                 (v) => `
               <div class="voice-row">
-                <span class="voice-lang">${v.flag} ${v.native}</span>
-                <span class="voice-status ${v.hasNativeVoice ? 'is-ok' : 'is-fallback'}">${v.voiceName}</span>
-                <button type="button" class="voice-test-btn" data-lang="${v.code}">${pl(uiLang, 'voiceTest')}</button>
+                <span class="voice-lang">${v.flag} ${escapeHtml(v.native)}</span>
+                <span class="voice-status ${v.hasNativeVoice ? 'is-ok' : 'is-fallback'}">${escapeHtml(v.voiceName)}</span>
+                <button type="button" class="voice-test-btn" data-lang="${escapeHtml(v.code)}">${escapeHtml(pl(uiLang, 'voiceTest'))}</button>
               </div>
             `
               )
@@ -387,8 +439,22 @@ export function bindParentDashboardEvents({ uiLang, onChangeTab, onExitDashboard
 
   document.querySelectorAll('.del-child-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      store.deleteChildProfile(btn.dataset.cid);
-      onRerender();
+      const cid = btn.dataset.cid;
+      const target = store.getChildren().find((c) => c.child_id === cid);
+      if (!target) return;
+      const levelsObj = ps(uiLang, 'levels');
+      const lvl = levelsObj[target.age_level] || levelsObj[1];
+      const description = `${ps(uiLang, 'deleteChildBtn')}: "${target.nickname}" (${lvl.name} · ⭐ ${target.stars || 0})`;
+      askDestructiveConfirm({
+        title: ps(uiLang, 'deleteChildBtn'),
+        description,
+        confirmLabel: ps(uiLang, 'deleteChildBtn'),
+        cancelLabel: t(uiLang, 'cancel'),
+        onConfirm: () => {
+          store.deleteChildProfile(cid);
+          onRerender();
+        }
+      });
     });
   });
 
@@ -517,9 +583,25 @@ export function bindParentDashboardEvents({ uiLang, onChangeTab, onExitDashboard
   });
 
   document.getElementById('pd-delete-account-btn')?.addEventListener('click', () => {
-    store.deleteParentAccount();
-    const st = document.getElementById('pd-settings-status');
-    if (st) st.textContent = ps(uiLang, 'deleteConfirmMsg');
-    setTimeout(() => onExitDashboard(), 600);
+    const parent = store.getParent();
+    if (!parent) return;
+    const children = store.getChildren();
+    const who = parent.email ? `${ps(uiLang, 'accountSignedInAs')}: ${parent.email}` : ps(uiLang, 'accountGuestMode');
+    const childSummary = children.length
+      ? `${ps(uiLang, 'tabProfiles')} (${children.length}): ${children.map((c) => c.nickname).join(', ')}`
+      : '';
+    const description = `${ps(uiLang, 'deleteAccountBtn')}: ${[who, childSummary].filter(Boolean).join(' — ')}`;
+    askDestructiveConfirm({
+      title: ps(uiLang, 'deleteAccountBtn'),
+      description,
+      confirmLabel: ps(uiLang, 'deleteAccountBtn'),
+      cancelLabel: t(uiLang, 'cancel'),
+      onConfirm: () => {
+        store.deleteParentAccount();
+        const st = document.getElementById('pd-settings-status');
+        if (st) st.textContent = ps(uiLang, 'deleteConfirmMsg');
+        setTimeout(() => onExitDashboard(), 600);
+      }
+    });
   });
 }

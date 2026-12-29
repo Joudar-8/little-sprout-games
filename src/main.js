@@ -19,6 +19,7 @@ import { PRODUCTS, executePurchase } from './billing.js';
 import { BEYOND_SCREEN_ACTIVITIES, getBeyondActivityText } from './beyondScreen.js';
 import { STORIES, getStoryTitle, getStoryPageText } from './stories.js';
 import { renderParentDashboard, bindParentDashboardEvents } from './parentDashboard.js';
+import { escapeHtml } from './utils.js';
 
 const state = {
   uiLang: normalizeLang(store.getActiveChild()?.interface_language || localStorage.getItem('lsg_lang') || 'en-US'),
@@ -144,7 +145,7 @@ function renderEntryScreen() {
                   ${children
                     .map((c) => {
                       const lvl = levelsObj[c.age_level] || levelsObj[1];
-                      return `<button type="button" class="pill-btn is-gold pick-existing-child" data-cid="${c.child_id}">🌱 ${c.nickname} (${lvl.name})</button>`;
+                      return `<button type="button" class="pill-btn is-gold pick-existing-child" data-cid="${escapeHtml(c.child_id)}">🌱 ${escapeHtml(c.nickname)} (${escapeHtml(lvl.name)})</button>`;
                     })
                     .join('')}
                 </div>
@@ -221,7 +222,7 @@ function renderEntryScreen() {
         </label>
         <label>${ps(lang, 'ageLevelLabel')}
           <select id="onb-level">
-            ${AGE_LEVELS.map((al) => `<option value="${al.id}">${al.icon} ${levelsObj[al.id].name} (${levelsObj[al.id].ages}) — ${levelsObj[al.id].desc}</option>`).join('')}
+            ${AGE_LEVELS.map((al) => `<option value="${al.id}">${al.icon} ${escapeHtml(levelsObj[al.id].name)} (${escapeHtml(levelsObj[al.id].ages)}) — ${escapeHtml(levelsObj[al.id].desc)}</option>`).join('')}
           </select>
         </label>
         <p class="demo-note">${ps(lang, 'langIndependenceHint')}</p>
@@ -298,7 +299,7 @@ function renderHubTopBar(child) {
     <header class="top-bar">
       <div class="top-left">
         <button type="button" id="btn-sound" class="circle-icon-btn" aria-label="${sound.muted ? t(lang, 'soundOff') : t(lang, 'soundOn')}">${sound.muted ? '🔇' : '🔊'}</button>
-        <span class="pill-btn child-chip" title="${lvl.name}">🌱 ${child?.nickname || 'Sprout'} · ${lvl.name}</span>
+        <span class="pill-btn child-chip" title="${escapeHtml(lvl.name)}">🌱 ${escapeHtml(child?.nickname || 'Sprout')} · ${escapeHtml(lvl.name)}</span>
       </div>
 
       <h1 class="title-pill">
@@ -306,9 +307,9 @@ function renderHubTopBar(child) {
       </h1>
 
       <div class="top-right">
-        <span class="pill-btn lang-pill" title="${ps(lang, 'learningLangLabel')} / ${ps(lang, 'audioLangLabel')}">📖 ${learnMeta.flag} · 🔊 ${audioMeta.flag}</span>
-        <span class="pill-btn is-stars" aria-label="${t(lang, 'starsLabel')}">⭐ <strong id="star-count">${child?.stars || 0}</strong></span>
-        <button type="button" id="btn-parent-setup" class="pill-btn" aria-label="${ps(lang, 'parentDashboardBtn')}">🛡️ ${ps(lang, 'parentDashboardBtn')}</button>
+        <span class="pill-btn lang-pill" title="${escapeHtml(ps(lang, 'learningLangLabel'))} / ${escapeHtml(ps(lang, 'audioLangLabel'))}">📖 ${learnMeta.flag} · 🔊 ${audioMeta.flag}</span>
+        <span class="pill-btn is-stars" aria-label="${escapeHtml(t(lang, 'starsLabel'))}">⭐ <strong id="star-count">${escapeHtml(child?.stars ?? 0)}</strong></span>
+        <button type="button" id="btn-parent-setup" class="pill-btn" aria-label="${escapeHtml(ps(lang, 'parentDashboardBtn'))}">🛡️ ${escapeHtml(ps(lang, 'parentDashboardBtn'))}</button>
       </div>
     </header>
   `;
@@ -500,7 +501,20 @@ function renderDialogs() {
     <dialog id="parents-dialog" aria-labelledby="parents-title" closedby="any">
       <div class="modal-stack" id="parents-content"></div>
     </dialog>
+    <dialog id="confirm-dialog" aria-labelledby="confirm-title" closedby="any">
+      <div class="modal-stack" id="confirm-content"></div>
+    </dialog>
   `;
+}
+
+function generateParentalChallenge() {
+  const useMultiply = Math.random() >= 0.5;
+  const a = useMultiply ? 6 + Math.floor(Math.random() * 4) : 14 + Math.floor(Math.random() * 26);
+  const b = useMultiply ? 4 + Math.floor(Math.random() * 5) : 15 + Math.floor(Math.random() * 15);
+  return {
+    expected: useMultiply ? a * b : a + b,
+    problemLabel: useMultiply ? `${a} × ${b} = ?` : `${a} + ${b} = ?`
+  };
 }
 
 function openParentalGate(onSuccess) {
@@ -508,38 +522,60 @@ function openParentalGate(onSuccess) {
   const content = document.getElementById('gate-content');
   if (!dialog || !content) return;
   const lang = state.uiLang;
-  const a = 3 + Math.floor(Math.random() * 5);
-  const b = 2 + Math.floor(Math.random() * 5);
-  const expected = a + b;
+  const MAX_ATTEMPTS_BEFORE_REFRESH = 3;
+  let challenge = generateParentalChallenge();
+  let wrongAttempts = 0;
+  let verified = false;
+  dialog.returnValue = '';
 
   content.innerHTML = `
-    <h1 id="gate-title" class="modal-title">🛡️ ${t(lang, 'gateTitle')}</h1>
-    <p class="modal-desc">${t(lang, 'gateDesc')}</p>
-    <div class="gate-problem">${a} + ${b} = ?</div>
-    <input type="number" inputmode="numeric" id="gate-math-ans" class="gate-input" placeholder="${t(lang, 'gatePlaceholder')}" autofocus />
+    <h1 id="gate-title" class="modal-title">🛡️ ${escapeHtml(t(lang, 'gateTitle'))}</h1>
+    <p class="modal-desc">${escapeHtml(t(lang, 'gateDesc'))}</p>
+    <div class="gate-problem" id="gate-problem">${escapeHtml(challenge.problemLabel)}</div>
+    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="gate-math-ans" class="gate-input" placeholder="${escapeHtml(t(lang, 'gatePlaceholder'))}" aria-label="${escapeHtml(t(lang, 'gatePlaceholder'))}" aria-describedby="gate-problem gate-math-err" autofocus />
     <p class="gate-error" id="gate-math-err" aria-live="polite"></p>
     <div class="entry-auth-row">
-      <button type="button" id="gate-verify-btn" class="pill-btn is-gold">${ps(lang, 'verifyConfirmBtn')}</button>
-      <button type="button" id="gate-cancel-btn" class="pill-btn">${t(lang, 'cancel')}</button>
+      <button type="button" id="gate-verify-btn" class="pill-btn is-gold">${escapeHtml(ps(lang, 'verifyConfirmBtn'))}</button>
+      <button type="button" id="gate-cancel-btn" class="pill-btn">${escapeHtml(t(lang, 'cancel'))}</button>
     </div>
   `;
 
+  const problemEl = document.getElementById('gate-problem');
   const input = document.getElementById('gate-math-ans');
   const err = document.getElementById('gate-math-err');
+  dialog.onclose = () => {
+    dialog.returnValue = '';
+    dialog.onclose = null;
+  };
   const submit = () => {
-    if (Number(input?.value) === expected) {
-      sound.playSuccess();
-      dialog.close();
-      onSuccess();
-    } else {
+    if (verified) return;
+    const raw = String(input?.value ?? '').trim();
+    if (!/^\d+$/.test(raw) || Number(raw) !== challenge.expected) {
+      wrongAttempts += 1;
       sound.playOops();
+      if (wrongAttempts >= MAX_ATTEMPTS_BEFORE_REFRESH) {
+        challenge = generateParentalChallenge();
+        wrongAttempts = 0;
+        if (problemEl) problemEl.textContent = challenge.problemLabel;
+      }
       if (err) err.textContent = t(lang, 'gateWrong');
-      input?.focus();
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      return;
     }
+    verified = true;
+    sound.playSuccess();
+    dialog.close();
+    onSuccess();
   };
   document.getElementById('gate-verify-btn')?.addEventListener('click', submit);
   input?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') submit();
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      submit();
+    }
   });
   document.getElementById('gate-cancel-btn')?.addEventListener('click', () => dialog.close());
   dialog.showModal();
@@ -576,7 +612,7 @@ function openPaywall(targetGame = null) {
     const gameName = targetGame ? resolveGameTitle(targetGame, lang) : '3-Game Package';
     content.innerHTML = `
       <h1 id="paywall-title" class="modal-title">🔓 ${ps(lang, 'confirmPurchaseTitle')}</h1>
-      <p class="modal-desc">${targetGame ? t(lang, 'unlockThisTitle').replace('{game}', gameName) : ps(lang, 'purchasesSubtitle')}</p>
+      <p class="modal-desc">${targetGame ? escapeHtml(t(lang, 'unlockThisTitle')).replace('{game}', () => escapeHtml(gameName)) : escapeHtml(ps(lang, 'purchasesSubtitle'))}</p>
       <div class="pd-form-grid">
         <label>${ps(lang, 'primaryLangNotice')}
           <select id="pw-prim">
@@ -657,9 +693,9 @@ function openParentsLegalModal() {
           .map(
             (v) => `
           <div class="voice-row">
-            <span class="voice-lang">${v.flag} ${v.native}</span>
-            <span class="voice-status ${v.hasNativeVoice ? 'is-ok' : 'is-fallback'}">${v.voiceName}</span>
-            <button type="button" class="voice-test-btn" data-lang="${v.code}">${pl(lang, 'voiceTest')}</button>
+            <span class="voice-lang">${v.flag} ${escapeHtml(v.native)}</span>
+            <span class="voice-status ${v.hasNativeVoice ? 'is-ok' : 'is-fallback'}">${escapeHtml(v.voiceName)}</span>
+            <button type="button" class="voice-test-btn" data-lang="${escapeHtml(v.code)}">${escapeHtml(pl(lang, 'voiceTest'))}</button>
           </div>
         `
           )
