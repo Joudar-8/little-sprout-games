@@ -7,7 +7,7 @@
   body {
     margin: 0;
     min-block-size: 100dvh;
-    font-family: 'Nunito', 'Cairo', system-ui, sans-serif;
+    font-family: 'Nunito', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', sans-serif;
     color: #1e293b;
     background: linear-gradient(180deg, #bde8ff 0%, #dcf5ff 42%, #b2e265 42.1%, #88c946 100%);
     overflow-x: hidden;
@@ -101,7 +101,7 @@
   }
 
   .title-pill {
-    font-family: 'Fredoka', 'Cairo', sans-serif;
+    font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', sans-serif;
     font-weight: 700;
     font-size: clamp(1.25rem, 2.8vw, 1.9rem);
     color: #ffffff;
@@ -302,7 +302,7 @@
   }
 
   .tile-title {
-    font-family: 'Fredoka', 'Cairo', sans-serif;
+    font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', sans-serif;
     font-weight: 600;
     font-size: clamp(0.82rem, 1.4vw, 0.94rem);
     line-height: 1.15;
@@ -453,7 +453,7 @@
   }
 
   .prompt-text {
-    font-family: 'Fredoka', 'Cairo', sans-serif;
+    font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', sans-serif;
     font-size: clamp(1.3rem, 3vw, 1.85rem);
     font-weight: 700;
     color: #0c4a6e;
@@ -473,7 +473,7 @@
 
   .game-feedback {
     min-height: 1.6rem;
-    font-family: 'Fredoka', 'Cairo', sans-serif;
+    font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', sans-serif;
     font-weight: 700;
     font-size: 1.15rem;
   }
@@ -533,7 +533,7 @@
   }
 
   .choice-label {
-    font-family: 'Fredoka', 'Cairo', sans-serif;
+    font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', sans-serif;
     font-weight: 600;
     font-size: 1.05rem;
   }
@@ -568,7 +568,7 @@
   }
 
   .big-badge {
-    font-family: 'Fredoka', sans-serif;
+    font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', sans-serif;
     font-size: 2rem;
     font-weight: 800;
     background: #fde047;
@@ -600,7 +600,7 @@
     background: radial-gradient(circle at 30% 30%, #ffffff 0%, #7dd3fc 55%, #0284c7 100%);
     border: 3px solid #ffffff;
     box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28);
-    font-family: 'Fredoka', sans-serif;
+    font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', sans-serif;
     font-size: 2.2rem;
     font-weight: 700;
     color: #0c4a6e;
@@ -654,7 +654,7 @@
     border-radius: 20px;
     background: #38bdf8;
     color: #fff;
-    font-family: 'Fredoka', sans-serif;
+    font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', sans-serif;
     font-size: 1.9rem;
     font-weight: 700;
     box-shadow: 0 5px 0 #0284c7;
@@ -748,7 +748,7 @@
     align-items: center;
     justify-content: center;
     font-size: 1.45rem;
-    font-family: 'Fredoka', sans-serif;
+    font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', sans-serif;
   }
 
   .seq-stone.is-done {
@@ -958,7 +958,7 @@
   }
 
   .modal-title {
-    font-family: 'Fredoka', 'Cairo', sans-serif;
+    font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', sans-serif;
     font-size: 1.45rem;
     color: #0f172a;
   }
@@ -969,7 +969,7 @@
   }
 
   .gate-problem {
-    font-family: 'Fredoka', sans-serif;
+    font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', sans-serif;
     font-size: 1.65rem;
     font-weight: 700;
     background: #f1f5f9;
@@ -1000,7 +1000,7 @@
     width: 100%;
     padding: 0.78rem 1rem;
     border-radius: 16px;
-    font-family: 'Fredoka', 'Cairo', sans-serif;
+    font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', sans-serif;
     font-weight: 700;
     font-size: 1.02rem;
     transition: transform 0.12s ease;
@@ -1079,7 +1079,7 @@
   }
 
   .voice-title {
-    font-family: 'Fredoka', 'Cairo', sans-serif;
+    font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', sans-serif;
     font-size: 1.08rem;
     color: #0f172a;
   }
@@ -1191,7 +1191,7 @@
   }
 
   .welcome-title {
-    font-family: 'Fredoka', 'Cairo', sans-serif;
+    font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', sans-serif;
     font-size: clamp(1.45rem, 2.5vw, 1.9rem);
     color: #0f172a;
   }
@@ -1213,7 +1213,7 @@
   }
 
   .step-label {
-    font-family: 'Fredoka', 'Cairo', sans-serif;
+    font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', sans-serif;
     font-weight: 700;
     font-size: 0.96rem;
     color: #0c4a6e;
@@ -1250,7 +1250,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-family: 'Fredoka', 'Cairo', sans-serif;
+    font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', sans-serif;
     font-size: 0.92rem;
     font-weight: 700;
     color: #163300;
@@ -1765,5 +1765,14 @@ dialog::backdrop {
 
 .print-emoji {
   font-size: 1.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
