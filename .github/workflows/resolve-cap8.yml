@@ -16,28 +16,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Inspect available Capacitor 8.x versions
+      - name: Align Capacitor packages to exact 8.7.2
         run: |
           echo "node=$(node --version)" > capacitor-versions.txt
           echo "npm=$(npm --version)" >> capacitor-versions.txt
-          echo "core_8=$(npm view @capacitor/core@8 version)" >> capacitor-versions.txt
-          echo "android_8=$(npm view @capacitor/android@8 version)" >> capacitor-versions.txt
-          echo "cli_8=$(npm view @capacitor/cli@8 version)" >> capacitor-versions.txt
-          echo "vite=$(npm view vite version)" >> capacitor-versions.txt
-          cat capacitor-versions.txt
-      - name: Align Capacitor packages to latest mutually compatible 8.x
-        run: |
-          CORE_VER=$(npm view @capacitor/core@8 version)
-          ANDROID_VER=$(npm view @capacitor/android@8 version)
-          CLI_VER=$(npm view @capacitor/cli@8 version)
-          echo "Installing @capacitor/core@${CORE_VER}, @capacitor/android@${ANDROID_VER}, @capacitor/cli@${CLI_VER}"
-          npm install --no-audit --no-fund "@capacitor/core@${CORE_VER}"
-          npm install -D --no-audit --no-fund "@capacitor/android@${ANDROID_VER}" "@capacitor/cli@${CLI_VER}"
-          echo "--- Installed versions ---"
-          npm ls @capacitor/core @capacitor/android @capacitor/cli vite
-          npx cap --version
+          npm install --no-audit --no-fund --save-exact @capacitor/core@8.7.2
+          npm install -D --no-audit --no-fund --save-exact @capacitor/android@8.7.2 @capacitor/cli@8.7.2
+          echo "--- Installed versions ---" | tee -a capacitor-versions.txt
+          npm ls @capacitor/core @capacitor/android @capacitor/cli vite | tee -a capacitor-versions.txt
+          echo "cap_cli=$(npx cap --version)" >> capacitor-versions.txt
           npm run build
           npx cap sync android
+          echo "--- Android Gradle Debug Build Check ---"
+          cd android && ./gradlew assembleDebug testDebugUnitTest
       - name: Upload resolved package.json and package-lock.json
         uses: actions/upload-artifact@v4
         with:
