@@ -1,4 +1,5 @@
 import './style.css';
+import './firebase.js'; // Bootstrap module is inert until the emulator is explicitly initialized.
 import {
   LANGUAGES,
   AGE_LEVELS,
