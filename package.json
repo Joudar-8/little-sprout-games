@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "check:integrity": "node scripts/audit-integrity.mjs",
-    "test:integrity": "node scripts/test_audit_integrity.mjs"
+    "test:integrity": "node scripts/test_audit_integrity.mjs",
+    "check:firebase-config": "node scripts/check-firebase-emulator-config.mjs"
   },
   "devDependencies": {
     "@capacitor/android": "8.7.2",
