@@ -177,9 +177,31 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
   const normLang = normalizeLang(lang);
   const normAudio = normalizeLang(audioLang || lang);
   const st = SIG_TEXT[normLang] || SIG_TEXT['en-US'];
+  const ast = SIG_TEXT[normAudio] || SIG_TEXT['en-US'];
   const dict = UI_STRINGS[normLang] || UI_STRINGS['en-US'];
+  const adict = UI_STRINGS[normAudio] || UI_STRINGS['en-US'];
   const content = gc(normLang);
+  const acontent = gc(normAudio);
   const { renderChoiceGrid, renderPromptBar, attachSpeak, showFeedback, nextRoundOrWin, numGlyph } = helpers;
+
+  function resolveAudioWord(targetObj) {
+    if (!targetObj) return null;
+    if (normAudio === normLang) return targetObj.word ?? null;
+    const alpha = Array.isArray(acontent?.alphabet) ? acontent.alphabet : [];
+    const byEmoji = alpha.find((x) => x && x.emoji === targetObj.emoji);
+    if (byEmoji?.word) return byEmoji.word;
+    const lowerWord = String(targetObj.word || '').trim().toLowerCase();
+    if (!lowerWord) return null;
+    const wordKey = Object.keys(content?.words || {}).find(
+      (k) => String(content?.words?.[k] || '').trim().toLowerCase() === lowerWord
+    );
+    if (wordKey && acontent?.words?.[wordKey]) return acontent.words[wordKey];
+    const itemKey = Object.keys(dict?.items || {}).find(
+      (k) => String(dict?.items?.[k] || '').trim().toLowerCase() === lowerWord
+    );
+    if (itemKey && adict?.items?.[itemKey]) return adict.items[itemKey];
+    return null;
+  }
 
   if (engine === 'color-shape-detective') {
     const colorKeys = ['red', 'blue', 'yellow', 'green'];
@@ -197,6 +219,12 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
     const promptText = st.findColorShape
       .replace('{c}', dict.colors[targetColor])
       .replace('{s}', dict.shapes[targetShape]);
+    const speakText =
+      ast?.findColorShape && adict?.colors?.[targetColor] && adict?.shapes?.[targetShape]
+        ? ast.findColorShape
+            .replace('{c}', adict.colors[targetColor])
+            .replace('{s}', adict.shapes[targetShape])
+        : null;
     renderChoiceGrid(
       promptText,
       '',
@@ -212,7 +240,8 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
           sound.playOops();
           showFeedback(false);
         }
-      }
+      },
+      speakText
     );
     return true;
   }
@@ -225,6 +254,12 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
       const choices = shuffle([sum, sum + 1, Math.max(1, sum - 1), sum + 2]).slice(0, 4);
       if (!choices.includes(sum)) choices[0] = sum;
       const promptText = st.addGarden.replace('{a}', numGlyph(a)).replace('{b}', numGlyph(b));
+      const audioA = acontent?.numGlyphs?.[a] ?? null;
+      const audioB = acontent?.numGlyphs?.[b] ?? null;
+      const audioPromptText =
+        ast?.addGarden && audioA && audioB
+          ? ast.addGarden.replace('{a}', audioA).replace('{b}', audioB)
+          : null;
       const seedsHtml = `<div class="garden-bed">${'🌱'.repeat(a)} <strong>+</strong> ${'🌱'.repeat(b)}</div>`;
       renderChoiceGrid(
         promptText,
@@ -237,7 +272,8 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
         (opt) => {
           if (opt.ok) { showFeedback(true); nextRoundOrWin(); }
           else { sound.playOops(); showFeedback(false); }
-        }
+        },
+        audioPromptText
       );
     } else {
       const max = level === 1 ? 5 : 10;
@@ -256,20 +292,33 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
         (opt) => {
           if (opt.ok) { showFeedback(true); nextRoundOrWin(); }
           else { sound.playOops(); showFeedback(false); }
-        }
+        },
+        ast?.plantCount ?? null
       );
     }
     return true;
   }
 
   if (engine === 'sound-detective') {
-    const items = shuffle(content.alphabet).slice(0, level === 1 ? 3 : 4);
+    const alpha = Array.isArray(content?.alphabet) ? content.alphabet : [];
+    if (!alpha.length) return false;
+    const items = shuffle(alpha).slice(0, level === 1 ? 3 : 4);
     const target = items[0];
-    const audioContent = gc(normAudio);
-    const audioMatch = audioContent.alphabet.find((x) => x.emoji === target.emoji) || target;
     const promptText = level === 2
       ? st.firstSound.replace('{l}', target.letter)
       : st.listenMatch.replace('{w}', target.word);
+    let speakText = null;
+    if (level === 2) {
+      // Only speak the initial-sound prompt when learning and audio languages match,
+      // without revealing the answer word or contradicting the displayed letter/phoneme.
+      if (normAudio === normLang && ast?.firstSound && target?.letter) {
+        speakText = ast.firstSound.replace('{l}', target.letter);
+      }
+    } else {
+      // Levels 1 & 3 (listenMatch): speak the audio-language word alone so existing
+      // audioManifest.json neural MP3 entries match directly, or skip safely when null.
+      speakText = resolveAudioWord(target);
+    }
     renderChoiceGrid(
       promptText,
       `<span class="big-emoji">🔊</span>`,
@@ -281,9 +330,9 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
       (opt) => {
         if (opt.ok) { showFeedback(true); nextRoundOrWin(); }
         else { sound.playOops(); showFeedback(false); }
-      }
+      },
+      speakText
     );
-    sound.speak(audioMatch.word, normAudio);
     return true;
   }
 
@@ -318,7 +367,7 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
         `).join('')}
       </div>
     `;
-    attachSpeak(st.routineTitle);
+    attachSpeak(st.routineTitle, ast?.routineTitle ?? null);
     container.querySelectorAll('.routine-card').forEach((btn) => {
       btn.addEventListener('click', () => {
         const s = Number(btn.dataset.step);
@@ -343,6 +392,10 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
   if (engine === 'feelings-garden') {
     const emotionKey = Math.random() > 0.5 ? 'sad' : 'surprised';
     const promptText = st.feelingPrompt.replace('{e}', dict.emotions[emotionKey]);
+    const speakText =
+      ast?.feelingPrompt && adict?.emotions?.[emotionKey]
+        ? ast.feelingPrompt.replace('{e}', adict.emotions[emotionKey])
+        : null;
     const options = shuffle([
       { visual: '🤝', label: st.feelingHelp, ok: true },
       { visual: '🚶', label: st.feelingIgnore, ok: false },
@@ -355,20 +408,25 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
       (opt) => {
         if (opt.ok) { showFeedback(true); nextRoundOrWin(); }
         else { sound.playOops(); showFeedback(false); }
-      }
+      },
+      speakText
     );
     return true;
   }
 
   if (engine === 'nature-explorer') {
     const pairs = [
-      { animal: dict.items.frog, emoji: '🐸', habitat: st.pond, hEmoji: '🪷' },
-      { animal: dict.items.bee, emoji: '🐝', habitat: st.hive, hEmoji: '🌻' },
-      { animal: content.words.fish, emoji: '🐟', habitat: st.ocean, hEmoji: '🌊' },
-      { animal: content.words.owl, emoji: '🦉', habitat: st.forest, hEmoji: '🌲' }
+      { animal: dict.items.frog, audioAnimal: adict?.items?.frog ?? null, emoji: '🐸', habitat: st.pond, hEmoji: '🪷' },
+      { animal: dict.items.bee, audioAnimal: adict?.items?.bee ?? null, emoji: '🐝', habitat: st.hive, hEmoji: '🌻' },
+      { animal: content.words.fish, audioAnimal: acontent?.words?.fish ?? null, emoji: '🐟', habitat: st.ocean, hEmoji: '🌊' },
+      { animal: content.words.owl, audioAnimal: acontent?.words?.owl ?? null, emoji: '🦉', habitat: st.forest, hEmoji: '🌲' }
     ];
     const target = pairs[Math.floor(Math.random() * pairs.length)];
     const promptText = st.natureHabitat.replace('{a}', target.animal);
+    const speakText =
+      ast?.natureHabitat && target.audioAnimal
+        ? ast.natureHabitat.replace('{a}', target.audioAnimal)
+        : null;
     renderChoiceGrid(
       promptText,
       `<span class="big-emoji">${target.emoji}</span>`,
@@ -380,7 +438,8 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
       (opt) => {
         if (opt.ok) { showFeedback(true); nextRoundOrWin(); }
         else { sound.playOops(); showFeedback(false); }
-      }
+      },
+      speakText
     );
     return true;
   }

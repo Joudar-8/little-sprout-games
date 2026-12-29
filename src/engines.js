@@ -41,14 +41,24 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
   const normLang = normalizeLang(lang);
   const speakLang = normalizeLang(audioLang || lang);
   const dict = UI_STRINGS[normLang] || UI_STRINGS['en-US'];
+  const adict = UI_STRINGS[speakLang] || UI_STRINGS['en-US'];
   const content = gc(normLang);
+  const acontent = gc(speakLang);
 
   function numGlyph(n) {
     return content.numGlyphs[n] ?? String(n);
   }
 
+  function audioNumGlyph(n) {
+    return acontent?.numGlyphs?.[n] ?? null;
+  }
+
   function numWord(n) {
-    return content.numWords[n] ?? String(n);
+    return content?.numWords?.[n] ?? String(n);
+  }
+
+  function audioNumWord(n) {
+    return acontent?.numWords?.[n] ?? null;
   }
 
   function setRound(r) {
@@ -95,15 +105,33 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
     `;
   }
 
-  function attachSpeak(text) {
+  function disableSpeakButton() {
     const btn = container.querySelector('.speak-btn');
     if (btn) {
-      btn.addEventListener('click', () => sound.speak(text, speakLang));
+      btn.disabled = true;
+      btn.setAttribute('aria-disabled', 'true');
     }
-    sound.speak(text, speakLang);
   }
 
-  function renderChoiceGrid(promptText, visualHtml, options, onPick) {
+  function attachSpeak(text, speakTextOverride) {
+    const spoken =
+      speakTextOverride !== undefined
+        ? speakTextOverride
+        : speakLang === normLang
+          ? text
+          : null;
+    if (!spoken) {
+      disableSpeakButton();
+      return;
+    }
+    const btn = container.querySelector('.speak-btn');
+    if (btn) {
+      btn.addEventListener('click', () => sound.speak(spoken, speakLang));
+    }
+    sound.speak(spoken, speakLang);
+  }
+
+  function renderChoiceGrid(promptText, visualHtml, options, onPick, speakTextOverride) {
     container.innerHTML = `
       ${renderPromptBar(promptText, visualHtml)}
       <div class="choice-grid">
@@ -119,7 +147,7 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
           .join('')}
       </div>
     `;
-    attachSpeak(promptText);
+    attachSpeak(promptText, speakTextOverride);
     container.querySelectorAll('.choice-card').forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.idx);
@@ -147,7 +175,8 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
 
     // 1. Bubble Letters (#1) — uses language-specific alphabet & starter words!
     if (eng === 'bubble-letters') {
-      const pool = content.alphabet;
+      const pool = Array.isArray(content?.alphabet) ? content.alphabet : [];
+      if (!pool.length) return;
       const targetObj = pool[(round * 2 + Math.floor(Math.random() * 3)) % pool.length];
       const distractors = pickRandom(
         pool.filter((x) => x.letter !== targetObj.letter),
@@ -173,7 +202,11 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
             .join('')}
         </div>
       `;
-      attachSpeak(`${targetObj.letter}, ${targetObj.word}`);
+      const audioPrompt =
+        speakLang === normLang && targetObj?.letter && targetObj?.word
+          ? `${targetObj.letter}, ${targetObj.word}`
+          : null;
+      attachSpeak(`${targetObj.letter}, ${targetObj.word}`, audioPrompt);
       container.querySelectorAll('.bubble-btn').forEach((b) => {
         b.addEventListener('click', () => {
           if (b.classList.contains('popped')) return;
@@ -224,7 +257,7 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
             .join('')}
         </div>
       `;
-      attachSpeak(numWord(targetNum));
+      attachSpeak(numWord(targetNum), audioNumWord(targetNum));
       container.querySelectorAll('.bubble-btn').forEach((b) => {
         b.addEventListener('click', () => {
           if (b.classList.contains('popped')) return;
@@ -261,18 +294,29 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
         visual: `<span class="color-blob" style="background:${COLOR_HEX[k]}"></span>`,
         label: dict.colors[k]
       }));
-      renderChoiceGrid(prompt, visual, options, (opt, btn) => {
-        if (opt.id === target) {
-          btn.classList.add('is-correct');
-          showFeedback(true);
-          nextRoundOrWin();
-        } else {
-          sound.playOops();
-          btn.classList.add('wobble');
-          setTimeout(() => btn.classList.remove('wobble'), 400);
-          showFeedback(false);
-        }
-      });
+      const audioColor = adict?.colors?.[target];
+      const audioFindColor =
+        audioColor && acontent?.prompts?.findColor
+          ? acontent.prompts.findColor.replace('{c}', audioColor)
+          : null;
+      renderChoiceGrid(
+        prompt,
+        visual,
+        options,
+        (opt, btn) => {
+          if (opt.id === target) {
+            btn.classList.add('is-correct');
+            showFeedback(true);
+            nextRoundOrWin();
+          } else {
+            sound.playOops();
+            btn.classList.add('wobble');
+            setTimeout(() => btn.classList.remove('wobble'), 400);
+            showFeedback(false);
+          }
+        },
+        audioFindColor
+      );
       return;
     }
 
@@ -281,9 +325,9 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
       let categories, items;
       if (eng === 'laundry-sort') {
         categories = [
-          { id: 'red', label: dict.colors.red, color: COLOR_HEX.red, icon: '🧺' },
-          { id: 'blue', label: dict.colors.blue, color: COLOR_HEX.blue, icon: '🧺' },
-          { id: 'yellow', label: dict.colors.yellow, color: COLOR_HEX.yellow, icon: '🧺' }
+          { id: 'red', label: dict.colors.red, audioLabel: adict?.colors?.red ?? null, color: COLOR_HEX.red, icon: '🧺' },
+          { id: 'blue', label: dict.colors.blue, audioLabel: adict?.colors?.blue ?? null, color: COLOR_HEX.blue, icon: '🧺' },
+          { id: 'yellow', label: dict.colors.yellow, audioLabel: adict?.colors?.yellow ?? null, color: COLOR_HEX.yellow, icon: '🧺' }
         ];
         items = [
           { cat: 'red', visual: '🧦', tint: COLOR_HEX.red },
@@ -292,9 +336,9 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
         ];
       } else if (eng === 'harvest-sort') {
         categories = [
-          { id: 'apple', label: dict.items.apple, color: '#EF4444', icon: '🧺' },
-          { id: 'carrot', label: dict.items.carrot, color: '#F97316', icon: '🧺' },
-          { id: 'banana', label: dict.items.banana, color: '#FACC15', icon: '🧺' }
+          { id: 'apple', label: dict.items.apple, audioLabel: adict?.items?.apple ?? null, color: '#EF4444', icon: '🧺' },
+          { id: 'carrot', label: dict.items.carrot, audioLabel: adict?.items?.carrot ?? null, color: '#F97316', icon: '🧺' },
+          { id: 'banana', label: dict.items.banana, audioLabel: adict?.items?.banana ?? null, color: '#FACC15', icon: '🧺' }
         ];
         items = [
           { cat: 'apple', visual: '🍎' },
@@ -303,9 +347,9 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
         ];
       } else {
         categories = [
-          { id: 'paper', label: dict.items.paper, color: '#3B82F6', icon: '♻️' },
-          { id: 'bottle', label: dict.items.bottle, color: '#22C55E', icon: '♻️' },
-          { id: 'core', label: dict.items.core, color: '#92400E', icon: '🌱' }
+          { id: 'paper', label: dict.items.paper, audioLabel: adict?.items?.paper ?? null, color: '#3B82F6', icon: '♻️' },
+          { id: 'bottle', label: dict.items.bottle, audioLabel: adict?.items?.bottle ?? null, color: '#22C55E', icon: '♻️' },
+          { id: 'core', label: dict.items.core, audioLabel: adict?.items?.core ?? null, color: '#92400E', icon: '🌱' }
         ];
         items = [
           { cat: 'paper', visual: '📄' },
@@ -314,7 +358,8 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
         ];
       }
       const currentItem = items[(round - 1) % items.length];
-      const prompt = categories.find((c) => c.id === currentItem.cat).label;
+      const targetCat = categories.find((c) => c.id === currentItem.cat);
+      const prompt = targetCat.label;
       renderChoiceGrid(
         prompt,
         `<span class="big-emoji" style="${currentItem.tint ? `filter:drop-shadow(0 0 8px ${currentItem.tint})` : ''}">${currentItem.visual}</span>`,
@@ -335,7 +380,8 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
             setTimeout(() => btn.classList.remove('wobble'), 400);
             showFeedback(false);
           }
-        }
+        },
+        targetCat.audioLabel
       );
       return;
     }
@@ -351,18 +397,29 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
         visual: SHAPE_SVGS[s]('#3B82F6'),
         label: dict.shapes[s]
       }));
-      renderChoiceGrid(prompt, SHAPE_SVGS[target]('#F59E0B'), options, (opt, btn) => {
-        if (opt.id === target) {
-          btn.classList.add('is-correct');
-          showFeedback(true);
-          nextRoundOrWin();
-        } else {
-          sound.playOops();
-          btn.classList.add('wobble');
-          setTimeout(() => btn.classList.remove('wobble'), 400);
-          showFeedback(false);
-        }
-      });
+      const audioShape = adict?.shapes?.[target];
+      const audioFindShape =
+        audioShape && acontent?.prompts?.findShape
+          ? acontent.prompts.findShape.replace('{s}', audioShape)
+          : null;
+      renderChoiceGrid(
+        prompt,
+        SHAPE_SVGS[target]('#F59E0B'),
+        options,
+        (opt, btn) => {
+          if (opt.id === target) {
+            btn.classList.add('is-correct');
+            showFeedback(true);
+            nextRoundOrWin();
+          } else {
+            sound.playOops();
+            btn.classList.add('wobble');
+            setTimeout(() => btn.classList.remove('wobble'), 400);
+            showFeedback(false);
+          }
+        },
+        audioFindShape
+      );
       return;
     }
 
@@ -384,13 +441,14 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
           ${nums.map((n) => `<button type="button" class="num-btn" data-n="${n}">${numGlyph(n)}</button>`).join('')}
         </div>
       `;
-      attachSpeak(content.prompts.countItems);
+      attachSpeak(content.prompts.countItems, acontent?.prompts?.countItems ?? null);
       container.querySelectorAll('.num-btn').forEach((b) => {
         b.addEventListener('click', () => {
           if (Number(b.dataset.n) === clamped) {
             b.classList.add('is-correct');
             showFeedback(true, `${numGlyph(clamped)} — ${numWord(clamped)}!`);
-            sound.speak(gc(speakLang).numWords[clamped], speakLang);
+            const numAudio = audioNumWord(clamped);
+            if (numAudio) sound.speak(numAudio, speakLang);
             nextRoundOrWin();
           } else {
             sound.playOops();
@@ -426,6 +484,7 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
             .join('')}
         </div>
       `;
+      disableSpeakButton();
       container.querySelectorAll('.memory-card').forEach((card) => {
         card.addEventListener('click', () => {
           if (locked || card.classList.contains('is-flipped') || card.classList.contains('is-matched')) return;
@@ -496,18 +555,24 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
         ...set.group.map((x) => ({ visual: x.v, label: x.l, isOdd: false })),
         { visual: set.odd.v, label: set.odd.l, isOdd: true }
       ]);
-      renderChoiceGrid(content.prompts.oddOneOut, '🐱', opts, (opt, btn) => {
-        if (opt.isOdd) {
-          btn.classList.add('is-correct');
-          showFeedback(true);
-          nextRoundOrWin();
-        } else {
-          sound.playOops();
-          btn.classList.add('wobble');
-          setTimeout(() => btn.classList.remove('wobble'), 400);
-          showFeedback(false);
-        }
-      });
+      renderChoiceGrid(
+        content.prompts.oddOneOut,
+        '🐱',
+        opts,
+        (opt, btn) => {
+          if (opt.isOdd) {
+            btn.classList.add('is-correct');
+            showFeedback(true);
+            nextRoundOrWin();
+          } else {
+            sound.playOops();
+            btn.classList.add('wobble');
+            setTimeout(() => btn.classList.remove('wobble'), 400);
+            showFeedback(false);
+          }
+        },
+        acontent?.prompts?.oddOneOut ?? null
+      );
       return;
     }
 
@@ -527,6 +592,10 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
             }));
       const cur = seqs[(round - 1) % seqs.length];
       const promptText = eng === 'jungle-pattern' ? content.prompts.completePattern : content.prompts.trainMissing;
+      const audioPromptText =
+        eng === 'jungle-pattern'
+          ? (acontent?.prompts?.completePattern ?? null)
+          : (acontent?.prompts?.trainMissing ?? null);
       container.innerHTML = `
         ${renderPromptBar(promptText)}
         <div class="pattern-row">
@@ -546,7 +615,7 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
             .join('')}
         </div>
       `;
-      attachSpeak(promptText);
+      attachSpeak(promptText, audioPromptText);
       container.querySelectorAll('.choice-card').forEach((btn) => {
         btn.addEventListener('click', () => {
           if (btn.dataset.val === cur.ans) {
@@ -574,6 +643,9 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
       ];
       const cur = creatures[round - 1];
       const label = wantBig ? content.prompts.findBiggest : content.prompts.findSmallest;
+      const audioLabel = wantBig
+        ? (acontent?.prompts?.findBiggest ?? null)
+        : (acontent?.prompts?.findSmallest ?? null);
       const sizes = shuffle([
         { key: 'small', scale: 0.65, label: dict.opposites.small },
         { key: 'med', scale: 1.0, label: cur.w },
@@ -599,7 +671,8 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
             setTimeout(() => btn.classList.remove('wobble'), 400);
             showFeedback(false);
           }
-        }
+        },
+        audioLabel
       );
       return;
     }
@@ -609,39 +682,44 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
       let pairs = [];
       if (eng === 'opposites-match') {
         pairs = [
-          { q: '🔥', qLabel: dict.opposites.hot, ans: '❄️', ansLabel: dict.opposites.cold, others: [{ v: '☀️', l: content.words.sun }, { v: '🌡️', l: dict.items.thermometer }] },
-          { q: '☀️', qLabel: dict.opposites.day, ans: '🌙', ansLabel: dict.opposites.night, others: [{ v: '⭐', l: content.words.star }, { v: '🔥', l: dict.opposites.hot }] },
-          { q: '🐘', qLabel: dict.opposites.big, ans: '🐭', ansLabel: dict.opposites.small, others: [{ v: '🦁', l: content.words.lion }, { v: '🦒', l: content.words.giraffe }] }
+          { q: '🔥', qLabel: dict.opposites.hot, aLabel: adict?.opposites?.hot ?? null, ans: '❄️', ansLabel: dict.opposites.cold, others: [{ v: '☀️', l: content.words.sun }, { v: '🌡️', l: dict.items.thermometer }] },
+          { q: '☀️', qLabel: dict.opposites.day, aLabel: adict?.opposites?.day ?? null, ans: '🌙', ansLabel: dict.opposites.night, others: [{ v: '⭐', l: content.words.star }, { v: '🔥', l: dict.opposites.hot }] },
+          { q: '🐘', qLabel: dict.opposites.big, aLabel: adict?.opposites?.big ?? null, ans: '🐭', ansLabel: dict.opposites.small, others: [{ v: '🦁', l: content.words.lion }, { v: '🦒', l: content.words.giraffe }] }
         ];
       } else if (eng === 'bunny-vet') {
         pairs = [
-          { q: '🤕', qLabel: dict.items.bandage, ans: '🩹', ansLabel: dict.items.bandage, others: [{ v: '🌡️', l: dict.items.thermometer }, { v: '🩺', l: dict.items.stethoscope }] },
-          { q: '🤒', qLabel: dict.items.thermometer, ans: '🌡️', ansLabel: dict.items.thermometer, others: [{ v: '🩹', l: dict.items.bandage }, { v: '🍯', l: dict.items.medicine }] },
-          { q: '💓', qLabel: dict.items.stethoscope, ans: '🩺', ansLabel: dict.items.stethoscope, others: [{ v: '🩹', l: dict.items.bandage }, { v: '🥕', l: dict.items.carrot }] }
+          { q: '🤕', qLabel: dict.items.bandage, aLabel: adict?.items?.bandage ?? null, ans: '🩹', ansLabel: dict.items.bandage, others: [{ v: '🌡️', l: dict.items.thermometer }, { v: '🩺', l: dict.items.stethoscope }] },
+          { q: '🤒', qLabel: dict.items.thermometer, aLabel: adict?.items?.thermometer ?? null, ans: '🌡️', ansLabel: dict.items.thermometer, others: [{ v: '🩹', l: dict.items.bandage }, { v: '🍯', l: dict.items.medicine }] },
+          { q: '💓', qLabel: dict.items.stethoscope, aLabel: adict?.items?.stethoscope ?? null, ans: '🩺', ansLabel: dict.items.stethoscope, others: [{ v: '🩹', l: dict.items.bandage }, { v: '🥕', l: dict.items.carrot }] }
         ];
       } else if (eng === 'weather-bear') {
         pairs = [
-          { q: '🌧️', qLabel: dict.weather.rain, ans: '☂️', ansLabel: dict.items.umbrella, others: [{ v: '🕶️', l: dict.items.sunglasses }, { v: '🧤', l: dict.items.scarf }] },
-          { q: '❄️', qLabel: dict.weather.snow, ans: '🧤', ansLabel: dict.items.scarf, others: [{ v: '☂️', l: dict.items.umbrella }, { v: '🕶️', l: dict.items.sunglasses }] },
-          { q: '☀️', qLabel: dict.weather.sun, ans: '🕶️', ansLabel: dict.items.sunglasses, others: [{ v: '☂️', l: dict.items.umbrella }, { v: '🧥', l: dict.items.jacket }] }
+          { q: '🌧️', qLabel: dict.weather.rain, aLabel: adict?.weather?.rain ?? null, ans: '☂️', ansLabel: dict.items.umbrella, others: [{ v: '🕶️', l: dict.items.sunglasses }, { v: '🧤', l: dict.items.scarf }] },
+          { q: '❄️', qLabel: dict.weather.snow, aLabel: adict?.weather?.snow ?? null, ans: '🧤', ansLabel: dict.items.scarf, others: [{ v: '☂️', l: dict.items.umbrella }, { v: '🕶️', l: dict.items.sunglasses }] },
+          { q: '☀️', qLabel: dict.weather.sun, aLabel: adict?.weather?.sun ?? null, ans: '🕶️', ansLabel: dict.items.sunglasses, others: [{ v: '☂️', l: dict.items.umbrella }, { v: '🧥', l: dict.items.jacket }] }
         ];
       } else if (eng === 'shadow-safari') {
+        const audioShadowPrompt = (key) => {
+          const tmpl = acontent?.prompts?.shadowOf;
+          const w = acontent?.words?.[key];
+          return tmpl && w ? tmpl.replace('{w}', w) : null;
+        };
         pairs = [
-          { q: '🦁', qLabel: content.prompts.shadowOf.replace('{w}', content.words.lion), ans: '🦁', ansLabel: content.words.lion, isShadow: true, others: [{ v: '🐘', l: content.words.elephant }, { v: '🦒', l: content.words.giraffe }] },
-          { q: '🐘', qLabel: content.prompts.shadowOf.replace('{w}', content.words.elephant), ans: '🐘', ansLabel: content.words.elephant, isShadow: true, others: [{ v: '🦓', l: content.words.zebra }, { v: '🦁', l: content.words.lion }] },
-          { q: '🦒', qLabel: content.prompts.shadowOf.replace('{w}', content.words.giraffe), ans: '🦒', ansLabel: content.words.giraffe, isShadow: true, others: [{ v: '🐘', l: content.words.elephant }, { v: '🐒', l: content.words.monkey }] }
+          { q: '🦁', qLabel: content.prompts.shadowOf.replace('{w}', content.words.lion), aLabel: audioShadowPrompt('lion'), ans: '🦁', ansLabel: content.words.lion, isShadow: true, others: [{ v: '🐘', l: content.words.elephant }, { v: '🦒', l: content.words.giraffe }] },
+          { q: '🐘', qLabel: content.prompts.shadowOf.replace('{w}', content.words.elephant), aLabel: audioShadowPrompt('elephant'), ans: '🐘', ansLabel: content.words.elephant, isShadow: true, others: [{ v: '🦓', l: content.words.zebra }, { v: '🦁', l: content.words.lion }] },
+          { q: '🦒', qLabel: content.prompts.shadowOf.replace('{w}', content.words.giraffe), aLabel: audioShadowPrompt('giraffe'), ans: '🦒', ansLabel: content.words.giraffe, isShadow: true, others: [{ v: '🐘', l: content.words.elephant }, { v: '🐒', l: content.words.monkey }] }
         ];
       } else if (eng === 'emotion-monsters') {
         pairs = [
-          { q: '🎭', qLabel: dict.emotions.happy, ans: '😄', ansLabel: dict.emotions.happy, others: [{ v: '😢', l: dict.emotions.sad }, { v: '😴', l: dict.emotions.sleepy }] },
-          { q: '🎭', qLabel: dict.emotions.sad, ans: '😢', ansLabel: dict.emotions.sad, others: [{ v: '😄', l: dict.emotions.happy }, { v: '😮', l: dict.emotions.surprised }] },
-          { q: '🎭', qLabel: dict.emotions.sleepy, ans: '😴', ansLabel: dict.emotions.sleepy, others: [{ v: '😄', l: dict.emotions.happy }, { v: '😮', l: dict.emotions.surprised }] }
+          { q: '🎭', qLabel: dict.emotions.happy, aLabel: adict?.emotions?.happy ?? null, ans: '😄', ansLabel: dict.emotions.happy, others: [{ v: '😢', l: dict.emotions.sad }, { v: '😴', l: dict.emotions.sleepy }] },
+          { q: '🎭', qLabel: dict.emotions.sad, aLabel: adict?.emotions?.sad ?? null, ans: '😢', ansLabel: dict.emotions.sad, others: [{ v: '😄', l: dict.emotions.happy }, { v: '😮', l: dict.emotions.surprised }] },
+          { q: '🎭', qLabel: dict.emotions.sleepy, aLabel: adict?.emotions?.sleepy ?? null, ans: '😴', ansLabel: dict.emotions.sleepy, others: [{ v: '😄', l: dict.emotions.happy }, { v: '😮', l: dict.emotions.surprised }] }
         ];
       } else {
         pairs = [
-          { q: '🐝', qLabel: dict.items.bee, ans: '🌸', ansLabel: dict.items.flower, others: [{ v: '🪨', l: '' }, { v: '🌊', l: '' }] },
-          { q: '🐸', qLabel: dict.items.frog, ans: '🪷', ansLabel: dict.items.lilypad, others: [{ v: '🌵', l: '' }, { v: '❄️', l: '' }] },
-          { q: '🦋', qLabel: dict.items.butterfly, ans: '🌿', ansLabel: dict.items.leaf, others: [{ v: '🔥', l: '' }, { v: '🧊', l: '' }] }
+          { q: '🐝', qLabel: dict.items.bee, aLabel: adict?.items?.bee ?? null, ans: '🌸', ansLabel: dict.items.flower, others: [{ v: '🪨', l: '' }, { v: '🌊', l: '' }] },
+          { q: '🐸', qLabel: dict.items.frog, aLabel: adict?.items?.frog ?? null, ans: '🪷', ansLabel: dict.items.lilypad, others: [{ v: '🌵', l: '' }, { v: '❄️', l: '' }] },
+          { q: '🦋', qLabel: dict.items.butterfly, aLabel: adict?.items?.butterfly ?? null, ans: '🌿', ansLabel: dict.items.leaf, others: [{ v: '🔥', l: '' }, { v: '🧊', l: '' }] }
         ];
       }
       const cur = pairs[(round - 1) % pairs.length];
@@ -653,18 +731,24 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
           label: o.l
         }))
       ]);
-      renderChoiceGrid(cur.qLabel || game.titles[lang], cur.q, opts, (opt, btn) => {
-        if (opt.id === 'win') {
-          btn.classList.add('is-correct');
-          showFeedback(true);
-          nextRoundOrWin();
-        } else {
-          sound.playOops();
-          btn.classList.add('wobble');
-          setTimeout(() => btn.classList.remove('wobble'), 400);
-          showFeedback(false);
-        }
-      });
+      renderChoiceGrid(
+        cur.qLabel || game?.titles?.[lang],
+        cur.q,
+        opts,
+        (opt, btn) => {
+          if (opt.id === 'win') {
+            btn.classList.add('is-correct');
+            showFeedback(true);
+            nextRoundOrWin();
+          } else {
+            sound.playOops();
+            btn.classList.add('wobble');
+            setTimeout(() => btn.classList.remove('wobble'), 400);
+            showFeedback(false);
+          }
+        },
+        cur.aLabel ?? null
+      );
       return;
     }
 
@@ -690,13 +774,20 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
             .join('')}
         </div>
       `;
-      attachSpeak(prompt);
+      const audioG1 = audioNumGlyph(1);
+      const audioG5 = audioNumGlyph(5);
+      const audioConnectPrompt =
+        acontent?.prompts?.connectOrder && audioG1 && audioG5
+          ? acontent.prompts.connectOrder.replace('{seq}', `${audioG1} → ${audioG5}`)
+          : null;
+      attachSpeak(prompt, audioConnectPrompt);
       container.querySelectorAll('.seq-stone').forEach((btn) => {
         btn.addEventListener('click', () => {
           const val = Number(btn.dataset.n);
           if (val === nextExpected) {
             sound.playNote(val - 1);
-            sound.speak(gc(speakLang).numWords[val], speakLang);
+            const numAudio = audioNumWord(val);
+            if (numAudio) sound.speak(numAudio, speakLang);
             btn.classList.add('is-done');
             nextExpected++;
             if (nextExpected > 5) {
@@ -750,6 +841,7 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
             .join('')}
         </div>
       `;
+      disableSpeakButton();
       const builtEl = container.querySelector('.built-scoops');
       container.querySelectorAll('.choice-card').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -790,7 +882,12 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
           </div>
         </div>
       `;
-      attachSpeak(prompt);
+      const audioTapGlyph = audioNumGlyph(targetTaps);
+      const audioTapPrompt =
+        acontent?.prompts?.tapEgg && audioTapGlyph
+          ? acontent.prompts.tapEgg.replace('{n}', audioTapGlyph)
+          : null;
+      attachSpeak(prompt, audioTapPrompt);
       const eggBtn = container.querySelector('.egg-btn');
       const dots = container.querySelectorAll('.tap-dot');
       eggBtn.addEventListener('click', () => {
@@ -798,7 +895,8 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
         sound.playPop();
         dots[taps].classList.add('filled');
         taps++;
-        sound.speak(gc(speakLang).numWords[taps], speakLang);
+        const numAudio = audioNumWord(taps);
+        if (numAudio) sound.speak(numAudio, speakLang);
         eggBtn.classList.add('wobble');
         setTimeout(() => eggBtn.classList.remove('wobble'), 250);
         if (taps === targetTaps) {
@@ -833,6 +931,7 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
             .join('')}
         </div>
       `;
+      disableSpeakButton();
       const keyEls = container.querySelectorAll('.xylo-key');
       melody.forEach((kIdx, i) => {
         const tId = setTimeout(() => {
@@ -870,9 +969,9 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
     // 15. Traffic Light (#21)
     if (eng === 'traffic-light') {
       const states = [
-        { light: 'green', color: '#22C55E', emoji: '🚌💨', label: dict.colors.green },
-        { light: 'red', color: '#EF4444', emoji: '🛑', label: dict.colors.red },
-        { light: 'yellow', color: '#FACC15', emoji: '⚠️', label: dict.colors.yellow }
+        { light: 'green', color: '#22C55E', emoji: '🚌💨', label: dict.colors.green, audioLabel: adict?.colors?.green ?? null },
+        { light: 'red', color: '#EF4444', emoji: '🛑', label: dict.colors.red, audioLabel: adict?.colors?.red ?? null },
+        { light: 'yellow', color: '#FACC15', emoji: '⚠️', label: dict.colors.yellow, audioLabel: adict?.colors?.yellow ?? null }
       ];
       const cur = states[(round - 1) % states.length];
       renderChoiceGrid(
@@ -895,7 +994,8 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
             setTimeout(() => btn.classList.remove('wobble'), 400);
             showFeedback(false);
           }
-        }
+        },
+        cur.audioLabel
       );
       return;
     }
@@ -909,6 +1009,10 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
       ];
       const cur = mixes[(round - 1) % mixes.length];
       const choices = shuffle(['orange', 'green', 'purple']);
+      const audioColorA = adict?.colors?.[cur.a];
+      const audioColorB = adict?.colors?.[cur.b];
+      const audioMixPrompt =
+        audioColorA && audioColorB ? `${audioColorA} + ${audioColorB} = ?` : null;
       renderChoiceGrid(
         `${dict.colors[cur.a]} + ${dict.colors[cur.b]} = ?`,
         `<span class="mix-blobs"><span class="mini-dot" style="background:${COLOR_HEX[cur.a]}"></span> + <span class="mini-dot" style="background:${COLOR_HEX[cur.b]}"></span></span>`,
@@ -929,7 +1033,8 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
             setTimeout(() => btn.classList.remove('wobble'), 400);
             showFeedback(false);
           }
-        }
+        },
+        audioMixPrompt
       );
       return;
     }
@@ -956,7 +1061,8 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
             setTimeout(() => btn.classList.remove('wobble'), 400);
             showFeedback(false);
           }
-        }
+        },
+        acontent?.prompts?.matchMirror ?? null
       );
       return;
     }
@@ -964,9 +1070,9 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
     // 18. Bedtime Owl (#30)
     if (eng === 'bedtime-owl') {
       const steps = [
-        { q: '💡', prompt: content.prompts.bedtime1, ans: '🌙', ansLabel: content.words.moon, others: [{ v: '☀️', l: content.words.sun }, { v: '💡', l: content.words.lamp }] },
-        { q: '🦉', prompt: content.prompts.bedtime2, ans: '🛏️', ansLabel: content.words.bed, others: [{ v: '🚗', l: content.words.car }, { v: '⚽', l: '' }] },
-        { q: '🐑', prompt: content.prompts.bedtime3, ans: '💤', ansLabel: content.words.sleep, others: [{ v: '🚀', l: content.words.rocket }, { v: '🎺', l: '' }] }
+        { q: '💡', prompt: content.prompts.bedtime1, audioPrompt: acontent?.prompts?.bedtime1 ?? null, ans: '🌙', ansLabel: content.words.moon, others: [{ v: '☀️', l: content.words.sun }, { v: '💡', l: content.words.lamp }] },
+        { q: '🦉', prompt: content.prompts.bedtime2, audioPrompt: acontent?.prompts?.bedtime2 ?? null, ans: '🛏️', ansLabel: content.words.bed, others: [{ v: '🚗', l: content.words.car }, { v: '⚽', l: '' }] },
+        { q: '🐑', prompt: content.prompts.bedtime3, audioPrompt: acontent?.prompts?.bedtime3 ?? null, ans: '💤', ansLabel: content.words.sleep, others: [{ v: '🚀', l: content.words.rocket }, { v: '🎺', l: '' }] }
       ];
       const cur = steps[(round - 1) % steps.length];
       renderChoiceGrid(
@@ -987,7 +1093,8 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
             setTimeout(() => btn.classList.remove('wobble'), 400);
             showFeedback(false);
           }
-        }
+        },
+        cur.audioPrompt
       );
       return;
     }
