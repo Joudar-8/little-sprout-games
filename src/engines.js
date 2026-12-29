@@ -41,7 +41,9 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
   const normLang = normalizeLang(lang);
   const speakLang = normalizeLang(audioLang || lang);
   const dict = UI_STRINGS[normLang] || UI_STRINGS['en-US'];
+  const adict = UI_STRINGS[speakLang] || dict;
   const content = gc(normLang);
+  const acontent = gc(speakLang);
 
   function numGlyph(n) {
     return content.numGlyphs[n] ?? String(n);
@@ -95,15 +97,16 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
     `;
   }
 
-  function attachSpeak(text) {
+  function attachSpeak(text, speakTextOverride) {
+    const spoken = speakTextOverride || text;
     const btn = container.querySelector('.speak-btn');
     if (btn) {
-      btn.addEventListener('click', () => sound.speak(text, speakLang));
+      btn.addEventListener('click', () => sound.speak(spoken, speakLang));
     }
-    sound.speak(text, speakLang);
+    sound.speak(spoken, speakLang);
   }
 
-  function renderChoiceGrid(promptText, visualHtml, options, onPick) {
+  function renderChoiceGrid(promptText, visualHtml, options, onPick, speakTextOverride) {
     container.innerHTML = `
       ${renderPromptBar(promptText, visualHtml)}
       <div class="choice-grid">
@@ -119,7 +122,7 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
           .join('')}
       </div>
     `;
-    attachSpeak(promptText);
+    attachSpeak(promptText, speakTextOverride);
     container.querySelectorAll('.choice-card').forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.idx);
@@ -272,7 +275,7 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
           setTimeout(() => btn.classList.remove('wobble'), 400);
           showFeedback(false);
         }
-      });
+      }, acontent.prompts.findColor.replace('{c}', adict.colors[target]));
       return;
     }
 
@@ -362,7 +365,7 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
           setTimeout(() => btn.classList.remove('wobble'), 400);
           showFeedback(false);
         }
-      });
+      }, acontent.prompts.findShape.replace('{s}', adict.shapes[target]));
       return;
     }
 
@@ -384,7 +387,7 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
           ${nums.map((n) => `<button type="button" class="num-btn" data-n="${n}">${numGlyph(n)}</button>`).join('')}
         </div>
       `;
-      attachSpeak(content.prompts.countItems);
+      attachSpeak(content.prompts.countItems, acontent.prompts.countItems);
       container.querySelectorAll('.num-btn').forEach((b) => {
         b.addEventListener('click', () => {
           if (Number(b.dataset.n) === clamped) {
@@ -507,7 +510,7 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
           setTimeout(() => btn.classList.remove('wobble'), 400);
           showFeedback(false);
         }
-      });
+      }, acontent.prompts.oddOneOut);
       return;
     }
 
@@ -546,7 +549,8 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
             .join('')}
         </div>
       `;
-      attachSpeak(promptText);
+      const audioPromptText = eng === 'jungle-pattern' ? acontent.prompts.completePattern : acontent.prompts.trainMissing;
+      attachSpeak(promptText, audioPromptText);
       container.querySelectorAll('.choice-card').forEach((btn) => {
         btn.addEventListener('click', () => {
           if (btn.dataset.val === cur.ans) {
@@ -580,6 +584,7 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
         { key: 'big', scale: 1.45, label: dict.opposites.big }
       ]);
       const targetKey = wantBig ? 'big' : 'small';
+      const audioLabel = wantBig ? acontent.prompts.findBiggest : acontent.prompts.findSmallest;
       renderChoiceGrid(
         label,
         '🤿',
@@ -599,7 +604,8 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
             setTimeout(() => btn.classList.remove('wobble'), 400);
             showFeedback(false);
           }
-        }
+        },
+        audioLabel
       );
       return;
     }
@@ -690,7 +696,8 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
             .join('')}
         </div>
       `;
-      attachSpeak(prompt);
+      const audioSeqStr = `${acontent.numGlyphs[1] ?? '1'} → ${acontent.numGlyphs[5] ?? '5'}`;
+      attachSpeak(prompt, acontent.prompts.connectOrder.replace('{seq}', audioSeqStr));
       container.querySelectorAll('.seq-stone').forEach((btn) => {
         btn.addEventListener('click', () => {
           const val = Number(btn.dataset.n);
@@ -790,7 +797,7 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
           </div>
         </div>
       `;
-      attachSpeak(prompt);
+      attachSpeak(prompt, acontent.prompts.tapEgg.replace('{n}', acontent.numGlyphs[targetTaps] ?? String(targetTaps)));
       const eggBtn = container.querySelector('.egg-btn');
       const dots = container.querySelectorAll('.tap-dot');
       eggBtn.addEventListener('click', () => {

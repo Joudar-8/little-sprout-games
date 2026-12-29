@@ -5,6 +5,30 @@ import { store } from './store.js';
 import { sound } from './audio.js';
 import { PRODUCTS, executePurchase, executeLanguageUpgrade, restorePurchases } from './billing.js';
 import { PRINTABLE_TEMPLATES, renderPrintablePreviewHtml, printWorksheet } from './printables.js';
+import { escapeHtml } from './utils.js';
+
+function askDestructiveConfirm(title, description, confirmLabel, cancelLabel, onConfirm) {
+  const dialog = document.getElementById('confirm-dialog');
+  const body = document.getElementById('confirm-content');
+  if (!dialog || !body) {
+    if (window.confirm(`${title}\n\n${description}`)) onConfirm();
+    return;
+  }
+  body.innerHTML = `
+    <h1 id="confirm-title" class="modal-title">⚠️ ${escapeHtml(title)}</h1>
+    <p class="modal-desc">${escapeHtml(description)}</p>
+    <div class="entry-auth-row">
+      <button type="button" id="confirm-yes-btn" class="pill-btn is-danger">${escapeHtml(confirmLabel)}</button>
+      <button type="button" id="confirm-no-btn" class="pill-btn">${escapeHtml(cancelLabel)}</button>
+    </div>
+  `;
+  document.getElementById('confirm-yes-btn')?.addEventListener('click', () => {
+    dialog.close();
+    onConfirm();
+  });
+  document.getElementById('confirm-no-btn')?.addEventListener('click', () => dialog.close());
+  dialog.showModal();
+}
 
 function getRecommendations(child) {
   const level = child?.age_level || 1;
@@ -59,7 +83,7 @@ export function renderParentDashboard({
       <div class="pd-section">
         <div class="pd-account-banner">
           <div>
-            <strong>${isReg ? `✅ ${ps(uiLang, 'accountSignedInAs')}: ${parent.email}` : `🌱 ${ps(uiLang, 'accountGuestMode')}`}</strong>
+            <strong>${isReg ? `✅ ${ps(uiLang, 'accountSignedInAs')}: ${escapeHtml(parent.email)}` : `🌱 ${ps(uiLang, 'accountGuestMode')}`}</strong>
           </div>
           ${!isReg ? `<button type="button" id="pd-upgrade-guest" class="pill-btn is-gold">${ps(uiLang, 'upgradeGuestBtn')}</button>` : ''}
         </div>
@@ -76,7 +100,7 @@ export function renderParentDashboard({
               return `
                 <div class="pd-card ${isActive ? 'is-active-card' : ''}">
                   <div class="pd-card-head">
-                    <strong>${c.nickname}</strong>
+                    <strong>${escapeHtml(c.nickname)}</strong>
                     <span class="age-chip">${lvl.name} (${lvl.ages})</span>
                   </div>
                   <div class="pd-meta-list">
@@ -107,11 +131,11 @@ export function renderParentDashboard({
           activeChild
             ? `
           <form id="edit-child-form" class="pd-form">
-            <h4>${ps(uiLang, 'editProfileTitle')}: ${activeChild.nickname}</h4>
+            <h4>${ps(uiLang, 'editProfileTitle')}: ${escapeHtml(activeChild.nickname)}</h4>
             <p class="demo-note">${ps(uiLang, 'langIndependenceHint')}</p>
             <div class="pd-form-grid">
               <label>${ps(uiLang, 'childNicknameLabel')}
-                <input type="text" id="edit-nickname" value="${activeChild.nickname}" maxlength="24" required />
+                <input type="text" id="edit-nickname" value="${escapeHtml(activeChild.nickname)}" maxlength="24" required />
               </label>
               <label>${ps(uiLang, 'ageLevelLabel')}
                 <select id="edit-age-level">
@@ -164,7 +188,7 @@ export function renderParentDashboard({
 
     tabBody = `
       <div class="pd-section">
-        <h3 class="pd-heading">📊 ${ps(uiLang, 'weeklyReportTitle')} — ${activeChild?.nickname || ''}</h3>
+        <h3 class="pd-heading">📊 ${ps(uiLang, 'weeklyReportTitle')} — ${escapeHtml(activeChild?.nickname || '')}</h3>
         <p class="demo-note">${ps(uiLang, 'weeklyDisclaimer')}</p>
         <div class="pd-stats-row">
           <div class="stat-box"><strong>${report.activitiesCompleted}</strong><span>${ps(uiLang, 'activitiesCompleted')}</span></div>
@@ -387,8 +411,17 @@ export function bindParentDashboardEvents({ uiLang, onChangeTab, onExitDashboard
 
   document.querySelectorAll('.del-child-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      store.deleteChildProfile(btn.dataset.cid);
-      onRerender();
+      const target = store.getChildren().find((c) => c.child_id === btn.dataset.cid);
+      askDestructiveConfirm(
+        ps(uiLang, 'deleteChildBtn'),
+        target ? target.nickname : '',
+        ps(uiLang, 'deleteChildBtn'),
+        ps(uiLang, 'closeBtn'),
+        () => {
+          store.deleteChildProfile(btn.dataset.cid);
+          onRerender();
+        }
+      );
     });
   });
 
@@ -451,11 +484,16 @@ export function bindParentDashboardEvents({ uiLang, onChangeTab, onExitDashboard
       const type = btn.dataset.type;
       const product = PRODUCTS[type];
       const paidIds = GAMES.filter((g) => !g.free).map((g) => g.id);
-      const lockedIds = paidIds.filter((id) => !store.getEntitledLanguagesForGame(id).includes(pLang));
-      const chosenIds =
-        type === 'single'
-          ? [targetId]
-          : (lockedIds.length >= product.gameCount ? lockedIds : paidIds).slice(0, product.gameCount);
+      const lockedIds = paidIds.filter((id) => {
+        const ent = store.getEntitledLanguagesForGame(id, false);
+        return !ent.includes(pLang) || !ent.includes(aLang);
+      });
+      if (type !== 'single' && lockedIds.length === 0) {
+        if (purStatus) purStatus.textContent = 'All games are already unlocked for this language pair.';
+        sound.playOops();
+        return;
+      }
+      const chosenIds = type === 'single' ? [targetId] : lockedIds.slice(0, product.gameCount);
 
       try {
         await executePurchase({ product, gameIds: chosenIds, primaryLang: pLang, additionalLang: aLang });
@@ -468,6 +506,12 @@ export function bindParentDashboardEvents({ uiLang, onChangeTab, onExitDashboard
   });
 
   document.querySelector('.pur-upgrade-btn')?.addEventListener('click', async () => {
+    const checked = document.getElementById('pur-confirm-check')?.checked;
+    if (!checked) {
+      if (purStatus) purStatus.textContent = ps(uiLang, 'confirmLangCheckbox');
+      sound.playOops();
+      return;
+    }
     const targetId = Number(document.getElementById('pur-target-game')?.value);
     const aLang = document.getElementById('pur-additional-lang')?.value;
     try {
@@ -517,9 +561,17 @@ export function bindParentDashboardEvents({ uiLang, onChangeTab, onExitDashboard
   });
 
   document.getElementById('pd-delete-account-btn')?.addEventListener('click', () => {
-    store.deleteParentAccount();
-    const st = document.getElementById('pd-settings-status');
-    if (st) st.textContent = ps(uiLang, 'deleteConfirmMsg');
-    setTimeout(() => onExitDashboard(), 600);
+    askDestructiveConfirm(
+      ps(uiLang, 'deleteAccountBtn'),
+      ps(uiLang, 'deleteConfirmMsg'),
+      ps(uiLang, 'deleteAccountBtn'),
+      ps(uiLang, 'closeBtn'),
+      () => {
+        store.deleteParentAccount();
+        const st = document.getElementById('pd-settings-status');
+        if (st) st.textContent = ps(uiLang, 'deleteConfirmMsg');
+        setTimeout(() => onExitDashboard(), 600);
+      }
+    );
   });
 }

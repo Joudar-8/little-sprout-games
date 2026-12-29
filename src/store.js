@@ -1,4 +1,5 @@
 import { normalizeLang } from './i18n.js';
+import { hashPasswordSha256, generateSaltHex, legacyEncodePassword } from './utils.js';
 
 const DB_KEY = 'montisprout_db_v2';
 const LEGACY_STARS = 'lsg_stars';
@@ -158,7 +159,7 @@ class MontiStore {
     return this.db.parentAccount;
   }
 
-  registerParent({ email, password, defaultLang = 'en-US' }) {
+  async registerParent({ email, password, defaultLang = 'en-US' }) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     if (!cleanEmail || !cleanEmail.includes('@')) {
       throw new Error('Invalid email address');
@@ -173,10 +174,12 @@ class MontiStore {
 
     const oldParent = this.db.parentAccount;
     const newParentId = uid('parent');
+    const saltHex = generateSaltHex();
+    const digestHex = await hashPasswordSha256(password, saltHex);
     const newAccount = {
       parent_id: newParentId,
       email: cleanEmail,
-      password_hash: btoa(unescape(encodeURIComponent(password))),
+      password_hash: `sha256$${saltHex}$${digestHex}`,
       account_status: 'registered',
       email_verified: true,
       terms_accepted_at: new Date().toISOString(),
@@ -223,11 +226,33 @@ class MontiStore {
     return this.db.parentAccount;
   }
 
-  signInParent({ email, password }) {
+  async signInParent({ email, password }) {
     const cleanEmail = String(email || '').trim().toLowerCase();
-    const hash = btoa(unescape(encodeURIComponent(password || '')));
-    const found = this.db.registeredAccounts.find((a) => a.email === cleanEmail && a.password_hash === hash);
+    const found = this.db.registeredAccounts.find((a) => a.email === cleanEmail);
     if (!found) {
+      throw new Error('Invalid email or password');
+    }
+
+    let valid = false;
+    if (typeof found.password_hash === 'string' && found.password_hash.startsWith('sha256$')) {
+      const parts = found.password_hash.split('$');
+      if (parts.length === 3) {
+        const [, saltHex, storedHex] = parts;
+        const candidateHex = await hashPasswordSha256(password || '', saltHex);
+        valid = candidateHex === storedHex;
+      }
+    } else {
+      // One-time transparent upgrade for legacy Base64 local accounts
+      const legacyHash = legacyEncodePassword(password || '');
+      if (found.password_hash === legacyHash) {
+        valid = true;
+        const saltHex = generateSaltHex();
+        const digestHex = await hashPasswordSha256(password || '', saltHex);
+        found.password_hash = `sha256$${saltHex}$${digestHex}`;
+      }
+    }
+
+    if (!valid) {
       throw new Error('Invalid email or password');
     }
     this.db.parentAccount = {
@@ -480,38 +505,48 @@ class MontiStore {
       throw new Error('Parent account required before purchase');
     }
     const lang = normalizeLang(newLanguage);
+    const gid = Number(gameId);
+
+    const alreadyEntitled = this.db.entitlements.some(
+      (e) => e.parent_id === parentId && e.game_id === gid && e.language_code === lang
+    );
+    if (alreadyEntitled) {
+      throw new Error('This language is already unlocked for the selected game.');
+    }
+
+    if (purchaseToken && this.db.purchases.some((p) => p.purchase_token === purchaseToken)) {
+      return null;
+    }
+
     const purchaseId = uid('upg');
     const now = new Date().toISOString();
 
-    this.db.purchases.push({
+    const purchase = {
       purchase_id: purchaseId,
       parent_id: parentId,
-      product_id: `lang_upgrade_${gameId}_${lang}`,
+      product_id: `lang_upgrade_${gid}_${lang}`,
       product_name: `Language Upgrade (${lang})`,
       product_type: 'language_upgrade',
-      game_ids: [Number(gameId)],
+      game_ids: [gid],
       primary_language: lang,
       additional_language: null,
       purchase_token: purchaseToken || uid('tok'),
       purchase_status: 'purchased',
       price_eur: 0.79,
       created_at: now
-    });
+    };
+    this.db.purchases.push(purchase);
 
-    const exists = this.db.entitlements.some(
-      (e) => e.parent_id === parentId && e.game_id === Number(gameId) && e.language_code === lang
-    );
-    if (!exists) {
-      this.db.entitlements.push({
-        entitlement_id: uid('ent'),
-        parent_id: parentId,
-        game_id: Number(gameId),
-        language_code: lang,
-        source_purchase_id: purchaseId,
-        created_at: now
-      });
-    }
+    this.db.entitlements.push({
+      entitlement_id: uid('ent'),
+      parent_id: parentId,
+      game_id: gid,
+      language_code: lang,
+      source_purchase_id: purchaseId,
+      created_at: now
+    });
     this.save();
+    return purchase;
   }
 
   deleteChildProfile(childId) {

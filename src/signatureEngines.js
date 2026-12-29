@@ -150,7 +150,7 @@ const SIG_TEXT = {
     natureHabitat: 'Hol él a(z) {a}?',
     pond: 'Tó', forest: 'Erdő', hive: 'Virág és kaptár', ocean: 'Óceán',
     wash1: 'Kéz vizezése', wash2: 'Szappanozás', wash3: 'Öblítés és törlés',
-    brush1: 'Fogkrém a kefére', washDone: 'Kész!', brush2: 'Gyengéd mosás', brush3: 'Szájöblítés',
+    brush1: 'Fogkrém a kefére', brush2: 'Gyengéd mosás', brush3: 'Szájöblítés',
     bag1: 'Könyv elpakolása', bag2: 'Kulacs elpakolása', bag3: 'Táska becsukása'
   },
   ar: {
@@ -177,8 +177,11 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
   const normLang = normalizeLang(lang);
   const normAudio = normalizeLang(audioLang || lang);
   const st = SIG_TEXT[normLang] || SIG_TEXT['en-US'];
+  const ast = SIG_TEXT[normAudio] || st;
   const dict = UI_STRINGS[normLang] || UI_STRINGS['en-US'];
+  const adict = UI_STRINGS[normAudio] || dict;
   const content = gc(normLang);
+  const acontent = gc(normAudio);
   const { renderChoiceGrid, renderPromptBar, attachSpeak, showFeedback, nextRoundOrWin, numGlyph } = helpers;
 
   if (engine === 'color-shape-detective') {
@@ -197,6 +200,9 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
     const promptText = st.findColorShape
       .replace('{c}', dict.colors[targetColor])
       .replace('{s}', dict.shapes[targetShape]);
+    const speakText = ast.findColorShape
+      .replace('{c}', adict.colors[targetColor])
+      .replace('{s}', adict.shapes[targetShape]);
     renderChoiceGrid(
       promptText,
       '',
@@ -212,7 +218,8 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
           sound.playOops();
           showFeedback(false);
         }
-      }
+      },
+      speakText
     );
     return true;
   }
@@ -256,7 +263,8 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
         (opt) => {
           if (opt.ok) { showFeedback(true); nextRoundOrWin(); }
           else { sound.playOops(); showFeedback(false); }
-        }
+        },
+        ast.plantCount
       );
     }
     return true;
@@ -318,7 +326,7 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
         `).join('')}
       </div>
     `;
-    attachSpeak(st.routineTitle);
+    attachSpeak(st.routineTitle, ast.routineTitle);
     container.querySelectorAll('.routine-card').forEach((btn) => {
       btn.addEventListener('click', () => {
         const s = Number(btn.dataset.step);
@@ -343,6 +351,7 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
   if (engine === 'feelings-garden') {
     const emotionKey = Math.random() > 0.5 ? 'sad' : 'surprised';
     const promptText = st.feelingPrompt.replace('{e}', dict.emotions[emotionKey]);
+    const speakText = ast.feelingPrompt.replace('{e}', adict.emotions[emotionKey]);
     const options = shuffle([
       { visual: '🤝', label: st.feelingHelp, ok: true },
       { visual: '🚶', label: st.feelingIgnore, ok: false },
@@ -355,7 +364,8 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
       (opt) => {
         if (opt.ok) { showFeedback(true); nextRoundOrWin(); }
         else { sound.playOops(); showFeedback(false); }
-      }
+      },
+      speakText
     );
     return true;
   }
@@ -368,7 +378,10 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
       { animal: content.words.owl, emoji: '🦉', habitat: st.forest, hEmoji: '🌲' }
     ];
     const target = pairs[Math.floor(Math.random() * pairs.length)];
+    const targetAudioAnimals = [adict.items.frog, adict.items.bee, acontent.words.fish, acontent.words.owl];
+    const targetIdx = pairs.indexOf(target);
     const promptText = st.natureHabitat.replace('{a}', target.animal);
+    const speakText = ast.natureHabitat.replace('{a}', targetAudioAnimals[targetIdx] || target.animal);
     renderChoiceGrid(
       promptText,
       `<span class="big-emoji">${target.emoji}</span>`,
@@ -380,7 +393,8 @@ export function runSignatureEngine({ engine, lang, audioLang, level, container, 
       (opt) => {
         if (opt.ok) { showFeedback(true); nextRoundOrWin(); }
         else { sound.playOops(); showFeedback(false); }
-      }
+      },
+      speakText
     );
     return true;
   }

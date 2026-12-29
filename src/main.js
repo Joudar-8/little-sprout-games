@@ -19,6 +19,7 @@ import { PRODUCTS, executePurchase } from './billing.js';
 import { BEYOND_SCREEN_ACTIVITIES, getBeyondActivityText } from './beyondScreen.js';
 import { STORIES, getStoryTitle, getStoryPageText } from './stories.js';
 import { renderParentDashboard, bindParentDashboardEvents } from './parentDashboard.js';
+import { escapeHtml } from './utils.js';
 
 const state = {
   uiLang: normalizeLang(store.getActiveChild()?.interface_language || localStorage.getItem('lsg_lang') || 'en-US'),
@@ -144,7 +145,7 @@ function renderEntryScreen() {
                   ${children
                     .map((c) => {
                       const lvl = levelsObj[c.age_level] || levelsObj[1];
-                      return `<button type="button" class="pill-btn is-gold pick-existing-child" data-cid="${c.child_id}">🌱 ${c.nickname} (${lvl.name})</button>`;
+                      return `<button type="button" class="pill-btn is-gold pick-existing-child" data-cid="${escapeHtml(c.child_id)}">🌱 ${escapeHtml(c.nickname)} (${escapeHtml(lvl.name)})</button>`;
                     })
                     .join('')}
                 </div>
@@ -298,7 +299,7 @@ function renderHubTopBar(child) {
     <header class="top-bar">
       <div class="top-left">
         <button type="button" id="btn-sound" class="circle-icon-btn" aria-label="${sound.muted ? t(lang, 'soundOff') : t(lang, 'soundOn')}">${sound.muted ? '🔇' : '🔊'}</button>
-        <span class="pill-btn child-chip" title="${lvl.name}">🌱 ${child?.nickname || 'Sprout'} · ${lvl.name}</span>
+        <span class="pill-btn child-chip" title="${escapeHtml(lvl.name)}">🌱 ${escapeHtml(child?.nickname || 'Sprout')} · ${escapeHtml(lvl.name)}</span>
       </div>
 
       <h1 class="title-pill">
@@ -500,6 +501,9 @@ function renderDialogs() {
     <dialog id="parents-dialog" aria-labelledby="parents-title" closedby="any">
       <div class="modal-stack" id="parents-content"></div>
     </dialog>
+    <dialog id="confirm-dialog" aria-labelledby="confirm-title" closedby="any">
+      <div class="modal-stack" id="confirm-content"></div>
+    </dialog>
   `;
 }
 
@@ -508,14 +512,16 @@ function openParentalGate(onSuccess) {
   const content = document.getElementById('gate-content');
   if (!dialog || !content) return;
   const lang = state.uiLang;
-  const a = 3 + Math.floor(Math.random() * 5);
-  const b = 2 + Math.floor(Math.random() * 5);
-  const expected = a + b;
+  const useMultiply = Math.random() >= 0.5;
+  const a = useMultiply ? 6 + Math.floor(Math.random() * 4) : 14 + Math.floor(Math.random() * 26);
+  const b = useMultiply ? 4 + Math.floor(Math.random() * 5) : 15 + Math.floor(Math.random() * 15);
+  const expected = useMultiply ? a * b : a + b;
+  const problemLabel = useMultiply ? `${a} × ${b} = ?` : `${a} + ${b} = ?`;
 
   content.innerHTML = `
     <h1 id="gate-title" class="modal-title">🛡️ ${t(lang, 'gateTitle')}</h1>
     <p class="modal-desc">${t(lang, 'gateDesc')}</p>
-    <div class="gate-problem">${a} + ${b} = ?</div>
+    <div class="gate-problem">${problemLabel}</div>
     <input type="number" inputmode="numeric" id="gate-math-ans" class="gate-input" placeholder="${t(lang, 'gatePlaceholder')}" autofocus />
     <p class="gate-error" id="gate-math-err" aria-live="polite"></p>
     <div class="entry-auth-row">
@@ -619,15 +625,53 @@ function openPaywall(targetGame = null) {
       }
       const product = PRODUCTS[type];
       const paidIds = GAMES.filter((g) => !g.free).map((g) => g.id);
-      const ids = type === 'single' && targetGame ? [targetGame.id] : paidIds.slice(0, product.gameCount);
-      await executePurchase({ product, gameIds: ids, primaryLang: pLang, additionalLang: aLang });
-      sound.playFanfare();
-      dialog.close();
-      if (targetGame && isGamePlayable(targetGame, getActiveChild())) {
-        state.activeGameId = targetGame.id;
-        state.gameStartTime = Date.now();
+      const lockedForPair = paidIds.filter((id) => {
+        const ent = store.getEntitledLanguagesForGame(id, false);
+        return !ent.includes(pLang) || !ent.includes(aLang);
+      });
+      let ids;
+      if (type === 'single' && targetGame) {
+        ids = [targetGame.id];
+      } else {
+        const ordered = [];
+        if (targetGame && !targetGame.free) ordered.push(targetGame.id);
+        for (const id of lockedForPair) {
+          if (!ordered.includes(id)) ordered.push(id);
+        }
+        ids = ordered.slice(0, product.gameCount);
+        if (ids.length === 0) {
+          if (err) err.textContent = 'All games are already unlocked for this language pair.';
+          return;
+        }
       }
-      render();
+
+      try {
+        await executePurchase({ product, gameIds: ids, primaryLang: pLang, additionalLang: aLang });
+        sound.playFanfare();
+        dialog.close();
+        const activeChild = getActiveChild();
+        if (targetGame && isGamePlayable(targetGame, activeChild)) {
+          state.activeGameId = targetGame.id;
+          state.gameStartTime = Date.now();
+        } else if (targetGame && activeChild && activeChild.learning_language !== pLang && activeChild.learning_language !== aLang) {
+          const notice = document.getElementById('confirm-dialog');
+          const noticeBody = document.getElementById('confirm-content');
+          if (notice && noticeBody) {
+            noticeBody.innerHTML = `
+              <h1 id="confirm-title" class="modal-title">✅ ${escapeHtml(ps(lang, 'entitledLanguages'))}</h1>
+              <p class="modal-desc">${escapeHtml(pLang)} + ${escapeHtml(aLang)}</p>
+              <p class="demo-note">${escapeHtml(ps(lang, 'lockedLanguageNotice'))}</p>
+              <button type="button" id="confirm-ok-btn" class="pill-btn is-gold">${escapeHtml(ps(lang, 'closeBtn'))}</button>
+            `;
+            document.getElementById('confirm-ok-btn')?.addEventListener('click', () => notice.close());
+            notice.showModal();
+          }
+        }
+        render();
+      } catch (ex) {
+        sound.playOops();
+        if (err) err.textContent = ex?.message || 'Purchase failed. Please try again.';
+      }
     };
 
     document.getElementById('pw-buy-single')?.addEventListener('click', () => doBuy('single'));
@@ -830,7 +874,7 @@ function render() {
       render();
     });
 
-    document.getElementById('verify-form')?.addEventListener('submit', (e) => {
+    document.getElementById('verify-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const code = document.getElementById('verify-code')?.value.trim();
       const err = document.getElementById('auth-error');
@@ -839,7 +883,7 @@ function render() {
         return;
       }
       try {
-        store.registerParent({ ...state.pendingReg, defaultLang: state.uiLang });
+        await store.registerParent({ ...state.pendingReg, defaultLang: state.uiLang });
         state.pendingReg = null;
         state.entryMode = 'new_child';
         store.db.entryCompleted = false;
@@ -849,11 +893,11 @@ function render() {
       }
     });
 
-    document.getElementById('signin-form')?.addEventListener('submit', (e) => {
+    document.getElementById('signin-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const err = document.getElementById('auth-error');
       try {
-        store.signInParent({
+        await store.signInParent({
           email: document.getElementById('signin-email')?.value,
           password: document.getElementById('signin-pass')?.value
         });

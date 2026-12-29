@@ -1,4 +1,13 @@
 import { store } from './store.js';
+import { LANGUAGES } from './i18n.js';
+
+const VALID_LANG_CODES = new Set(LANGUAGES.map((l) => l.code));
+
+function assertSupportedLang(code, label) {
+  if (!code || !VALID_LANG_CODES.has(code)) {
+    throw new Error(`Unsupported ${label} language: ${String(code || '')}`);
+  }
+}
 
 export const PRODUCTS = {
   single: {
@@ -45,6 +54,11 @@ export async function executePurchase({ product, gameIds, primaryLang, additiona
   if (!primaryLang || !additionalLang || primaryLang === additionalLang) {
     throw new Error('Please select two distinct languages (Primary + Additional)');
   }
+  assertSupportedLang(primaryLang, 'primary');
+  assertSupportedLang(additionalLang, 'additional');
+  if (!Array.isArray(gameIds) || gameIds.length === 0) {
+    throw new Error('No games selected for purchase.');
+  }
 
   const nativePlugin = getNativeBillingPlugin();
   let purchaseToken = `local_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
@@ -79,6 +93,10 @@ export async function executePurchase({ product, gameIds, primaryLang, additiona
 export async function executeLanguageUpgrade({ gameId, newLanguage }) {
   if (!store.isRegistered()) {
     throw new Error('Parent account required before purchase');
+  }
+  assertSupportedLang(newLanguage, 'upgrade');
+  if (store.getEntitledLanguagesForGame(gameId, false).includes(newLanguage)) {
+    throw new Error('This language is already unlocked for the selected game.');
   }
 
   const nativePlugin = getNativeBillingPlugin();
