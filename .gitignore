@@ -12,6 +12,24 @@ dist
 dist-ssr
 *.local
 
+# Firebase local emulator state and debug output
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Firebase / Google application credentials (never commit real credentials)
+.env
+.env.*
+!.env.example
+android/app/google-services.json
+*-service-account*.json
+service-account*.json
+
+# Android signing material
+*.jks
+*.keystore
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -22,5 +40,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
 node_modules/
 dist/
