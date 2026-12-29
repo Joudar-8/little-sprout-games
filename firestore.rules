@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Deliberately deny all access until the reviewed parent/child schema
+    // and ownership rules are implemented and covered by emulator tests.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
