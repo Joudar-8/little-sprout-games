@@ -30,6 +30,8 @@ jobs:
         run: npm run check:integrity
       - name: Integrity Audit Tests
         run: npm run test:integrity
+      - name: Firebase Emulator Configuration Checks
+        run: npm run check:firebase-config
       - run: npm run build
       - run: npx cap sync android
       - name: Compile Android Debug APK & Unit Tests
