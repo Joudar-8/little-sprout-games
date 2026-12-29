@@ -32,6 +32,8 @@ jobs:
         run: npm run test:integrity
       - name: Firebase Emulator Configuration Checks
         run: npm run check:firebase-config
+      - name: Firebase Client Safety Checks
+        run: npm run check:firebase-client
       - run: npm run build
       - run: npx cap sync android
       - name: Compile Android Debug APK & Unit Tests
