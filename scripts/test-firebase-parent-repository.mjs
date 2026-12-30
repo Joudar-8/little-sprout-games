@@ -41,7 +41,9 @@ assert.match(main, /await saveParentChildProfile\(parentId, child\)/);
 assert.match(main, /store\.markChildCloudSynced\(child\.child_id\)/);
 assert.match(rules, /request\.auth\.token\.email_verified == true/);
 assert.match(rules, /allow create: if ownsParent\(parentId\) && parentWritable\(parentId\) && validChildDocument\(\)/);
-assert.match(rules, /allow update: if ownsParent\(parentId\) && parentWritable\(parentId\)/);\nassert.match(rules, /function parentWritable\(parentId\)/);\nassert.match(rules, /deletionStatus == 'ACTIVE'/);
+assert.match(rules, /allow update: if ownsParent\(parentId\) && parentWritable\(parentId\)/);
+assert.match(rules, /function parentWritable\(parentId\)/);
+assert.match(rules, /deletionStatus == 'ACTIVE'/);
 assert.match(rules, /allow write: if false/);
 
 console.log('Firebase parent and child repository contract checks passed.');
