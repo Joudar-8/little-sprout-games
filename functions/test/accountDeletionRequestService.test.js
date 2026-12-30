@@ -177,16 +177,38 @@ test('Firestore tombstone preserves the request ID across external-ledger retrie
 });
 
 test('request service retries the external ledger with the canonical Firestore tombstone ID', async () => {
-  let attempts = 0;
-  let durableRecord = null;
-  const gate = {
-    async lock({ requestId }) {
-      return { requestId: durableRecord?.requestId || requestId };
+  const documents = new Map([['parents/parent-1', { email: 'parent@example.test' }]]);
+  const db = {
+    doc(path) { return { path }; },
+    async runTransaction(callback) {
+      const writes = [];
+      const tx = {
+        async get(ref) {
+          const value = documents.get(ref.path);
+          return { exists: value !== undefined, data: () => value };
+        },
+        create(ref, value) { writes.push({ type: 'create', path: ref.path, value }); },
+        update(ref, value) { writes.push({ type: 'update', path: ref.path, value }); }
+      };
+      const result = await callback(tx);
+      for (const write of writes) {
+        if (write.type === 'create' && documents.has(write.path)) {
+          throw Object.assign(new Error('already exists'), { code: 'already-exists' });
+        }
+        documents.set(write.path, write.type === 'update'
+          ? { ...documents.get(write.path), ...write.value }
+          : write.value);
+      }
+      return result;
     }
   };
+  const gate = createFirestoreDeletionGate({ db, serverTimestamp: () => 'SERVER_TIME' });
+  let idSequence = 0;
+  let attempts = 0;
+  let durableRecord = null;
   const service = createAccountDeletionRequestService({
     now: () => 1_800_000_000_000,
-    createRequestId: () => 'fresh-random-id',
+    createRequestId: () => `fresh-random-id-${++idSequence}`,
     deletionGate: gate,
     parentProfileReader: { async get() { return { exists: true, data: { uid: 'parent-1' } }; } },
     ledger: {
@@ -202,7 +224,9 @@ test('request service retries the external ledger with the canonical Firestore t
   const auth = { uid: 'parent-1', emailVerified: true, authTime: 1_800_000_000 };
   await assert.rejects(service.request(auth), /temporary object storage failure/);
   const result = await service.request(auth);
-  assert.equal(result.requestId, 'fresh-random-id');
-  assert.equal(durableRecord.requestId, 'fresh-random-id');
+  assert.equal(idSequence, 2);
+  assert.equal(result.requestId, 'fresh-random-id-1');
+  assert.equal(durableRecord.requestId, 'fresh-random-id-1');
+  assert.equal(documents.get('deletionRequests/parent-1').requestId, 'fresh-random-id-1');
   assert.equal(attempts, 2);
 });
