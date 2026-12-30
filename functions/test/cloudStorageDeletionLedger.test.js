@@ -82,7 +82,7 @@ test('retries are idempotent and conflicting request identities are rejected', a
 });
 
 test('state transitions use generation preconditions and reject stale writers', async () => {
-  const ledger = createCloudStorageDeletionLedger(fakeBucket());
+  const ledger = makeLedger().ledger;
   await ledger.createRequest({
     uid: 'parent-3', requestId: 'request_abcdefgh', createdAt: '2026-12-30T00:00:00.000Z'
   });
@@ -95,7 +95,7 @@ test('state transitions use generation preconditions and reject stale writers', 
 });
 
 test('rejects malformed UIDs and request IDs', async () => {
-  const ledger = createCloudStorageDeletionLedger(fakeBucket());
+  const ledger = makeLedger().ledger;
   await assert.rejects(
     ledger.createRequest({ uid: '../other', requestId: 'request_abcdefgh', createdAt: '2026-12-30' }),
     error => error.code === 'invalid-argument'
@@ -107,7 +107,7 @@ test('rejects malformed UIDs and request IDs', async () => {
 });
 
 test('lists only nonterminal deletion requests in creation order', async () => {
-  const ledger = createCloudStorageDeletionLedger(fakeBucket());
+  const ledger = makeLedger().ledger;
   await ledger.createRequest({ uid: 'parent-z', requestId: 'request_zzzzzzzz', createdAt: '2026-12-30T02:00:00.000Z' });
   await ledger.createRequest({ uid: 'parent-a', requestId: 'request_aaaaaaaa', createdAt: '2026-12-30T01:00:00.000Z' });
   await ledger.transition('parent-a', 'REQUESTED', 'TOMBSTONED', {});
@@ -120,8 +120,7 @@ test('lists only nonterminal deletion requests in creation order', async () => {
 });
 
 test('bounds object scans and continues pagination until it finds pending requests', async () => {
-  const bucket = fakeBucket();
-  const ledger = createCloudStorageDeletionLedger(bucket);
+  const { ledger } = makeLedger();
   for (let i = 0; i < 8; i++) {
     const uid = `done-${i}`;
     await ledger.createRequest({ uid, requestId: `request_done_${i}`, createdAt: `2026-12-30T00:0${i}:00.000Z` });
@@ -137,4 +136,12 @@ test('bounds object scans and continues pagination until it finds pending reques
   assert.equal(pending.length, 1);
   assert.equal(pending[0].uid, 'pending-a');
   await assert.rejects(ledger.listPending({ limit: 10, maxScanned: 9 }), error => error.code === 'invalid-argument');
+});
+
+test('rejects using one bucket for mutable workflow state and retained tombstones', () => {
+  const bucket = fakeBucket();
+  assert.throws(
+    () => createCloudStorageDeletionLedger({ ledgerBucket: bucket, tombstoneBucket: bucket }),
+    /different buckets/i
+  );
 });
