@@ -77,6 +77,15 @@ function migrationCallableError(error) {
   return new HttpsError('internal', 'The guest progress migration could not be processed.');
 }
 
+export const getGuestMigrationStatus = onCall({
+  region:'europe-west1', enforceAppCheck:true, maxInstances:5,
+  timeoutSeconds:30, memory:'256MiB'
+}, async request => {
+  const uid = requireVerifiedParent(request);
+  try { return await guestMigration.inspect(uid); }
+  catch (error) { throw migrationCallableError(error); }
+});
+
 export const beginGuestMigration = onCall({
   region:'europe-west1', enforceAppCheck:true, maxInstances:5,
   timeoutSeconds:30, memory:'256MiB'
