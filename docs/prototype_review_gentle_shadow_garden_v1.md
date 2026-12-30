@@ -161,7 +161,7 @@ Do not score children publicly, use streaks, impose a timer, or treat an incorre
 
 ## 7. Manual review checklist
 
-**Verification status:** repository CI for the latest recorded art-direction commit was still in progress at the time of this review update; do not treat it as passed. CI does not interact with this standalone prototype in a real browser. The following manual checks remain outstanding:
+**Verification status at the time of that review:** CI had not yet completed. It subsequently completed successfully for commit `c9aadd95f56128e4431be1ac3868408f40515363` (run 52831426098). CI does not interact with this standalone prototype in a real browser. The following manual checks remain outstanding:
 
 - [ ] Open the HTML prototype on a desktop browser.
 - [ ] Open it on a narrow Android viewport.
@@ -186,3 +186,16 @@ This remains a **replacement candidate** for #18 Shadow Safari, not an approved 
 ## 9. Geometry review follow-up
 
 A separate note, `docs/gentle_shadow_garden_geometry_science_review_v1.md`, records the current coordinate assumptions, explains why the clamped scale is not a quantitative projection, and compares schematic, point-source and extended-source approaches. The recommended next concept-test baseline is a deliberately schematic set of clear shadow states; do not silently substitute an unbounded point-source formula.
+
+
+## 10. Three-state qualitative prototype added
+
+A new comparison artifact is available at `docs/prototypes/gentle-shadow-garden-ar-three-state-v1.html`. It implements the recommended schematic Option A as three discrete positions (near lantern, middle, near screen), with authored qualitative shadow sizes. The lamp and screen remain fixed while the object moves. The watering-can prediction remains a separate transfer step.
+
+**Important modelling boundary:** the shadow sizes are authored states, not calculated optical magnification. This prototype must be described as a qualitative teaching model, not an optics simulation or quantitative physics model. It is intentionally not a replacement for the existing slider or three-position control prototype; it is a third artifact for comparison.
+
+Source-level features include large position buttons, `aria-pressed` selected state, focus movement to each new stage heading, progressbar values, and reduced-motion CSS. These have not yet been verified in a real browser, Android device/emulator, keyboard-only session, or screen reader. No child testing or educator/science approval is claimed.
+
+The latest repository CI run for commit `c9aadd95f56128e4431be1ac3868408f40515363` completed successfully (workflow run [52831426098](https://github.com/Joudar-8/little-sprout-games/actions/runs/52831426098)). That run predates this three-state prototype commit and does not validate its interaction behaviour. A new CI run must complete on the updated commit before claiming CI verification for this addition.
+
+**Decision remains unchanged:** this is a design comparison artifact only. No Android integration, runtime catalogue change, replacement of #18 Shadow Safari, production art, or release approval is authorised.
