@@ -236,3 +236,32 @@ Before this document is treated as approved:
 - [ ] Automated tests verify objective/level configuration and content fallback.
 
 **Current decision:** This is a reconstructed working draft. No approval is implied by its creation or by passing technical CI.
+
+
+## Session duration, pacing, and stopping policy
+
+Game duration is a product and pedagogical requirement, not a cosmetic timer. The goal is enough time for a child to understand the task, make meaningful attempts, receive feedback, and consolidate one small learning objective—without requiring prolonged continuous screen attention.
+
+### Initial design targets (to validate through child usability testing)
+
+| Age band | Typical single-game session target | Suggested structure |
+|---|---:|---|
+| Little Sprout (3–4) | 4–6 minutes | 3–5 short rounds, simple instructions, frequent concrete feedback |
+| Curious Explorer (4–5) | 5–8 minutes | 4–6 rounds, modest variation, opportunities to explain or predict |
+| Little Builder (5–6) | 7–10 minutes | 5–7 rounds or a short multi-step challenge, increasing reasoning depth |
+
+These are starting design ranges, not developmental limits or a requirement that every child play for the full duration. Task complexity and the child's engagement matter more than filling a time quota.
+
+### Required interaction principles
+- The opening instruction and demonstration should be concise; a child should be able to start without a long tutorial.
+- A round should be short enough to preserve momentum but substantial enough to require a real observation, choice, action, or reasoning step.
+- Use varied pacing: alternate active interaction with brief moments to notice, listen, predict, or reflect. Do not make every round a rapid-tap task.
+- Provide a natural completion point and a calm ending. Never force the child to continue to reach a time target.
+- Offer an optional extension or replay after completion; do not autoplay another game or use pressure, streaks, countdowns, or manipulative reward loops to prolong play.
+- If the activity is likely to exceed its age-band target, divide it into independently completable chapters or sessions and save progress safely.
+- Include pause/exit controls, and make exit safe at any point. Do not punish stopping early.
+- Do not use a countdown timer by default. Timed play is appropriate only when timing itself is an explicit, age-appropriate learning objective and never as a pressure mechanic.
+- Provide an offline, real-world follow-up activity where it adds educational value; this is optional and should not extend required screen time.
+
+### Measurement and acceptance
+Record coarse session duration for parent reporting only where consent and privacy design permit. Evaluate completion, repeated attempts, abandonment points, instruction comprehension, and observed frustration—not duration alone. A longer session is not automatically a better learning outcome. Validate targets with representative children and caregivers before treating them as final.
