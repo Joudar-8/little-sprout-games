@@ -115,16 +115,27 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
     if (!['IN_PROGRESS','COMPLETED'].includes(manifest.status)) {
       fail('failed-precondition','The server migration state is not recoverable.');
     }
-    if (!Number.isInteger(manifest.expectedChunks) || manifest.expectedChunks < 0
-      || manifest.expectedChunks > maxChunks || !/^[a-f0-9]{64}$/.test(manifest.payloadDigest || '')
-      || !manifest.counts || !Number.isInteger(manifest.schemaVersion)) {
-      fail('failed-precondition','The server migration manifest is invalid.');
+    let declaredCounts;
+    let declaredAcceptedCounts;
+    try {
+      declaredCounts = countMap(manifest.counts);
+      declaredAcceptedCounts = countMap(manifest.acceptedCounts);
+    } catch {
+      fail('failed-precondition','The server migration manifest counts are invalid.');
+    }
+    const totalRecords = Object.values(declaredCounts).reduce((sum,value) => sum + value, 0);
+    if (manifest.schemaVersion !== 1
+      || (totalRecords === 0 ? manifest.expectedChunks !== 0
+        : manifest.expectedChunks < 1 || totalRecords < manifest.expectedChunks
+          || totalRecords > manifest.expectedChunks * MAX_CHUNK_RECORDS)) {
+      fail('failed-precondition','The server migration manifest is inconsistent.');
     }
     if (chunkSnap.size > manifest.expectedChunks) {
       fail('failed-precondition','The server migration contains too many accepted chunks.');
     }
     const acceptedChunkIndexes = [];
     const seenIndexes = new Set();
+    const observedCounts = { children:0,sessions:0,game_progress:0,beyond_screen:0 };
     for (const chunkDoc of chunkSnap.docs) {
       const chunk = chunkDoc.data();
       const index = chunk.chunkIndex;
@@ -133,13 +144,24 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
         || chunkDoc.id !== `${migrationId}-${String(index).padStart(4, '0')}`
         || !TYPES.has(chunk.recordType)
         || !Array.isArray(chunk.records) || chunk.records.length < 1
+        || chunk.records.length > MAX_CHUNK_RECORDS
         || chunk.recordCount !== chunk.records.length
         || typeof chunk.digest !== 'string'
         || hash({ recordType:chunk.recordType, records:chunk.records }) !== chunk.digest) {
         fail('failed-precondition','The server migration contains an invalid or inconsistent chunk.');
       }
+      observedCounts[chunk.recordType] += chunk.recordCount;
+      if (observedCounts[chunk.recordType] > declaredCounts[chunk.recordType]) {
+        fail('failed-precondition','Accepted migration chunks exceed the declared record counts.');
+      }
       seenIndexes.add(index);
       acceptedChunkIndexes.push(index);
+    }
+    if (json(observedCounts) !== json(declaredAcceptedCounts)
+      || (manifest.status === 'COMPLETED'
+        && (json(observedCounts) !== json(declaredCounts)
+          || chunkSnap.size !== manifest.expectedChunks))) {
+      fail('failed-precondition','The server migration accepted counts do not match its chunks.');
     }
     acceptedChunkIndexes.sort((a,b) => a-b);
     return {
