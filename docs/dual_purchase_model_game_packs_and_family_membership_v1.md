@@ -135,19 +135,42 @@ Safety overrides completion. Tasks involving water, hygiene products, food, laun
 - Never show prices, subscription prompts, locked-content sales messages or prompts to ask a parent to buy.
 - Do not interrupt a story or task with an advertisement or purchase prompt.
 
-## 6. Content cadence and membership value
+## 6. Quarterly membership content updates
 
-The initial launch promise is 21 stories and a complete seven-day activity plan for each age band. The weekly activity programme can rotate or offer alternatives from a reviewed task bank, but the product must not imply that new stories or tasks will be added every week unless a funded production schedule exists.
+**Product-owner direction:** active monthly and annual members should receive a planned content update approximately every three months. This is part of the membership value proposition, not merely an optional future idea.
+
+Each quarterly release is intended to add all three content types:
+1. **New games** — new learning experiences, not cosmetic reskins or duplicate mechanics.
+2. **New bedtime stories** — original age-appropriate stories with clear educational or developmental objectives.
+3. **New daily-life activities** — fresh practical-life tasks or meaningful alternatives, adapted to the three age bands.
+
+The exact minimum number of games, stories and activities per quarterly release is **not yet approved**. Set those quantities only after estimating design, development, educator review, illustration, narration, localization, accessibility, QA and support capacity. Before launch, publish a specific minimum quarterly commitment in the membership terms; avoid vague promises such as “regular new content.”
+
+### Release and membership rules
+
+- Plan a release calendar with a target every three months (four planned content drops per year).
+- Each release should include content for all three age bands, so families with siblings and children at different stages receive relevant additions.
+- The release notes should tell parents what was added, the intended age band, learning objective and any supervision needs.
+- New content is included in active monthly and annual membership without a separate per-item charge.
+- Do not promise that members will receive every future feature or a fixed quantity until the minimum is approved and funded.
+- If a planned quarterly release is delayed, communicate the delay honestly in the parent area and provide a revised date; do not silently reset the schedule.
+- Do not remove a published story, game or activity merely to make room for a new release. If safety, legal, quality or technical reasons require removal, explain the reason and provide an appropriate replacement where possible.
+- Permanent game purchases remain permanent. Quarterly membership updates do not silently convert individually purchased games into subscription-only access.
+- Membership-only content remains available while membership is active. When membership expires, access to subscription-only content ends under the disclosed terms; retain appropriate completion history and parent-visible records subject to the privacy and data-retention policy.
+- Maintain a content backlog and a release-readiness checklist. A release is not “delivered” until content is reviewed, localized, tested and actually available in the app.
+
+### Operational planning
 
 A sustainable content plan should define:
-- minimum initial library at launch;
-- planned story/task additions per quarter, if any;
-- editorial, educator, illustration, narration and localization capacity;
+- the minimum launch library (21 stories and the initial seven-day activity plan for each age band);
+- the minimum content quantities in every quarterly drop;
+- a 12-month editorial and production calendar;
+- educator/editor, game-design, engineering, illustration, narration, localization and QA capacity;
 - accessibility and audio production costs;
-- how retired or corrected content is handled;
-- whether new content is included in active membership and what happens after cancellation.
+- how corrected, retired or replaced content is handled;
+- how release delivery is measured and communicated to members.
 
-Do not advertise “new content every week” based only on the ability to rotate existing tasks.
+Do not advertise quarterly updates until the team has a realistic funded production plan and a release process capable of meeting the commitment.
 
 ## 7. Purchase discovery and ethical conversion
 
