@@ -78,6 +78,9 @@ test('Firestore emulator: guest migration accepts ordered chunks once and verifi
     assert.equal((await db.doc(`parents/${uid}/children/${child.child_id}/beyondScreen/plant_a_seed`).get()).exists,true);
     const receipt = await db.doc(`parents/${uid}/migrationReceipts/${migrationId}`).get();
     assert.equal(receipt.data().serverVerifiedDigest,digest(payload));
+    await assert.rejects(service.begin(uid,{migrationId:'323e4567-e89b-42d3-a456-426614174000',
+      payloadDigest:digest(payload),expectedChunks:4,
+      counts:{children:1,sessions:1,game_progress:1,beyond_screen:1}}),{code:'already-exists'});
   } finally {
     await db.recursiveDelete(db.doc(`parents/${uid}`));
     await deleteApp(app);
