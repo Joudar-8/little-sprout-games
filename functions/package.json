@@ -8,7 +8,7 @@
   "main": "src/index.js",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "check": "node --check src/index.js && node --check src/progressService.js && node --check src/guestMigrationService.js && node --check src/accountDeletionService.js && node --check src/firestoreAccountPurger.js",
+    "check": "node --check src/index.js && node --check src/progressService.js && node --check src/guestMigrationService.js && node --check src/accountDeletionService.js && node --check src/firestoreAccountPurger.js && node --check src/cloudStorageDeletionLedger.js",
     "test:emulator": "node --test test/*.emulator.test.js",
     "test:callable-emulator": "node --test test/callable-emulator.integration.mjs"
   },
