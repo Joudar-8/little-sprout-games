@@ -45,6 +45,8 @@ assert.throws(() => validateLearningSessionEvent({ ...valid, eventId: 'not-a-uui
 assert.throws(() => validateLearningSessionEvent({ ...valid, starsEarned: 4 }, now), /stars value/);
 assert.throws(() => validateLearningSessionEvent({ ...valid, durationSeconds: 3601 }, now), /duration/);
 assert.throws(() => validateLearningSessionEvent({ ...valid, learningLevel: 4 }, now), /learning level/);
+assert.throws(() => validateLearningSessionEvent({ ...valid, gameId: 37 }, now), /game ID/,
+  'The client outbox must reject game IDs outside the 36-game catalog');
 assert.throws(() => validateLearningSessionEvent({ ...valid, completedAt: '2020-01-01T00:00:00.000Z' }, now), /time window/);
 assert.throws(() => validateLearningSessionEvent({ ...valid, extraPersonalData: 'child name' }, now), /unsupported fields/);
 
