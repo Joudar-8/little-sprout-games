@@ -72,6 +72,19 @@ function fakeFirestore() {
   return {
     documents,
     doc(path) { return ref(path); },
+    async runTransaction(callback) {
+      const writes = [];
+      const tx = {
+        async get(documentRef) {
+          const value = documents.get(documentRef.path);
+          return { exists: value !== undefined, data: () => value };
+        },
+        update(documentRef, patch) { writes.push({ path: documentRef.path, patch }); }
+      };
+      const result = await callback(tx);
+      for (const write of writes) documents.set(write.path, { ...documents.get(write.path), ...write.patch });
+      return result;
+    },
     async recursiveDelete(documentRef) {
       for (const key of [...documents.keys()]) {
         if (key === documentRef.path || key.startsWith(`${documentRef.path}/`)) documents.delete(key);
@@ -113,6 +126,8 @@ test('composed runtime retries after Auth failure and completes deletion in corr
     authTime: 1_800_000_000
   });
   assert.equal(requested.status, 'REQUESTED');
+  assert.equal(db.documents.get('parents/parent-1').deletionStatus, 'REQUESTED');
+  assert.equal(db.documents.get('parents/parent-1').deletionRequestId, requested.requestId);
 
   const first = await runtime.retryPending({ limit: 10 });
   assert.equal(first.retryPending, 1);
