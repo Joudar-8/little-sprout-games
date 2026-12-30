@@ -115,3 +115,41 @@ test('Firestore emulator: guest migration rejects a conflicting child profile an
     await deleteApp(app);
   }
 });
+
+
+test('Firestore emulator: duplicate logical records across different chunks are rejected', {
+  skip: !emulatorAvailable && 'Requires FIRESTORE_EMULATOR_HOST from Firebase Emulator Suite'
+}, async () => {
+  const app = initializeApp({projectId:'demo-montisprout-dev'},'guest-migration-duplicate-ledger-test');
+  const db = getFirestore(app);
+  const uid = 'emulator_guest_migration_duplicate_ledger';
+  const migrationId = '423e4567-e89b-42d3-a456-426614174000';
+  const childId = 'duplicate_test_child';
+  const session = {
+    event_id:'d'.repeat(64),original_record_id:'history_duplicate',child_id:childId,
+    game_id:5,category_id:'math',level:1,stars:1,duration_seconds:20,
+    completed_at:'2026-12-29T10:00:00.000Z'
+  };
+  const service = createGuestMigrationService({db});
+  try {
+    await db.doc(`parents/${uid}`).set({email:'parent@example.test',schemaVersion:1});
+    await db.doc(`parents/${uid}/children/${childId}`).set({
+      nickname:'Sprout',ageLevel:1,interfaceLanguage:'en-US',learningLanguage:'en-US',
+      audioLanguage:'en-US',createdAt:new Date('2026-01-01T00:00:00.000Z'),schemaVersion:1
+    });
+    await service.begin(uid,{migrationId,payloadDigest:'e'.repeat(64),expectedChunks:2,
+      counts:{children:0,sessions:2,game_progress:0,beyond_screen:0}});
+    const first = await service.submitChunk(uid,{migrationId,chunkId:`${migrationId}-0000`,
+      chunkIndex:0,recordType:'sessions',records:[session]});
+    assert.equal(first.status,'accepted');
+    await assert.rejects(service.submitChunk(uid,{migrationId,chunkId:`${migrationId}-0001`,
+      chunkIndex:1,recordType:'sessions',records:[session]}),{code:'already-exists'});
+    const receipt = await db.doc(`parents/${uid}/migrationReceipts/${migrationId}`).get();
+    assert.equal(receipt.data().acceptedCounts.sessions,1);
+    const duplicateLedger = await db.doc(`parents/${uid}/migrationReceipts/${migrationId}/records/sessions_${session.event_id}`).get();
+    assert.equal(duplicateLedger.exists,true);
+  } finally {
+    await db.recursiveDelete(db.doc(`parents/${uid}`));
+    await deleteApp(app);
+  }
+});
