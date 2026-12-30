@@ -23,6 +23,7 @@ import { renderParentDashboard, bindParentDashboardEvents } from './parentDashbo
 import { escapeHtml } from './utils.js';
 import { registerParentCredentials, signInParentCredentials, resendParentVerificationEmail, requestParentPasswordReset, getSafeAuthErrorMessage } from './auth.js';
 import { getCurrentParentIdentity, signOutParentAccount } from './auth.js';
+import { ensureParentProfile, listParentChildProfiles, saveParentChildProfile } from './parentRepository.js';
 
 const state = {
   uiLang: normalizeLang(store.getActiveChild()?.interface_language || localStorage.getItem('lsg_lang') || 'en-US'),
@@ -929,11 +930,16 @@ function render() {
       try {
         const identity = await signInParentCredentials({ email, password });
         store.setFirebaseParent(identity, { claimGuest: false });
+        await ensureParentProfile(identity);
+        const cloudChildren = await listParentChildProfiles(identity.uid);
+        store.mergeCloudChildProfiles(identity.uid, cloudChildren);
         state.pendingEmail = identity.email || '';
-        state.entryMode = store.getChildren().length ? 'choose' : 'new_child';
-        store.db.entryCompleted = false;
+        state.entryMode = cloudChildren.length ? 'choose' : 'new_child';
         render();
       } catch (ex) {
+        try { await signOutParentAccount(); } catch { /* session cleanup is best effort */ }
+        store.setFirebaseAuthState(null);
+        store.signOut();
         if (err) err.textContent = getSafeAuthErrorMessage(ex, 'sign-in');
         if (submit) submit.disabled = false;
       }
@@ -950,7 +956,7 @@ function render() {
       }
     });
 
-    document.getElementById('onboarding-child-form')?.addEventListener('submit', (e) => {
+    document.getElementById('onboarding-child-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const nick = document.getElementById('onb-nick')?.value;
       const lvl = Number(document.getElementById('onb-level')?.value || 1);
@@ -975,10 +981,24 @@ function render() {
           audio_language: aLang
         });
       }
-      store.db.entryCompleted = true;
-      store.save();
-      state.entryMode = 'choose';
-      render();
+      const child = store.getActiveChild();
+      const parentId = store.getParent()?.parent_id;
+      try {
+        if (store.getParent()?.account_status === 'registered') {
+          if (!store.firebaseAuthenticated || !parentId || !child) {
+            throw new Error('Sign in again before saving this child profile.');
+          }
+          await saveParentChildProfile(parentId, child);
+          store.markChildCloudSynced(child.child_id);
+        }
+        store.db.entryCompleted = true;
+        store.save();
+        state.entryMode = 'choose';
+        render();
+      } catch (ex) {
+        const err = document.getElementById('auth-error');
+        if (err) err.textContent = getSafeAuthErrorMessage(ex, 'sign-in');
+      }
     });
     return;
   }
@@ -1141,17 +1161,29 @@ function render() {
 
 if (store.getParent()?.account_status === 'registered') {
   if (import.meta.env.DEV && import.meta.env.VITE_FIREBASE_PROJECT_ID === 'demo-montisprout-dev') {
-    getCurrentParentIdentity().then((identity) => {
-      store.setFirebaseAuthState(identity);
+    getCurrentParentIdentity().then(async (identity) => {
+      if (!store.setFirebaseAuthState(identity)) {
+        state.entryMode = 'signin';
+        render();
+        return;
+      }
+      await ensureParentProfile(identity);
+      const cloudChildren = await listParentChildProfiles(identity.uid);
+      store.mergeCloudChildProfiles(identity.uid, cloudChildren);
+      state.entryMode = cloudChildren.length ? 'choose' : 'new_child';
       render();
-    }).catch((error) => {
+    }).catch(async (error) => {
       store.setFirebaseAuthState(null);
+      state.entryMode = 'signin';
+      state.pendingEmail = store.getParent()?.email || '';
+      try { await signOutParentAccount(); } catch { /* session cleanup is best effort */ }
       render();
-      console.warn('Firebase Auth session could not be restored:', error?.message || error);
+      console.warn('Firebase parent data could not be restored:', error?.message || error);
     });
   } else {
     // No production Firebase environment is configured in this foundation step.
     store.setFirebaseAuthState(null);
+    state.entryMode = 'signin';
   }
 }
 
