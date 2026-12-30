@@ -228,4 +228,16 @@ The three-game and five-game packs should offer a modest, transparent per-game s
 - [ ] Store billing, entitlements, restore, refunds and cancellation fully specified and tested.
 - [ ] Privacy, consumer-law and app-store policy review completed.
 
-**Implementation status:** this document is a proposal/specification only. It does not create stories, tasks, stars, purchase products, billing UI, entitlements or application code.
+
+## 7. Story quality and Dutch localization direction
+
+Product-owner direction added on 2026-12-30:
+
+- Stories must be enjoyable, engaging narratives suitable for bedtime or other reading/listening times. They need a memorable hook, appealing characters, a clear goal, curiosity or gentle suspense, meaningful plot progression, a satisfying resolution and an earned educational takeaway at the end. They must not read like lessons disguised as stories or end with unresolved fear/cliffhangers.
+- The full editorial requirements, age-band differentiation, safety rules and acceptance rubric are defined in [Storytelling Editorial Standard v1](storytelling_editorial_standard_v1.md). Existing story titles remain concepts until revised and scripted against that standard.
+- Add Dutch as a target application, learning-content and narration language. First target locale is Dutch (Netherlands), `nl-NL`; Dutch (Belgium/Flanders), `nl-BE`, may follow after separate native review.
+- Dutch localization is not complete merely by adding a language selector. It must cover parent/child UI, game content, language-specific phonics, stories, practical-life activities, narration, privacy and purchase flows, with native-speaker and educator review. See [Dutch Localization and Netherlands Market Readiness v1](dutch_localization_and_netherlands_market_readiness_v1.md).
+- Neither story scripts nor Dutch runtime support are implemented by these product decisions. Do not advertise them as available until the relevant acceptance criteria pass.
+
+
+**Implementation status:** product proposal only. The storytelling and Dutch requirements are documented, but story scripts, Dutch runtime dictionaries, narration assets and production localization are not implemented by this document.
