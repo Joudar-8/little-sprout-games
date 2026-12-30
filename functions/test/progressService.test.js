@@ -131,7 +131,7 @@ test('invalid game, stars, duration, and stale timestamps are rejected', async (
   ]) {
     await assert.rejects(submit('parent_1', event), { code: 'invalid-argument' });
   }
-  assert.equal(db.documents.size, 1);
+  assert.equal(db.documents.size, 2); // Parent and child fixtures; invalid events add nothing.
 });
 
 
