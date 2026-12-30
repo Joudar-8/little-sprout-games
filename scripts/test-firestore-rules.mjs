@@ -122,6 +122,25 @@ try {
   await assertFails(deleteDoc(doc(parentA, 'parents/parent-a/children/child-a')),
     'Child deletion must use a trusted cascade workflow');
 
+  // Simulate the Admin-SDK deletion request lock, then verify client writes
+  // are denied for both the parent document and child collection.
+  await env.withSecurityRulesDisabled(async (context) => {
+    await updateDoc(doc(context.firestore(), 'parents/parent-a'), {
+      deletionStatus: 'REQUESTED',
+      deletionRequestId: 'delete-request-test'
+    });
+  });
+  await assertFails(updateDoc(doc(parentA, 'parents/parent-a'), {
+    displayName: 'Should be blocked',
+    updatedAt: Timestamp.now()
+  }), 'Parent profile updates must be blocked after deletion is requested');
+  await assertFails(updateDoc(doc(parentA, 'parents/parent-a/children/child-a'), {
+    nickname: 'Should be blocked',
+    updatedAt: Timestamp.now()
+  }), 'Child profile updates must be blocked after deletion is requested');
+  await assertFails(setDoc(doc(parentA, 'parents/parent-a/children/child-after-delete'), childDocument()),
+    'New child profiles must be blocked after deletion is requested');
+
   await assertFails(setDoc(doc(parentA, 'parents/parent-a/entitlements/forged'), {
     gameId: 99,
     languageCode: 'en-US'
