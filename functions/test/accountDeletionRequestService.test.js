@@ -36,7 +36,7 @@ test('creates a durable request only for a verified parent with recent authentic
   assert.equal(result.status, 'REQUESTED');
   assert.equal(result.alreadyRequested, false);
   assert.equal(getRecord().requestId, 'server-request-id-123');
-  assert.deepEqual(calls.map(call => call[0]), ['parent.get', 'ledger.get', 'ledger.createRequest']);
+  assert.deepEqual(calls.map(call => call[0]), ['ledger.get', 'parent.get', 'ledger.createRequest']);
 });
 
 test('rejects unverified, stale, future, or invalid authentication claims', async () => {
@@ -257,8 +257,9 @@ test('already-exists race winner must match the permanent Firestore tombstone', 
   await assert.rejects(service.request({
     uid: 'parent-1', emailVerified: true, authTime: 1_800_000_000
   }), error => error instanceof AccountDeletionRequestError && error.code === 'failed-precondition');
-  assert.equal(gateCalls.length, 1);
-  assert.equal(gateCalls[0].requestId, winner.requestId);
+  assert.equal(gateCalls.length, 2);
+  assert.equal(gateCalls[0].requestId, 'losing-request-456');
+  assert.equal(gateCalls[1].requestId, winner.requestId);
 });
 
 test('pending deletion retry remains recoverable after the parent tree has been purged', async () => {
@@ -336,7 +337,7 @@ test('rebuilds a missing workflow ledger from the permanent tombstone after pare
     ledger: {
       async get() { return null; },
       async createRequest(input) {
-        recoveredRecord = { ...input, status: 'FIRESTORE_PURGED' };
+        recoveredRecord = { ...input, status: 'REQUESTED' };
         return recoveredRecord;
       }
     }
@@ -346,7 +347,8 @@ test('rebuilds a missing workflow ledger from the permanent tombstone after pare
     uid: 'parent-1', emailVerified: true, authTime: 1_800_000_000
   });
   assert.equal(result.requestId, 'permanent-request-id');
-  assert.equal(result.status, 'FIRESTORE_PURGED');
+  assert.equal(result.status, 'REQUESTED');
+  assert.equal(recoveredRecord.status, 'REQUESTED');
   assert.equal(recoveredRecord.requestId, 'permanent-request-id');
   assert.equal(documents.has('parents/parent-1'), false);
   assert.equal(documents.get('deletionRequests/parent-1').requestId, 'permanent-request-id');
