@@ -3,6 +3,7 @@ import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { logger } from 'firebase-functions';
 import { createProgressService, ProgressError } from './progressService.js';
+import { createGuestMigrationService, MigrationError } from './guestMigrationService.js';
 
 const adminApp = getApps().length ? getApps()[0] : initializeApp();
 const db = getFirestore(adminApp);
@@ -49,4 +50,56 @@ export const submitLearningSession = onCall({
     });
     throw new HttpsError('internal', 'The learning session could not be saved.');
   }
+});
+
+const guestMigration = createGuestMigrationService({
+  db,
+  serverTimestamp: () => FieldValue.serverTimestamp()
+});
+
+function requireVerifiedParent(request) {
+  if (!request.auth) throw new HttpsError('unauthenticated', 'Parent sign-in is required.');
+  if (request.auth.token.email_verified !== true) {
+    throw new HttpsError('permission-denied', 'A verified parent email is required.');
+  }
+  return request.auth.uid;
+}
+
+function migrationCallableError(error) {
+  if (error instanceof MigrationError) {
+    const allowed = new Set([
+      'invalid-argument','unauthenticated','permission-denied','already-exists',
+      'failed-precondition','not-found','resource-exhausted'
+    ]);
+    return new HttpsError(allowed.has(error.code) ? error.code : 'internal', error.message);
+  }
+  logger.error('Guest migration request failed');
+  return new HttpsError('internal', 'The guest progress migration could not be processed.');
+}
+
+export const beginGuestMigration = onCall({
+  region:'europe-west1', enforceAppCheck:true, maxInstances:5,
+  timeoutSeconds:30, memory:'256MiB'
+}, async request => {
+  const uid = requireVerifiedParent(request);
+  try { return await guestMigration.begin(uid, request.data); }
+  catch (error) { throw migrationCallableError(error); }
+});
+
+export const submitGuestMigrationChunk = onCall({
+  region:'europe-west1', enforceAppCheck:true, maxInstances:5,
+  timeoutSeconds:60, memory:'512MiB'
+}, async request => {
+  const uid = requireVerifiedParent(request);
+  try { return await guestMigration.submitChunk(uid, request.data); }
+  catch (error) { throw migrationCallableError(error); }
+});
+
+export const finalizeGuestMigration = onCall({
+  region:'europe-west1', enforceAppCheck:true, maxInstances:5,
+  timeoutSeconds:60, memory:'512MiB'
+}, async request => {
+  const uid = requireVerifiedParent(request);
+  try { return await guestMigration.finalize(uid, request.data); }
+  catch (error) { throw migrationCallableError(error); }
 });
