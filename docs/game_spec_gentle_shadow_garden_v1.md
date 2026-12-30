@@ -251,3 +251,8 @@ This is a **qualitative teaching model**, not an optics simulation and not a qua
 The prototype keeps the initial observation activity separate from the transfer prediction using a watering can. It offers large tap targets, selected-state semantics, stage focus movement, a progress announcement, and reduced-motion CSS. These are source-level design choices only; they still require browser, Android viewport, keyboard, screen-reader, educator, science and child-usability review.
 
 The three-state version is an additional comparison artifact. It does not replace the slider or tap-position prototypes, does not authorise Android integration, and does not change catalogue game #18. The next decision should be based on observed usability and learning evidence, not preference for a simpler implementation alone.
+
+
+## 11. Three-state prototype visual guardrail
+
+In the three-state qualitative prototype, keep the shadow inside the screen's visible inner area. The prototype uses an SVG clip path for containment; review the watering-can handle and spout at phone sizes to ensure the clipping does not damage object recognition. The side-by-side comparison may use a short, child-controlled visual emphasis sequence, but it must not imply measurement or introduce time pressure.
