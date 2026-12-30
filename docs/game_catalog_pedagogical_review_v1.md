@@ -91,7 +91,25 @@ The current code reuses several generic engine paths across multiple catalogue e
 
 A shared engine is an implementation detail, not a product requirement. Do not force one mechanic to carry multiple titles just to keep the catalog count.
 
-## 4. Issues observed in current implementation
+## 4. Implementation gap: the current catalogue cannot yet enforce these age assignments
+
+A source check of `src/games.js` and `src/gameCatalogMeta.js` confirms that the current catalogue objects expose category and `minLevel`, but do not expose an explicit primary age-band field. The `minLevel` value is an unlock threshold; it must not be reinterpreted as a target age or as permission to show a game to every older band. The catalogue currently combines the 30 numbered games and six signature games without a demonstrated age-specific selection contract.
+
+The numbered-game controller in `src/engines.js` currently sets `totalRounds = 3` for its shared round lifecycle. That is a technical default, not evidence that each game reaches its intended session duration or learning objective. The session task structure must be designed per activity and validated; simply raising the round count would not be an acceptable fix.
+
+### Required catalogue implementation contract
+
+- Add an explicit stable `primaryAgeBand` (or equivalent validated enum) to every retained game; allowed values must map to Little Sprout (3–4), Curious Explorer (4–5), and Little Builder (5–6).
+- Make age-band selection explicit in the child-facing catalogue. Do not use `minLevel` as a substitute for age assignment; retain it only if it has a separate, clearly defined unlock purpose.
+- Validate that each retained game appears in exactly its assigned primary band unless an approved design explicitly creates a separate, substantively different activity with its own stable ID and objective.
+- Keep shared renderers and low-level engines where useful, but do not reuse the same child-facing task across age bands.
+- Give each activity its own task plan/session structure and natural stopping point. Remove the global three-round assumption where it prevents meaningful, age-appropriate practice; do not inflate rounds merely to hit a time target.
+- Add catalogue integrity tests proving there are no missing/invalid age assignments, accidental cross-band duplicates, retired-ID collisions or entitlement leaks.
+- Add regression tests for historical progress, parent reports, offline outbox, guest migration and entitlements before changing catalogue IDs or assignments.
+
+**Implementation status:** not yet implemented. This section records source-inspection findings and a required contract; it does not claim that age-specific filtering or per-game session pacing already exists.
+
+## 5. Issues observed in current implementation
 
 1. **Universal three-round session:** `src/engines.js` currently sets `totalRounds = 3` for the numbered games. This is not evidence of a meaningful session. Three very quick taps may be over before the child has practised anything; conversely, forcing a long session would also be inappropriate.
 2. **Signature games still depend on the same round helper:** several signature activities call `nextRoundOrWin()`, so their actual session length is also tied to the shared round lifecycle. The duration must be designed per activity, not assumed from the game title.
@@ -102,7 +120,7 @@ A shared engine is an implementation detail, not a product requirement. Do not f
 7. **Accessibility:** colour cannot be the only signal; sound must never be the only way to complete a task; visual prompts, labels, contrast, motor tolerance, and reduced-stimulation options need game-level review.
 8. **No measured session duration evidence:** source inspection cannot tell us how long a child takes or whether they remain engaged. Do not claim that a target duration is achieved until observed in usability sessions.
 
-## 5. Session pacing specification
+## 6. Session pacing specification
 
 Use these as initial design targets for a complete activity session, not minimums, quotas or timers:
 
@@ -121,7 +139,7 @@ The child must never be pressured by a countdown or forced to continue to reach 
 
 Measure elapsed time, task completion, retries, abandonment and observable frustration/engagement in age-appropriate usability sessions. Do not infer educational benefit from time-on-task alone. Adjust the target if evidence shows the activity is too long or too short.
 
-## 6. Required design record for every retained/new game
+## 7. Required design record for every retained/new game
 
 Before implementation approval, each game specification must contain:
 
@@ -138,7 +156,7 @@ Before implementation approval, each game specification must contain:
 11. Progress-data compatibility decision for the existing game ID and any retired/split game.
 12. Automated rule tests plus human review with children/educators before release.
 
-## 7. Progress, entitlement and migration safety
+## 8. Progress, entitlement and migration safety
 
 The catalogue may change, but historical records must not be silently reinterpreted:
 - Keep an existing ID only if the learning objective remains substantially the same.
@@ -147,7 +165,7 @@ The catalogue may change, but historical records must not be silently reinterpre
 - Do not silently move a paid entitlement to a different game or bundle.
 - Add migration tests for progress history, parent reports, offline outbox events, guest migration snapshots and entitlement checks before changing IDs or catalog membership.
 
-## 8. Acceptance gate
+## 9. Acceptance gate
 
 The catalogue is not ready for implementation/release merely because every entry has an engine or CI passes. The educational gate passes only when:
 - each retained game has exactly one primary age-band assignment in the catalogue;
@@ -160,7 +178,7 @@ The catalogue is not ready for implementation/release merely because every entry
 
 **Current decision: NOT APPROVED.** This document is a first allocation proposal and code-informed audit. It is not a substitute for educator review, child usability testing, parent feedback or product-owner approval.
 
-## 9. Source files reviewed
+## 10. Source files reviewed
 
 - `src/games.js` — numbered catalog entries and titles.
 - `src/gameCatalogMeta.js` — categories, `minLevel` metadata and signature-game catalog.
