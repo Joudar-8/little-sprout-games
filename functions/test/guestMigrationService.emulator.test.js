@@ -239,3 +239,39 @@ test('Firestore emulator: distinct child and activity ID tuples cannot collide i
     await deleteApp(app);
   }
 });
+
+
+test('Firestore emulator: deletion lock blocks migration begin, chunk writes, and finalize', {
+  skip: !emulatorAvailable && 'Requires FIRESTORE_EMULATOR_HOST from Firebase Emulator Suite'
+}, async () => {
+  const app = initializeApp({projectId:'demo-montisprout-dev'},'guest-migration-deletion-lock-test');
+  const db = getFirestore(app);
+  const uid = 'emulator_guest_migration_deletion_lock';
+  const migrationId = '723e4567-e89b-42d3-a456-426614174000';
+  const child = {child_id:'locked_child',nickname:'Sprout',age_level:1,
+    interface_language:'en-US',learning_language:'en-US',audio_language:'en-US',
+    created_at:'2026-01-01T00:00:00.000Z',schema_version:1};
+  const payload = {schema_version:1,migration_id:migrationId,children:[child],sessions:[],game_progress:[],beyond_screen:[]};
+  const service = createGuestMigrationService({db});
+  try {
+    await db.doc(`parents/${uid}`).set({
+      email:'parent@example.test',schemaVersion:1,
+      deletionStatus:'REQUESTED',deletionRequestId:'delete-request-1'
+    });
+    const manifest = {status:'IN_PROGRESS',schemaVersion:1,payloadDigest:digest(payload),
+      expectedChunks:1,counts:{children:1,sessions:0,game_progress:0,beyond_screen:0},
+      acceptedCounts:{children:0,sessions:0,game_progress:0,beyond_screen:0}};
+    await db.doc(`parents/${uid}/migrationReceipts/${migrationId}`).set(manifest);
+    await assert.rejects(service.begin(uid,{migrationId,payloadDigest:digest(payload),expectedChunks:1,
+      counts:{children:1,sessions:0,game_progress:0,beyond_screen:0}}),{code:'failed-precondition'});
+    await assert.rejects(service.submitChunk(uid,{migrationId,chunkId:`${migrationId}-0000`,
+      chunkIndex:0,recordType:'children',records:[child]}),{code:'failed-precondition'});
+    await assert.rejects(service.finalize(uid,{migrationId}),{code:'failed-precondition'});
+    const receipt = await db.doc(`parents/${uid}/migrationReceipts/${migrationId}`).get();
+    assert.equal(receipt.data().status,'IN_PROGRESS');
+    assert.equal(receipt.data().acceptedCounts.children,0);
+  } finally {
+    await db.recursiveDelete(db.doc(`parents/${uid}`));
+    await deleteApp(app);
+  }
+});
