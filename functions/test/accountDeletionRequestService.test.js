@@ -1,0 +1,85 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  createAccountDeletionRequestService,
+  AccountDeletionRequestError
+} from '../src/accountDeletionRequestService.js';
+
+function setup({ existing = null, parent = { exists: true, data: { uid: 'parent-1' } }, now = 1_800_000_000_000 } = {}) {
+  const calls = [];
+  let record = existing;
+  const service = createAccountDeletionRequestService({
+    now: () => now,
+    createRequestId: () => 'server-request-id-123',
+    ledger: {
+      async get(uid) { calls.push(['ledger.get', uid]); return record; },
+      async createRequest(input) {
+        calls.push(['ledger.createRequest', input]);
+        record = { ...input, status: 'REQUESTED' };
+        return record;
+      }
+    },
+    parentProfileReader: {
+      async get(uid) { calls.push(['parent.get', uid]); return parent; }
+    }
+  });
+  return { service, calls, getRecord: () => record };
+}
+
+test('creates a durable request only for a verified parent with recent authentication', async () => {
+  const { service, calls, getRecord } = setup();
+  const result = await service.request({
+    uid: 'parent-1', emailVerified: true, authTime: 1_800_000_000 - 120
+  });
+  assert.equal(result.status, 'REQUESTED');
+  assert.equal(result.alreadyRequested, false);
+  assert.equal(getRecord().requestId, 'server-request-id-123');
+  assert.deepEqual(calls.map(call => call[0]), ['parent.get', 'ledger.get', 'ledger.createRequest']);
+});
+
+test('rejects unverified, stale, future, or invalid authentication claims', async () => {
+  const { service } = setup();
+  await assert.rejects(service.request({
+    uid: 'parent-1', emailVerified: false, authTime: 1_800_000_000
+  }), error => error instanceof AccountDeletionRequestError && error.code === 'permission-denied');
+  for (const authTime of [1_800_000_000 - 301, 1_800_000_000 + 10, 'recent']) {
+    await assert.rejects(service.request({
+      uid: 'parent-1', emailVerified: true, authTime
+    }), error => error.code === 'failed-precondition');
+  }
+});
+
+test('rejects accounts without a parent profile and malformed UIDs', async () => {
+  const missing = setup({ parent: { exists: false } });
+  await assert.rejects(missing.service.request({
+    uid: 'parent-1', emailVerified: true, authTime: 1_800_000_000
+  }), error => error.code === 'not-found');
+  const { service } = setup();
+  await assert.rejects(service.request({
+    uid: '../other', emailVerified: true, authTime: 1_800_000_000
+  }), error => error.code === 'invalid-argument');
+});
+
+test('repeated requests return the existing request without creating a second ID', async () => {
+  const { service, calls } = setup({
+    existing: { requestId: 'original-request', status: 'TOMBSTONED' }
+  });
+  const result = await service.request({
+    uid: 'parent-1', emailVerified: true, authTime: 1_800_000_000
+  });
+  assert.equal(result.requestId, 'original-request');
+  assert.equal(result.alreadyRequested, true);
+  assert.equal(calls.some(call => call[0] === 'ledger.createRequest'), false);
+});
+
+test('completed requests remain terminal and are not recreated', async () => {
+  const { service } = setup({
+    existing: { requestId: 'completed-request', status: 'COMPLETED' }
+  });
+  const result = await service.request({
+    uid: 'parent-1', emailVerified: true, authTime: 1_800_000_000
+  });
+  assert.deepEqual(result, {
+    status: 'COMPLETED', requestId: 'completed-request', alreadyRequested: true
+  });
+});
