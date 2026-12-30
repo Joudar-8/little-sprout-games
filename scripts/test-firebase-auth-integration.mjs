@@ -25,6 +25,12 @@ assert.match(main, /btn-password-reset[\s\S]*?requestParentPasswordReset/);
 assert.doesNotMatch(main, /246810|pendingReg|store\.registerParent\(|store\.signInParent\(/,
   'The demo verification and local password login flows must be removed');
 assert.match(store, /setFirebaseParent\(identity/);
+assert.match(store, /guestParentAccount = previousParent/,
+  'Guest data must be retained separately when switching to Firebase parent identity');
+assert.doesNotMatch(main, /setFirebaseParent\(result\.identity,\s*\{[^}]*claimGuest:\s*true/,
+  'Registration must not migrate guest data without explicit consent');
+assert.match(main, /guestProgressSeparateNotice/,
+  'The UI must explain that guest progress remains separate');
 assert.match(store, /account_status === 'registered' && !this\.firebaseAuthenticated/,
   'Registered parent access must be blocked without a live Firebase session');
 assert.match(store, /setFirebaseAuthState\(identity\)/,
