@@ -147,7 +147,7 @@ test('Firestore emulator: duplicate logical records across different chunks are 
     const receipt = await db.doc(`parents/${uid}/migrationReceipts/${migrationId}`).get();
     assert.equal(receipt.data().acceptedCounts.sessions,1);
     const duplicateLedgerId = digest({recordType:'sessions',eventId:session.event_id});
-    const duplicateLedger = await db.doc(`parents/${uid}/migrationReceipts/${migrationId}/records/${duplicateLedgerId}`).get();
+    const duplicateLedger = await db.doc(`parents/${uid}/migrationReceipts/${migrationId}/records/sessions_${duplicateLedgerId}`).get();
     assert.equal(duplicateLedger.exists,true);
   } finally {
     await db.recursiveDelete(db.doc(`parents/${uid}`));
