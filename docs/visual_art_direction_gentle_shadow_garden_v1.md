@@ -134,3 +134,15 @@ This brief authorises only visual exploration and critique. It does not approve 
 ## 11. Low-detail comparison artifact
 
 A side-by-side vector exploration is available at `docs/prototypes/gentle-shadow-garden-art-direction-comparison-v1.html`. It keeps the physical scene consistent and compares a no-character baseline with a small, static firefly placed away from the object path and screen. The artifact is intended to expose the distraction trade-off, not to choose a winner. Its ray cone and shadow silhouette are schematic and must not be interpreted as validated optics.
+
+## 12. Comparison outcome and next visual baseline
+
+The paired vector exploration in `docs/prototypes/gentle-shadow-garden-art-direction-comparison-v1.html` is a controlled comparison of two compositions, not a usability result.
+
+**Provisional baseline: Variant A (no character).** The learning task already contains four meaningful visual elements (light source, movable object, path, screen/shadow). A guide character adds a fifth attention target without yet having a defined instructional function. Keep Variant B as a comparison candidate only.
+
+Reconsider a firefly only if a later formative review identifies a concrete need it can solve (for example, emotional reassurance or a clear transition cue) and the character can perform that role without pointing to the answer, moving during prediction, covering the shadow, or competing with the object.
+
+Before final art, test the shadow and object at 320 px and 360 px widths, check the watering-can silhouette, and validate the visual model against `docs/gentle_shadow_garden_geometry_science_review_v1.md`. The current scene uses a bounded qualitative approximation; do not describe it as a physics simulation.
+
+**Decision boundary:** this provisional no-character baseline authorises only the next low-fidelity exploration. It does not approve final illustrations, runtime integration, replacement of #18, or a child-facing release.
