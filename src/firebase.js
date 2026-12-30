@@ -2,6 +2,7 @@ import { Capacitor } from '@capacitor/core';
 import { getApps, initializeApp } from 'firebase/app';
 import { connectAuthEmulator, getAuth } from 'firebase/auth';
 import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore';
+import { connectFunctionsEmulator, getFunctions } from 'firebase/functions';
 
 const DEMO_PROJECT_ID = 'demo-montisprout-dev';
 let localServices = null;
