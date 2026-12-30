@@ -1,3 +1,4 @@
+import { indexedDB } from 'fake-indexeddb';
 import assert from 'node:assert/strict';
 import {
   createLearningSessionEvent,
@@ -67,4 +68,33 @@ assert.match(source, /MAX_EVENT_DURATION_SECONDS/);
 assert.match(source, /MAX_TIMESTAMP_SKEW_MS/);
 
 await assert.rejects(() => openProgressOutbox(null), /IndexedDB is unavailable/);
+
+const db = await openProgressOutbox(indexedDB);
+try {
+  assert.deepEqual(await enqueueLearningSession(db, valid, now), {
+    status: 'queued', eventId: valid.eventId
+  });
+  assert.deepEqual(await enqueueLearningSession(db, valid, now), {
+    status: 'already_queued', eventId: valid.eventId
+  });
+  await assert.rejects(
+    () => enqueueLearningSession(db, { ...valid, starsEarned: 2 }, now),
+    /EVENT_ID_CONFLICT/
+  );
+  assert.equal((await listPendingLearningSessions(db, valid.parentUid)).length, 1);
+  assert.equal((await listPendingLearningSessions(db, 'another_parent')).length, 0);
+  await updateOutboxStatus(db, valid.eventId, valid.parentUid, 'in_flight');
+  assert.equal((await listPendingLearningSessions(db, valid.parentUid)).length, 0);
+  await updateOutboxStatus(db, valid.eventId, valid.parentUid, 'pending', { errorCode: 'NETWORK' });
+  assert.equal((await listPendingLearningSessions(db, valid.parentUid)).length, 1);
+  await assert.rejects(
+    () => updateOutboxStatus(db, valid.eventId, 'another_parent', 'accepted'),
+    /OUTBOX_EVENT_NOT_FOUND/
+  );
+  await updateOutboxStatus(db, valid.eventId, valid.parentUid, 'accepted');
+  assert.equal((await listPendingLearningSessions(db, valid.parentUid)).length, 0);
+} finally {
+  db.close();
+  indexedDB.deleteDatabase('montisprout_sync_v1');
+}
 console.log('Progress outbox event validation and contract tests passed.');
