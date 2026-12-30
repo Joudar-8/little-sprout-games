@@ -215,10 +215,14 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
       // A record may be accepted only once per migration, even if a malicious
       // or buggy client places the same logical record in different chunks.
       const migrationRecordKeys = normalized.map(record => {
-        if (type === 'children') return record.child_id;
-        if (type === 'sessions') return record.event_id;
-        if (type === 'game_progress') return `${record.child_id}_${record.game_id}`;
-        return `${record.child_id}_${record.activity_id}`;
+        let recordIdentity;
+        if (type === 'children') recordIdentity = { childId:record.child_id };
+        else if (type === 'sessions') recordIdentity = { eventId:record.event_id };
+        else if (type === 'game_progress') recordIdentity = { childId:record.child_id, gameId:record.game_id };
+        else recordIdentity = { childId:record.child_id, activityId:record.activity_id };
+        // Hash the typed tuple rather than concatenating user-controlled IDs:
+        // child/activity strings may contain underscores and must not collide.
+        return hash({ recordType:type, ...recordIdentity });
       });
       if (new Set(migrationRecordKeys).size !== migrationRecordKeys.length) {
         fail('already-exists','A migration chunk contains duplicate logical records.');
