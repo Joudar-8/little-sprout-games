@@ -95,11 +95,24 @@ export function createGuestMigrationClient({
     const guest = store.db.guestParentAccount;
     if (!guest || guest.account_status !== 'guest') throw new Error('NO_GUEST_SNAPSHOT');
     const pending = await storage.get();
-    if (pending?.status === 'VERIFIED') return Object.freeze({ alreadyMigrated:true, counts:pending.counts });
-    const migrationId = pending?.migrationId || cryptoImpl?.randomUUID?.();
+    if (pending && pending.guestParentId !== guest.parent_id) {
+      throw new Error('MIGRATION_GUEST_SOURCE_CHANGED');
+    }
+    if (pending?.status === 'VERIFIED') {
+      return Object.freeze({ alreadyMigrated:true, counts:pending.counts, migrationId:pending.migrationId });
+    }
+    if (pending) {
+      return Object.freeze({
+        alreadyMigrated:false,
+        migrationId:pending.migrationId,
+        counts:pending.counts,
+        resumable:true
+      });
+    }
+    const migrationId = cryptoImpl?.randomUUID?.();
     if (!migrationId) throw new Error('SECURE_UUID_UNAVAILABLE');
     const snapshot = await snapshotBuilder(store.db, { migrationId, cryptoImpl });
-    return Object.freeze({ alreadyMigrated:false, migrationId, counts:snapshot.manifest.counts });
+    return Object.freeze({ alreadyMigrated:false, migrationId, counts:snapshot.manifest.counts, resumable:false });
   }
 
   async function execute({ identity, consent, onProgress = () => {} } = {}) {
@@ -109,9 +122,13 @@ export function createGuestMigrationClient({
     if (!guest || guest.account_status !== 'guest') throw new Error('NO_GUEST_SNAPSHOT');
 
     let pending = await storage.get();
-    if (pending?.status === 'VERIFIED') return Object.freeze({ status:'VERIFIED', counts:pending.counts });
+    // Bind the durable snapshot to both its original guest source and the
+    // registered parent before accepting even a previously verified state.
     if (pending && pending.parentUid !== uid) throw new Error('MIGRATION_BELONGS_TO_DIFFERENT_PARENT');
     if (pending && pending.guestParentId !== guest.parent_id) throw new Error('MIGRATION_GUEST_SOURCE_CHANGED');
+    if (pending?.status === 'VERIFIED') {
+      return Object.freeze({ status:'VERIFIED', migrationId:pending.migrationId, counts:pending.counts });
+    }
 
     if (!pending) {
       const migrationId = cryptoImpl?.randomUUID?.();
