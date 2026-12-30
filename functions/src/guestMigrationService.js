@@ -189,8 +189,10 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
       || typeof input?.payloadDigest !== 'string' || !/^[a-f0-9]{64}$/.test(input.payloadDigest)) fail('invalid-argument','Invalid migration manifest.');
     const { receipt } = refs(uid, migrationId);
     const parentRef = db.doc(`parents/${uid}`);
+    const deletionRef = db.doc(`deletionRequests/${uid}`);
     return db.runTransaction(async tx => {
-      const [parentSnap, snap] = await Promise.all([tx.get(parentRef), tx.get(receipt)]);
+      const [parentSnap, deletionSnap, snap] = await Promise.all([tx.get(parentRef), tx.get(deletionRef), tx.get(receipt)]);
+      if (deletionSnap.exists) fail('failed-precondition','This parent account has a deletion tombstone.');
       if (!parentSnap.exists) fail('failed-precondition','The verified parent profile must exist before migration.');
       const parent = parentSnap.data();
       if (parent.deletionStatus && parent.deletionStatus !== 'ACTIVE') fail('failed-precondition','This parent account is locked for deletion.');
@@ -222,8 +224,10 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
     const chunkRef = chunks.doc(chunkId);
     const digest = hash({ recordType: type, records: input.records });
     const parentRef = db.doc(`parents/${uid}`);
+    const deletionRef = db.doc(`deletionRequests/${uid}`);
     return db.runTransaction(async tx => {
-      const [parentSnap, receiptSnap] = await Promise.all([tx.get(parentRef), tx.get(receipt)]);
+      const [parentSnap, deletionSnap, receiptSnap] = await Promise.all([tx.get(parentRef), tx.get(deletionRef), tx.get(receipt)]);
+      if (deletionSnap.exists) fail('failed-precondition','This parent account has a deletion tombstone.');
       if (!parentSnap.exists) fail('failed-precondition','The parent profile was not found.');
       if (parentSnap.data().deletionStatus && parentSnap.data().deletionStatus !== 'ACTIVE') fail('failed-precondition','This parent account is locked for deletion.');
       if (!receiptSnap.exists) fail('failed-precondition','Migration manifest was not found.');
