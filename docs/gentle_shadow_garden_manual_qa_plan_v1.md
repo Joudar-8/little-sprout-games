@@ -144,3 +144,13 @@ Target: `docs/prototypes/gentle-shadow-garden-comparison-diagrams-v1.html`.
 - [ ] Verify Arabic labels, reading order, and visual direction in a real browser at phone size.
 
 **Evidence status:** source-level structure checks only; all browser, device, educator, science, and child usability checks remain unexecuted. This artifact is a comparison candidate, not an approved replacement.
+
+
+### Follow-up checks — screen containment and visual simplification
+
+- [ ] Verify both comparison shadows are clipped to the inner screen area and remain fully legible at the intended scale.
+- [ ] Confirm the near-lantern shadow is clearly larger than the near-screen shadow without spilling outside the screen.
+- [ ] Confirm the light-cone wedge is absent; the diagram must not imply a precise ray path that the schematic model does not calculate.
+- [ ] Recheck that the fixed lamp, moving watering can, fixed screen and cast shadow are visually distinguishable without the cone graphic.
+
+These are planned checks only. Source inspection is not browser or educator/science validation.
