@@ -65,7 +65,7 @@ function normalizeRecord(type, raw, childIds) {
     if (Object.keys(raw).some(k => !allowed.includes(k)) || Object.keys(raw).length !== allowed.length) fail('invalid-argument','Invalid session fields.');
     const game = raw.game_id;
     if (typeof raw.event_id !== 'string' || !/^[a-f0-9]{64}$/.test(raw.event_id)
-      || typeof raw.original_record_id !== 'string' || raw.original_record_id.length > 160
+      || typeof raw.original_record_id !== 'string' || !raw.original_record_id.trim() || raw.original_record_id.length > 160
       || !Number.isInteger(game) || !CATEGORIES[game] || raw.category_id !== CATEGORIES[game]
       || !Number.isInteger(raw.level) || raw.level < 1 || raw.level > 3
       || !Number.isInteger(raw.stars) || raw.stars < 0 || raw.stars > 3
@@ -108,8 +108,10 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
     if (!Number.isInteger(input?.expectedChunks) || input.expectedChunks < 0 || input.expectedChunks > maxChunks
       || typeof input?.payloadDigest !== 'string' || !/^[a-f0-9]{64}$/.test(input.payloadDigest)) fail('invalid-argument','Invalid migration manifest.');
     const { receipt } = refs(uid, migrationId);
+    const parentRef = db.doc(`parents/${uid}`);
     return db.runTransaction(async tx => {
-      const snap = await tx.get(receipt);
+      const [parentSnap, snap] = await Promise.all([tx.get(parentRef), tx.get(receipt)]);
+      if (!parentSnap.exists) fail('failed-precondition','The verified parent profile must exist before migration.');
       const manifest = { payloadDigest: input.payloadDigest, counts, expectedChunks: input.expectedChunks, schemaVersion: 1 };
       if (snap.exists) {
         const old = snap.data();
