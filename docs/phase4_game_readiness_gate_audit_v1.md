@@ -115,3 +115,22 @@ The current engine code already contains handlers for these mechanics. The next 
 - Existing platform/CI checks: `.github/workflows/ci.yml`
 
 **Updated status (2026-12-30):** The independent recovery search confirmed the original Phase 2/3 files were not found. Three clearly labelled replacement working drafts have now been created on this audit branch: `docs/phase2_curriculum_and_games_framework_reconstructed_v1.md`, `docs/phase3_game_design_batch1_reconstructed_v1.md`, and `docs/phase3_technical_review_batch1_reconstructed_v1.md`. These are new proposals, not recovered originals or approved historical decisions. Gate A remains closed pending product/educational review, confirmation of the P0 technical questions, and dedicated batch-one tests.
+
+
+## Product-owner clarification — distinct games by age band (2026-12-30)
+
+The product owner explicitly requires different games for each age group. It is not acceptable to expose the same game in all three levels and merely increase the number of choices, quantities, speed or difficulty. Each retained game must have one primary age-band assignment and a distinct child-facing objective, scenario, rules, interaction and reasoning demand. Shared code/rendering helpers may be reused, but the child experience must be meaningfully different. The catalogue may be restructured, merged, replaced or expanded based on educational merit.
+
+A code-informed first allocation and risk review is recorded in `docs/game_catalog_pedagogical_review_v1.md`. This is a proposal, not educational approval. It flags generic mechanics currently reused across multiple titles (sorting baskets, memory pairs, pattern completion, object counting and number-sequence tapping) for redesign or consolidation.
+
+### Additional mandatory Phase 4 readiness checks
+
+- Every retained/new game has exactly one primary band: Little Sprout 3–4, Curious Explorer 4–5, or Little Builder 5–6.
+- No cross-band duplication with parameter-only difficulty changes.
+- Each game has a written observable learning objective, prerequisites, distinct interaction/rules, scaffolding, feedback/retry, accessibility and language/audio requirements.
+- Session pacing is justified by meaningful task structure, not by padding or a forced timer. Initial design targets are 4–6 minutes (3–4), 5–8 minutes (4–5), and 7–10 minutes (5–6); these are hypotheses to validate, not guaranteed durations or minimum quotas.
+- Each session has a natural stopping point, optional continuation/replay and no countdown pressure.
+- Game-specific tests and full CI are required for code correctness; educator review and age-appropriate child usability testing are separate evidence and cannot be replaced by CI.
+- Any game ID retirement, split, merge or reassignment must include explicit progress, parent-report, offline-sync, guest-migration and entitlement compatibility rules. Historical progress must not silently become mastery of a different learning objective.
+
+**Gate A remains NOT PASSED.** Passing technical tests or fixing existing engines does not demonstrate age appropriateness or pedagogical quality. PR #3's initial engine corrections remain provisional technical work and do not satisfy this age-specific catalogue requirement.
