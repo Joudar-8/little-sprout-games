@@ -1,8 +1,6 @@
 name: Resolve Firebase JS SDK Lockfile
 
 on:
-  push:
-    branches: [phase-4-tech-foundation]
   workflow_dispatch:
 
 permissions:
