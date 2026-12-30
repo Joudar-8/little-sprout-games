@@ -75,7 +75,7 @@ jobs:
           distribution: temurin
           java-version: 25
       - name: Firestore Security Rules Emulator Tests
-        run: npx --yes firebase-tools@16.0.1 emulators:exec --project demo-montisprout-dev --only firestore "npm run test:firestore-rules && npm run --prefix functions test:emulator"
+        run: MONTISPROUT_EMULATOR_SKIP_APPCHECK=true npx --yes firebase-tools@16.0.1 emulators:exec --project demo-montisprout-dev --only firestore,auth,functions "npm run test:firestore-rules && npm run --prefix functions test:emulator && npm run --prefix functions test:callable-emulator"
 
       - run: npm run build
       - run: npx cap sync android
