@@ -1064,6 +1064,7 @@ function render() {
   if (state.inParentDashboard) {
     bindParentDashboardEvents({
       uiLang: state.uiLang,
+      identity: activeParentIdentity,
       onChangeTab: (tb) => { state.parentTab = tb; render(); },
       onExitDashboard: () => { state.inParentDashboard = false; render(); },
       onOpenAuth: async (mode) => {
