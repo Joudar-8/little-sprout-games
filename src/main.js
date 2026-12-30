@@ -934,7 +934,7 @@ function render() {
       const email = document.getElementById('signin-email')?.value || '';
       try {
         await requestParentPasswordReset(email);
-        if (err) err.textContent = '${ps(state.uiLang, 'passwordResetSent')}';
+        if (err) err.textContent = ps(state.uiLang, 'passwordResetSent');
       } catch (ex) {
         if (err) err.textContent = getSafeAuthErrorMessage(ex, 'sign-in');
       }
