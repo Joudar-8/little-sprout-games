@@ -161,7 +161,7 @@ Do not score children publicly, use streaks, impose a timer, or treat an incorre
 
 ## 7. Manual review checklist
 
-**Verification status:** the latest source changes have passed the repository CI workflow on the recorded commit, but CI does not interact with this standalone prototype in a real browser. The following manual checks remain outstanding:
+**Verification status:** repository CI for the latest recorded art-direction commit was still in progress at the time of this review update; do not treat it as passed. CI does not interact with this standalone prototype in a real browser. The following manual checks remain outstanding:
 
 - [ ] Open the HTML prototype on a desktop browser.
 - [ ] Open it on a narrow Android viewport.
@@ -170,6 +170,8 @@ Do not score children publicly, use streaks, impose a timer, or treat an incorre
 - [ ] Verify that reduced-motion settings do not hide information.
 - [ ] Verify that the demonstration narration and starting positions agree.
 - [ ] Verify that the shadow grows near the lantern and shrinks near the screen.
+- [ ] Review the geometry assumptions against `docs/gentle_shadow_garden_geometry_science_review_v1.md`; the current clamped scale is a schematic approximation, not validated optics.
+- [ ] Confirm that any selected shadow model remains monotonic, recognisable and clipped to the screen at all control positions.
 - [ ] Review the object silhouette and shadow at actual phone size.
 - [ ] Conduct educator/science review before child testing.
 - [ ] Conduct consented, supervised child usability research before any release decision.
@@ -179,3 +181,8 @@ Do not score children publicly, use streaks, impose a timer, or treat an incorre
 This remains a **replacement candidate** for #18 Shadow Safari, not an approved replacement. Do not remove, rename, hide or alter the existing game in runtime until the revised design has passed review and the product owner approves the catalogue change.
 
 **Current evidence boundary:** a standalone HTML interaction prototype and internal design review only. No Android integration, child testing, educator approval, production art, release build or production deployment is claimed.
+
+
+## 9. Geometry review follow-up
+
+A separate note, `docs/gentle_shadow_garden_geometry_science_review_v1.md`, records the current coordinate assumptions, explains why the clamped scale is not a quantitative projection, and compares schematic, point-source and extended-source approaches. The recommended next concept-test baseline is a deliberately schematic set of clear shadow states; do not silently substitute an unbounded point-source formula.
