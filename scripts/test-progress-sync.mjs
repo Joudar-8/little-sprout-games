@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test, { beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { indexedDB } from 'fake-indexeddb';
 import {
@@ -12,6 +12,15 @@ import {
 import { drainPendingLearningSessions } from '../src/progressSync.js';
 
 const now = Date.parse('2026-12-30T00:00:00.000Z');
+
+beforeEach(async () => {
+  await new Promise((resolve, reject) => {
+    const request = indexedDB.deleteDatabase('montisprout_sync_v1');
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error || new Error('Unable to reset progress outbox test database.'));
+    request.onblocked = () => reject(new Error('Progress outbox test database reset was blocked.'));
+  });
+});
 const identity = { uid: 'parent_1', emailVerified: true };
 function createStore() {
   return {
