@@ -19,6 +19,14 @@ assert.match(repository, /transaction\.set\(childRef/);
 assert.match(repository, /createdAt: now/);
 assert.match(repository, /updatedAt: now/);
 assert.match(repository, /SUPPORTED_LANGUAGES/);
+assert.match(repository, /\^\[A-Za-z0-9_-\]\{1,128\}\$/,
+  'Child IDs must be bounded and cannot contain Firestore path separators');
+assert.match(repository, /timestampToIso\(data\.createdAt, 'createdAt'\)/);
+assert.match(repository, /timestampToIso\(data\.updatedAt, 'updatedAt'\)/);
+assert.match(repository, /typeof value\.toDate !== 'function'/,
+  'Missing or malformed cloud timestamps must fail closed instead of being replaced with the current time');
+assert.doesNotMatch(repository, /new Date\(\)\.toISOString\(\)/,
+  'Cloud profile reads must not fabricate timestamps');
 assert.doesNotMatch(repository, /gameProgress|storyProgress|purchaseRecords|deleteDoc/,
   'This repository must not write progress, purchases, or deletion records');
 assert.match(store, /c\.cloud_synced === true/,
