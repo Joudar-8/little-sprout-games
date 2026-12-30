@@ -64,7 +64,7 @@ No dedicated automated gameplay test suite was found in the repository tree. Rec
 | 35 | Feelings Garden | `feelings-garden` |
 | 36 | Nature Explorer | `nature-explorer` |
 
-**Preservation requirement:** retain all 36 existing catalog entries and identifiers unless a separately reviewed product decision explicitly changes the catalog. Do not silently replace the six signature entries with numbered games or collapse the two groups.
+**Catalog review status:** the 36 existing entries are the current inventory, not a fixed educational ceiling or a requirement to keep every game. Games may be redesigned, renamed, replaced, retired or supplemented when curriculum review shows a better option. Preserve stable IDs and historical progress/entitlements where practical; any retirement or replacement requires an explicit compatibility and entitlement decision. Do not silently reassign an old ID to a different learning objective.
 
 ## First implementation batch candidate
 
@@ -76,7 +76,7 @@ The existing first five free entries are the logical first batch for controlled 
 4. **ID 4 — Shape Rocket:** geometric shape recognition.
 5. **ID 5 — Soup Pot Counting:** quantity-to-numeral matching.
 
-The current engine code already contains handlers for these mechanics. The next work should therefore be a specification-led review and targeted tests of existing behavior, not a rewrite or duplicate implementation.
+The current engine code already contains handlers for these mechanics. The next work should therefore be a learning-outcome-led review. Retain and test existing mechanics when they are sound; redesign or replace them when they fail the approved educational objective. Do not rewrite solely for novelty, and do not preserve code solely because it already exists.
 
 ## Gate A blockers
 
@@ -91,8 +91,8 @@ The current engine code already contains handlers for these mechanics. The next 
 
 ## Required work before Gate A can pass
 
-1. Recover or author the approved Phase 2 curriculum framework, explicitly mapping each learning objective and progression to the three age bands.
-2. Recover or author Phase 3 interaction specifications for the 36 games, beginning with IDs 1–5. Each specification must define objective, age-band variants, round structure, input, feedback, retry behavior, completion, accessibility, and localization/audio requirements.
+1. Approve the reconstructed Phase 2 curriculum framework, including Montessori-inspired and other suitable evidence-informed early-childhood approaches, explicitly mapping learning objectives and progression to the three age bands.
+2. Review and approve Phase 3 interaction specifications for the current game inventory, beginning with IDs 1–5; allow redesign, retirement and new games where the learning case warrants it. Each specification must define objective, age-band variants, round structure, input, feedback, retry behavior, completion, accessibility, and localization/audio requirements.
 3. Reconcile each specification against the current engine implementation. Record defects and decisions before changing game code.
 4. Add deterministic tests for game rules and progression. Tests must cover correct and incorrect answers, repeated taps, completion exactly once, cleanup between rounds, language fallback, and RTL-sensitive layout behavior where relevant.
 5. Re-run the complete existing CI suite after game-specific changes.
