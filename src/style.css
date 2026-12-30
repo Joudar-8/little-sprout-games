@@ -1776,3 +1776,42 @@ dialog::backdrop {
   }
 }
 
+
+
+.story-mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0 1rem;
+}
+.story-mode-switch button[aria-pressed="true"] {
+  outline: 3px solid rgba(14, 165, 233, 0.2);
+}
+.story-reader.is-bedtime {
+  background: #f5f3ff;
+}
+.story-reader.is-bedtime .story-stage {
+  background: #e9e7f7 !important;
+  color: #312e4b;
+}
+.story-reader.is-bedtime .story-text {
+  line-height: 1.9;
+}
+.story-endmatter {
+  margin: 1rem auto;
+  max-width: 760px;
+  padding: 1rem 1.2rem;
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+  background: #f8fbff;
+  text-align: start;
+}
+.story-endmatter h3 {
+  margin: 0.35rem 0;
+  font-size: 1rem;
+}
+.story-endmatter p {
+  margin: 0.25rem 0 0.9rem;
+  line-height: 1.65;
+}
