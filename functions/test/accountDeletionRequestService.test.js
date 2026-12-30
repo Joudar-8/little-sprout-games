@@ -85,31 +85,29 @@ test('completed requests remain terminal and are not recreated', async () => {
 });
 
 test('concurrent request creation returns the winning durable request', async () => {
-  let stored = null;
-  let creates = 0;
+  let reads = 0;
+  const winner = { uid: 'parent-1', requestId: 'winner-request-123', status: 'TOMBSTONED' };
   const service = createAccountDeletionRequestService({
     now: () => 1_800_000_000_000,
-    createRequestId: () => `request-${++creates}-unique`,
+    createRequestId: () => 'losing-request-456',
     parentProfileReader: { async get() { return { exists: true, data: { uid: 'parent-1' } }; } },
     ledger: {
-      async get() { return stored; },
-      async createRequest(input) {
-        if (stored) throw Object.assign(new Error('already exists'), { code: 'already-exists' });
-        stored = { ...input, status: 'REQUESTED' };
-        return stored;
+      async get() {
+        reads++;
+        return reads === 1 ? null : winner;
+      },
+      async createRequest() {
+        // Another invocation wins after our initial read but before our
+        // create-if-absent write.
+        throw Object.assign(new Error('already exists'), { code: 'already-exists' });
       }
     }
   });
 
-  // Simulate the race where the durable create wins between the initial read
-  // and create-if-absent call.
-  let firstRead = true;
-  const original = service;
-  assert.ok(original);
-  stored = { uid: 'parent-1', requestId: 'winner-request-123', status: 'TOMBSTONED' };
   const result = await service.request({
     uid: 'parent-1', emailVerified: true, authTime: 1_800_000_000
   });
+  assert.equal(reads, 2);
   assert.equal(result.requestId, 'winner-request-123');
   assert.equal(result.alreadyRequested, true);
 });
