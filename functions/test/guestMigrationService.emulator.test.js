@@ -64,8 +64,12 @@ test('Firestore emulator: guest migration accepts ordered chunks once and verifi
     const result = await service.finalize(uid,{migrationId});
     assert.equal(result.status,'COMPLETED');
     assert.equal((await service.finalize(uid,{migrationId})).status,'COMPLETED');
+    assert.equal((await service.submitChunk(uid,{migrationId,chunkId:`${migrationId}-0003`,chunkIndex:3,recordType:'beyond_screen',records:[activity]})).status,'already_accepted');
     assert.equal((await db.doc(`parents/${uid}/children/${child.child_id}`).get()).exists,true);
     assert.equal((await db.doc(`parents/${uid}/children/${child.child_id}/sessions/${session.event_id}`).get()).exists,true);
+    const daily = await db.doc(`parents/${uid}/children/${child.child_id}/dailyActivity/2026-12-29`).get();
+    assert.equal(daily.data().sessionsCompleted,1);
+    assert.equal(daily.data().starsEarned,2);
     assert.equal((await db.doc(`parents/${uid}/children/${child.child_id}/gameProgress/5`).get()).data().playCount,1);
     assert.equal((await db.doc(`parents/${uid}/children/${child.child_id}/beyondScreen/plant_a_seed`).get()).exists,true);
     const receipt = await db.doc(`parents/${uid}/migrationReceipts/${migrationId}`).get();
