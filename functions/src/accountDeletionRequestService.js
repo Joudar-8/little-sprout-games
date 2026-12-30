@@ -51,8 +51,14 @@ export function createAccountDeletionRequestService({
 
     const existing = await ledger.get(uid);
     if (existing) {
-      if (existing.status === 'COMPLETED') {
-        return { status: 'COMPLETED', requestId: existing.requestId, alreadyRequested: true };
+      // Reconcile legacy/incomplete requests by restoring the Firestore write
+      // gate before returning an already-pending deletion request.
+      if (existing.status !== 'COMPLETED' && deletionGate) {
+        await deletionGate.lock({
+          uid,
+          requestId: existing.requestId,
+          requestedAt: existing.createdAt || new Date(now()).toISOString()
+        });
       }
       return { status: existing.status, requestId: existing.requestId, alreadyRequested: true };
     }
