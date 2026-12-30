@@ -1,0 +1,210 @@
+const DB_NAME = 'montisprout_sync_v1';
+const DB_VERSION = 1;
+const STORE_NAME = 'sessionOutbox';
+const MAX_EVENT_DURATION_SECONDS = 60 * 60;
+const MAX_TIMESTAMP_SKEW_MS = 7 * 24 * 60 * 60 * 1000;
+
+const SUPPORTED_LANGUAGES = new Set([
+  'en-US', 'en-GB', 'ar', 'de-DE', 'fr-FR', 'sk-SK', 'cs-CZ', 'hu-HU'
+]);
+
+function requestValue(request) {
+  return new Promise((resolve, reject) => {
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error('IndexedDB request failed.'));
+  });
+}
+
+function transactionDone(transaction) {
+  return new Promise((resolve, reject) => {
+    transaction.oncomplete = () => resolve();
+    transaction.onabort = () => reject(transaction.error || new Error('IndexedDB transaction aborted.'));
+    transaction.onerror = () => reject(transaction.error || new Error('IndexedDB transaction failed.'));
+  });
+}
+
+function canonicalEvent(event) {
+  return JSON.stringify({
+    schemaVersion: event.schemaVersion,
+    eventId: event.eventId,
+    parentUid: event.parentUid,
+    childId: event.childId,
+    gameId: event.gameId,
+    categoryId: event.categoryId,
+    learningLevel: event.learningLevel,
+    starsEarned: event.starsEarned,
+    durationSeconds: event.durationSeconds,
+    completedAt: event.completedAt
+  });
+}
+
+export function validateLearningSessionEvent(input, now = Date.now()) {
+  if (!input || typeof input !== 'object') throw new TypeError('A learning session event is required.');
+  if (input.schemaVersion !== 1) throw new TypeError('Unsupported learning session schema.');
+  if (typeof input.eventId !== 'string'
+    || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(input.eventId)) {
+    throw new TypeError('A UUID v4 event ID is required.');
+  }
+  if (typeof input.parentUid !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(input.parentUid)) {
+    throw new TypeError('A registered parent UID is required; guest events are local only.');
+  }
+  if (typeof input.childId !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(input.childId)) {
+    throw new TypeError('A valid child profile ID is required.');
+  }
+  if (!Number.isInteger(input.gameId) || input.gameId < 1 || input.gameId > 1000) {
+    throw new TypeError('Invalid game ID.');
+  }
+  if (typeof input.categoryId !== 'string' || !/^[a-z][a-z0-9_-]{1,48}$/.test(input.categoryId)) {
+    throw new TypeError('Invalid category ID.');
+  }
+  if (!Number.isInteger(input.learningLevel) || input.learningLevel < 1 || input.learningLevel > 3) {
+    throw new TypeError('Invalid learning level.');
+  }
+  if (!Number.isInteger(input.starsEarned) || input.starsEarned < 0 || input.starsEarned > 3) {
+    throw new TypeError('Invalid stars value.');
+  }
+  if (!Number.isInteger(input.durationSeconds) || input.durationSeconds < 1
+    || input.durationSeconds > MAX_EVENT_DURATION_SECONDS) {
+    throw new TypeError('Invalid session duration.');
+  }
+  if (typeof input.completedAt !== 'string' || !Number.isFinite(Date.parse(input.completedAt))) {
+    throw new TypeError('A valid completion timestamp is required.');
+  }
+  const completedMs = Date.parse(input.completedAt);
+  if (Math.abs(now - completedMs) > MAX_TIMESTAMP_SKEW_MS) {
+    throw new TypeError('Completion timestamp is outside the permitted time window.');
+  }
+
+  return Object.freeze({
+    schemaVersion: 1,
+    eventId: input.eventId,
+    parentUid: input.parentUid,
+    childId: input.childId,
+    gameId: input.gameId,
+    categoryId: input.categoryId,
+    learningLevel: input.learningLevel,
+    starsEarned: input.starsEarned,
+    durationSeconds: input.durationSeconds,
+    completedAt: new Date(completedMs).toISOString()
+  });
+}
+
+export function createLearningSessionEvent({
+  parentUid, childId, gameId, categoryId, learningLevel,
+  starsEarned = 3, durationSeconds, completedAt = new Date().toISOString()
+}) {
+  if (!globalThis.crypto?.randomUUID) {
+    throw new Error('Secure UUID generation is unavailable on this device.');
+  }
+  return validateLearningSessionEvent({
+    schemaVersion: 1,
+    eventId: globalThis.crypto.randomUUID(),
+    parentUid,
+    childId,
+    gameId,
+    categoryId,
+    learningLevel,
+    starsEarned,
+    durationSeconds,
+    completedAt
+  });
+}
+
+export function openProgressOutbox(indexedDBImpl = globalThis.indexedDB) {
+  if (!indexedDBImpl?.open) return Promise.reject(new Error('IndexedDB is unavailable.'));
+  return new Promise((resolve, reject) => {
+    const request = indexedDBImpl.open(DB_NAME, DB_VERSION);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        const store = db.createObjectStore(STORE_NAME, { keyPath: 'eventId' });
+        store.createIndex('byParentUid', 'parentUid', { unique: false });
+        store.createIndex('byStatus', 'status', { unique: false });
+        store.createIndex('byCreatedAt', 'createdAt', { unique: false });
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error('Unable to open the progress outbox.'));
+    request.onblocked = () => reject(new Error('Progress outbox upgrade is blocked by another open tab.'));
+  });
+}
+
+export async function enqueueLearningSession(db, input, now = Date.now()) {
+  const event = validateLearningSessionEvent(input, now);
+  const record = {
+    ...event,
+    status: 'pending',
+    attemptCount: 0,
+    createdAt: new Date(now).toISOString(),
+    lastAttemptAt: null,
+    lastErrorCode: null
+  };
+  const tx = db.transaction(STORE_NAME, 'readwrite');
+  const done = transactionDone(tx);
+  const request = tx.objectStore(STORE_NAME).add(record);
+  try {
+    await requestValue(request);
+    await done;
+    return { status: 'queued', eventId: event.eventId };
+  } catch (error) {
+    try { await done; } catch { /* a duplicate key aborts the transaction */ }
+    if (error?.name !== 'ConstraintError') throw error;
+    const existing = await getOutboxEvent(db, event.eventId);
+    if (!existing || canonicalEvent(existing) !== canonicalEvent(event)) {
+      throw new Error('EVENT_ID_CONFLICT');
+    }
+    return { status: 'already_queued', eventId: event.eventId };
+  }
+}
+
+export async function getOutboxEvent(db, eventId) {
+  const tx = db.transaction(STORE_NAME, 'readonly');
+  const done = transactionDone(tx);
+  const result = await requestValue(tx.objectStore(STORE_NAME).get(eventId));
+  await done;
+  return result || null;
+}
+
+export async function listPendingLearningSessions(db, parentUid) {
+  if (typeof parentUid !== 'string' || !parentUid) throw new TypeError('Parent UID is required.');
+  const tx = db.transaction(STORE_NAME, 'readonly');
+  const done = transactionDone(tx);
+  const request = tx.objectStore(STORE_NAME).index('byParentUid').getAll(parentUid);
+  const records = await requestValue(request);
+  await done;
+  return records.filter((record) => record.status === 'pending')
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+}
+
+export async function updateOutboxStatus(db, eventId, parentUid, status, details = {}) {
+  const allowed = new Set(['in_flight', 'pending', 'accepted', 'rejected']);
+  if (!allowed.has(status)) throw new TypeError('Invalid outbox status.');
+  const tx = db.transaction(STORE_NAME, 'readwrite');
+  const done = transactionDone(tx);
+  const store = tx.objectStore(STORE_NAME);
+  const request = store.get(eventId);
+  const result = await new Promise((resolve, reject) => {
+    request.onsuccess = () => {
+      const record = request.result;
+      if (!record || record.parentUid !== parentUid) {
+        reject(new Error('OUTBOX_EVENT_NOT_FOUND'));
+        return;
+      }
+      record.status = status;
+      if (status === 'in_flight') {
+        record.attemptCount += 1;
+        record.lastAttemptAt = new Date().toISOString();
+      }
+      if (status === 'pending' || status === 'rejected') {
+        record.lastErrorCode = typeof details.errorCode === 'string'
+          ? details.errorCode.slice(0, 64) : null;
+      }
+      const putRequest = store.put(record);
+      putRequest.onsuccess = () => resolve(record);
+      putRequest.onerror = () => reject(putRequest.error || new Error('Unable to update outbox event.'));
+    };
+    request.onerror = () => reject(request.error || new Error('Unable to read outbox event.'));
+  });
+  await done;
+  return result;
+}
