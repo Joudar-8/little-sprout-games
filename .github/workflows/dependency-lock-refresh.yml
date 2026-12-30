@@ -1,4 +1,5 @@
 # Temporary isolated workflow used only to regenerate lockfiles with npm 10 / Node 22.
+# Rebase protects against workflow edits made while npm is resolving dependencies.
 name: Generate Firebase security-upgrade lockfiles
 
 on:
