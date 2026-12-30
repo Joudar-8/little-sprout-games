@@ -77,7 +77,7 @@ const next=$("#next");if(next)next.addEventListener("click",()=>{if(stage===2&&!
 document.querySelectorAll("[data-position]").forEach(b=>b.addEventListener("click",()=>{position=b.dataset.position;$("#scene").innerHTML=scene("pot",position);document.querySelectorAll("[data-position]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("#hint").textContent=position==="lamp"?"الأصيص قريب من المصباح. لاحظ الظل الأكبر.":position==="screen"?"الأصيص قريب من الشاشة. لاحظ الظل الأصغر.":"الأصيص في منتصف المسار. لاحظ حجم ظله."}));
 const reset=$("#reset");if(reset)reset.addEventListener("click",()=>{position="middle";$("#scene").innerHTML=scene("pot",position);document.querySelectorAll("[data-position]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.position===position)));$("#hint").textContent="لاحظ ظل الأصيص على الشاشة."});
 document.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{answer=b.dataset.answer;document.querySelectorAll("[data-answer]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("#feedback").textContent="تم اختيار الإجابة. يمكنك تغييرها قبل المتابعة." ;$("#next").disabled=false}));
-const replay=$("#replay");if(replay)replay.addEventListener("click",()=>{const h=$("#heading");h.textContent="قارن: قرب المصباح ظل أكبر، وقرب الشاشة ظل أصغر."});
+const replay=$("#replay");if(replay)replay.addEventListener("click",()=>{$("#comparisonHint").textContent="قرب المصباح: ظل أكبر. قرب الشاشة: ظل أصغر. الجسم نفسه والشاشة نفسها."});
 const again=$("#again");if(again)again.addEventListener("click",()=>{stage=0;position="middle";answer=null;render()});
 const heading=$("#heading");if(heading)heading.focus();
 }
