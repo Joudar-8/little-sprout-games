@@ -115,6 +115,10 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
     if (!['IN_PROGRESS','COMPLETED'].includes(manifest.status)) {
       fail('failed-precondition','The server migration state is not recoverable.');
     }
+    if (!Number.isInteger(manifest.expectedChunks) || manifest.expectedChunks < 0
+      || manifest.expectedChunks > maxChunks || !/^[a-f0-9]{64}$/.test(manifest.payloadDigest || '')) {
+      fail('failed-precondition','The server migration manifest is invalid.');
+    }
     let declaredCounts;
     let declaredAcceptedCounts;
     try {
