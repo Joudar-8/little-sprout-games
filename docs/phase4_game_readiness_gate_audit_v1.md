@@ -12,7 +12,7 @@
 
 The repository already contains substantial game code. This audit is not treating the 30 numbered games as blank work. It found 30 catalog entries with 30 distinct engine identifiers, plus six signature-game entries (IDs 31–36). The existing engine dispatch contains handlers for the numbered game engines and delegates the six signature engines to `src/signatureEngines.js`.
 
-Code presence is not evidence that learning progression, age suitability, accessibility, localization, and gameplay behavior have been validated. The current `docs/` directory on the audited branch contains technical/security documents, but no authoritative curriculum framework or per-game interaction specification to use as the acceptance baseline for Phase 4. Existing `minLevel` values (1–3) do not, by themselves, define the three intended age bands (3–4, 4–5, and 5–6) or demonstrate age-appropriate progression.
+Code presence is not evidence that learning progression, age suitability, accessibility, localization, and gameplay behavior have been validated. Prior project work records that Phase 2 and Phase 3 deliverables were authored as separate artifacts (`phase2_curriculum_and_games_framework.md`, `phase3_game_design_document.md`, and `phase3_technical_reviews.md`). However, those artifacts were not committed to the repository, are not present in the audited branch's `docs/` tree, and could not be located in the accessible conversation Library during this audit. Therefore their complete contents cannot currently be used as a version-controlled acceptance baseline. This is a document provenance/recovery gap, not proof that the work was never authored. Existing `minLevel` values (1–3) do not, by themselves, define the three intended age bands (3–4, 4–5, and 5–6) or demonstrate age-appropriate progression.
 
 No dedicated automated gameplay test suite was found in the repository tree. Recent CI validates platform, Firebase, sync, migration, and Android build paths; it must not be interpreted as proof that all game mechanics are correct.
 
@@ -82,9 +82,9 @@ The current engine code already contains handlers for these mechanics. The next 
 
 | Gate requirement | Current evidence | Status |
 |---|---|---|
-| Authoritative curriculum for ages 3–4, 4–5, and 5–6 | No curriculum framework document present in audited `docs/` tree | BLOCKED |
+| Authoritative curriculum for ages 3–4, 4–5, and 5–6 | Phase 2 framework was previously authored, but its source artifact is not present in the repository or accessible Library | BLOCKED — RECOVER SOURCE |
 | Per-game learning objective, prerequisites, difficulty progression, and success criteria | Some Montessori aim metadata exists in `src/montessori.js`; no complete acceptance spec | PARTIAL |
-| Per-game interaction states, rules, feedback, retry, completion, and edge cases | Implemented code exists; no authoritative interaction spec found | BLOCKED |
+| Per-game interaction states, rules, feedback, retry, completion, and edge cases | Phase 3 GDD was previously authored, but its source artifact is not present in the repository or accessible Library | BLOCKED — RECOVER SOURCE |
 | Language and audio behavior per child profile, including Arabic RTL and independent audio language | Localization/audio infrastructure exists; game-by-game acceptance matrix not found | PARTIAL |
 | Game-specific automated tests for the first batch | No dedicated game-engine test suite found in repository tree | BLOCKED |
 | Catalog integrity and preservation | IDs 1–30 plus signature IDs 31–36 found in source | PASS (inventory only) |
