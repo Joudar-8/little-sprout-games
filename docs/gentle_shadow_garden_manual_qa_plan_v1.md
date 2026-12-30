@@ -1,0 +1,75 @@
+# Gentle Shadow Garden — manual prototype QA plan v1
+
+**Status:** planned checks, not executed. This file is a test protocol; checked boxes must be completed by a reviewer with recorded evidence.
+
+## Test targets
+
+- Arabic RTL slider: `docs/prototypes/gentle-shadow-garden-ar-rtl-v1.html`
+- Arabic RTL tap controls: `docs/prototypes/gentle-shadow-garden-ar-tap-controls-v1.html`
+- English prototype: `docs/prototypes/gentle-shadow-garden-clickable-v1.html`
+
+## Environment record
+
+Before testing, record browser and version, operating system, device or emulator, viewport dimensions, zoom/text scaling, input method, screen reader (if used), date, tester, and commit SHA. Do not record child names or identifying information.
+
+## Layout and visual checks
+
+| Check | 320 px | 360 px | 412 px | Evidence / notes |
+|---|---|---|---|---|
+| No horizontal page overflow | [ ] | [ ] | [ ] |
+| Main actions remain visible and reachable | [ ] | [ ] | [ ] |
+| Choice cards do not become too narrow | [ ] | [ ] | [ ] |
+| Arabic labels are not clipped or overlapping | [ ] | [ ] | [ ] |
+| Scene remains understandable without zoom | [ ] | [ ] | [ ] |
+| Shadow stays within the screen illustration | [ ] | [ ] | [ ] |
+| Watering-can object and shadow remain recognisable | [ ] | [ ] | [ ] |
+
+## Interaction and state checks
+
+- [ ] Complete all six stages using touch only.
+- [ ] Complete all six stages using keyboard only (Tab, Shift+Tab, Enter, Space, arrow keys where appropriate).
+- [ ] In slider version, verify min 10, max 90, step 5 and that nudge buttons respect both endpoints.
+- [ ] In tap version, verify exactly one position is marked `aria-pressed=true` after initial render, each move, and replay.
+- [ ] Verify replay restores both the visual position and the associated hint/selected state.
+- [ ] Verify a prediction cannot be submitted before one answer is selected.
+- [ ] Verify the answer can be changed before reveal.
+- [ ] Verify the result screen compares the same object in both positions and states the relationship consistently.
+- [ ] Verify restart resets stage, selected answer, object type, and control state.
+- [ ] Verify focus moves to the new stage heading after each transition and to the completion heading on exit.
+
+## Accessibility checks
+
+- [ ] Visible keyboard focus is never obscured.
+- [ ] Screen reader announces stage heading, progress, controls, selected state, and feedback in a sensible order.
+- [ ] Slider value text communicates near-lantern / middle / near-screen meaning, not only a number.
+- [ ] Tap controls expose their pressed state and meaningful Arabic names.
+- [ ] Live feedback is announced once and does not become excessively chatty while adjusting controls.
+- [ ] Reduced-motion preference does not remove essential state changes or visual information.
+- [ ] Text remains usable at 200% zoom / enlarged system text.
+- [ ] Contrast and selected-state cues do not rely on colour alone.
+
+## Learning and science checks
+
+- [ ] In every demonstration state, lantern and screen remain fixed; only the object moves.
+- [ ] Near-lantern state is visibly larger than near-screen state.
+- [ ] The same object's silhouette remains recognisable in both positions.
+- [ ] The visual model does not imply precise physical measurement; consult the geometry/science review note.
+- [ ] Prediction choices are visually balanced and do not reveal the answer through size, position, colour, or emphasis.
+- [ ] The transfer question uses a recognisable watering-can silhouette and tests the same relationship rather than introducing a new rule.
+- [ ] Feedback is calm and explanatory; no timer, score pressure, streak, or punitive sound.
+- [ ] Educator/science reviewer approves the simplified explanation before any child research.
+
+## Child research safeguards (future study only)
+
+- [ ] Obtain parent/guardian consent and follow applicable ethics and safeguarding requirements.
+- [ ] Use supervised, age-appropriate sessions with an educator/research lead.
+- [ ] Explain to the child that they may stop at any time; do not pressure them to finish.
+- [ ] Collect only minimal, non-identifying observations needed to answer the research question.
+- [ ] Do not add analytics, advertising identifiers, voice recordings, photos, or personal data to the app for this test.
+- [ ] Record whether the child noticed what stayed fixed, what moved, and whether they transferred the idea; do not treat one correct tap as proof of learning.
+
+## Exit criteria
+
+Do not promote the prototype to Android implementation until critical layout, interaction, accessibility, and science checks have evidence; the selected interaction has a documented rationale; and the product owner explicitly approves the next scope. Child research and educator review remain separate gates.
+
+**Current status:** all checks above are unexecuted unless a dated test record is added. Source inspection and repository CI are not substitutes for these checks.
