@@ -2,6 +2,7 @@
 
 **Baseline:** `phase-account-deletion-write-barrier` at `ad5eb98f7d48ef0f3ea5d7d31dc3319b27a3f52f`  
 **Remediation candidate:** `dependency-refresh-firebase-security`  
+**Validation branch:** `phase-firebase-security-upgrade-validation`  
 **Status:** Dependency upgrades and npm-generated lockfiles prepared; full CI/security verification still required. Not release-approved.
 
 ## Baseline findings
