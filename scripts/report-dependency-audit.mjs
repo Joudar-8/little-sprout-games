@@ -14,7 +14,10 @@ function runAudit(args, label) {
     throw new Error(`npm audit did not return valid JSON for ${label}: ${String(result.stderr || result.stdout).slice(0, 1000)}`);
   }
 
-  const counts = report.metadata?.vulnerabilities || {};
+  if (report.error || !report.metadata?.vulnerabilities) {
+    throw new Error(`npm audit could not produce a valid vulnerability inventory for ${label}: ${JSON.stringify(report.error || report).slice(0, 1000)}`);
+  }
+  const counts = report.metadata.vulnerabilities;
   console.log(`\nDependency audit — ${label}`);
   console.log(`Total: ${counts.total ?? 0}; critical: ${counts.critical ?? 0}; high: ${counts.high ?? 0}; moderate: ${counts.moderate ?? 0}; low: ${counts.low ?? 0}`);
 
@@ -39,7 +42,7 @@ const full = runAudit([], 'root application — all dependencies');
 const production = runAudit(['--omit=dev'], 'root application — production dependencies');
 const functionsFull = runAudit(['--prefix', 'functions'], 'Firebase Functions — all dependencies');
 const functionsProduction = runAudit(['--prefix', 'functions', '--omit=dev'], 'Firebase Functions — production dependencies');
-console.log('\nAudit inventory completed. Findings are reported without failing the build; remediation is tracked separately.');
+console.log('\nAudit inventory completed. Any reported vulnerability in either dependency tree fails this security gate.');
 console.log(JSON.stringify({
   root: { all: full.counts, production: production.counts },
   functions: { all: functionsFull.counts, production: functionsProduction.counts },
@@ -50,3 +53,12 @@ console.log(JSON.stringify({
     functionsProduction: Object.keys(functionsProduction.vulnerabilities).length
   }
 }, null, 2));
+
+const totalFindings = [full, production, functionsFull, functionsProduction]
+  .reduce((sum, audit) => sum + (audit.counts.total ?? 0), 0);
+if (totalFindings > 0) {
+  console.error(`Dependency security gate failed: ${totalFindings} vulnerability finding(s) across the four audit scopes.`);
+  process.exitCode = 1;
+} else {
+  console.log('Dependency security gate passed: zero findings across all four audit scopes.');
+}
