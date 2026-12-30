@@ -25,5 +25,11 @@ assert.match(source, /if\s*\(!credential\.user\.emailVerified\)/,
   'Sign-in must reject Firebase identities whose email address is not verified');
 assert.match(source, /auth\/email-not-verified/,
   'Unverified sign-in must return a stable, safe error code');
+assert.match(source, /if\s*\(!credential\.user\.emailVerified\)\s*\{\s*await signOut\(auth\)/,
+  'Unverified sign-in must clear the authenticated Firebase session');
+assert.match(source, /export async function resendParentVerificationEmail\(\{ email, password \}\)/,
+  'Verification resend must reauthenticate using explicit credentials');
+assert.match(source, /finally\s*\{\s*\/\/ The verification-only flow must never leave a parent session active\.\s*await signOut\(auth\)/,
+  'Verification resend must always clear the temporary Firebase session');
 assert.match(source, /getSafeAuthErrorMessage/);
 console.log('Firebase Auth service static safety checks passed.');
