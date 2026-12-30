@@ -71,7 +71,7 @@ function normalizeRecord(type, raw, childIds) {
       || !Number.isInteger(raw.stars) || raw.stars < 0 || raw.stars > 3
       || !Number.isInteger(raw.duration_seconds) || raw.duration_seconds < 1 || raw.duration_seconds > 3600
       || typeof raw.completed_at !== 'string' || !Number.isFinite(Date.parse(raw.completed_at))) fail('invalid-argument','Invalid learning session.');
-    return { ...raw, completed_at: new Date(raw.completed_at).toISOString(), schema_version: 1 };
+    return { ...raw, completed_at: new Date(raw.completed_at).toISOString() };
   }
   if (type === 'game_progress') {
     const allowed = ['child_id','game_id','category_id','progress','stars','completion_status','play_count','total_seconds','last_played','updated_at','schema_version'];
