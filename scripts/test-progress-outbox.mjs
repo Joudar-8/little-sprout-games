@@ -73,7 +73,10 @@ assert.match(source, /canonicalEvent\(existing\) !== canonicalEvent\(event\)/,
   'Reusing an event ID with a changed payload must be rejected');
 assert.match(source, /record\.parentUid !== parentUid/,
   'Status updates must be scoped to the owning parent');
-assert.match(source, /records\.filter\(\(record\) => isRetryDue\(record, now\)\)/,\n  'Pending events must be filtered by retry eligibility and backoff deadline');\nassert.match(source, /record\.status !== 'pending'/,\n  'Only pending events may become eligible for retry');
+assert.match(source, /records\.filter\(\(record\) => isRetryDue\(record, now\)\)/,
+  'Pending events must be filtered by retry eligibility and backoff deadline');
+assert.match(source, /record\.status !== 'pending'/,
+  'Only pending events may become eligible for retry');
 assert.match(source, /status === 'in_flight'/);
 assert.match(source, /in_flight: \['pending', 'accepted', 'rejected'\]/,
   'In-flight events must allow retry, acceptance, and terminal rejection transitions');
