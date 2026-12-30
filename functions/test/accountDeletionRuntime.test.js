@@ -79,10 +79,16 @@ function fakeFirestore() {
           const value = documents.get(documentRef.path);
           return { exists: value !== undefined, data: () => value };
         },
-        update(documentRef, patch) { writes.push({ path: documentRef.path, patch }); }
+        update(documentRef, patch) { writes.push({ type: 'update', path: documentRef.path, value: patch }); },
+        create(documentRef, value) { writes.push({ type: 'create', path: documentRef.path, value }); }
       };
       const result = await callback(tx);
-      for (const write of writes) documents.set(write.path, { ...documents.get(write.path), ...write.patch });
+      for (const write of writes) {
+        if (write.type === 'create' && documents.has(write.path)) throw Object.assign(new Error('already exists'), { code: 'already-exists' });
+        documents.set(write.path, write.type === 'update'
+          ? { ...documents.get(write.path), ...write.value }
+          : write.value);
+      }
       return result;
     },
     async recursiveDelete(documentRef) {
@@ -128,12 +134,14 @@ test('composed runtime retries after Auth failure and completes deletion in corr
   assert.equal(requested.status, 'REQUESTED');
   assert.equal(db.documents.get('parents/parent-1').deletionStatus, 'REQUESTED');
   assert.equal(db.documents.get('parents/parent-1').deletionRequestId, requested.requestId);
+  assert.equal(db.documents.get('deletionRequests/parent-1').requestId, requested.requestId);
 
   const first = await runtime.retryPending({ limit: 10 });
   assert.equal(first.retryPending, 1);
   assert.equal(first.completed, 0);
   assert.equal((await runtime.ledger.get('parent-1')).status, 'FIRESTORE_PURGED');
   assert.equal(db.documents.has('parents/parent-1'), false);
+  assert.equal(db.documents.has('deletionRequests/parent-1'), true);
   assert.equal(tombstoneBucket.objects.has('deletion-tombstones/v1/parent-1.json'), true);
   assert.equal(authCalls, 1);
 
