@@ -1,4 +1,14 @@
-import { normalizeLang } from './i18n.js';
+import { LANGUAGES, normalizeLang } from './i18n.js';
+
+const LEGACY_STORY_LOCALES = new Set(['en', 'en-us', 'en-gb', 'fr', 'fr-fr', 'sk', 'sk-sk', 'cs', 'cs-cz', 'de', 'de-de', 'hu', 'hu-hu', 'ar', 'ar-sa']);
+
+function resolveStoryLocale(lang) {
+  if (typeof lang !== 'string' || !lang.trim()) return null;
+  const raw = lang.trim().toLowerCase();
+  const registered = LANGUAGES.some((locale) => locale.code.toLowerCase() === raw);
+  if (!registered && !LEGACY_STORY_LOCALES.has(raw)) return null;
+  return normalizeLang(lang);
+}
 
 export const STORIES = [
   {
@@ -118,13 +128,13 @@ export const STORIES = [
 ];
 
 export function getStoryTitle(story, lang) {
-  const norm = normalizeLang(lang);
-  return story.titles?.[norm] || null;
+  const norm = resolveStoryLocale(lang);
+  return norm ? story.titles?.[norm] || null : null;
 }
 
 export function getStoryPageText(page, lang) {
-  const norm = normalizeLang(lang);
-  return page.text?.[norm] || null;
+  const norm = resolveStoryLocale(lang);
+  return norm ? page.text?.[norm] || null : null;
 }
 
 
