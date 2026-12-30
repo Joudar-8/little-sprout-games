@@ -138,9 +138,10 @@ Target: `docs/prototypes/gentle-shadow-garden-comparison-diagrams-v1.html`.
 - [ ] Confirm the lantern and screen remain in the same positions in both diagrams.
 - [ ] Confirm the same watering-can silhouette is used in both diagrams and remains recognisable at phone size.
 - [ ] Confirm the watering can is visibly nearer the lantern in the first diagram and nearer the screen in the second.
+- [ ] Confirm the same horizontal track is visible in both diagrams and that the watering can occupies two clearly different positions on it; do not add a beam/cone graphic to explain the movement.
 - [ ] Confirm the larger and smaller shadows are both fully contained within the screen illustration and are clearly distinguishable without relying on colour.
 - [ ] Ask an early-years educator whether the diagrams make the causal relationship easier to understand than the existing shadow-only comparison cards.
-- [ ] Ask a science reviewer to check the visual metaphor and explanatory language; the beam/cone is decorative context and must not be interpreted as a precise ray diagram.
+- [ ] Ask a science reviewer to check the visual metaphor and explanatory language; the light-cone wedge is intentionally absent because this schematic does not calculate or depict a precise ray path.
 - [ ] Verify Arabic labels, reading order, and visual direction in a real browser at phone size.
 
 **Evidence status:** source-level structure checks only; all browser, device, educator, science, and child usability checks remain unexecuted. This artifact is a comparison candidate, not an approved replacement.
