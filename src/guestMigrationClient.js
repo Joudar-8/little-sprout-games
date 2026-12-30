@@ -111,6 +111,7 @@ export function createGuestMigrationClient({
     let pending = await storage.get();
     if (pending?.status === 'VERIFIED') return Object.freeze({ status:'VERIFIED', counts:pending.counts });
     if (pending && pending.parentUid !== uid) throw new Error('MIGRATION_BELONGS_TO_DIFFERENT_PARENT');
+    if (pending && pending.guestParentId !== guest.parent_id) throw new Error('MIGRATION_GUEST_SOURCE_CHANGED');
 
     if (!pending) {
       const migrationId = cryptoImpl?.randomUUID?.();
@@ -118,7 +119,7 @@ export function createGuestMigrationClient({
       const snapshot = await snapshotBuilder(store.db, { migrationId, cryptoImpl });
       const chunks = chunker(snapshot);
       pending = {
-        status:'PREPARED', parentUid:uid, migrationId,
+        status:'PREPARED', parentUid:uid, guestParentId:guest.parent_id, migrationId,
         chunks, digest:snapshot.manifest.digest,
         counts:snapshot.manifest.counts, expectedChunks:chunks.length,
         acceptedChunkIndexes:[], createdAt:new Date().toISOString()
