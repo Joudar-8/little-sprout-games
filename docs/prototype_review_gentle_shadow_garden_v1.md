@@ -71,6 +71,8 @@ A separate Arabic prototype, `docs/prototypes/gentle-shadow-garden-ar-tap-contro
 
 **Evidence boundary:** neither the revised slider version nor the tap-position variant has been browser-tested, tested with assistive technology, or evaluated with children. The tap variant is an interaction comparison artifact, not a selected or approved design.
 
+The tap-position draft has since received two source-level refinements: the selected position now has both a check mark and a high-contrast border/background treatment (not colour alone), and the completion screen moves focus to its new heading before offering the restart action. These changes are implemented in HTML/CSS/JavaScript only. They do not establish that the visual state is clear to young children or that focus behaviour works consistently across browsers and screen readers.
+
 ## 3D. Arabic RTL layout proof
 
 A separate Arabic prototype file has been added at `docs/prototypes/gentle-shadow-garden-ar-rtl-v1.html`. It provides an initial Arabic-language pass for the six-stage flow, uses `lang="ar"` and `dir="rtl"`, applies right-to-left text layout and logical inline borders, and deliberately keeps the physical lantern-to-screen diagram left-to-right so the spatial experiment does not become visually inverted. The slider track and its endpoint labels are also kept aligned with that physical path.
@@ -148,6 +150,8 @@ Do not score children publicly, use streaks, impose a timer, or treat an incorre
 | P2 | Commission final illustration direction | Art supports the learning task and MontiSprout identity |
 
 ## 7. Manual review checklist
+
+**Verification status:** the latest source changes have passed the repository CI workflow on the recorded commit, but CI does not interact with this standalone prototype in a real browser. The following manual checks remain outstanding:
 
 - [ ] Open the HTML prototype on a desktop browser.
 - [ ] Open it on a narrow Android viewport.
