@@ -146,20 +146,92 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
       const accepted = manifest.acceptedCounts || {};
       const currentTypeCount = accepted[type] || 0;
       if (currentTypeCount + input.records.length > manifest.counts[type]) fail('invalid-argument','Chunk exceeds the declared record count.');
-      let normalized;
-      if (type === 'children') normalized = input.records.map(record => normalizeRecord(type, record, new Set()));
-      else {
-        const childDocs = await tx.get(db.collection(`parents/${uid}/children`));
-        const childIds = new Set(childDocs.docs.map(doc => doc.id));
-        normalized = input.records.map(record => normalizeRecord(type, record, childIds));
+      if (chunkId !== `${migrationId}-${String(input.chunkIndex).padStart(4, '0')}`) fail('invalid-argument','Chunk ID does not match its index.');
+      if (input.chunkIndex > 0) {
+        const priorRef = chunks.doc(`${migrationId}-${String(input.chunkIndex - 1).padStart(4, '0')}`);
+        const prior = await tx.get(priorRef);
+        if (!prior.exists) fail('failed-precondition','Migration chunks must be submitted in order.');
       }
+      const rawChildIds = type === 'children'
+        ? input.records.map(record => id(record?.child_id, 'child ID'))
+        : [...new Set(input.records.map(record => id(record?.child_id, 'child ID')))];
+      const childIds = new Set(rawChildIds);
+      if (childIds.size !== rawChildIds.length && type === 'children') fail('invalid-argument','Duplicate child IDs in migration chunk.');
+      const normalized = input.records.map(record => normalizeRecord(type, record, childIds));
       const bytes = Buffer.byteLength(json(normalized), 'utf8');
       if (bytes > MAX_CHUNK_BYTES) fail('invalid-argument','Normalized migration chunk exceeds the size limit.');
-      // The immutable chunk ledger is the source of truth for retries and finalization.
-      tx.create(chunkRef, { chunkIndex: input.chunkIndex, recordType: type, records: normalized, digest, recordCount: normalized.length, acceptedAt: serverTimestamp() });
-      const next = { ...accepted, [type]: currentTypeCount + normalized.length };
-      tx.update(receipt, { acceptedCounts: next, updatedAt: serverTimestamp() });
-      return { status:'accepted', chunkId, recordCount: normalized.length };
+
+      const childRefs = type === 'children'
+        ? normalized.map(record => db.doc(`parents/${uid}/children/${record.child_id}`))
+        : [...childIds].map(childId => db.doc(`parents/${uid}/children/${childId}`));
+      const childSnaps = await Promise.all(childRefs.map(ref => tx.get(ref)));
+      if (type !== 'children' && childSnaps.some(snap => !snap.exists)) fail('failed-precondition','A migrated record references a child that has not been accepted yet.');
+
+      let recordRefs = [];
+      if (type === 'sessions') recordRefs = normalized.map(record => db.doc(`parents/${uid}/children/${record.child_id}/sessions/${record.event_id}`));
+      if (type === 'game_progress') recordRefs = normalized.map(record => db.doc(`parents/${uid}/children/${record.child_id}/gameProgress/${record.game_id}`));
+      if (type === 'beyond_screen') recordRefs = normalized.map(record => db.doc(`parents/${uid}/children/${record.child_id}/beyondScreen/${record.activity_id}`));
+      const recordSnaps = await Promise.all(recordRefs.map(ref => tx.get(ref)));
+
+      if (type === 'children') {
+        for (let i=0;i<normalized.length;i++) {
+          const child = normalized[i], snap = childSnaps[i];
+          const expected = { nickname:child.nickname, ageLevel:child.age_level,
+            interfaceLanguage:child.interface_language, learningLanguage:child.learning_language,
+            audioLanguage:child.audio_language, createdAt:new Date(child.created_at), schemaVersion:1 };
+          if (snap.exists) {
+            const actual = snap.data();
+            for (const [key,value] of Object.entries(expected)) {
+              const found = actual[key];
+              const equal = value instanceof Date ? found?.toDate?.().getTime() === value.getTime() : found === value;
+              if (!equal) fail('already-exists','A child profile ID conflicts with an existing cloud profile.');
+            }
+          }
+        }
+      }
+      if (type === 'sessions') for (let i=0;i<normalized.length;i++) {
+        const snap = recordSnaps[i], event = normalized[i], eventDigest = hash(event);
+        if (snap.exists && snap.data().payloadDigest !== eventDigest) fail('already-exists','A migrated session ID conflicts with existing cloud data.');
+      }
+
+      // All transaction reads are complete. Apply the accepted records and immutable chunk ledger atomically.
+      if (type === 'children') for (let i=0;i<normalized.length;i++) if (!childSnaps[i].exists) {
+        const child = normalized[i];
+        tx.create(childRefs[i], { nickname:child.nickname, ageLevel:child.age_level,
+          interfaceLanguage:child.interface_language, learningLanguage:child.learning_language,
+          audioLanguage:child.audio_language, createdAt:new Date(child.created_at),
+          updatedAt:serverTimestamp(), schemaVersion:1 });
+      }
+      if (type === 'sessions') for (let i=0;i<normalized.length;i++) if (!recordSnaps[i].exists) {
+        const event = normalized[i];
+        tx.create(recordRefs[i], { gameId:event.game_id, categoryId:event.category_id,
+          learningLevel:event.level, starsEarned:event.stars, durationSeconds:event.duration_seconds,
+          completedAt:new Date(event.completed_at), payloadDigest:hash(event),
+          source:'guest_migration', migrationId, acceptedAt:serverTimestamp() });
+      }
+      if (type === 'game_progress') for (let i=0;i<normalized.length;i++) {
+        const p = normalized[i], snap = recordSnaps[i], current = snap.exists ? snap.data() : {};
+        const currentLast = current.lastPlayed?.toDate?.()?.getTime?.() || 0;
+        tx.set(recordRefs[i], { gameId:p.game_id, categoryId:p.category_id,
+          progress:Math.max(current.progress || 0,p.progress), stars:Math.max(current.stars || 0,p.stars),
+          completionStatus:(current.completionStatus === 'completed' || p.completion_status === 'completed') ? 'completed' : p.completion_status,
+          playCount:Math.max(current.playCount || 0,p.play_count), totalSeconds:Math.max(current.totalSeconds || 0,p.total_seconds),
+          lastPlayed:new Date(Math.max(currentLast,Date.parse(p.last_played))),
+          updatedAt:serverTimestamp(), schemaVersion:1, importedFromGuestMigration:migrationId }, {merge:true});
+      }
+      if (type === 'beyond_screen') for (let i=0;i<normalized.length;i++) {
+        const activity = normalized[i], snap = recordSnaps[i], incoming = new Date(activity.completed_at);
+        if (!snap.exists) tx.create(recordRefs[i], { completedAt:incoming, schemaVersion:1, importedFromGuestMigration:migrationId });
+        else {
+          const existingAt = snap.data().completedAt?.toDate?.();
+          if (existingAt && incoming < existingAt) tx.update(recordRefs[i], { completedAt:incoming, importedFromGuestMigration:migrationId });
+        }
+      }
+      tx.create(chunkRef, { chunkIndex:input.chunkIndex, recordType:type, records:normalized,
+        digest, recordCount:normalized.length, acceptedAt:serverTimestamp() });
+      const next = { ...accepted, [type]:currentTypeCount + normalized.length };
+      tx.update(receipt, { acceptedCounts:next, updatedAt:serverTimestamp() });
+      return { status:'accepted', chunkId, recordCount:normalized.length };
     });
   }
   async function finalize(uid, input) {
@@ -170,67 +242,27 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
       const receiptSnap = await tx.get(receipt);
       if (!receiptSnap.exists) fail('not-found','Migration manifest was not found.');
       const manifest = receiptSnap.data();
-      if (manifest.status === 'COMPLETED') return { status:'COMPLETED', migrationId, counts: manifest.counts };
+      if (manifest.status === 'COMPLETED') return { status:'COMPLETED', migrationId, counts:manifest.counts };
       if (manifest.status !== 'IN_PROGRESS') fail('failed-precondition','Migration cannot be finalized.');
       const chunkSnap = await tx.get(chunks);
       if (chunkSnap.size !== manifest.expectedChunks) fail('failed-precondition','Not all migration chunks have been accepted.');
-      const ordered = chunkSnap.docs.map(d => d.data()).sort((a,b) => a.chunkIndex-b.chunkIndex);
-      if (new Set(ordered.map(c => c.chunkIndex)).size !== manifest.expectedChunks) fail('failed-precondition','Migration chunk indexes are incomplete.');
+      const ordered = chunkSnap.docs.map(doc => doc.data()).sort((a,b) => a.chunkIndex-b.chunkIndex);
+      if (ordered.some((chunk,index) => chunk.chunkIndex !== index)) fail('failed-precondition','Migration chunk indexes are incomplete.');
       const acceptedCounts = { children:0,sessions:0,game_progress:0,beyond_screen:0 };
-      for (const chunk of ordered) acceptedCounts[chunk.recordType] += chunk.recordCount;
-      if (json(acceptedCounts) !== json(manifest.counts) || json(acceptedCounts) !== json(manifest.acceptedCounts)) fail('failed-precondition','Migration record counts do not match the manifest.');
+      for (const chunk of ordered) {
+        if (!TYPES.has(chunk.recordType) || hash({recordType:chunk.recordType,records:chunk.records}) !== chunk.digest) {
+          fail('failed-precondition','A stored migration chunk failed its integrity check.');
+        }
+        acceptedCounts[chunk.recordType] += chunk.recordCount;
+      }
+      if (json(acceptedCounts) !== json(manifest.counts) || json(acceptedCounts) !== json(manifest.acceptedCounts)) {
+        fail('failed-precondition','Migration record counts do not match the manifest.');
+      }
       const payload = { schema_version:1, migration_id:migrationId, children:[], sessions:[], game_progress:[], beyond_screen:[] };
       for (const chunk of ordered) payload[chunk.recordType].push(...chunk.records);
       if (hash(payload) !== manifest.payloadDigest) fail('failed-precondition','Server-computed migration digest does not match the manifest.');
-      // Child IDs are never overwritten: an existing identical child is accepted; a differing child is a hard conflict.
-      const childRefs = payload.children.map(c => db.doc(`parents/${uid}/children/${c.child_id}`));
-      const childSnaps = await Promise.all(childRefs.map(ref => tx.get(ref)));
-      for (let i=0;i<childSnaps.length;i++) {
-        const child = payload.children[i], snap = childSnaps[i];
-        const expected = { nickname:child.nickname, ageLevel:child.age_level, interfaceLanguage:child.interface_language,
-          learningLanguage:child.learning_language, audioLanguage:child.audio_language, createdAt:new Date(child.created_at), schemaVersion:1 };
-        if (snap.exists) {
-          const actual = snap.data();
-          for (const [key,value] of Object.entries(expected)) {
-            const found = actual[key];
-            const equal = value instanceof Date ? found?.toDate?.().getTime() === value.getTime() : found === value;
-            if (!equal) fail('already-exists','A child profile ID conflicts with an existing cloud profile.');
-          }
-        } else tx.create(childRefs[i], { ...expected, updatedAt:serverTimestamp() });
-      }
-      // Sessions are immutable and deduplicated by their deterministic SHA-256 event IDs.
-      for (const event of payload.sessions) {
-        const ref = db.doc(`parents/${uid}/children/${event.child_id}/sessions/${event.event_id}`);
-        const snap = await tx.get(ref);
-        const eventDigest = hash(event);
-        if (snap.exists && snap.data().payloadDigest !== eventDigest) fail('already-exists','A migrated session ID conflicts with existing cloud data.');
-        if (!snap.exists) tx.create(ref, { gameId:event.game_id, categoryId:event.category_id, learningLevel:event.level,
-          starsEarned:event.stars, durationSeconds:event.duration_seconds, completedAt:new Date(event.completed_at),
-          payloadDigest:eventDigest, source:'guest_migration', migrationId, acceptedAt:serverTimestamp() });
-      }
-      for (const progress of payload.game_progress) {
-        const ref = db.doc(`parents/${uid}/children/${progress.child_id}/gameProgress/${progress.game_id}`);
-        const snap = await tx.get(ref);
-        const current = snap.exists ? snap.data() : {};
-        tx.set(ref, { gameId:progress.game_id, categoryId:progress.category_id,
-          progress:Math.max(current.progress || 0, progress.progress), stars:Math.max(current.stars || 0, progress.stars),
-          completionStatus:(current.completionStatus === 'completed' || progress.completion_status === 'completed') ? 'completed' : progress.completion_status,
-          playCount:Math.max(current.playCount || 0, progress.play_count), totalSeconds:Math.max(current.totalSeconds || 0, progress.total_seconds),
-          lastPlayed: new Date(Math.max(Date.parse(current.lastPlayed?.toDate?.()?.toISOString?.() || 0) || 0, Date.parse(progress.last_played))),
-          updatedAt:serverTimestamp(), schemaVersion:1, importedFromGuestMigration:migrationId }, { merge:true });
-      }
-      for (const activity of payload.beyond_screen) {
-        const ref = db.doc(`parents/${uid}/children/${activity.child_id}/beyondScreen/${activity.activity_id}`);
-        const snap = await tx.get(ref);
-        const incoming = new Date(activity.completed_at);
-        if (!snap.exists) tx.create(ref, { completedAt:incoming, schemaVersion:1, importedFromGuestMigration:migrationId });
-        else {
-          const existing = snap.data().completedAt?.toDate?.();
-          if (existing && incoming < existing) tx.update(ref, { completedAt:incoming, importedFromGuestMigration:migrationId });
-        }
-      }
-      tx.update(receipt, { status:'COMPLETED', completedAt:serverTimestamp(), serverVerifiedDigest:manifest.payloadDigest });
-      return { status:'COMPLETED', migrationId, counts:manifest.counts };
+      tx.update(receipt,{status:'COMPLETED',completedAt:serverTimestamp(),serverVerifiedDigest:manifest.payloadDigest});
+      return {status:'COMPLETED',migrationId,counts:manifest.counts};
     });
   }
   return { begin, submitChunk, finalize };
