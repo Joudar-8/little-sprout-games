@@ -10,7 +10,9 @@ import {
   recoverStaleInFlightEvents,
   listUnappliedLearningSessions,
   markLearningSessionLocallyApplied,
-  getOutboxEvent
+  getOutboxEvent,
+  getRetryDelayMs,
+  isRetryDue
 } from '../src/progressOutbox.js';
 
 const now = Date.parse('2026-12-30T00:00:00.000Z');
@@ -27,7 +29,14 @@ const valid = {
   completedAt: '2026-12-30T00:00:00.000Z'
 };
 
-assert.equal(getRetryDelayMs(1), 15_000);\nassert.equal(getRetryDelayMs(2), 30_000);\nassert.equal(getRetryDelayMs(20), 6 * 60 * 60 * 1000);\nassert.throws(() => getRetryDelayMs(0), /retry attempt/);\nassert.equal(isRetryDue({ status: 'pending', attemptCount: 0 }, now), true);\nassert.equal(isRetryDue({ status: 'in_flight', attemptCount: 0 }, now), false);\nassert.equal(isRetryDue({ status: 'pending', attemptCount: 8 }, now), false);\nconst normalized = validateLearningSessionEvent(valid, now);
+assert.equal(getRetryDelayMs(1), 15_000);
+assert.equal(getRetryDelayMs(2), 30_000);
+assert.equal(getRetryDelayMs(20), 6 * 60 * 60 * 1000);
+assert.throws(() => getRetryDelayMs(0), /retry attempt/);
+assert.equal(isRetryDue({ status: 'pending', attemptCount: 0 }, now), true);
+assert.equal(isRetryDue({ status: 'in_flight', attemptCount: 0 }, now), false);
+assert.equal(isRetryDue({ status: 'pending', attemptCount: 8 }, now), false);
+const normalized = validateLearningSessionEvent(valid, now);
 assert.equal(normalized.completedAt, valid.completedAt);
 assert.equal(Object.isFrozen(normalized), true);
 assert.throws(() => validateLearningSessionEvent({ ...valid, parentUid: '' }, now), /registered parent UID/);
