@@ -18,7 +18,7 @@ import { mountGame } from './engines.js';
 import { store } from './store.js';
 import { PRODUCTS, executePurchase } from './billing.js';
 import { BEYOND_SCREEN_ACTIVITIES, getBeyondActivityText } from './beyondScreen.js';
-import { STORIES, getStoryTitle, getStoryPageText } from './stories.js';
+import { STORIES, getStoryTitle, getStoryPageText, isStoryAvailable } from './stories.js';
 import { renderParentDashboard, bindParentDashboardEvents } from './parentDashboard.js';
 import { escapeHtml } from './utils.js';
 import { registerParentCredentials, signInParentCredentials, resendParentVerificationEmail, requestParentPasswordReset, getSafeAuthErrorMessage } from './auth.js';
@@ -419,7 +419,7 @@ function renderHub(child) {
     `;
   } else if (state.hubTab === 'stories') {
     const activeStory = STORIES.find((s) => s.id === state.activeStoryId);
-    if (activeStory) {
+    if (activeStory && isStoryAvailable(activeStory, learnLang)) {
       const pageObj = activeStory.pages[state.storyPage] || activeStory.pages[0];
       const pageText = getStoryPageText(pageObj, learnLang);
       const audioText = getStoryPageText(pageObj, child?.audio_language || learnLang);
@@ -428,7 +428,7 @@ function renderHub(child) {
           <div class="story-top">
             <button type="button" id="btn-story-back" class="pill-btn">⬅️ ${ps(lang, 'backBtn')}</button>
             <h2>${activeStory.icon} ${getStoryTitle(activeStory, learnLang)}</h2>
-            <button type="button" id="btn-story-speak" class="pill-btn is-gold">🔊 ${ps(lang, 'listenStoryBtn')}</button>
+            ${audioText ? `<button type="button" id="btn-story-speak" class="pill-btn is-gold">🔊 ${ps(lang, 'listenStoryBtn')}</button>` : ''}
           </div>
           <div class="story-stage" style="background:${activeStory.bg}">
             <div class="story-emoji">${pageObj.emoji}</div>
@@ -441,14 +441,14 @@ function renderHub(child) {
           </div>
         </section>
       `;
-      setTimeout(() => sound.speak(audioText, child?.audio_language || learnLang), 50);
+      if (audioText) setTimeout(() => sound.speak(audioText, child?.audio_language || learnLang), 50);
     } else {
       contentHtml = `
         <section class="stories-list-section">
           <h2>📖 ${ps(lang, 'storiesTitle')}</h2>
           <p class="demo-note">${ps(lang, 'storiesSubtitle')}</p>
           <div class="pd-cards-grid">
-            ${STORIES.map(
+            ${STORIES.filter((s) => isStoryAvailable(s, learnLang)).map(
               (s) => `
               <button type="button" class="pd-card story-pick-card" data-sid="${s.id}" style="background:${s.bg}">
                 <div class="story-card-icon">${s.icon}</div>
@@ -1206,7 +1206,7 @@ function render() {
     const s = STORIES.find((x) => x.id === state.activeStoryId);
     if (!s) return;
     const txt = getStoryPageText(s.pages[state.storyPage], child?.audio_language || state.uiLang);
-    sound.speak(txt, child?.audio_language || state.uiLang);
+    if (txt) sound.speak(txt, child?.audio_language || state.uiLang);
   });
   document.getElementById('btn-story-prev')?.addEventListener('click', () => {
     if (state.storyPage > 0) { state.storyPage--; render(); }
