@@ -196,7 +196,7 @@ A new comparison artifact is available at `docs/prototypes/gentle-shadow-garden-
 
 Source-level features include large position buttons, `aria-pressed` selected state, focus movement to each new stage heading, progressbar values, and reduced-motion CSS. These have not yet been verified in a real browser, Android device/emulator, keyboard-only session, or screen reader. No child testing or educator/science approval is claimed.
 
-The latest repository CI run for commit `c9aadd95f56128e4431be1ac3868408f40515363` completed successfully (workflow run [52831426098](https://github.com/Joudar-8/little-sprout-games/actions/runs/52831426098)). That run predates this three-state prototype commit and does not validate its interaction behaviour. A new CI run must complete on the updated commit before claiming CI verification for this addition.
+Repository CI completed successfully on commit `754de048359ba2c12c24dfc5fa5063ee1f8806db` (workflow run [52834667892](https://github.com/Joudar-8/little-sprout-games/actions/runs/52834667892)), which included the initial three-state prototype. The later screen-clipping and guided-comparison changes are on a newer commit and require their own CI completion. CI does not validate real browser interaction or accessibility behaviour.
 
 **Decision remains unchanged:** this is a design comparison artifact only. No Android integration, runtime catalogue change, replacement of #18 Shadow Safari, production art, or release approval is authorised.
 
