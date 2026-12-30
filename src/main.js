@@ -22,7 +22,7 @@ import { STORIES, getStoryTitle, getStoryPageText } from './stories.js';
 import { renderParentDashboard, bindParentDashboardEvents } from './parentDashboard.js';
 import { escapeHtml } from './utils.js';
 import { registerParentCredentials, signInParentCredentials, resendParentVerificationEmail, requestParentPasswordReset, getSafeAuthErrorMessage } from './auth.js';
-import { getCurrentParentIdentity } from './auth.js';
+import { getCurrentParentIdentity, signOutParentAccount } from './auth.js';
 
 const state = {
   uiLang: normalizeLang(store.getActiveChild()?.interface_language || localStorage.getItem('lsg_lang') || 'en-US'),
@@ -808,7 +808,17 @@ function render() {
       uiLang: state.uiLang,
       onChangeTab: (tb) => { state.parentTab = tb; render(); },
       onExitDashboard: () => { state.inParentDashboard = false; render(); },
-      onOpenAuth: (mode) => { state.inParentDashboard = false; store.signOut(); state.entryMode = mode; render(); },
+      onOpenAuth: async (mode) => {
+        try {
+          if (store.firebaseAuthenticated) await signOutParentAccount();
+          store.signOut();
+          state.inParentDashboard = false;
+          state.entryMode = mode;
+          render();
+        } catch (error) {
+          console.warn('Could not securely end the parent session:', error?.message || error);
+        }
+      },
       onRerender: render
     });
   } else if (activeGame) {
