@@ -854,6 +854,7 @@ function render() {
     bodyHtml = renderParentDashboard({
       activeTab: state.parentTab,
       uiLang: state.uiLang,
+      identity: activeParentIdentity,
       onChangeTab: (tb) => { state.parentTab = tb; render(); },
       onExitDashboard: () => { state.inParentDashboard = false; render(); },
       onOpenAuth: async (mode) => {
