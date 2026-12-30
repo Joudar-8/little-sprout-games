@@ -71,6 +71,8 @@ The tap-position selected state now uses a check mark plus a high-contrast backg
 
 **Evidence boundary:** these changes have passed static JavaScript syntax parsing. They have not been verified through browser interaction, keyboard-only walkthrough, screen-reader use, narrow viewport rendering, or child observation.
 
+A final consistency pass aligned the slider's initial near-screen position with its five-point step grid (90 rather than the previous off-grid 88), and aligned the tap prototype's initial scene with its selected 90-position control. The slider replay path uses the same 90-position reset. This removes a source-level mismatch between the visual starting point and the discrete input state.
+
 ## 3E. Focus management and discrete tap-control variant
 
 The Arabic slider-plus-nudge prototype now moves keyboard focus to the newly rendered stage heading after each stage render. Its six-step progress indicator also exposes the current step through progressbar values and Arabic value text. These are source-level accessibility improvements; they still require keyboard and screen-reader testing in supported browsers.
