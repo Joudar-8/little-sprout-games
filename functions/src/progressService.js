@@ -129,18 +129,24 @@ export function createProgressService({ db, serverTimestamp = () => new Date(), 
     const event = validateLearningSession(rawEvent, now());
     const digest = digestEvent(event);
     const root = `parents/${parentUid}/children/${event.childId}`;
+    const parentRef = db.doc(`parents/${parentUid}`);
     const childRef = db.doc(root);
     const sessionRef = db.doc(`${root}/sessions/${event.eventId}`);
     const dailyRef = db.doc(`${root}/dailyActivity/${utcDateKey(event.completedAt)}`);
     const gameRef = db.doc(`${root}/gameProgress/${event.gameId}`);
 
     return db.runTransaction(async (transaction) => {
-      const [childSnap, sessionSnap, dailySnap, gameSnap] = await Promise.all([
+      const [parentSnap, childSnap, sessionSnap, dailySnap, gameSnap] = await Promise.all([
+        transaction.get(parentRef),
         transaction.get(childRef),
         transaction.get(sessionRef),
         transaction.get(dailyRef),
         transaction.get(gameRef)
       ]);
+      if (!parentSnap.exists) fail('permission-denied', 'The parent profile does not exist.');
+      if (parentSnap.data().deletionStatus && parentSnap.data().deletionStatus !== 'ACTIVE') {
+        fail('failed-precondition', 'This parent account is locked for deletion.');
+      }
       if (!childSnap.exists) fail('permission-denied', 'The child profile does not belong to this parent.');
       if (sessionSnap.exists) {
         if (sessionSnap.data().payloadDigest === digest) {
