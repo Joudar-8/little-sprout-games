@@ -37,6 +37,8 @@ assert.match(store, /setFirebaseAuthState\(identity\)/,
   'The persisted Firebase session must be reconciled with the local parent identity');
 assert.match(main, /store\.getParent\(\)\?\.account_status === 'registered'[\s\S]*?getCurrentParentIdentity\(\)/,
   'Only a stored registered parent should trigger Firebase session restoration; Guest mode must not connect');
+assert.match(dashboard, /parent\.account_status === 'registered'[\s\S]*?secureDeletionPending/,
+  'Local-only deletion must not be presented as complete Firebase account deletion');
 assert.match(dashboard, /await signOutParentAccount\(\)/,
   'Parent dashboard sign-out must terminate the Firebase session');
 assert.doesNotMatch(store, /password_hash:\s*btoa|btoa\s*\(/,
@@ -51,6 +53,8 @@ assert.match(platform, /verifiedContinueBtn/);
 assert.match(platform, /passwordResetSent/);
 assert.equal((platform.match(/verifyEmailInstructions:/g) || []).length, 8,
   'Parent auth instructions must be translated for all eight supported locales');
+assert.equal((platform.match(/secureDeletionPending:/g) || []).length, 8,
+  'Secure deletion status must be translated for all eight supported locales');
 assert.equal((platform.match(/guestProgressSeparateNotice:/g) || []).length, 8,
   'Guest data isolation notice must be translated for all eight supported locales');
 assert.equal((platform.match(/resendVerificationBtn:/g) || []).length, 8,
