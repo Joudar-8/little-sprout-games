@@ -226,3 +226,43 @@ export async function updateOutboxStatus(db, eventId, parentUid, status, details
   await done;
   return result;
 }
+
+
+/**
+ * Recover attempts interrupted by process termination or device shutdown.
+ * Only stale in-flight records belonging to the signed-in parent are reset.
+ */
+export async function recoverStaleInFlightEvents(
+  db,
+  parentUid,
+  { staleAfterMs = 2 * 60 * 1000, now = Date.now() } = {}
+) {
+  if (typeof parentUid !== 'string' || !parentUid) {
+    throw new TypeError('Parent UID is required.');
+  }
+  if (!Number.isFinite(staleAfterMs) || staleAfterMs < 1000) {
+    throw new TypeError('A stale threshold of at least 1000ms is required.');
+  }
+  if (!Number.isFinite(now)) throw new TypeError('A valid recovery timestamp is required.');
+
+  const cutoff = now - staleAfterMs;
+  const tx = db.transaction(STORE_NAME, 'readwrite');
+  const done = transactionDone(tx);
+  const store = tx.objectStore(STORE_NAME);
+  const records = await requestValue(store.index('byParentUid').getAll(parentUid));
+  let recovered = 0;
+
+  for (const record of records) {
+    if (record.status !== 'in_flight') continue;
+    const lastAttemptMs = Date.parse(record.lastAttemptAt || '');
+    if (!Number.isFinite(lastAttemptMs) || lastAttemptMs > cutoff) continue;
+    record.status = 'pending';
+    record.lastErrorCode = 'INTERRUPTED_ATTEMPT';
+    record.recoveredAt = new Date(now).toISOString();
+    store.put(record);
+    recovered += 1;
+  }
+
+  await done;
+  return recovered;
+}
