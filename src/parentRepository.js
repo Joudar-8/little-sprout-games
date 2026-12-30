@@ -21,9 +21,15 @@ function requireVerifiedParent(uid) {
   return { auth, firestore, user };
 }
 
-function timestampToIso(value) {
-  if (value && typeof value.toDate === 'function') return value.toDate().toISOString();
-  return typeof value === 'string' ? value : new Date().toISOString();
+function timestampToIso(value, fieldName) {
+  if (!value || typeof value.toDate !== 'function') {
+    throw new Error(`Cloud child profile has an invalid ${fieldName} timestamp.`);
+  }
+  const date = value.toDate();
+  if (!(date instanceof Date) || !Number.isFinite(date.getTime())) {
+    throw new Error(`Cloud child profile has an invalid ${fieldName} timestamp.`);
+  }
+  return date.toISOString();
 }
 
 function normalizeChildInput(child) {
@@ -33,7 +39,7 @@ function normalizeChildInput(child) {
   const learningLanguage = String(child?.learning_language || '');
   const audioLanguage = String(child?.audio_language || '');
 
-  if (!child?.child_id || typeof child.child_id !== 'string' || child.child_id.length > 128) {
+  if (typeof child?.child_id !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(child.child_id)) {
     throw new TypeError('A valid child profile ID is required.');
   }
   if (!nickname || nickname.length > 24) throw new TypeError('Child nickname must contain 1–24 characters.');
@@ -87,6 +93,14 @@ export async function listParentChildProfiles(parentId) {
 
   return snapshot.docs.map((childDoc) => {
     const data = childDoc.data();
+    if (typeof data.nickname !== 'string' || !data.nickname.trim()
+      || !Number.isInteger(data.ageLevel) || data.ageLevel < 1 || data.ageLevel > 3
+      || !SUPPORTED_LANGUAGES.has(data.interfaceLanguage)
+      || !SUPPORTED_LANGUAGES.has(data.learningLanguage)
+      || !SUPPORTED_LANGUAGES.has(data.audioLanguage)
+      || data.schemaVersion !== 1) {
+      throw new Error('A cloud child profile contains invalid or unsupported profile data.');
+    }
     return {
       child_id: childDoc.id,
       parent_id: parentId,
@@ -96,8 +110,8 @@ export async function listParentChildProfiles(parentId) {
       interface_language: data.interfaceLanguage,
       learning_language: data.learningLanguage,
       audio_language: data.audioLanguage,
-      created_at: timestampToIso(data.createdAt),
-      updated_at: timestampToIso(data.updatedAt),
+      created_at: timestampToIso(data.createdAt, 'createdAt'),
+      updated_at: timestampToIso(data.updatedAt, 'updatedAt'),
       cloud_synced: true
     };
   });
@@ -113,6 +127,10 @@ export async function saveParentChildProfile(parentId, child) {
     const now = serverTimestamp();
     if (snapshot.exists()) {
       const existing = snapshot.data();
+      if (!existing.createdAt || typeof existing.createdAt.toDate !== 'function'
+        || existing.schemaVersion !== 1) {
+        throw new Error('The existing child profile has an unsupported schema.');
+      }
       transaction.update(childRef, {
         nickname: normalized.nickname,
         ageLevel: normalized.ageLevel,
@@ -121,19 +139,11 @@ export async function saveParentChildProfile(parentId, child) {
         audioLanguage: normalized.audioLanguage,
         updatedAt: now
       });
-      // createdAt and schemaVersion are deliberately immutable.
-      if (!existing.createdAt || existing.schemaVersion !== 1) {
-        throw new Error('The existing child profile has an unsupported schema.');
-      }
       return;
     }
 
     transaction.set(childRef, {
       ...normalized,
-      ageLevel: normalized.ageLevel,
-      interfaceLanguage: normalized.interfaceLanguage,
-      learningLanguage: normalized.learningLanguage,
-      audioLanguage: normalized.audioLanguage,
       createdAt: now,
       updatedAt: now,
       schemaVersion: 1
