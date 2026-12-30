@@ -66,6 +66,8 @@ Do not put child names, learning histories, passwords, authentication tokens, or
 
 ## Implementation boundary
 
-This document is an operational control, not an automated restore tool. The current repository does not yet provide a tested command that enumerates all immutable tombstones and replays them after a Firestore restore. That automation and a restore-fixture integration test remain required before Production Release Gate approval.
+The repository now contains an injected reconciliation module at `functions/src/deletionRestoreReconciler.js`. It enumerates the `deletion-tombstones/v1/` prefix, validates the full discovered set before destructive operations, restores each Firestore write barrier, re-purges and verifies the parent tree, and recreates a missing mutable workflow record. Its unit tests cover replay ordering, validation-before-side-effects, UID/request-ID conflicts, and failed purge verification.
+
+**This is not yet a production restore tool.** The module is not wired to an operator CLI or a restricted administrative entry point, has not been exercised against a real Cloud Storage bucket, and has no end-to-end restore-fixture test proving pagination, IAM, retention, Firestore restore behavior, and Auth reconciliation together. Operators must not invoke it in production until those controls are implemented and independently reviewed. The runbook remains the required manual control, with traffic blocked until all tombstones are reconciled and evidence is approved.
 
 No production bucket, IAM policy, retention policy, Firebase project, or deployment is created by this document. Retention duration, tombstone privacy, backup overlap, legal basis, and operator permissions require explicit approval.
