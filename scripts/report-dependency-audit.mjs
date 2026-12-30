@@ -35,12 +35,18 @@ function runAudit(args, label) {
   return { counts, vulnerabilities: report.vulnerabilities || {} };
 }
 
-const full = runAudit([], 'all dependencies');
-const production = runAudit(['--omit=dev'], 'production dependencies');
+const full = runAudit([], 'root application — all dependencies');
+const production = runAudit(['--omit=dev'], 'root application — production dependencies');
+const functionsFull = runAudit(['--prefix', 'functions'], 'Firebase Functions — all dependencies');
+const functionsProduction = runAudit(['--prefix', 'functions', '--omit=dev'], 'Firebase Functions — production dependencies');
 console.log('\nAudit inventory completed. Findings are reported without failing the build; remediation is tracked separately.');
 console.log(JSON.stringify({
-  all: full.counts,
-  production: production.counts,
-  packageCount: Object.keys(full.vulnerabilities).length,
-  productionPackageCount: Object.keys(production.vulnerabilities).length
+  root: { all: full.counts, production: production.counts },
+  functions: { all: functionsFull.counts, production: functionsProduction.counts },
+  vulnerablePackageEntries: {
+    rootAll: Object.keys(full.vulnerabilities).length,
+    rootProduction: Object.keys(production.vulnerabilities).length,
+    functionsAll: Object.keys(functionsFull.vulnerabilities).length,
+    functionsProduction: Object.keys(functionsProduction.vulnerabilities).length
+  }
 }, null, 2));
