@@ -178,7 +178,7 @@ function renderEntryScreen() {
         </label>
         <p class="gate-error" id="auth-error" aria-live="polite"></p>
         <div class="entry-auth-row">
-          <button type="submit" class="pill-btn is-gold">${ps(lang, 'sendCodeBtn')}</button>
+          <button type="submit" class="pill-btn is-gold">${ps(lang, 'createAndSendVerification')}</button>
           <button type="button" id="btn-auth-back" class="pill-btn">${ps(lang, 'backBtn')}</button>
         </div>
       </form>
@@ -187,8 +187,8 @@ function renderEntryScreen() {
     formBlock = `
       <form id="verify-form" class="auth-form">
         <h3>${ps(lang, 'verifyEmailTitle')}</h3>
-        <p class="demo-note">${ps(lang, 'verifyEmailDesc')}</p>
-        <label>${ps(lang, 'verifyCodeLabel')}
+        <p class="demo-note">${ps(lang, 'verifyEmailInstructions')}</p>
+        <label>${ps(lang, 'parentEmailForVerification')}
           <input type="email" id="verify-email" value="${escapeHtml(state.pendingEmail)}" readonly />
         </label>
         <label>${ps(lang, 'parentPasswordLabel')}
@@ -196,8 +196,8 @@ function renderEntryScreen() {
         </label>
         <p class="gate-error" id="auth-error" aria-live="polite"></p>
         <div class="entry-auth-row">
-          <button type="submit" class="pill-btn is-gold">Resend verification email</button>
-          <button type="button" id="btn-verified-continue" class="pill-btn">I have verified my email</button>
+          <button type="submit" class="pill-btn is-gold">${ps(lang, 'resendVerificationBtn')}</button>
+          <button type="button" id="btn-verified-continue" class="pill-btn">${ps(lang, 'verifiedContinueBtn')}</button>
           <button type="button" id="btn-auth-back" class="pill-btn">${ps(lang, 'backBtn')}</button>
         </div>
       </form>
@@ -215,7 +215,7 @@ function renderEntryScreen() {
         <p class="gate-error" id="auth-error" aria-live="polite"></p>
         <div class="entry-auth-row">
           <button type="submit" class="pill-btn is-gold">${ps(lang, 'signInBtn')}</button>
-          <button type="button" id="btn-password-reset" class="pill-btn">Forgot password?</button>
+          <button type="button" id="btn-password-reset" class="pill-btn">${ps(lang, 'forgotPasswordBtn')}</button>
           <button type="button" id="btn-auth-back" class="pill-btn">${ps(lang, 'backBtn')}</button>
         </div>
       </form>
@@ -878,7 +878,7 @@ function render() {
         state.entryMode = 'verify';
         render();
         const message = document.getElementById('auth-error');
-        if (message && !result.verificationEmailSent) message.textContent = 'Account created, but the verification email could not be sent. Enter your password to retry.';
+        if (message && !result.verificationEmailSent) message.textContent = '${ps(state.uiLang, 'verificationRetryMessage')}';
       } catch (ex) {
         if (err) err.textContent = getSafeAuthErrorMessage(ex, 'register');
         if (submit) submit.disabled = false;
@@ -894,7 +894,7 @@ function render() {
       if (submit) submit.disabled = true;
       try {
         const sent = await resendParentVerificationEmail({ email, password });
-        if (err) err.textContent = sent ? 'A new verification email has been sent.' : 'This email is already verified. Continue to sign in.';
+        if (err) err.textContent = sent ? '${ps(state.uiLang, 'verificationEmailSent')}' : '${ps(state.uiLang, 'alreadyVerified')}';
       } catch (ex) {
         if (err) err.textContent = getSafeAuthErrorMessage(ex, 'register');
       } finally {
@@ -932,7 +932,7 @@ function render() {
       const email = document.getElementById('signin-email')?.value || '';
       try {
         await requestParentPasswordReset(email);
-        if (err) err.textContent = 'If an account exists for this address, a password reset email has been sent.';
+        if (err) err.textContent = '${ps(state.uiLang, 'passwordResetSent')}';
       } catch (ex) {
         if (err) err.textContent = getSafeAuthErrorMessage(ex, 'sign-in');
       }
