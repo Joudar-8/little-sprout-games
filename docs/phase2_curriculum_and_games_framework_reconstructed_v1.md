@@ -219,10 +219,12 @@ This map uses the source catalog and existing aims. It is a planning taxonomy, n
 
 ## 10. Product catalog invariants
 
-- Preserve IDs 1–30 and signature IDs 31–36.
-- Preserve the existing six bonus IDs (2, 6, 12, 13, 16, 18) as separately recorded product decisions until their exact commercial meaning is revalidated; do not reinterpret the term “bonus” or alter entitlements in this curriculum document.
-- Do not change `free`, `signature`, category or engine identifiers as part of curriculum work without a separate product decision.
-- Curriculum content changes must not break historical progress identifiers or cloud sync schemas.
+- Treat IDs 1–30 and signature IDs 31–36 as the current inventory, not a promise that every entry must survive.
+- Preserve an existing ID only while its core learning objective remains substantially the same and its historical meaning stays valid.
+- Retire, split, merge or replace entries when the educational review requires it; never silently reuse an old ID for a different learning objective.
+- Before any catalogue or entitlement change, document the effect on progress history, parent reports, offline outbox events, guest migration, purchases and bundles.
+- Preserve historical completion and entitlement records as archived history when a game is retired. Any split or replacement needs an explicit compatibility and migration decision.
+- Existing `free`, `signature`, bonus and category flags are commercial/product data; do not change them casually or infer that a curriculum decision automatically changes entitlement.
 
 ## 11. Approval and validation checklist
 
