@@ -54,6 +54,8 @@ jobs:
         run: npm run test:guest-migration-snapshot
       - name: Guest Migration Client Tests
         run: npm run test:guest-migration-client
+      - name: Guest Migration Parent Dashboard Integration Tests
+        run: npm run test:guest-migration-ui
       - name: Offline Progress Outbox Tests
         run: npm run test:progress-outbox
       - name: Registered Game Completion Persistence Tests
