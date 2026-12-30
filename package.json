@@ -20,7 +20,8 @@
     "test:progress-completion": "node scripts/test-progress-completion.mjs",
     "test:progress-sync": "node scripts/test-progress-sync.mjs",
     "test:progress-lifecycle": "node scripts/test-progress-sync-lifecycle.mjs",
-    "audit:dependencies": "node scripts/report-dependency-audit.mjs"
+    "audit:dependencies": "node scripts/report-dependency-audit.mjs",
+    "test:guest-migration-snapshot": "node scripts/test-guest-migration-snapshot.mjs"
   },
   "devDependencies": {
     "@capacitor/android": "8.7.2",
