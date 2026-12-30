@@ -99,28 +99,47 @@ export function createFirestoreDeletionGate({ db, serverTimestamp = () => new Da
   return Object.freeze({
     async lock({ uid, requestId, requestedAt }) {
       const parentRef = db.doc(`parents/${uid}`);
+      // This top-level tombstone survives recursive deletion of parents/{uid}.
+      // It prevents a still-authenticated account from recreating its profile
+      // if Firebase Auth deletion temporarily fails after Firestore purge.
+      const tombstoneRef = db.doc(`deletionRequests/${uid}`);
       return db.runTransaction(async tx => {
-        const parentSnap = await tx.get(parentRef);
+        const [parentSnap, tombstoneSnap] = await Promise.all([
+          tx.get(parentRef),
+          tx.get(tombstoneRef)
+        ]);
         if (!parentSnap.exists) {
           throw new AccountDeletionRequestError('not-found', 'The registered parent profile was not found.');
         }
         const parent = parentSnap.data();
-        if (parent.deletionStatus === 'REQUESTED') {
-          if (typeof parent.deletionRequestId !== 'string' || !parent.deletionRequestId) {
-            throw new AccountDeletionRequestError('failed-precondition', 'The account deletion lock is incomplete.');
-          }
-          return { requestId: parent.deletionRequestId, alreadyLocked: true };
+        if (tombstoneSnap.exists && tombstoneSnap.data().requestId !== requestId) {
+          throw new AccountDeletionRequestError('failed-precondition', 'A different account deletion tombstone already exists.');
         }
-        if (parent.deletionStatus && parent.deletionStatus !== 'ACTIVE') {
+        if (parent.deletionStatus === 'REQUESTED'
+          && parent.deletionRequestId !== requestId) {
+          throw new AccountDeletionRequestError('failed-precondition', 'The parent deletion lock does not match the durable request.');
+        }
+        if (parent.deletionStatus && parent.deletionStatus !== 'ACTIVE' && parent.deletionStatus !== 'REQUESTED') {
           throw new AccountDeletionRequestError('failed-precondition', 'The account is already being deleted.');
         }
-        tx.update(parentRef, {
-          deletionStatus: 'REQUESTED',
-          deletionRequestId: requestId,
-          deletionRequestedAt: serverTimestamp(),
-          deletionRequestedAtIso: requestedAt
-        });
-        return { requestId, alreadyLocked: false };
+        if (!tombstoneSnap.exists) {
+          tx.create(tombstoneRef, {
+            requestId,
+            status: 'REQUESTED',
+            requestedAt: serverTimestamp(),
+            requestedAtIso: requestedAt,
+            schemaVersion: 1
+          });
+        }
+        if (parent.deletionStatus !== 'REQUESTED') {
+          tx.update(parentRef, {
+            deletionStatus: 'REQUESTED',
+            deletionRequestId: requestId,
+            deletionRequestedAt: serverTimestamp(),
+            deletionRequestedAtIso: requestedAt
+          });
+        }
+        return { requestId, alreadyLocked: parent.deletionStatus === 'REQUESTED' };
       });
     }
   });
