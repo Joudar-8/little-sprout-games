@@ -345,12 +345,36 @@ class MontiStore {
     return (child.unlocked_levels || [1]).includes(level);
   }
 
-  recordGameCompletion({ childId, gameId, category, level, starsEarned = 3, durationSeconds = 45 }) {
+  recordGameCompletion({
+    childId, gameId, category, level, starsEarned = 3, durationSeconds = 45,
+    eventId = null, completedAt = null
+  }) {
     const child = this.db.childProfiles.find((c) => c.child_id === childId);
-    if (!child) return;
+    if (!child) return { status: 'child_not_found' };
 
+    // The learning-history ID is the durable idempotency key. Replaying the
+    // same completion after a crash must not award stars or play counts twice.
+    if (eventId !== null) {
+      if (typeof eventId !== 'string' || !/^[0-9a-f-]{36}$/i.test(eventId)) {
+        throw new TypeError('A valid completion event ID is required.');
+      }
+      const existing = this.db.learningHistory.find((entry) => entry.id === eventId);
+      if (existing) {
+        const samePayload = existing.child_id === childId
+          && existing.game_id === gameId
+          && existing.category === category
+          && existing.level === level
+          && existing.stars === starsEarned
+          && existing.duration_seconds === durationSeconds;
+        if (!samePayload) throw new Error('COMPLETION_EVENT_ID_CONFLICT');
+        return { status: 'already_applied', eventId };
+      }
+    }
+
+    const parsedCompletion = completedAt === null ? Date.now() : Date.parse(completedAt);
+    if (!Number.isFinite(parsedCompletion)) throw new TypeError('A valid completion timestamp is required.');
+    const now = new Date(parsedCompletion).toISOString();
     child.stars = (child.stars || 0) + starsEarned;
-    const now = new Date().toISOString();
 
     let gp = this.db.gameProgress.find((p) => p.child_id === childId && p.game_id === gameId);
     if (!gp) {
@@ -377,7 +401,7 @@ class MontiStore {
     }
 
     this.db.learningHistory.push({
-      id: uid('hist'),
+      id: eventId || uid('hist'),
       child_id: childId,
       game_id: gameId,
       category,
@@ -390,6 +414,7 @@ class MontiStore {
     // Keep legacy stars synced for single-child convenience
     localStorage.setItem(LEGACY_STARS, String(child.stars));
     this.save();
+    return { status: 'applied', eventId };
   }
 
   getWeeklyReport(childId) {
