@@ -193,6 +193,7 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
       const [parentSnap, snap] = await Promise.all([tx.get(parentRef), tx.get(receipt)]);
       if (!parentSnap.exists) fail('failed-precondition','The verified parent profile must exist before migration.');
       const parent = parentSnap.data();
+      if (parent.deletionStatus && parent.deletionStatus !== 'ACTIVE') fail('failed-precondition','This parent account is locked for deletion.');
       if (parent.guestMigrationId && parent.guestMigrationId !== migrationId) {
         fail('already-exists','This parent account already has a guest migration bound to it.');
       }
@@ -220,8 +221,11 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
     const { receipt, chunks } = refs(uid, migrationId);
     const chunkRef = chunks.doc(chunkId);
     const digest = hash({ recordType: type, records: input.records });
+    const parentRef = db.doc(`parents/${uid}`);
     return db.runTransaction(async tx => {
-      const receiptSnap = await tx.get(receipt);
+      const [parentSnap, receiptSnap] = await Promise.all([tx.get(parentRef), tx.get(receipt)]);
+      if (!parentSnap.exists) fail('failed-precondition','The parent profile was not found.');
+      if (parentSnap.data().deletionStatus && parentSnap.data().deletionStatus !== 'ACTIVE') fail('failed-precondition','This parent account is locked for deletion.');
       if (!receiptSnap.exists) fail('failed-precondition','Migration manifest was not found.');
       const manifest = receiptSnap.data();
       const existing = await tx.get(chunkRef);
@@ -397,8 +401,11 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
     if (!/^[A-Za-z0-9_-]{1,128}$/.test(uid || '')) fail('unauthenticated','Parent authentication is required.');
     const migrationId = uuid(input?.migrationId);
     const { receipt, chunks } = refs(uid, migrationId);
+    const parentRef = db.doc(`parents/${uid}`);
     return db.runTransaction(async tx => {
-      const receiptSnap = await tx.get(receipt);
+      const [parentSnap, receiptSnap] = await Promise.all([tx.get(parentRef), tx.get(receipt)]);
+      if (!parentSnap.exists) fail('failed-precondition','The parent profile was not found.');
+      if (parentSnap.data().deletionStatus && parentSnap.data().deletionStatus !== 'ACTIVE') fail('failed-precondition','This parent account is locked for deletion.');
       if (!receiptSnap.exists) fail('not-found','Migration manifest was not found.');
       const manifest = receiptSnap.data();
       if (manifest.status === 'COMPLETED') return { status:'COMPLETED', migrationId, counts:manifest.counts };
