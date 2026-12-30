@@ -70,7 +70,11 @@ test('Firestore emulator: guest migration accepts ordered chunks once and verifi
     const daily = await db.doc(`parents/${uid}/children/${child.child_id}/dailyActivity/2026-12-29`).get();
     assert.equal(daily.data().sessionsCompleted,1);
     assert.equal(daily.data().starsEarned,2);
-    assert.equal((await db.doc(`parents/${uid}/children/${child.child_id}/gameProgress/5`).get()).data().playCount,1);
+    const game = (await db.doc(`parents/${uid}/children/${child.child_id}/gameProgress/5`).get()).data();
+    assert.equal(game.playCount,1);
+    assert.equal(game.sessionsCompleted,1);
+    assert.equal(game.starsEarned,2);
+    assert.equal(game.totalDurationSeconds,42);
     assert.equal((await db.doc(`parents/${uid}/children/${child.child_id}/beyondScreen/plant_a_seed`).get()).exists,true);
     const receipt = await db.doc(`parents/${uid}/migrationReceipts/${migrationId}`).get();
     assert.equal(receipt.data().serverVerifiedDigest,digest(payload));
