@@ -119,10 +119,18 @@ export const STORIES = [
 
 export function getStoryTitle(story, lang) {
   const norm = normalizeLang(lang);
-  return story.titles[norm] || story.titles['en-US'];
+  return story.titles?.[norm] || null;
 }
 
 export function getStoryPageText(page, lang) {
   const norm = normalizeLang(lang);
-  return page.text[norm] || page.text['en-US'];
+  return page.text?.[norm] || null;
+}
+
+
+// A story is listed only when its title and every page are available in the requested locale.
+export function isStoryAvailable(story, lang) {
+  if (!story || !Array.isArray(story.pages) || story.pages.length === 0) return false;
+  if (!getStoryTitle(story, lang)) return false;
+  return story.pages.every((page) => Boolean(getStoryPageText(page, lang)));
 }
