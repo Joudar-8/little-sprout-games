@@ -63,6 +63,14 @@ The latest HTML draft now places the cast silhouette visibly inside a broad scre
 
 The movement demonstration now offers two large tap controls — move toward the lantern and move toward the screen — alongside the range slider. This creates a practical comparison between coarse step-based movement and continuous slider movement. Neither input method should be declared superior until observed usability testing.
 
+## 3E. Focus management and discrete tap-control variant
+
+The Arabic slider-plus-nudge prototype now moves keyboard focus to the newly rendered stage heading after each stage render. Its six-step progress indicator also exposes the current step through progressbar values and Arabic value text. These are source-level accessibility improvements; they still require keyboard and screen-reader testing in supported browsers.
+
+A separate Arabic prototype, `docs/prototypes/gentle-shadow-garden-ar-tap-controls-v1.html`, has been added as a discrete-position variant. It replaces the continuous slider and two nudge buttons with three large position choices: near the lantern, middle, and near the screen. The physical scene remains left-to-right within the RTL interface.
+
+**Evidence boundary:** neither the revised slider version nor the tap-position variant has been browser-tested, tested with assistive technology, or evaluated with children. The tap variant is an interaction comparison artifact, not a selected or approved design.
+
 ## 3D. Arabic RTL layout proof
 
 A separate Arabic prototype file has been added at `docs/prototypes/gentle-shadow-garden-ar-rtl-v1.html`. It provides an initial Arabic-language pass for the six-stage flow, uses `lang="ar"` and `dir="rtl"`, applies right-to-left text layout and logical inline borders, and deliberately keeps the physical lantern-to-screen diagram left-to-right so the spatial experiment does not become visually inverted. The slider track and its endpoint labels are also kept aligned with that physical path.
