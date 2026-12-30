@@ -83,7 +83,17 @@ class MontiStore {
       const raw = localStorage.getItem(DB_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.version === 2) return parsed;
+        if (parsed && parsed.version === 2) {
+          let scrubbed = false;
+          for (const account of parsed.registeredAccounts || []) {
+            if (Object.prototype.hasOwnProperty.call(account, 'password_hash')) {
+              delete account.password_hash;
+              scrubbed = true;
+            }
+          }
+          if (scrubbed) localStorage.setItem(DB_KEY, JSON.stringify(parsed));
+          return parsed;
+        }
       }
     } catch {
       // ignore parse errors
@@ -158,94 +168,30 @@ class MontiStore {
     return this.db.parentAccount;
   }
 
-  registerParent({ email, password, defaultLang = 'en-US' }) {
-    const cleanEmail = String(email || '').trim().toLowerCase();
-    if (!cleanEmail || !cleanEmail.includes('@')) {
-      throw new Error('Invalid email address');
-    }
-    if (!password || password.length < 6) {
-      throw new Error('Password must be at least 6 characters');
-    }
-    const existing = this.db.registeredAccounts.find((a) => a.email === cleanEmail);
-    if (existing) {
-      throw new Error('An account with this email already exists');
-    }
-
-    const oldParent = this.db.parentAccount;
-    const newParentId = uid('parent');
-    const newAccount = {
-      parent_id: newParentId,
-      email: cleanEmail,
-      password_hash: btoa(unescape(encodeURIComponent(password))),
-      account_status: 'registered',
-      email_verified: true,
-      terms_accepted_at: new Date().toISOString(),
-      created_at: new Date().toISOString()
-    };
-
-    // Guest-to-parent migration: preserve existing child profiles & progress!
-    if (oldParent && oldParent.account_status === 'guest') {
-      this.db.childProfiles.forEach((c) => {
-        if (c.parent_id === oldParent.parent_id) c.parent_id = newParentId;
-      });
-      this.db.purchases.forEach((p) => {
-        if (p.parent_id === oldParent.parent_id) p.parent_id = newParentId;
-      });
-      this.db.entitlements.forEach((e) => {
-        if (e.parent_id === oldParent.parent_id) e.parent_id = newParentId;
-      });
-    }
-
-    this.db.registeredAccounts.push(newAccount);
-    this.db.parentAccount = {
-      parent_id: newAccount.parent_id,
-      email: newAccount.email,
-      account_status: 'registered',
-      email_verified: true,
-      terms_accepted_at: newAccount.terms_accepted_at,
-      created_at: newAccount.created_at
-    };
-
-    if (this.getChildren().length === 0) {
-      const lang = normalizeLang(defaultLang);
-      const child = this.createChildProfile({
-        nickname: 'Sprout',
-        age_level: 1,
-        interface_language: lang,
-        learning_language: lang,
-        audio_language: lang
-      });
-      this.db.activeChildId = child.child_id;
-    }
-
-    this.db.entryCompleted = true;
-    this.save();
-    return this.db.parentAccount;
-  }
-
-  signInParent({ email, password }) {
-    const cleanEmail = String(email || '').trim().toLowerCase();
-    const hash = btoa(unescape(encodeURIComponent(password || '')));
-    const found = this.db.registeredAccounts.find((a) => a.email === cleanEmail && a.password_hash === hash);
-    if (!found) {
-      throw new Error('Invalid email or password');
-    }
-    this.db.parentAccount = {
-      parent_id: found.parent_id,
-      email: found.email,
-      account_status: 'registered',
-      email_verified: found.email_verified,
-      terms_accepted_at: found.terms_accepted_at,
-      created_at: found.created_at
-    };
+  setFirebaseParent(identity, { claimGuest = false, termsAcceptedAt = null } = {}) {
+    if (!identity || typeof identity.uid !== 'string' || !identity.uid.trim()) throw new TypeError('A Firebase identity is required.');
+    const parentId = identity.uid;
+    const email = String(identity.email || '').trim().toLowerCase();
+    const previousParent = this.db.parentAccount;
+    const legacyAccount = this.db.registeredAccounts.find((account) => account.email === email);
+    const sourceParentIds = new Set();
+    if (claimGuest && previousParent?.account_status === 'guest') sourceParentIds.add(previousParent.parent_id);
+    if (legacyAccount?.parent_id) sourceParentIds.add(legacyAccount.parent_id);
+    for (const child of this.db.childProfiles) if (sourceParentIds.has(child.parent_id)) child.parent_id = parentId;
+    for (const purchase of this.db.purchases) if (sourceParentIds.has(purchase.parent_id)) purchase.parent_id = parentId;
+    for (const entitlement of this.db.entitlements) if (sourceParentIds.has(entitlement.parent_id)) entitlement.parent_id = parentId;
+    this.db.registeredAccounts = this.db.registeredAccounts.filter((account) => account.email !== email);
+    this.db.parentAccount = { parent_id: parentId, email: email || null, account_status: 'registered', email_verified: Boolean(identity.emailVerified), terms_accepted_at: termsAcceptedAt || legacyAccount?.terms_accepted_at || previousParent?.terms_accepted_at || null, created_at: legacyAccount?.created_at || previousParent?.created_at || new Date().toISOString() };
     const children = this.getChildren();
-    if (children.length > 0) {
-      this.db.activeChildId = children[0].child_id;
-    }
-    this.db.entryCompleted = true;
+    this.db.activeChildId = children[0]?.child_id || null;
+    this.db.entryCompleted = Boolean(identity.emailVerified && children.length);
     this.save();
     return this.db.parentAccount;
   }
+
+  // Local password authentication is retired; Firebase Auth is the sole credential provider.
+  registerParent() { throw new Error('Parent registration must use Firebase Authentication.'); }
+  signInParent() { throw new Error('Parent sign-in must use Firebase Authentication.'); }
 
   signOut() {
     this.db.entryCompleted = false;
