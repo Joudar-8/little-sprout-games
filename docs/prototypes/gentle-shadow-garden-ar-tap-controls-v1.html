@@ -79,7 +79,7 @@ document.querySelectorAll("[data-position]").forEach(btn=>{
     $("#demoHint").textContent=pos<35?"الجسم قريب من المصباح، والظل أكبر.":pos>65?"الجسم قريب من الشاشة، والظل أصغر.":"الجسم في منتصف المسار. لاحظ حجم الظل.";
   });
 });
-const replay=$("#replay");if(replay)replay.addEventListener("click",()=>{if(stage===4){stage=1;render()}else{const m=$("#move");m.value=stage===1?88:10;$("#demoScene").innerHTML=sceneSvg(+m.value)}});
+const replay=$("#replay");if(replay)replay.addEventListener("click",()=>{if(stage===4){stage=1;render()}else{const pos=stage===1?90:10;$("#demoScene").innerHTML=sceneSvg(pos);document.querySelectorAll("[data-position]").forEach(x=>x.setAttribute("aria-pressed",String(Number(x.dataset.position)===pos)));$("#demoHint").textContent="راقب الظل على الشاشة. المصباح والشاشة لا يتحركان."}});
 document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.choice;document.querySelectorAll("[data-choice]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("#feedback").textContent="تم اختيار الإجابة. يمكنك تغييرها قبل إظهار النتيجة.";$("#next").disabled=false}));
 const again=$("#again");if(again)again.addEventListener("click",()=>{stage=0;selected=null;object="pot";render()});
 const exit=$("#exit");if(exit)exit.addEventListener("click",()=>{$("#screen").innerHTML='<h1>شكراً لاستكشافك</h1><p class="sub">انتهى هذا النموذج الأولي.</p><button class="primary" id="restart">ابدأ من جديد</button>';$("#restart").addEventListener("click",()=>{stage=0;selected=null;render()})});
