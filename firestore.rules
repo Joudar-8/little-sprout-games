@@ -2,8 +2,135 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Deliberately deny all access until the reviewed parent/child schema
-    // and ownership rules are implemented and covered by emulator tests.
+    function signedInAndVerified() {
+      return request.auth != null
+        && request.auth.token.email_verified == true;
+    }
+
+    function ownsParent(parentId) {
+      return signedInAndVerified() && request.auth.uid == parentId;
+    }
+
+    function validLanguage(code) {
+      return code in ['en-US', 'en-GB', 'ar', 'de-DE', 'fr-FR', 'sk-SK', 'cs-CZ', 'hu-HU'];
+    }
+
+    function validParentCreate() {
+      return request.resource.data.keys().hasAll([
+          'email', 'createdAt', 'updatedAt', 'schemaVersion'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'email', 'displayName', 'createdAt', 'updatedAt', 'schemaVersion'
+        ])
+        && request.resource.data.email is string
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp
+        && request.resource.data.schemaVersion == 1
+        && (!('displayName' in request.resource.data)
+          || (request.resource.data.displayName is string
+            && request.resource.data.displayName.size() <= 50));
+    }
+
+    function validParentUpdate() {
+      return request.resource.data.keys().hasAll([
+          'email', 'createdAt', 'updatedAt', 'schemaVersion'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'email', 'displayName', 'createdAt', 'updatedAt', 'schemaVersion'
+        ])
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.schemaVersion == resource.data.schemaVersion
+        && request.resource.data.updatedAt is timestamp
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['displayName', 'updatedAt'])
+        && (!('displayName' in request.resource.data)
+          || (request.resource.data.displayName is string
+            && request.resource.data.displayName.size() <= 50));
+    }
+
+    function validChildDocument() {
+      return request.resource.data.keys().hasAll([
+          'nickname', 'ageLevel', 'interfaceLanguage', 'learningLanguage',
+          'audioLanguage', 'createdAt', 'updatedAt', 'schemaVersion'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'nickname', 'ageLevel', 'interfaceLanguage', 'learningLanguage',
+          'audioLanguage', 'createdAt', 'updatedAt', 'schemaVersion'
+        ])
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() >= 1
+        && request.resource.data.nickname.size() <= 24
+        && request.resource.data.ageLevel is int
+        && request.resource.data.ageLevel >= 1
+        && request.resource.data.ageLevel <= 3
+        && validLanguage(request.resource.data.interfaceLanguage)
+        && validLanguage(request.resource.data.learningLanguage)
+        && validLanguage(request.resource.data.audioLanguage)
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp
+        && request.resource.data.schemaVersion == 1;
+    }
+
+    match /parents/{parentId} {
+      allow get, list: if ownsParent(parentId);
+      allow create: if ownsParent(parentId) && validParentCreate();
+      allow update: if ownsParent(parentId) && validParentUpdate();
+      // Parent deletion must use the future resumable server-side deletion workflow.
+      allow delete: if false;
+
+      match /children/{childId} {
+        allow get, list: if ownsParent(parentId);
+        allow create: if ownsParent(parentId) && validChildDocument();
+        allow update: if ownsParent(parentId)
+          && validChildDocument()
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.schemaVersion == resource.data.schemaVersion;
+        // Child deletion is withheld until a trusted cascade workflow exists.
+        allow delete: if false;
+
+        match /gameProgress/{gameId} {
+          allow read: if ownsParent(parentId);
+          allow write: if false;
+        }
+        match /storyProgress/{storyId} {
+          allow read: if ownsParent(parentId);
+          allow write: if false;
+        }
+        match /beyondScreen/{activityId} {
+          allow read: if ownsParent(parentId);
+          allow write: if false;
+        }
+        match /dailyActivity/{dateId} {
+          allow read: if ownsParent(parentId);
+          allow write: if false;
+        }
+        match /sessions/{sessionId} {
+          allow read: if ownsParent(parentId);
+          // Session acceptance and deduplication will be server-controlled.
+          allow write: if false;
+        }
+      }
+
+      match /migrationReceipts/{receiptId} {
+        allow read: if ownsParent(parentId);
+        allow write: if false;
+      }
+      match /entitlements/{entitlementId} {
+        allow read: if ownsParent(parentId);
+        allow write: if false;
+      }
+    }
+
+    match /purchaseRecords/{purchaseId} {
+      allow read, write: if false;
+    }
+    match /deletionRequests/{parentId} {
+      allow read, write: if false;
+    }
+
+    // Explicit deny-by-default for every path not listed above.
     match /{document=**} {
       allow read, write: if false;
     }
