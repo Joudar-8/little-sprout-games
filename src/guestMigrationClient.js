@@ -119,7 +119,7 @@ export function createGuestMigrationClient({
       const chunks = chunker(snapshot);
       pending = {
         status:'PREPARED', parentUid:uid, migrationId,
-        snapshot, chunks, digest:snapshot.manifest.digest,
+        chunks, digest:snapshot.manifest.digest,
         counts:snapshot.manifest.counts, expectedChunks:chunks.length,
         acceptedChunkIndexes:[], createdAt:new Date().toISOString()
       };
