@@ -18,7 +18,7 @@ import { mountGame } from './engines.js';
 import { store } from './store.js';
 import { PRODUCTS, executePurchase } from './billing.js';
 import { BEYOND_SCREEN_ACTIVITIES, getBeyondActivityText } from './beyondScreen.js';
-import { STORIES, getStoryTitle, getStoryPageText, isStoryAvailable } from './stories.js';
+import { STORIES, getStoryTitle, getStoryPageText, getStoryEndMatter, isStoryAvailable } from './stories.js';
 import { renderParentDashboard, bindParentDashboardEvents } from './parentDashboard.js';
 import { escapeHtml } from './utils.js';
 import { registerParentCredentials, signInParentCredentials, resendParentVerificationEmail, requestParentPasswordReset, getSafeAuthErrorMessage } from './auth.js';
@@ -27,6 +27,17 @@ import { ensureParentProfile, listParentChildProfiles, saveParentChildProfile } 
 import { persistRegisteredGameCompletion, recoverRegisteredGameCompletions } from './progressCompletion.js';
 import { drainPendingLearningSessions } from './progressSync.js';
 import { createProgressSyncLifecycle } from './progressSyncLifecycle.js';
+
+const STORY_READER_LABELS = {
+  'en-US': { anytime: 'Anytime', bedtime: 'Bedtime', takeaway: 'A little thought to keep', question: 'Talk about it together', objective: 'Learning idea' },
+  'en-GB': { anytime: 'Anytime', bedtime: 'Bedtime', takeaway: 'A little thought to keep', question: 'Talk about it together', objective: 'Learning idea' },
+  'fr-FR': { anytime: 'À tout moment', bedtime: 'Avant de dormir', takeaway: 'Une petite idée à garder', question: 'En parler ensemble', objective: 'Idée à découvrir' },
+  'sk-SK': { anytime: 'Kedykoľvek', bedtime: 'Pred spaním', takeaway: 'Myšlienka na zapamätanie', question: 'Porozprávajte sa spolu', objective: 'Čo objavujeme' },
+  'cs-CZ': { anytime: 'Kdykoli', bedtime: 'Před spaním', takeaway: 'Myšlenka k zapamatování', question: 'Povídejte si spolu', objective: 'Co objevujeme' },
+  'de-DE': { anytime: 'Jederzeit', bedtime: 'Gute-Nacht-Modus', takeaway: 'Ein Gedanke zum Mitnehmen', question: 'Gemeinsam darüber sprechen', objective: 'Lernidee' },
+  'hu-HU': { anytime: 'Bármikor', bedtime: 'Lefekvés előtt', takeaway: 'Egy gondolat útravalónak', question: 'Beszélgessetek róla', objective: 'A történet tanulsága' },
+  ar: { anytime: 'في أي وقت', bedtime: 'وقت النوم', takeaway: 'فكرة جميلة نتذكرها', question: 'لنتحدث عنها معاً', objective: 'الفكرة التعليمية' }
+};
 
 const state = {
   uiLang: normalizeLang(store.getActiveChild()?.interface_language || localStorage.getItem('lsg_lang') || 'en-US'),
@@ -41,6 +52,7 @@ const state = {
   completionSaveWarning: false,
   activeStoryId: null,
   storyPage: 0,
+  storyMode: 'anytime',
   inParentDashboard: false,
   parentTab: 'profiles',
   parentVerified: false,
@@ -420,28 +432,45 @@ function renderHub(child) {
   } else if (state.hubTab === 'stories') {
     const activeStory = STORIES.find((s) => s.id === state.activeStoryId);
     if (activeStory && isStoryAvailable(activeStory, learnLang)) {
-      const pageObj = activeStory.pages[state.storyPage] || activeStory.pages[0];
+      const pageIndex = Math.min(Math.max(0, state.storyPage), activeStory.pages.length - 1);
+      state.storyPage = pageIndex;
+      const pageObj = activeStory.pages[pageIndex];
       const pageText = getStoryPageText(pageObj, learnLang);
-      const audioText = getStoryPageText(pageObj, child?.audio_language || learnLang);
+      const storyAudioLang = child?.audio_language || learnLang;
+      const audioText = getStoryPageText(pageObj, storyAudioLang);
+      const endMatter = getStoryEndMatter(activeStory, learnLang);
+      const labels = STORY_READER_LABELS[lang] || STORY_READER_LABELS['en-US'];
+      const isFinalPage = pageIndex === activeStory.pages.length - 1;
       contentHtml = `
-        <section class="story-reader">
+        <section class="story-reader ${state.storyMode === 'bedtime' ? 'is-bedtime' : ''}">
           <div class="story-top">
             <button type="button" id="btn-story-back" class="pill-btn">⬅️ ${ps(lang, 'backBtn')}</button>
             <h2>${activeStory.icon} ${getStoryTitle(activeStory, learnLang)}</h2>
             ${audioText ? `<button type="button" id="btn-story-speak" class="pill-btn is-gold">🔊 ${ps(lang, 'listenStoryBtn')}</button>` : ''}
           </div>
+          <div class="story-mode-switch" role="group" aria-label="${labels.anytime} / ${labels.bedtime}">
+            <button type="button" id="btn-story-anytime" class="pill-btn ${state.storyMode === 'anytime' ? 'is-gold' : ''}" aria-pressed="${state.storyMode === 'anytime'}">☀️ ${labels.anytime}</button>
+            <button type="button" id="btn-story-bedtime" class="pill-btn ${state.storyMode === 'bedtime' ? 'is-gold' : ''}" aria-pressed="${state.storyMode === 'bedtime'}">🌙 ${labels.bedtime}</button>
+          </div>
           <div class="story-stage" style="background:${activeStory.bg}">
             <div class="story-emoji">${pageObj.emoji}</div>
             <p class="story-text">${pageText}</p>
           </div>
+          ${isFinalPage ? `
+            <section class="story-endmatter" aria-label="${labels.takeaway}">
+              <h3>🌱 ${labels.takeaway}</h3>
+              <p>${endMatter.takeaway}</p>
+              <h3>💬 ${labels.question}</h3>
+              <p>${endMatter.caregiverQuestion}</p>
+            </section>
+          ` : ''}
           <div class="story-nav">
-            <button type="button" id="btn-story-prev" class="pill-btn" ${state.storyPage === 0 ? 'disabled' : ''}>◀ ${ps(lang, 'prevPageBtn')}</button>
-            <span>${state.storyPage + 1} / ${activeStory.pages.length}</span>
-            <button type="button" id="btn-story-next" class="pill-btn is-gold" ${state.storyPage >= activeStory.pages.length - 1 ? 'disabled' : ''}>${ps(lang, 'nextPageBtn')} ▶</button>
+            <button type="button" id="btn-story-prev" class="pill-btn" ${pageIndex === 0 ? 'disabled' : ''}>◀ ${ps(lang, 'prevPageBtn')}</button>
+            <span>${pageIndex + 1} / ${activeStory.pages.length}</span>
+            <button type="button" id="btn-story-next" class="pill-btn is-gold" ${isFinalPage ? 'disabled' : ''}>${ps(lang, 'nextPageBtn')} ▶</button>
           </div>
         </section>
       `;
-      if (audioText) setTimeout(() => sound.speak(audioText, child?.audio_language || learnLang), 50);
     } else {
       contentHtml = `
         <section class="stories-list-section">
@@ -1192,14 +1221,26 @@ function render() {
   // Stories
   document.querySelectorAll('.story-pick-card').forEach((btn) => {
     btn.addEventListener('click', () => {
+      sound.stopSpeech();
       state.activeStoryId = btn.dataset.sid;
       state.storyPage = 0;
+      state.storyMode = 'anytime';
       render();
     });
   });
   document.getElementById('btn-story-back')?.addEventListener('click', () => {
     sound.stopSpeech();
     state.activeStoryId = null;
+    render();
+  });
+  document.getElementById('btn-story-anytime')?.addEventListener('click', () => {
+    sound.stopSpeech();
+    state.storyMode = 'anytime';
+    render();
+  });
+  document.getElementById('btn-story-bedtime')?.addEventListener('click', () => {
+    sound.stopSpeech();
+    state.storyMode = 'bedtime';
     render();
   });
   document.getElementById('btn-story-speak')?.addEventListener('click', () => {
@@ -1210,11 +1251,15 @@ function render() {
     if (txt) sound.speak(txt, storyAudioLang);
   });
   document.getElementById('btn-story-prev')?.addEventListener('click', () => {
-    if (state.storyPage > 0) { state.storyPage--; render(); }
+    if (state.storyPage > 0) { sound.stopSpeech(); state.storyPage--; render(); }
   });
   document.getElementById('btn-story-next')?.addEventListener('click', () => {
-    state.storyPage++;
-    render();
+    const currentStory = STORIES.find((x) => x.id === state.activeStoryId);
+    if (currentStory && state.storyPage < currentStory.pages.length - 1) {
+      sound.stopSpeech();
+      state.storyPage++;
+      render();
+    }
   });
 
   // Beyond Screen
