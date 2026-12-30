@@ -144,7 +144,8 @@ export async function enqueueLearningSession(db, input, now = Date.now()) {
     attemptCount: 0,
     createdAt: new Date(now).toISOString(),
     lastAttemptAt: null,
-    lastErrorCode: null
+    lastErrorCode: null,
+    localAppliedAt: null
   };
   const tx = db.transaction(STORE_NAME, 'readwrite');
   const done = transactionDone(tx);
@@ -265,4 +266,46 @@ export async function recoverStaleInFlightEvents(
 
   await done;
   return recovered;
+}
+
+
+/**
+ * Return queued events whose local progress projection was not confirmed.
+ * This makes the enqueue -> local projection sequence recoverable after a crash.
+ */
+export async function listUnappliedLearningSessions(db, parentUid) {
+  if (typeof parentUid !== 'string' || !parentUid) throw new TypeError('Parent UID is required.');
+  const tx = db.transaction(STORE_NAME, 'readonly');
+  const done = transactionDone(tx);
+  const records = await requestValue(tx.objectStore(STORE_NAME).index('byParentUid').getAll(parentUid));
+  await done;
+  return records.filter((record) => !record.localAppliedAt)
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+}
+
+/**
+ * Mark the local projection complete only after the idempotent store write.
+ * A crash before this marker is safe: replaying the projection uses eventId.
+ */
+export async function markLearningSessionLocallyApplied(db, eventId, parentUid, appliedAt = new Date().toISOString()) {
+  if (typeof parentUid !== 'string' || !parentUid) throw new TypeError('Parent UID is required.');
+  if (typeof appliedAt !== 'string' || !Number.isFinite(Date.parse(appliedAt))) {
+    throw new TypeError('A valid local projection timestamp is required.');
+  }
+  const tx = db.transaction(STORE_NAME, 'readwrite');
+  const done = transactionDone(tx);
+  const objectStore = tx.objectStore(STORE_NAME);
+  const request = objectStore.get(eventId);
+  const record = await requestValue(request);
+  if (!record || record.parentUid !== parentUid) {
+    tx.abort();
+    try { await done; } catch { /* expected abort */ }
+    throw new Error('OUTBOX_EVENT_NOT_FOUND');
+  }
+  if (!record.localAppliedAt) {
+    record.localAppliedAt = new Date(appliedAt).toISOString();
+    objectStore.put(record);
+  }
+  await done;
+  return record;
 }
