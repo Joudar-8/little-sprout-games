@@ -207,6 +207,7 @@ function renderEntryScreen() {
     formBlock = `
       <form id="signin-form" class="auth-form">
         <h3>${ps(lang, 'signInBtn')}</h3>
+        ${store.db.guestParentAccount ? `<p class="demo-note">${ps(lang, 'guestProgressSeparateNotice')}</p>` : ''}
         <label>${ps(lang, 'parentEmailLabel')}
           <input type="email" id="signin-email" value="${escapeHtml(state.pendingEmail)}" placeholder="${ps(lang, 'parentEmailPlaceholder')}" required />
         </label>
@@ -875,7 +876,7 @@ function render() {
       try {
         const result = await registerParentCredentials({ email, password });
         state.pendingEmail = result.identity.email || email.trim().toLowerCase();
-        store.setFirebaseParent(result.identity, { claimGuest: true, termsAcceptedAt: new Date().toISOString() });
+        store.setFirebaseParent(result.identity, { termsAcceptedAt: new Date().toISOString() });
         state.entryMode = 'verify';
         render();
         const message = document.getElementById('auth-error');
