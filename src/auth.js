@@ -1,7 +1,9 @@
 import {
   createUserWithEmailAndPassword,
+  EmailAuthProvider,
   indexedDBLocalPersistence,
   onAuthStateChanged,
+  reauthenticateWithCredential,
   reload,
   sendEmailVerification,
   sendPasswordResetEmail,
@@ -86,6 +88,38 @@ export async function signInParentCredentials({ email, password }) {
   }
 
   return normalizeIdentity(credential.user);
+}
+
+/**
+ * Reauthenticate the currently signed-in, verified parent before a sensitive
+ * action such as importing guest learning data. The password is used only to
+ * create an in-memory Firebase credential and is never persisted.
+ */
+export async function reauthenticateParentAccount(password, expectedUid = null) {
+  if (typeof password !== 'string' || password.length < 6) {
+    throw new Error('Enter your parent account password.');
+  }
+  const auth = await getReadyAuth();
+  const user = auth.currentUser;
+  if (!user || !user.email || !user.emailVerified) {
+    const error = new Error('A verified parent account must be signed in.');
+    error.code = 'auth/parent-not-verified';
+    throw error;
+  }
+  if (expectedUid && user.uid !== expectedUid) {
+    const error = new Error('The signed-in parent account has changed.');
+    error.code = 'auth/parent-account-mismatch';
+    throw error;
+  }
+  const credential = EmailAuthProvider.credential(user.email, password);
+  await reauthenticateWithCredential(user, credential);
+  await reload(user);
+  if (!user.emailVerified || (expectedUid && user.uid !== expectedUid)) {
+    const error = new Error('Parent account verification could not be confirmed.');
+    error.code = 'auth/parent-reauthentication-not-confirmed';
+    throw error;
+  }
+  return normalizeIdentity(user);
 }
 
 export async function refreshEmailVerificationStatus() {
