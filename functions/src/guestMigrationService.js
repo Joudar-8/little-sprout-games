@@ -95,7 +95,7 @@ function normalizeRecord(type, raw, childIds) {
   fail('invalid-argument','Unsupported migration record type.');
 }
 
-export function createGuestMigrationService({ db, serverTimestamp = () => new Date(), maxChunks = 1000 }) {
+export function createGuestMigrationService({ db, serverTimestamp = () => new Date(), maxChunks = 40 }) {
   if (!db?.doc || !db?.runTransaction) throw new TypeError('A Firestore-compatible database is required.');
   function refs(uid, migrationId) {
     const root = `parents/${uid}/migrationReceipts/${migrationId}`;
@@ -105,7 +105,9 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
     if (!/^[A-Za-z0-9_-]{1,128}$/.test(uid || '')) fail('unauthenticated','Parent authentication is required.');
     const migrationId = uuid(input?.migrationId);
     const counts = countMap(input?.counts);
+    const totalRecords = Object.values(counts).reduce((sum,value) => sum + value, 0);
     if (!Number.isInteger(input?.expectedChunks) || input.expectedChunks < 0 || input.expectedChunks > maxChunks
+      || (totalRecords === 0 ? input.expectedChunks !== 0 : input.expectedChunks < 1 || totalRecords < input.expectedChunks || totalRecords > input.expectedChunks * MAX_CHUNK_RECORDS)
       || typeof input?.payloadDigest !== 'string' || !/^[a-f0-9]{64}$/.test(input.payloadDigest)) fail('invalid-argument','Invalid migration manifest.');
     const { receipt } = refs(uid, migrationId);
     const parentRef = db.doc(`parents/${uid}`);
