@@ -60,7 +60,7 @@ jobs:
         run: npm run test:progress-lifecycle
       - name: Install and test Firebase Functions
         run: |
-          npm install --prefix functions --no-audit --no-fund
+          npm ci --prefix functions --no-audit --no-fund
           npm run --prefix functions check
           npm run --prefix functions test
       - name: Set up Java 25 for Firebase Emulator
