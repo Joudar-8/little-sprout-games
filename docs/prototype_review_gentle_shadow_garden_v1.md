@@ -36,6 +36,17 @@ Before implementation, a science reviewer should verify that the chosen geometry
 
 The first demonstration starts with the object near the screen and moves it toward the lantern. The second starts near the lantern and moves it back toward the screen. This now matches the storyboard narration.
 
+## 3A. Follow-up prototype iteration — implemented in the HTML draft
+
+The latest clickable draft now includes:
+- an object-shaped projected shadow on the screen instead of the earlier generic oval;
+- a watering-can-shaped shadow in the prediction choices;
+- a persistent two-state comparison after the second demonstration;
+- a live announcement region for the changing demonstration hint;
+- larger slider increments and an explicit association between the slider and its hint.
+
+These are design-prototype improvements only. The projected silhouette is a bounded visual approximation, not a validated optics simulation. The before/after comparison uses deliberately simplified silhouettes and still needs visual review at actual phone size.
+
 ## 4. Important issues still open
 
 ### A. The child interaction is too slider-centric
@@ -44,15 +55,15 @@ A standard range slider is accessible and useful for adult review, but it may de
 
 **Next design test:** compare the slider with two large tap-to-move controls or a large draggable object with generous touch tolerance. Do not assume drag is automatically easier; test both with children and caregivers.
 
-### B. The shadow is still an abstract oval
+### B. Shadow realism and projection still need validation
 
-The current oval communicates size but does not convincingly read as the object's cast shadow. This risks teaching “an oval grows” rather than helping the child connect the object, light and silhouette.
+The prototype now uses object-shaped projected silhouettes, but the simplified projection and shape rendering still need scientific and visual review. Confirm that the silhouette reads as the same object, remains on the screen plane, and scales consistently across object positions.
 
 **Next design test:** render a recognisable, filled silhouette of the same object on the screen. The shadow must stay aligned with the light/object/screen arrangement. Avoid adding decorative shadow details that make the shape harder to compare.
 
-### C. The comparison moment needs strengthening
+### C. The comparison moment needs child testing
 
-The storyboard asks the child to see both end states together. The current flow lets the child scrub between positions but does not yet provide a strong, persistent before/after comparison at the end of the demonstration.
+A persistent side-by-side comparison has now been added after the second demonstration. It still needs review for clarity, visual balance and whether children understand which state belongs to which position.
 
 **Next design test:** after each demonstration, briefly show the two end states side-by-side using the same object, same screen and consistent scale. Keep labels short and do not rely on text alone.
 
