@@ -17,7 +17,8 @@
     "test:firestore-rules": "node scripts/test-firestore-rules.mjs",
     "test:firebase-parent-repository": "node scripts/test-firebase-parent-repository.mjs",
     "test:progress-outbox": "node scripts/test-progress-outbox.mjs",
-    "test:progress-completion": "node scripts/test-progress-completion.mjs"
+    "test:progress-completion": "node scripts/test-progress-completion.mjs",
+    "test:progress-sync": "node scripts/test-progress-sync.mjs"
   },
   "devDependencies": {
     "@capacitor/android": "8.7.2",
