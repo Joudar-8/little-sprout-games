@@ -58,8 +58,18 @@ export function createAccountDeletionRequestService({
 
     const requestId = createRequestId();
     const createdAt = new Date(now()).toISOString();
-    const record = await ledger.createRequest({ uid, requestId, createdAt });
-    return { status: record.status, requestId: record.requestId, alreadyRequested: false };
+    try {
+      const record = await ledger.createRequest({ uid, requestId, createdAt });
+      return { status: record.status, requestId: record.requestId, alreadyRequested: false };
+    } catch (error) {
+      // Concurrent taps can both observe no request. If another invocation
+      // wins the create-if-absent write, return its durable request instead
+      // of exposing a transient conflict to the parent.
+      if (error?.code !== 'already-exists') throw error;
+      const winner = await ledger.get(uid);
+      if (!winner) throw error;
+      return { status: winner.status, requestId: winner.requestId, alreadyRequested: true };
+    }
   }
 
   return Object.freeze({ request });
