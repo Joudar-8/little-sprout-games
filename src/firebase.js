@@ -48,6 +48,7 @@ export function initializeLocalFirebase() {
 
   const authPort = readPort(import.meta.env.VITE_FIREBASE_AUTH_EMULATOR_PORT, 9099, 'Auth emulator port');
   const firestorePort = readPort(import.meta.env.VITE_FIREBASE_FIRESTORE_EMULATOR_PORT, 8080, 'Firestore emulator port');
+  const functionsPort = readPort(import.meta.env.VITE_FIREBASE_FUNCTIONS_EMULATOR_PORT, 5001, 'Functions emulator port');
 
   const appConfig = {
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'demo-api-key',
@@ -59,10 +60,12 @@ export function initializeLocalFirebase() {
   const app = getApps().find((candidate) => candidate.name === '[DEFAULT]') || initializeApp(appConfig);
   const auth = getAuth(app);
   const firestore = getFirestore(app);
+  const functions = getFunctions(app, 'europe-west1');
 
   connectAuthEmulator(auth, `http://${emulatorHost}:${authPort}`, { disableWarnings: true });
   connectFirestoreEmulator(firestore, emulatorHost, firestorePort);
+  connectFunctionsEmulator(functions, emulatorHost, functionsPort);
 
-  localServices = Object.freeze({ app, auth, firestore, emulatorHost, authPort, firestorePort });
+  localServices = Object.freeze({ app, auth, firestore, functions, emulatorHost, authPort, firestorePort, functionsPort });
   return localServices;
 }
