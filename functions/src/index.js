@@ -1,9 +1,14 @@
 import { initializeApp, getApps } from 'firebase-admin/app';
 import { FieldValue, getFirestore } from 'firebase-admin/firestore';
+import { getAuth } from 'firebase-admin/auth';
+import { getStorage } from 'firebase-admin/storage';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
+import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { logger } from 'firebase-functions';
 import { createProgressService, ProgressError } from './progressService.js';
 import { createGuestMigrationService, MigrationError } from './guestMigrationService.js';
+import { createAccountDeletionRuntime } from './accountDeletionRuntime.js';
+import { AccountDeletionRequestError } from './accountDeletionRequestService.js';
 
 // App Check remains enforced in every deployed environment. The explicit
 // two-variable opt-out exists only for local callable integration tests because
@@ -119,4 +124,88 @@ export const finalizeGuestMigration = onCall({
   const uid = requireVerifiedParent(request);
   try { return await guestMigration.finalize(uid, request.data); }
   catch (error) { throw migrationCallableError(error); }
+});
+
+
+// Account deletion is wired but remains inactive until two separately
+// provisioned Cloud Storage buckets are configured. No bucket is created here.
+let cachedDeletionRuntime;
+function getAccountDeletionRuntime() {
+  const ledgerBucketName = process.env.MONTISPROUT_DELETION_LEDGER_BUCKET;
+  const tombstoneBucketName = process.env.MONTISPROUT_DELETION_TOMBSTONE_BUCKET;
+  if (!ledgerBucketName || !tombstoneBucketName || ledgerBucketName === tombstoneBucketName) {
+    const error = new Error('Secure account deletion storage is not configured.');
+    error.code = 'failed-precondition';
+    throw error;
+  }
+  if (!cachedDeletionRuntime) {
+    cachedDeletionRuntime = createAccountDeletionRuntime({
+      ledgerBucket: getStorage(adminApp).bucket(ledgerBucketName),
+      tombstoneBucket: getStorage(adminApp).bucket(tombstoneBucketName),
+      db,
+      authAdmin: getAuth(adminApp),
+      logger
+    });
+  }
+  return cachedDeletionRuntime;
+}
+
+export const requestParentAccountDeletion = onCall({
+  region: 'europe-west1',
+  enforceAppCheck: enforceCallableAppCheck,
+  consumeAppCheckToken: enforceCallableAppCheck,
+  maxInstances: 3,
+  timeoutSeconds: 30,
+  memory: '256MiB'
+}, async request => {
+  const uid = requireVerifiedParent(request);
+  try {
+    const runtime = getAccountDeletionRuntime();
+    return await runtime.requestService.request({
+      uid,
+      emailVerified: request.auth.token.email_verified === true,
+      authTime: request.auth.token.auth_time
+    });
+  } catch (error) {
+    if (error instanceof AccountDeletionRequestError) {
+      const allowed = new Set([
+        'invalid-argument', 'permission-denied', 'failed-precondition', 'not-found'
+      ]);
+      throw new HttpsError(allowed.has(error.code) ? error.code : 'internal', error.message);
+    }
+    if (error?.code === 'failed-precondition') {
+      throw new HttpsError('failed-precondition', 'Secure account deletion is not configured yet.');
+    }
+    logger.error('Parent account deletion request failed');
+    throw new HttpsError('internal', 'The account deletion request could not be recorded.');
+  }
+});
+
+export const retryPendingParentAccountDeletions = onSchedule({
+  region: 'europe-west1',
+  schedule: 'every 15 minutes',
+  timeZone: 'Etc/UTC',
+  maxInstances: 1,
+  timeoutSeconds: 540,
+  memory: '512MiB'
+}, async () => {
+  if (!process.env.MONTISPROUT_DELETION_LEDGER_BUCKET
+    || !process.env.MONTISPROUT_DELETION_TOMBSTONE_BUCKET
+    || process.env.MONTISPROUT_DELETION_LEDGER_BUCKET
+      === process.env.MONTISPROUT_DELETION_TOMBSTONE_BUCKET) {
+    logger.warn('Parent account deletion retry worker is disabled: storage buckets are not configured.');
+    return;
+  }
+  try {
+    const result = await getAccountDeletionRuntime().retryPending({ limit: 50 });
+    logger.info('Parent account deletion retry batch finished', {
+      scanned: result.scanned,
+      completed: result.completed,
+      retryPending: result.retryPending,
+      skipped: result.skipped
+    });
+  } catch {
+    logger.error('Parent account deletion retry batch failed.');
+    throw new Error('Parent account deletion retry batch failed.');
+  }
 });
