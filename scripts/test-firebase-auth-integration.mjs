@@ -39,6 +39,8 @@ assert.match(main, /store\.getParent\(\)\?\.account_status === 'registered'[\s\S
   'Only a stored registered parent should trigger Firebase session restoration; Guest mode must not connect');
 assert.match(dashboard, /parent\.account_status === 'registered'[\s\S]*?secureDeletionPending/,
   'Local-only deletion must not be presented as complete Firebase account deletion');
+assert.match(main, /onOpenAuth: async \(mode\)[\s\S]*?await signOutParentAccount\(\)/,
+  'Switching auth modes must terminate an active Firebase session first');
 assert.match(dashboard, /await signOutParentAccount\(\)/,
   'Parent dashboard sign-out must terminate the Firebase session');
 assert.doesNotMatch(store, /password_hash:\s*btoa|btoa\s*\(/,
