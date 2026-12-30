@@ -8,8 +8,8 @@
   "main": "src/index.js",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "check": "node --check src/index.js && node --check src/progressService.js",
-    "test:emulator": "node --test test/progressService.emulator.test.js"
+    "check": "node --check src/index.js && node --check src/progressService.js && node --check src/guestMigrationService.js",
+    "test:emulator": "node --test test/*.emulator.test.js"
   },
   "dependencies": {
     "firebase-admin": "13.6.0",
