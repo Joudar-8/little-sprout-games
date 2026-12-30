@@ -66,7 +66,39 @@ export const STORIES = [
       'de-DE': 'Der Morgen des kleinen Samens',
       'hu-HU': 'A kis magocska reggele',
       ar: 'صباح البذرة الصغيرة'
-    }
+    },
+    endMatter: {
+        "learningObjective": {
+          "en-US": "Notice how living things grow with care and time.",
+          "en-GB": "Notice how living things grow with care and time.",
+          "fr-FR": "Découvrir que les êtres vivants grandissent avec des soins et du temps.",
+          "sk-SK": "Všimnúť si, že živé veci rastú vďaka starostlivosti a času.",
+          "cs-CZ": "Všimnout si, že živé věci rostou díky péči a času.",
+          "de-DE": "Entdecken, dass Lebewesen mit Pflege und Zeit wachsen.",
+          "hu-HU": "Felfedezni, hogy az élőlények gondoskodással és idővel növekednek.",
+          "ar": "ملاحظة أن الكائنات الحية تنمو بالرعاية والوقت."
+        },
+        "takeaway": {
+          "en-US": "A little care and patience can help something wonderful grow.",
+          "en-GB": "A little care and patience can help something wonderful grow.",
+          "fr-FR": "Un peu de soin et de patience peuvent aider une belle chose à grandir.",
+          "sk-SK": "Trocha starostlivosti a trpezlivosti pomáha niečomu krásnemu vyrásť.",
+          "cs-CZ": "Trocha péče a trpělivosti pomáhá něčemu krásnému vyrůst.",
+          "de-DE": "Mit etwas Fürsorge und Geduld kann etwas Wundervolles wachsen.",
+          "hu-HU": "Egy kis gondoskodással és türelemmel valami csodálatos nőhet.",
+          "ar": "يمكن للقليل من العناية والصبر أن يساعد شيئاً جميلاً على النمو."
+        },
+        "caregiverQuestion": {
+          "en-US": "What do you think the little seed needed most?",
+          "en-GB": "What do you think the little seed needed most?",
+          "fr-FR": "De quoi la petite graine avait-elle le plus besoin, à ton avis ?",
+          "sk-SK": "Čo podľa teba malé semienko najviac potrebovalo?",
+          "cs-CZ": "Co podle tebe malé semínko nejvíc potřebovalo?",
+          "de-DE": "Was brauchte das kleine Samenkorn deiner Meinung nach am meisten?",
+          "hu-HU": "Szerinted mire volt a legnagyobb szüksége a kis magnak?",
+          "ar": "ما الذي تعتقد أن البذرة الصغيرة كانت تحتاج إليه أكثر؟"
+        }
+      }
   },
   {
     id: 'story_kind_fox',
@@ -123,7 +155,39 @@ export const STORIES = [
       'de-DE': 'Der kleine Fuchs teilt',
       'hu-HU': 'Kis Róka osztozik',
       ar: 'الثعلب الصغير يشارك أصدقاءه'
-    }
+    },
+    endMatter: {
+        "learningObjective": {
+          "en-US": "Recognise a friend's feelings and practise helpful sharing.",
+          "en-GB": "Recognise a friend's feelings and practise helpful sharing.",
+          "fr-FR": "Reconnaître les émotions d’un ami et découvrir le plaisir du partage.",
+          "sk-SK": "Rozpoznať pocity kamaráta a vyskúšať si láskavú pomoc a delenie sa.",
+          "cs-CZ": "Rozpoznat pocity kamaráda a vyzkoušet si laskavou pomoc a dělení se.",
+          "de-DE": "Die Gefühle eines Freundes erkennen und hilfsbereites Teilen üben.",
+          "hu-HU": "Egy barát érzéseinek felismerése és a segítőkész osztozás gyakorlása.",
+          "ar": "التعرف إلى مشاعر الصديق وممارسة المساعدة والمشاركة."
+        },
+        "takeaway": {
+          "en-US": "A kind friend notices when someone needs help and shares what they can.",
+          "en-GB": "A kind friend notices when someone needs help and shares what they can.",
+          "fr-FR": "Un ami attentionné remarque quand quelqu’un a besoin d’aide et partage ce qu’il peut.",
+          "sk-SK": "Dobrý kamarát si všimne, keď niekto potrebuje pomoc, a podelí sa o to, čo môže.",
+          "cs-CZ": "Dobrý kamarád si všimne, když někdo potřebuje pomoc, a rozdělí se o to, co může.",
+          "de-DE": "Ein freundlicher Mensch merkt, wenn jemand Hilfe braucht, und teilt, was er geben kann.",
+          "hu-HU": "A kedves barát észreveszi, ha valakinek segítségre van szüksége, és megosztja, amije van.",
+          "ar": "الصديق اللطيف يلاحظ من يحتاج إلى المساعدة ويشاركه ما يستطيع."
+        },
+        "caregiverQuestion": {
+          "en-US": "How did Fox know that Hedgehog might need a little help?",
+          "en-GB": "How did Fox know that Hedgehog might need a little help?",
+          "fr-FR": "Comment Renard a-t-il compris que Hérisson avait peut-être besoin d’aide ?",
+          "sk-SK": "Ako líška zistila, že ježko možno potrebuje pomoc?",
+          "cs-CZ": "Jak liška poznala, že ježek možná potřebuje pomoc?",
+          "de-DE": "Woran merkte der Fuchs, dass der Igel vielleicht Hilfe brauchte?",
+          "hu-HU": "Honnan tudta Róka, hogy Süni talán segítségre szorul?",
+          "ar": "كيف عرف الثعلب أن القنفذ ربما يحتاج إلى المساعدة؟"
+        }
+      }
   }
 ];
 
@@ -138,9 +202,20 @@ export function getStoryPageText(page, lang) {
 }
 
 
-// A story is listed only when its title and every page are available in the requested locale.
+export function getStoryEndMatter(story, lang) {
+  const norm = resolveStoryLocale(lang);
+  if (!norm) return null;
+  const matter = story?.endMatter;
+  const learningObjective = matter?.learningObjective?.[norm];
+  const takeaway = matter?.takeaway?.[norm];
+  const caregiverQuestion = matter?.caregiverQuestion?.[norm];
+  if (!learningObjective || !takeaway || !caregiverQuestion) return null;
+  return { learningObjective, takeaway, caregiverQuestion };
+}
+
+// A story is listed only when its title, every page, and end matter are available.
 export function isStoryAvailable(story, lang) {
   if (!story || !Array.isArray(story.pages) || story.pages.length === 0) return false;
-  if (!getStoryTitle(story, lang)) return false;
+  if (!getStoryTitle(story, lang) || !getStoryEndMatter(story, lang)) return false;
   return story.pages.every((page) => Boolean(getStoryPageText(page, lang)));
 }
