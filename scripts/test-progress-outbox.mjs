@@ -62,8 +62,8 @@ assert.match(source, /record\.parentUid !== parentUid/,
   'Status updates must be scoped to the owning parent');
 assert.match(source, /record\.status === 'pending'/);
 assert.match(source, /status === 'in_flight'/);
-assert.match(source, /status === 'accepted'/);
-assert.match(source, /status === 'rejected'/);
+assert.match(source, /in_flight: \['pending', 'accepted', 'rejected'\]/,
+  'In-flight events must allow retry, acceptance, and terminal rejection transitions');
 assert.match(source, /INVALID_OUTBOX_STATE_TRANSITION/);
 assert.match(source, /MAX_EVENT_DURATION_SECONDS/);
 assert.match(source, /MAX_TIMESTAMP_SKEW_MS/);
