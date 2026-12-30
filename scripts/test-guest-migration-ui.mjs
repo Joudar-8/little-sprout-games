@@ -39,3 +39,8 @@ assert.match(client, /getGuestMigrationStatus/);
 assert.match(client, /MIGRATION_RECOVERY_SOURCE_MISMATCH/);
 assert.ok((locales.match(/guestMigrationRecover:/g) || []).length >= 8,
   'Recovery controls must be localized in all eight locale dictionaries');
+
+assert.match(dashboard, /let migrationCompleted = false/);
+assert.match(dashboard, /migrationCompleted = true/);
+assert.match(dashboard, /migrationPreviewButton\.disabled = migrationCompleted/);
+assert.match(dashboard, /migrationRecoverButton\.disabled = migrationCompleted/);
