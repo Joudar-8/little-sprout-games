@@ -90,7 +90,8 @@ const completionEvent = {
   eventId: '123e4567-e89b-42d3-a456-426614174000',
   completedAt: '2026-12-30T00:00:00.000Z'
 };
-const beforeStars = parentChild.stars || 0;
+const trackedChild = store.db.childProfiles.find((item) => item.child_id === parentChild.child_id);
+const beforeStars = trackedChild.stars || 0;
 const beforeHistory = store.db.learningHistory.length;
 const beforeProgress = store.db.gameProgress.find((p) => p.child_id === parentChild.child_id && p.game_id === 7);
 const beforePlayCount = beforeProgress?.play_count || 0;
@@ -100,7 +101,7 @@ assert.deepEqual(store.recordGameCompletion(completionEvent), {
 assert.deepEqual(store.recordGameCompletion(completionEvent), {
   status: 'already_applied', eventId: completionEvent.eventId
 });
-assert.equal(parentChild.stars, beforeStars + 3, 'A duplicate event must not award stars twice');
+assert.equal(trackedChild.stars, beforeStars + 3, 'A duplicate event must not award stars twice');
 assert.equal(store.db.learningHistory.length, beforeHistory + 1, 'A duplicate event must not add history twice');
 const afterProgress = store.db.gameProgress.find((p) => p.child_id === parentChild.child_id && p.game_id === 7);
 assert.equal(afterProgress.play_count, beforePlayCount + 1, 'A duplicate event must not increment play count twice');
