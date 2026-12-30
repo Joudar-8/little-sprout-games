@@ -18,6 +18,10 @@ assert.equal(firebase.emulators?.ui?.host, '127.0.0.1');
 assert.equal(firebase.emulators?.ui?.port, 4000);
 assert.equal(firebase.emulators?.singleProjectMode, true);
 assert.match(rules, /match\s*\/\{document=\*\*\}/);
+assert.match(rules, /function\s+ownsParent/,
+  'Parent paths must be bound to the authenticated UID');
+assert.match(rules, /request\.auth\.token\.email_verified\s*==\s*true/,
+  'Cloud parent data requires a verified email identity');
 assert.match(rules, /allow\s+read\s*,\s*write\s*:\s*if\s+false\s*;/,
   'Every unlisted Firestore path must remain denied by default');
 for (const pattern of ['.firebase/', 'firebase-debug.log', '.env', '!.env.example',
