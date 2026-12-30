@@ -11,6 +11,13 @@ service cloud.firestore {
       return signedInAndVerified() && request.auth.uid == parentId;
     }
 
+    function parentWritable(parentId) {
+      let parent = get(/databases/$(database)/documents/parents/$(parentId));
+      return parent.exists()
+        && (!('deletionStatus' in parent.data)
+          || parent.data.deletionStatus == 'ACTIVE');
+    }
+
     function validLanguage(code) {
       return code in ['en-US', 'en-GB', 'ar', 'de-DE', 'fr-FR', 'sk-SK', 'cs-CZ', 'hu-HU'];
     }
@@ -76,14 +83,15 @@ service cloud.firestore {
     match /parents/{parentId} {
       allow get, list: if ownsParent(parentId);
       allow create: if ownsParent(parentId) && validParentCreate();
-      allow update: if ownsParent(parentId) && validParentUpdate();
+      allow update: if ownsParent(parentId) && parentWritable(parentId) && validParentUpdate();
       // Parent deletion must use the future resumable server-side deletion workflow.
       allow delete: if false;
 
       match /children/{childId} {
         allow get, list: if ownsParent(parentId);
-        allow create: if ownsParent(parentId) && validChildDocument();
+        allow create: if ownsParent(parentId) && parentWritable(parentId) && validChildDocument();
         allow update: if ownsParent(parentId)
+          && parentWritable(parentId)
           && validChildDocument()
           && request.resource.data.createdAt == resource.data.createdAt
           && request.resource.data.schemaVersion == resource.data.schemaVersion;
