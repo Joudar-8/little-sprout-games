@@ -323,7 +323,7 @@ function testCase(name, fn) {
 }
 
 // 1-9: Preserved baseline & core integrity tests
-testCase('1. Baseline repository passes (exit 0) with deferred security warnings and extra-key warning', () => {
+testCase('1. Baseline repository passes with retired local-auth warnings and App Check deferred', () => {
   const res = BASELINE_RES;
   assert.equal(res.status, 0, `Expected exit 0, got ${res.status}\n${res.stderr}`);
   // Approved catalog invariant: 36 games (30 standard + 6 signature) across 8 languages.
@@ -332,13 +332,17 @@ testCase('1. Baseline repository passes (exit 0) with deferred security warnings
   assert.ok(res.stdout.includes('Intentionally TTS-only languages (legacyAudio: null'));
   // Approved baseline known warning: hu-HU extra key washDone in SIG_TEXT.
   assert.ok(res.stderr.includes('[WARN] SIG_TEXT (hu-HU) has 1 extra key(s) not in en-US: [washDone]'));
-  assert.ok(res.stderr.includes("[WARN][DEFERRED] Hardcoded demo verification code '246810'"));
-  assert.ok(res.stderr.includes('[WARN][DEFERRED] Reversible Base64 password encoding (btoa)'));
+  assert.ok(!res.stderr.includes('Hardcoded demo verification code'),
+    'The hardcoded demo verification code must be removed');
+  assert.ok(!res.stderr.includes('Reversible Base64 password encoding'),
+    'Reversible local password encodings must be removed');
   assert.ok(!res.stderr.includes('[WARN][DEFERRED] Firebase Authentication is not yet integrated'),
     'Firebase Authentication service is now implemented; the old deferred warning must not return');
   const firestoreRules = fs.readFileSync(path.join(REPO, 'firestore.rules'), 'utf8');
   assert.match(firestoreRules, /allow\s+read\s*,\s*write\s*:\s*if\s+false\s*;/,
-    'Firestore rules must remain default-deny until authenticated ownership rules are implemented');
+    'Firestore must keep unlisted paths denied by default');
+  assert.match(firestoreRules, /function\s+ownsParent/,
+    'Firestore rules must enforce parent UID ownership');
   assert.ok(!res.stderr.includes('[WARN][DEFERRED] Cloud Firestore Security Rules'),
     'Presence of default-deny rules should replace the old missing-rules warning');
   assert.ok(res.stderr.includes('[WARN][DEFERRED] Firebase App Check is not yet integrated'));
