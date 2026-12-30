@@ -155,7 +155,7 @@ export function createCloudStorageDeletionLedger({ ledgerBucket, tombstoneBucket
       maxResults: Math.min(100, maxScanned)
     };
 
-    while (pageQuery && scanned < maxScanned && pending.length < limit) {
+    while (pageQuery && scanned < maxScanned) {
       const [files, nextQuery] = await ledgerBucket.getFiles({
         ...pageQuery,
         maxResults: Math.min(100, maxScanned - scanned)
@@ -179,14 +179,14 @@ export function createCloudStorageDeletionLedger({ ledgerBucket, tombstoneBucket
             status: record.value.status,
             createdAt: record.value.createdAt
           });
-          if (pending.length >= limit || scanned >= maxScanned) break;
+          if (scanned >= maxScanned) break;
         }
       }
       pageQuery = nextQuery || null;
     }
 
     pending.sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
-    return pending;
+    return pending.slice(0, limit);
   }
 
   async function transition(uid, expectedState, nextState, metadata = {}) {
