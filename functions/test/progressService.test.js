@@ -23,6 +23,7 @@ const EVENT = Object.freeze({
 
 function createFakeDb({ childExists = true } = {}) {
   const documents = new Map();
+  documents.set('parents/parent_1', { email: 'parent@example.test' });
   if (childExists) documents.set('parents/parent_1/children/child_abc', { nickname: 'hidden-from-event' });
   const db = {
     documents,
@@ -116,7 +117,7 @@ test('a child outside the authenticated parent path is not accepted', async () =
   const db = createFakeDb({ childExists: false });
   const submit = createProgressService({ db, now: () => NOW });
   await assert.rejects(submit('parent_1', EVENT), { code: 'permission-denied' });
-  assert.equal(db.documents.size, 0);
+  assert.equal(db.documents.size, 1);
 });
 
 test('invalid game, stars, duration, and stale timestamps are rejected', async () => {
@@ -131,4 +132,20 @@ test('invalid game, stars, duration, and stale timestamps are rejected', async (
     await assert.rejects(submit('parent_1', event), { code: 'invalid-argument' });
   }
   assert.equal(db.documents.size, 1);
+});
+
+
+test('progress writes are rejected after the parent deletion lock is set', async () => {
+  const db = createFakeDb();
+  db.documents.set('parents/parent_1', {
+    email: 'parent@example.test',
+    deletionStatus: 'REQUESTED',
+    deletionRequestId: 'request-123'
+  });
+  const submit = createProgressService({ db, now: () => NOW });
+  await assert.rejects(submit('parent_1', EVENT), {
+    code: 'failed-precondition',
+    message: 'This parent account is locked for deletion.'
+  });
+  assert.equal([...db.documents.keys()].some(path => path.includes('/sessions/')), false);
 });
