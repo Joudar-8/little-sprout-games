@@ -14,7 +14,16 @@ test('Firestore emulator: receipt and aggregate updates are transactional and id
   const parentUid = 'emulator_parent_progress_test';
   const childId = 'emulator_child_progress_test';
   const root = `parents/${parentUid}/children/${childId}`;
+  const parentRef = db.doc(`parents/${parentUid}`);
   const childRef = db.doc(root);
+  await parentRef.set({
+    email: 'progress-emulator@example.invalid',
+    displayName: 'Progress emulator test',
+    deletionStatus: 'ACTIVE',
+    createdAt: FieldValue.serverTimestamp(),
+    updatedAt: FieldValue.serverTimestamp(),
+    schemaVersion: 1
+  });
   await childRef.set({
     nickname: 'Test child', ageLevel: 1, interfaceLanguage: 'en-US',
     learningLanguage: 'en-US', audioLanguage: 'en-US', schemaVersion: 1
