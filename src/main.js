@@ -940,7 +940,7 @@ function render() {
         try { await signOutParentAccount(); } catch { /* session cleanup is best effort */ }
         store.setFirebaseAuthState(null);
         store.signOut();
-        if (err) err.textContent = getSafeAuthErrorMessage(ex, 'sign-in');
+        if (err) err.textContent = getSafeAuthErrorMessage(ex, 'profile-sync');
         if (submit) submit.disabled = false;
       }
     });
@@ -997,7 +997,7 @@ function render() {
         render();
       } catch (ex) {
         const err = document.getElementById('auth-error');
-        if (err) err.textContent = getSafeAuthErrorMessage(ex, 'sign-in');
+        if (err) err.textContent = getSafeAuthErrorMessage(ex, 'profile-sync');
       }
     });
     return;
