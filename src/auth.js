@@ -155,6 +155,9 @@ export function getSafeAuthErrorMessage(error, operation = 'sign-in') {
   if (code === 'auth/email-not-verified') {
     return 'Please verify your email address before signing in. You can resend the verification email.';
   }
+  if (operation === 'profile-sync') {
+    return 'Your account could not load or save its child profiles. Check your connection and try again.';
+  }
   if (operation === 'register') {
     return 'The account could not be created. Check the details or try signing in.';
   }
