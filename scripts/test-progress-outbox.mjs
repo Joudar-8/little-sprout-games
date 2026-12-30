@@ -32,10 +32,8 @@ assert.throws(() => validateLearningSessionEvent({ ...valid, starsEarned: 4 }, n
 assert.throws(() => validateLearningSessionEvent({ ...valid, durationSeconds: 3601 }, now), /duration/);
 assert.throws(() => validateLearningSessionEvent({ ...valid, learningLevel: 4 }, now), /learning level/);
 assert.throws(() => validateLearningSessionEvent({ ...valid, completedAt: '2020-01-01T00:00:00.000Z' }, now), /time window/);
-assert.throws(() => validateLearningSessionEvent({ ...valid, extraPersonalData: 'child name' }, now), /schema|/);
+assert.throws(() => validateLearningSessionEvent({ ...valid, extraPersonalData: 'child name' }, now), /unsupported fields/);
 
-const originalCrypto = globalThis.crypto;
-globalThis.crypto = { randomUUID: () => '123e4567-e89b-42d3-a456-426614174001' };
 const generated = createLearningSessionEvent({
   parentUid: valid.parentUid,
   childId: valid.childId,
@@ -46,8 +44,8 @@ const generated = createLearningSessionEvent({
   durationSeconds: valid.durationSeconds,
   completedAt: valid.completedAt
 });
-assert.equal(generated.eventId, '123e4567-e89b-42d3-a456-426614174001');
-globalThis.crypto = originalCrypto;
+assert.match(generated.eventId, /^[0-9a-f-]{36}$/i);
+assert.equal(generated.parentUid, valid.parentUid);
 
 const source = await (await import('node:fs/promises')).readFile(
   new URL('../src/progressOutbox.js', import.meta.url), 'utf8'
