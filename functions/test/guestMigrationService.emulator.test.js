@@ -192,6 +192,10 @@ test('Firestore emulator: migration status inspection exposes only resumable met
     await tamperedChunkRef.delete();
     await service.finalize(uid,{migrationId});
     assert.equal((await service.inspect(uid)).status,'COMPLETED');
+    await db.doc(`parents/${uid}/migrationReceipts/${migrationId}`).update({
+      counts:{children:'1',sessions:0,game_progress:0,beyond_screen:0}
+    });
+    await assert.rejects(service.inspect(uid),{code:'failed-precondition'});
   } finally {
     await db.recursiveDelete(db.doc(`parents/${uid}`));
     await deleteApp(app);
