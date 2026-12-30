@@ -451,18 +451,19 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
       const nums = [1, 2, 3, 4, 5];
       container.innerHTML = `
         ${renderPromptBar(content.prompts.countItems, `<span class="big-emoji">${frameEmoji}</span>`)}
-        <div class="count-stage ${eng === 'firefly-count' ? 'is-night' : ''}">
+        <div class="count-stage ${eng === 'firefly-count' ? 'is-night' : ''}" role="img" aria-label="${numWord(clamped)}">
           ${Array.from({ length: clamped })
             .map((_, i) => `<span class="count-item" style="--i:${i}">${itemEmoji}</span>`)
             .join('')}
         </div>
         <div class="number-row">
-          ${nums.map((n) => `<button type="button" class="num-btn" data-n="${n}">${numGlyph(n)}</button>`).join('')}
+          ${nums.map((n) => `<button type="button" class="num-btn" data-n="${n}" aria-label="${numWord(n)}">${numGlyph(n)}</button>`).join('')}
         </div>
       `;
       attachSpeak(content.prompts.countItems, acontent?.prompts?.countItems ?? null);
       container.querySelectorAll('.num-btn').forEach((b) => {
         b.addEventListener('click', () => {
+          if (transition.isLocked()) return;
           if (Number(b.dataset.n) === clamped) {
             b.classList.add('is-correct');
             showFeedback(true, `${numGlyph(clamped)} — ${numWord(clamped)}!`);
