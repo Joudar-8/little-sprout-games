@@ -172,6 +172,10 @@ A sustainable content plan should define:
 
 Do not advertise quarterly updates until the team has a realistic funded production plan and a release process capable of meeting the commitment.
 
+### Quarterly commitment proposal
+
+A separate capacity proposal defines a candidate minimum of three new games, three new stories and six new daily-life activities per quarterly release (one game and one story per age band, plus two activities per age band). This quantity is **not approved for marketing or contractual use** until the team validates production capacity with a pilot. See [`quarterly_content_commitment_capacity_proposal_v1.md`](quarterly_content_commitment_capacity_proposal_v1.md) for alternatives, acceptance criteria, release operations and approval gates.
+
 ## 7. Purchase discovery and ethical conversion
 
 - Let families understand the free starter before presenting paid offers.
