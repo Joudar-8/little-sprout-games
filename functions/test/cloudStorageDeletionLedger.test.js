@@ -7,7 +7,15 @@ function fakeBucket() {
   let generation = 1;
   return {
     objects,
-    async getFiles({ prefix }) { return [[...objects.keys()].filter(name => name.startsWith(prefix)).map(name => ({ ...this.file(name), name }))]; },
+    async getFiles({ prefix, pageToken, maxResults = 100 }) {
+      const names = [...objects.keys()].filter(name => name.startsWith(prefix)).sort();
+      const offset = Number(pageToken || 0);
+      const page = names.slice(offset, offset + maxResults).map(name => ({ ...this.file(name), name }));
+      const next = offset + page.length < names.length
+        ? { prefix, autoPaginate: false, pageToken: String(offset + page.length) }
+        : null;
+      return [page, next];
+    },
     file(path) {
       return {
         async exists() { return [objects.has(path)]; },
@@ -100,4 +108,24 @@ test('lists only nonterminal deletion requests in creation order', async () => {
   const pending = await ledger.listPending({ limit: 10 });
   assert.deepEqual(pending.map(item => item.uid), ['parent-z']);
   await assert.rejects(ledger.listPending({ limit: 101 }), error => error.code === 'invalid-argument');
+});
+
+test('bounds object scans and continues pagination until it finds pending requests', async () => {
+  const bucket = fakeBucket();
+  const ledger = createCloudStorageDeletionLedger(bucket);
+  for (let i = 0; i < 8; i++) {
+    const uid = `done-${i}`;
+    await ledger.createRequest({ uid, requestId: `request_done_${i}`, createdAt: `2026-12-30T00:0${i}:00.000Z` });
+    await ledger.transition(uid, 'REQUESTED', 'TOMBSTONED', {});
+    await ledger.transition(uid, 'TOMBSTONED', 'FIRESTORE_PURGED', {});
+    await ledger.transition(uid, 'FIRESTORE_PURGED', 'AUTH_PURGED', {});
+    await ledger.transition(uid, 'AUTH_PURGED', 'COMPLETED', {});
+  }
+  await ledger.createRequest({ uid: 'pending-a', requestId: 'request_pending_a', createdAt: '2026-12-30T01:00:00.000Z' });
+  await ledger.createRequest({ uid: 'pending-b', requestId: 'request_pending_b', createdAt: '2026-12-30T02:00:00.000Z' });
+
+  const pending = await ledger.listPending({ limit: 1, maxScanned: 20 });
+  assert.equal(pending.length, 1);
+  assert.equal(pending[0].uid, 'pending-a');
+  await assert.rejects(ledger.listPending({ limit: 10, maxScanned: 9 }), error => error.code === 'invalid-argument');
 });
