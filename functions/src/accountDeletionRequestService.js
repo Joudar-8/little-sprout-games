@@ -100,8 +100,8 @@ export function createFirestoreDeletionGate({ db, serverTimestamp = () => new Da
     async lock({ uid, requestId, requestedAt }) {
       const parentRef = db.doc(`parents/${uid}`);
       // This top-level tombstone survives recursive deletion of parents/{uid}.
-      // It prevents a still-authenticated account from recreating its profile
-      // if Firebase Auth deletion temporarily fails after Firestore purge.
+      // It also becomes the stable request-ID source if writing the external
+      // workflow ledger fails after the Firestore transaction commits.
       const tombstoneRef = db.doc(`deletionRequests/${uid}`);
       return db.runTransaction(async tx => {
         const [parentSnap, tombstoneSnap] = await Promise.all([
@@ -112,19 +112,30 @@ export function createFirestoreDeletionGate({ db, serverTimestamp = () => new Da
           throw new AccountDeletionRequestError('not-found', 'The registered parent profile was not found.');
         }
         const parent = parentSnap.data();
-        if (tombstoneSnap.exists && tombstoneSnap.data().requestId !== requestId) {
-          throw new AccountDeletionRequestError('failed-precondition', 'A different account deletion tombstone already exists.');
+        let canonicalRequestId = requestId;
+        if (tombstoneSnap.exists) {
+          canonicalRequestId = tombstoneSnap.data().requestId;
+          if (typeof canonicalRequestId !== 'string' || !canonicalRequestId) {
+            throw new AccountDeletionRequestError('failed-precondition', 'The account deletion tombstone is invalid.');
+          }
+        } else if (parent.deletionStatus === 'REQUESTED') {
+          // Recover an older parent-only lock by promoting its ID to the
+          // durable tombstone before attempting the external ledger again.
+          canonicalRequestId = parent.deletionRequestId;
+          if (typeof canonicalRequestId !== 'string' || !canonicalRequestId) {
+            throw new AccountDeletionRequestError('failed-precondition', 'The account deletion lock is incomplete.');
+          }
         }
         if (parent.deletionStatus === 'REQUESTED'
-          && parent.deletionRequestId !== requestId) {
-          throw new AccountDeletionRequestError('failed-precondition', 'The parent deletion lock does not match the durable request.');
+          && parent.deletionRequestId !== canonicalRequestId) {
+          throw new AccountDeletionRequestError('failed-precondition', 'The parent deletion lock does not match the durable tombstone.');
         }
         if (parent.deletionStatus && parent.deletionStatus !== 'ACTIVE' && parent.deletionStatus !== 'REQUESTED') {
           throw new AccountDeletionRequestError('failed-precondition', 'The account is already being deleted.');
         }
         if (!tombstoneSnap.exists) {
           tx.create(tombstoneRef, {
-            requestId,
+            requestId: canonicalRequestId,
             status: 'REQUESTED',
             requestedAt: serverTimestamp(),
             requestedAtIso: requestedAt,
@@ -134,12 +145,12 @@ export function createFirestoreDeletionGate({ db, serverTimestamp = () => new Da
         if (parent.deletionStatus !== 'REQUESTED') {
           tx.update(parentRef, {
             deletionStatus: 'REQUESTED',
-            deletionRequestId: requestId,
+            deletionRequestId: canonicalRequestId,
             deletionRequestedAt: serverTimestamp(),
             deletionRequestedAtIso: requestedAt
           });
         }
-        return { requestId, alreadyLocked: parent.deletionStatus === 'REQUESTED' };
+        return { requestId: canonicalRequestId, alreadyLocked: parent.deletionStatus === 'REQUESTED' };
       });
     }
   });
