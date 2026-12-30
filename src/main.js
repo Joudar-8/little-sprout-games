@@ -24,6 +24,7 @@ import { escapeHtml } from './utils.js';
 import { registerParentCredentials, signInParentCredentials, resendParentVerificationEmail, requestParentPasswordReset, getSafeAuthErrorMessage } from './auth.js';
 import { getCurrentParentIdentity, signOutParentAccount } from './auth.js';
 import { ensureParentProfile, listParentChildProfiles, saveParentChildProfile } from './parentRepository.js';
+import { persistRegisteredGameCompletion, recoverRegisteredGameCompletions } from './progressCompletion.js';
 
 const state = {
   uiLang: normalizeLang(store.getActiveChild()?.interface_language || localStorage.getItem('lsg_lang') || 'en-US'),
@@ -34,6 +35,8 @@ const state = {
   page: 0,
   activeGameId: null,
   gameStartTime: 0,
+  completionInProgress: false,
+  completionSaveWarning: false,
   activeStoryId: null,
   storyPage: 0,
   inParentDashboard: false,
@@ -725,18 +728,32 @@ function openParentsLegalModal() {
   dialog.showModal();
 }
 
-function showVictory(game) {
+async function showVictory(game) {
+  if (state.completionInProgress) return;
+  state.completionInProgress = true;
+  state.completionSaveWarning = false;
+
   const child = getActiveChild();
   const durationSec = Math.max(10, Math.round((Date.now() - (state.gameStartTime || Date.now())) / 1000));
   if (child) {
-    store.recordGameCompletion({
-      childId: child.child_id,
-      gameId: game.id,
-      category: game.category,
-      level: child.age_level,
-      starsEarned: 3,
-      durationSeconds: durationSec
-    });
+    try {
+      if (store.getParent()?.account_status === 'registered') {
+        const identity = await getCurrentParentIdentity();
+        await persistRegisteredGameCompletion({ identity, store, child, game, durationSeconds: durationSec });
+      } else {
+        store.recordGameCompletion({
+          childId: child.child_id,
+          gameId: game.id,
+          category: game.category,
+          level: child.age_level,
+          starsEarned: 3,
+          durationSeconds: durationSec
+        });
+      }
+    } catch (error) {
+      state.completionSaveWarning = true;
+      console.warn('Game completion could not be confirmed as saved:', error?.message || error);
+    }
   }
 
   const stage = document.getElementById('game-stage');
@@ -745,34 +762,40 @@ function showVictory(game) {
   const learnLang = child?.learning_language || lang;
   const beyond = BEYOND_SCREEN_ACTIVITIES.find((a) => a.id === game.beyondId) || BEYOND_SCREEN_ACTIVITIES[0];
   const beyondTxt = getBeyondActivityText(beyond, learnLang);
-
   const nextIdx = GAMES.findIndex((g) => g.id === game.id) + 1;
   const nextGame = nextIdx < GAMES.length ? GAMES[nextIdx] : GAMES[0];
 
-  stage.innerHTML = `
+  stage.innerHTML = \`
     <div class="victory-box">
       <div class="victory-stars">⭐⭐⭐</div>
-      <h2 class="modal-title">${t(lang, 'greatJob')}</h2>
+      <h2 class="modal-title">\${t(lang, 'greatJob')}</h2>
+      \${state.completionSaveWarning ? '<p class="modal-desc" role="status">Progress saving needs attention. Your completion could not be confirmed as saved on this device.</p>' : ''}
       <div class="beyond-tip-box">
-        <strong>🌿 ${ps(lang, 'beyondTitle')}:</strong> ${beyondTxt.title} — ${beyondTxt.instructions}
+        <strong>🌿 \${ps(lang, 'beyondTitle')}:</strong> \${beyondTxt.title} — \${beyondTxt.instructions}
       </div>
       <div class="victory-actions">
-        <button type="button" id="btn-replay" class="pill-btn is-gold">🔄 ${t(lang, 'playAgain')}</button>
-        <button type="button" id="btn-next-game" class="pill-btn">➡️ ${t(lang, 'nextGame')}</button>
-        <button type="button" id="btn-home-win" class="pill-btn">🏡 ${t(lang, 'backHome')}</button>
+        <button type="button" id="btn-replay" class="pill-btn is-gold">🔄 \${t(lang, 'playAgain')}</button>
+        <button type="button" id="btn-next-game" class="pill-btn">➡️ \${t(lang, 'nextGame')}</button>
+        <button type="button" id="btn-home-win" class="pill-btn">🏡 \${t(lang, 'backHome')}</button>
       </div>
     </div>
-  `;
+  \`;
 
   document.getElementById('btn-replay')?.addEventListener('click', () => {
+    state.completionInProgress = false;
+    state.completionSaveWarning = false;
     state.gameStartTime = Date.now();
     render();
   });
   document.getElementById('btn-home-win')?.addEventListener('click', () => {
+    state.completionInProgress = false;
+    state.completionSaveWarning = false;
     state.activeGameId = null;
     render();
   });
   document.getElementById('btn-next-game')?.addEventListener('click', () => {
+    state.completionInProgress = false;
+    state.completionSaveWarning = false;
     if (isGamePlayable(nextGame, getActiveChild()) && store.isLevelUnlocked(getActiveChild(), nextGame.minLevel)) {
       state.activeGameId = nextGame.id;
       state.gameStartTime = Date.now();
@@ -784,7 +807,6 @@ function showVictory(game) {
     }
   });
 }
-
 function render() {
   if (state.cleanupGame) {
     state.cleanupGame();
@@ -933,6 +955,12 @@ function render() {
         await ensureParentProfile(identity);
         const cloudChildren = await listParentChildProfiles(identity.uid);
         store.mergeCloudChildProfiles(identity.uid, cloudChildren);
+        try {
+          const recovery = await recoverRegisteredGameCompletions({ identity, store });
+          if (recovery.applied || recovery.retained) console.info('Recovered local learning completions:', recovery);
+        } catch (recoveryError) {
+          console.warn('Pending local learning completions could not be recovered yet:', recoveryError?.message || recoveryError);
+        }
         state.pendingEmail = identity.email || '';
         state.entryMode = cloudChildren.length ? 'choose' : 'new_child';
         render();
@@ -1098,6 +1126,8 @@ function render() {
       }
       if (isGamePlayable(game, child)) {
         state.activeGameId = game.id;
+        state.completionInProgress = false;
+        state.completionSaveWarning = false;
         state.gameStartTime = Date.now();
         render();
       } else {
@@ -1170,6 +1200,12 @@ if (store.getParent()?.account_status === 'registered') {
       await ensureParentProfile(identity);
       const cloudChildren = await listParentChildProfiles(identity.uid);
       store.mergeCloudChildProfiles(identity.uid, cloudChildren);
+      try {
+        const recovery = await recoverRegisteredGameCompletions({ identity, store });
+        if (recovery.applied || recovery.retained) console.info('Recovered local learning completions:', recovery);
+      } catch (recoveryError) {
+        console.warn('Pending local learning completions could not be recovered yet:', recoveryError?.message || recoveryError);
+      }
       state.entryMode = cloudChildren.length ? 'choose' : 'new_child';
       render();
     }).catch(async (error) => {
