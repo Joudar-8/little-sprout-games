@@ -8,7 +8,13 @@ const GAME_CATEGORIES = Object.freeze({
 const MAX_CHUNK_BYTES = 180 * 1024;
 const MAX_CHUNK_RECORDS = 100;
 
-function own(value, key) { return Object.prototype.hasOwnProperty.call(value, key); }
+function deepFreeze(value) {
+  if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+    Object.values(value).forEach(deepFreeze);
+    Object.freeze(value);
+  }
+  return value;
+}
 function text(value, field, max = 128) {
   if (typeof value !== 'string' || !value.trim() || value.length > max) throw new TypeError(`Invalid migration field: ${field}`);
   return value.trim();
@@ -28,6 +34,7 @@ function locale(value, field) {
 function cleanChild(source, guestParentId) {
   if (!source || source.parent_id !== guestParentId) throw new TypeError('Guest child ownership mismatch.');
   const id = text(source.child_id, 'child_id', 128);
+  if (!/^[A-Za-z0-9_-]{1,128}$/.test(id)) throw new TypeError('Invalid migration child ID.');
   const age = integer(source.age_level, 'age_level', 1, 3);
   const child = {
     child_id: id,
@@ -59,8 +66,7 @@ function cleanHistory(source, childIds, migrationId) {
     level,
     stars,
     duration_seconds: duration,
-    completed_at: iso(source.timestamp, 'history.timestamp'),
-    _migration_id: migrationId
+    completed_at: iso(source.timestamp, 'history.timestamp')
   };
 }
 function cleanGameProgress(source, childIds) {
@@ -118,12 +124,12 @@ export async function buildGuestMigrationSnapshot(db, { migrationId, cryptoImpl 
     const activities = activityRoot[childId] || {};
     if (!activities || typeof activities !== 'object' || Array.isArray(activities)) throw new TypeError('Invalid beyond-screen activity map.');
     for (const [activityId, completedAt] of Object.entries(activities)) {
-      beyondScreen.push({ child_id: childId, activity_id: text(activityId, 'activity_id', 128), completed_at: iso(completedAt, 'beyondScreen.completed_at'), schema_version: 1 });
+      beyondScreen.push({ child_id: childId, activity_id: (() => { const id = text(activityId, 'activity_id', 128); if (!/^[A-Za-z0-9_-]{1,128}$/.test(id)) throw new TypeError('Invalid beyond-screen activity ID.'); return id; })(), completed_at: iso(completedAt, 'beyondScreen.completed_at'), schema_version: 1 });
     }
   }
   const payload = { schema_version: 1, migration_id: migrationId, children, sessions, game_progress: gameProgress, beyond_screen: beyondScreen };
   const digest = await sha256Hex(payload, cryptoImpl);
-  return Object.freeze({ ...payload, manifest: Object.freeze({ digest, counts: Object.freeze({ children: children.length, sessions: sessions.length, game_progress: gameProgress.length, beyond_screen: beyondScreen.length }) }) });
+  return deepFreeze({ ...payload, manifest: { digest, counts: { children: children.length, sessions: sessions.length, game_progress: gameProgress.length, beyond_screen: beyondScreen.length } } });
 }
 export function chunkMigrationRecords(snapshot, { maxBytes = MAX_CHUNK_BYTES, maxRecords = MAX_CHUNK_RECORDS } = {}) {
   if (!snapshot?.migration_id || !snapshot?.manifest?.digest) throw new TypeError('A validated migration snapshot is required.');
