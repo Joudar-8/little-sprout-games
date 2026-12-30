@@ -125,3 +125,6 @@ Use `docs/gentle_shadow_garden_learning_evidence_protocol_v1.md` alongside the i
 - [ ] Restart and repeat the check to ensure the prediction screen does not retain a previous reveal state.
 
 This is a critical validity check: showing the expected shadow before the prediction would disclose the answer and invalidate the transfer observation.
+
+
+- [ ] On the prediction stage, verify the scene's accessible description says the screen is blank before prediction; after reveal, verify it describes the visible shadow. Ensure the wording does not announce the correct answer.
