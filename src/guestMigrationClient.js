@@ -125,6 +125,56 @@ export function createGuestMigrationClient({
     });
   }
 
+  async function recover({ identity } = {}) {
+    const uid = requireIdentity(identity);
+    const guest = store.db.guestParentAccount;
+    if (!guest || guest.account_status !== 'guest') throw new Error('NO_GUEST_SNAPSHOT');
+    const existing = await storage.get();
+    if (existing) {
+      if (existing.parentUid !== uid) throw new Error('MIGRATION_BELONGS_TO_DIFFERENT_PARENT');
+      if (existing.guestParentId !== guest.parent_id) throw new Error('MIGRATION_GUEST_SOURCE_CHANGED');
+      return Object.freeze({ status:'LOCAL_PENDING', migrationId:existing.migrationId, counts:existing.counts });
+    }
+    const { functions } = getServices();
+    const inspect = callableFactory(functions,'getGuestMigrationStatus',{timeout:CALLABLE_TIMEOUT_MS});
+    const response = await inspect({});
+    const server = response.data;
+    if (server?.status === 'NONE') throw new Error('NO_SERVER_MIGRATION');
+    if (!server || !['IN_PROGRESS','COMPLETED'].includes(server.status)
+      || typeof server.migrationId !== 'string'
+      || typeof server.payloadDigest !== 'string'
+      || !/^[a-f0-9]{64}$/.test(server.payloadDigest)
+      || server.schemaVersion !== 1
+      || !Number.isInteger(server.expectedChunks) || server.expectedChunks < 0
+      || !Array.isArray(server.acceptedChunkIndexes)) {
+      throw new Error('MIGRATION_SERVER_STATUS_INVALID');
+    }
+    const snapshot = await snapshotBuilder(store.db,{migrationId:server.migrationId,cryptoImpl});
+    const chunks = chunker(snapshot);
+    if (snapshot.manifest.digest !== server.payloadDigest
+      || !sameCounts(snapshot.manifest.counts,server.counts)
+      || chunks.length !== server.expectedChunks) {
+      throw new Error('MIGRATION_RECOVERY_SOURCE_MISMATCH');
+    }
+    const accepted = [...new Set(server.acceptedChunkIndexes)];
+    if (accepted.some(index => !Number.isInteger(index) || index < 0 || index >= chunks.length)) {
+      throw new Error('MIGRATION_SERVER_CHUNK_INDEX_INVALID');
+    }
+    const pending = {
+      status:'UPLOADING', parentUid:uid, guestParentId:guest.parent_id,
+      migrationId:server.migrationId, chunks, digest:server.payloadDigest,
+      counts:server.counts, expectedChunks:server.expectedChunks,
+      acceptedChunkIndexes:accepted, createdAt:new Date().toISOString(),
+      recoveredAt:new Date().toISOString()
+    };
+    await storage.put(pending);
+    return Object.freeze({
+      status:'RECOVERED', migrationId:pending.migrationId,
+      counts:pending.counts, acceptedChunks:accepted.length,
+      totalChunks:pending.expectedChunks
+    });
+  }
+
   async function execute({ identity, consent, onProgress = () => {} } = {}) {
     if (consent !== true) throw new Error('EXPLICIT_PARENT_CONSENT_REQUIRED');
     const uid = requireIdentity(identity);
@@ -213,7 +263,7 @@ export function createGuestMigrationClient({
     return Object.freeze({ status:'VERIFIED', migrationId:pending.migrationId, counts:pending.counts });
   }
 
-  return Object.freeze({ preview, execute });
+  return Object.freeze({ preview, recover, execute });
 }
 
 export function createDefaultGuestMigrationClient(store) {
