@@ -1,0 +1,117 @@
+# Phase 4 — Educational Game Readiness Audit (Gate A)
+
+**Audit date:** 2026-12-30  
+**Repository:** `Joudar-8/little-sprout-games`  
+**Audit base:** `7a73517f21f4e12457ba86a06501e5f6aabf7f5e`  
+**Audit branch:** `phase4-game-readiness-audit`  
+**Scope:** Read-only inventory of the current game catalog, engine dispatch, curriculum metadata, and test evidence. No game implementation or production configuration was changed.
+
+## Executive decision
+
+**Gate A: NOT PASSED — implementation must not start yet.**
+
+The repository already contains substantial game code. This audit is not treating the 30 numbered games as blank work. It found 30 catalog entries with 30 distinct engine identifiers, plus six signature-game entries (IDs 31–36). The existing engine dispatch includes handlers for the numbered game engines and delegates six signature engines to `src/signatureEngines.js`.
+
+However, code presence is not evidence that the learning progression, age suitability, accessibility, localization, and gameplay behavior have been validated. The current `docs/` directory on the audited branch contains technical/security documents, but no authoritative curriculum framework or per-game interaction specification that can be used as the acceptance baseline for Phase 4. Existing `minLevel` values (1–3) do not, by themselves, define the three intended age bands or demonstrate age-appropriate progression.
+
+No dedicated automated gameplay test suite was found in the repository tree. The recent CI evidence validates platform, Firebase, sync, migration, and Android build paths; it must not be interpreted as proof that all game mechanics are correct.
+
+## Catalog inventory
+
+### Numbered core catalog (IDs 1–30)
+
+| ID | Existing catalog title | Engine | Current free flag |
+|---:|---|---|---|
+| 1 | Bubble Letter Pop | `bubble-letters` | Yes |
+| 2 | Rainbow Jellyfish | `jellyfish-colors` | Yes |
+| 3 | Magic Laundry Sort | `laundry-sort` | Yes |
+| 4 | Shape Rocket | `shape-rocket` | Yes |
+| 5 | Soup Pot Counting | `soup-count` | Yes |
+| 6 | Dino Fossil Dig | `fossil-dig` | No |
+| 7 | Space Cat Logic | `odd-one-out` | No |
+| 8 | Jungle Patterns | `jungle-pattern` | No |
+| 9 | Submarine Size Sort | `submarine-size` | No |
+| 10 | Cupcake Match | `cupcake-memory` | No |
+| 11 | Opposites Hourglass | `opposites-match` | No |
+| 12 | Puppy Paw Path | `puppy-path` | No |
+| 13 | Ice Cream Stack | `ice-cream-stack` | No |
+| 14 | Hatching Dino Egg | `egg-hatch` | No |
+| 15 | Bunny Vet Clinic | `bunny-vet` | No |
+| 16 | Meadow Xylophone | `piano-meadow` | No |
+| 17 | Weather Dress-Up | `weather-bear` | No |
+| 18 | Shadow Safari | `shadow-safari` | No |
+| 19 | Farm Harvest Basket | `harvest-sort` | No |
+| 20 | Firefly Night Jar | `firefly-count` | No |
+| 21 | Traffic Light Bus | `traffic-light` | No |
+| 22 | Emotion Monsters | `emotion-monsters` | No |
+| 23 | Number Bubbles | `bubble-numbers` | No |
+| 24 | Garden Bug Homes | `bug-habitat` | No |
+| 25 | Color Mixing Lab | `color-mix` | No |
+| 26 | Star Constellations | `star-connect` | No |
+| 27 | Alphabet Train | `train-letters` | No |
+| 28 | Recycling Heroes | `recycle-sort` | No |
+| 29 | Mirror Butterfly | `butterfly-mirror` | No |
+| 30 | Sleepy Owl Bedtime | `bedtime-owl` | No |
+
+### Signature catalog (IDs 31–36)
+
+| ID | Existing title | Engine |
+|---:|---|---|
+| 31 | Color & Shape Detective | `color-shape-detective` |
+| 32 | Little Number Garden | `little-number-garden` |
+| 33 | Sound Detective | `sound-detective` |
+| 34 | My Daily Routine | `my-daily-routine` |
+| 35 | Feelings Garden | `feelings-garden` |
+| 36 | Nature Explorer | `nature-explorer` |
+
+**Preservation requirement:** retain all 36 existing catalog entries and their identifiers unless a separately reviewed product decision explicitly changes the catalog. Do not silently replace the six signature entries with numbered games or collapse the two groups.
+
+## First implementation batch candidate
+
+The existing first five free entries are the logical first batch for controlled verification, not because their current implementation is presumed correct:
+
+1. **ID 1 — Bubble Letter Pop:** letter recognition and letter–sound/word association.
+2. **ID 2 — Rainbow Jellyfish:** visual color discrimination.
+3. **ID 3 — Magic Laundry Sort:** practical-life classification and sorting.
+4. **ID 4 — Shape Rocket:** geometric shape recognition.
+5. **ID 5 — Soup Pot Counting:** quantity-to-numeral matching.
+
+The current engine code already contains handlers for these mechanics. The next work should therefore be a specification-led review and targeted tests of existing behavior, not a rewrite or duplicate implementation.
+
+## Gate A blockers
+
+| Gate requirement | Current evidence | Status |
+|---|---|---|
+| Authoritative curriculum for ages 3–4, 4–5, and 5–6 | No curriculum framework document present in audited `docs/` tree | BLOCKED |
+| Per-game learning objective, prerequisites, difficulty progression, and success criteria | Some Montessori aim metadata exists in `src/montessori.js`; no complete acceptance spec | PARTIAL |
+| Per-game interaction states, rules, feedback, retry, completion, and edge cases | Implemented code exists; no authoritative interaction spec found | BLOCKED |
+| Language and audio behavior per child profile, including Arabic RTL and independent audio language | Localization/audio infrastructure exists; game-by-game acceptance matrix not found | PARTIAL |
+| Game-specific automated tests for the first batch | No dedicated game-engine test suite found in repository tree | BLOCKED |
+| Catalog integrity and preservation | IDs 1–30 plus signature IDs 31–36 found in source | PASS (inventory only) |
+
+## Required work before Gate A can pass
+
+1. Recover or author the approved Phase 2 curriculum framework, explicitly mapping each learning objective and progression to the three age bands.
+2. Recover or author Phase 3 interaction specifications for the 36 games, beginning with IDs 1–5. Each specification must define objective, age-band variants, round structure, input, feedback, retry behavior, completion, accessibility, and localization/audio requirements.
+3. Reconcile each specification against the current engine implementation. Record defects and decisions before changing game code.
+4. Add deterministic tests for game rules and progression. Tests must cover correct and incorrect answers, repeated taps, completion exactly once, cleanup between rounds, language fallback, and RTL-sensitive layout behavior where relevant.
+5. Re-run the complete existing CI suite after game-specific changes.
+
+## Non-goals and safety boundaries
+
+- This audit does not implement, redesign, or remove any game.
+- It does not merge to `master`, deploy Firebase, create production resources, publish the app, or change account deletion behavior.
+- It does not certify Montessori accreditation or claim educational effectiveness.
+- It does not treat passing platform CI as proof of child usability or real-device runtime quality.
+
+## Evidence locations
+
+- Catalog and numbered game definitions: `src/games.js`
+- Numbered game category/level metadata and six signature game definitions: `src/gameCatalogMeta.js`
+- Numbered engine dispatch: `src/engines.js`
+- Signature engine dispatch: `src/signatureEngines.js`
+- Existing Montessori area/aim metadata: `src/montessori.js`
+- Localization/game content: `src/i18n.js`, `src/i18nGameData.js`, `src/i18nPlatform.js`
+- Existing platform/CI checks: `.github/workflows/ci.yml`
+
+**Final status:** Gate A remains closed. Proceed with curriculum/specification recovery and first-batch acceptance tests before claiming Phase 4 game implementation is underway.
