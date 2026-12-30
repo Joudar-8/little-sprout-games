@@ -75,6 +75,7 @@ function defaultDb() {
 
 class MontiStore {
   constructor() {
+    this.firebaseAuthenticated = false;
     this.db = this.load();
   }
 
@@ -121,7 +122,19 @@ class MontiStore {
   }
 
   isEntryCompleted() {
+    if (this.db.parentAccount?.account_status === 'registered' && !this.firebaseAuthenticated) return false;
     return Boolean(this.db.entryCompleted && this.db.parentAccount && this.getActiveChild());
+  }
+
+  setFirebaseAuthState(identity) {
+    const parent = this.db.parentAccount;
+    this.firebaseAuthenticated = Boolean(parent?.account_status === 'registered' && identity?.emailVerified && identity.uid === parent.parent_id);
+    if (parent?.account_status === 'registered') {
+      parent.email_verified = this.firebaseAuthenticated;
+      this.db.entryCompleted = Boolean(this.firebaseAuthenticated && this.getActiveChild());
+      this.save();
+    }
+    return this.firebaseAuthenticated;
   }
 
   getChildren() {
@@ -143,6 +156,10 @@ class MontiStore {
 
   continueAsGuest(defaultLang = 'en-US') {
     const lang = normalizeLang(defaultLang);
+    if (this.db.parentAccount?.account_status === 'registered' && !this.firebaseAuthenticated) {
+      this.db.parentAccount = null;
+      this.db.activeChildId = null;
+    }
     if (!this.db.parentAccount) {
       this.db.parentAccount = {
         parent_id: uid('guest'),
@@ -171,6 +188,7 @@ class MontiStore {
   setFirebaseParent(identity, { claimGuest = false, termsAcceptedAt = null } = {}) {
     if (!identity || typeof identity.uid !== 'string' || !identity.uid.trim()) throw new TypeError('A Firebase identity is required.');
     const parentId = identity.uid;
+    this.firebaseAuthenticated = Boolean(identity.emailVerified);
     const email = String(identity.email || '').trim().toLowerCase();
     const previousParent = this.db.parentAccount;
     const legacyAccount = this.db.registeredAccounts.find((account) => account.email === email);
@@ -194,6 +212,7 @@ class MontiStore {
   signInParent() { throw new Error('Parent sign-in must use Firebase Authentication.'); }
 
   signOut() {
+    this.firebaseAuthenticated = false;
     this.db.entryCompleted = false;
     this.save();
   }
