@@ -632,8 +632,10 @@ function openPaywall(targetGame = null) {
         <button type="button" id="pw-go-reg" class="modal-btn is-gold">${ps(lang, 'registerParent')}</button>
         <button type="button" id="pw-close" class="modal-btn is-ghost">${t(lang, 'cancel')}</button>
       `;
-      document.getElementById('pw-go-reg')?.addEventListener('click', () => {
+      document.getElementById('pw-go-reg')?.addEventListener('click', async () => {
         dialog.close();
+        try { if (store.firebaseAuthenticated) await signOutParentAccount(); }
+        catch (error) { console.warn('Could not securely end the parent session:', error?.message || error); return; }
         activeParentIdentity = null;
         store.signOut();
         state.entryMode = 'register';
@@ -975,11 +977,11 @@ function render() {
       if (submit) submit.disabled = true;
       try {
         const identity = await signInParentCredentials({ email, password });
-        activeParentIdentity = identity;
         store.setFirebaseParent(identity, { claimGuest: false });
         await ensureParentProfile(identity);
         const cloudChildren = await listParentChildProfiles(identity.uid);
         store.mergeCloudChildProfiles(identity.uid, cloudChildren);
+        activeParentIdentity = identity;
         try {
           const recovery = await recoverRegisteredGameCompletions({ identity, store });
           if (recovery.applied || recovery.retained) console.info('Recovered local learning completions:', recovery);
@@ -1064,7 +1066,15 @@ function render() {
       uiLang: state.uiLang,
       onChangeTab: (tb) => { state.parentTab = tb; render(); },
       onExitDashboard: () => { state.inParentDashboard = false; render(); },
-      onOpenAuth: (mode) => { activeParentIdentity = null; state.inParentDashboard = false; store.signOut(); state.entryMode = mode; render(); },
+      onOpenAuth: async (mode) => {
+        try { if (store.firebaseAuthenticated) await signOutParentAccount(); }
+        catch (error) { console.warn('Could not securely end the parent session:', error?.message || error); return; }
+        activeParentIdentity = null;
+        state.inParentDashboard = false;
+        store.signOut();
+        state.entryMode = mode;
+        render();
+      },
       onRerender: render
     });
     return;
@@ -1219,7 +1229,6 @@ function render() {
 if (store.getParent()?.account_status === 'registered') {
   if (import.meta.env.DEV && import.meta.env.VITE_FIREBASE_PROJECT_ID === 'demo-montisprout-dev') {
     getCurrentParentIdentity().then(async (identity) => {
-      activeParentIdentity = identity?.emailVerified ? identity : null;
       if (!store.setFirebaseAuthState(identity)) {
         state.entryMode = 'signin';
         render();
@@ -1228,6 +1237,7 @@ if (store.getParent()?.account_status === 'registered') {
       await ensureParentProfile(identity);
       const cloudChildren = await listParentChildProfiles(identity.uid);
       store.mergeCloudChildProfiles(identity.uid, cloudChildren);
+      activeParentIdentity = identity;
       try {
         const recovery = await recoverRegisteredGameCompletions({ identity, store });
         if (recovery.applied || recovery.retained) console.info('Recovered local learning completions:', recovery);
