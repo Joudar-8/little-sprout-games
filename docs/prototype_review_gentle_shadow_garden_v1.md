@@ -47,9 +47,15 @@ The latest clickable draft now includes:
 
 These are design-prototype improvements only. The projected silhouette is a bounded visual approximation, not a validated optics simulation. The before/after comparison uses deliberately simplified silhouettes and still needs visual review at actual phone size.
 
+## 3B. Screen-plane and input iteration
+
+The latest HTML draft now places the cast silhouette visibly inside a broad screen panel, rather than rotating it onto a narrow edge-on rectangle. The silhouette is centered on the screen plane and its size is clamped to remain legible within the panel. This is a visual teaching model; it does not claim to be a full ray-tracing simulation.
+
+The movement demonstration now offers two large tap controls — move toward the lantern and move toward the screen — alongside the range slider. This creates a practical comparison between coarse step-based movement and continuous slider movement. Neither input method should be declared superior until observed usability testing.
+
 ## 4. Important issues still open
 
-### A. The child interaction is too slider-centric
+### A. The child interaction needs comparative usability testing
 
 A standard range slider is accessible and useful for adult review, but it may demand more fine-motor precision than necessary for some 3–4-year-olds.
 
