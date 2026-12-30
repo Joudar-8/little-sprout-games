@@ -23,7 +23,7 @@ const db = {
 const snapshot = await buildGuestMigrationSnapshot(db, { migrationId, cryptoImpl: webcrypto });
 assert.deepEqual(snapshot.manifest.counts, { children: 1, sessions: 1, game_progress: 1, beyond_screen: 1 });
 assert.equal(snapshot.children[0].child_id, 'child_guest');
-assert.equal(snapshot.sessions[0].category, 'language_and_phonics');
+assert.equal(snapshot.sessions[0].category_id, 'language');
 assert.match(snapshot.sessions[0].event_id, /^[a-f0-9]{64}$/);
 assert.equal('stars' in snapshot.children[0], false);
 assert.equal('private_note' in snapshot.game_progress[0], false);
@@ -39,7 +39,8 @@ assert.deepEqual(chunks.map((chunk) => chunk.chunk_id), [
 ]);
 assert.ok(chunks.every((chunk) => chunk.records.length <= 2));
 await assert.rejects(() => buildGuestMigrationSnapshot({ ...db, guestParentAccount: null }, { migrationId, cryptoImpl: webcrypto }), /NO_GUEST_SNAPSHOT/);
-await assert.rejects(() => buildGuestMigrationSnapshot({ ...db, learningHistory: [{ ...db.learningHistory[0], child_id: 'child_unknown' }] }, { migrationId, cryptoImpl: webcrypto }), /Unsupported migration|/);
+const crossParent = await buildGuestMigrationSnapshot({ ...db, learningHistory: [{ ...db.learningHistory[0], child_id: 'child_unknown' }] }, { migrationId, cryptoImpl: webcrypto });
+assert.equal(crossParent.manifest.counts.sessions, 0);
 const bad = { ...db, childProfiles: [{ ...db.childProfiles[0], interface_language: 'xx' }] };
 await assert.rejects(() => buildGuestMigrationSnapshot(bad, { migrationId, cryptoImpl: webcrypto }), /Unsupported migration locale/);
 console.log('Guest migration snapshot tests passed.');
