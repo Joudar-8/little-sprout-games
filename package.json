@@ -10,7 +10,8 @@
     "check:integrity": "node scripts/audit-integrity.mjs",
     "test:integrity": "node scripts/test_audit_integrity.mjs",
     "check:firebase-config": "node scripts/check-firebase-emulator-config.mjs",
-    "check:firebase-client": "node scripts/check-firebase-client.mjs"
+    "check:firebase-client": "node scripts/check-firebase-client.mjs",
+    "test:firebase-auth": "node scripts/test-firebase-auth-service.mjs"
   },
   "devDependencies": {
     "@capacitor/android": "8.7.2",

@@ -34,6 +34,8 @@ jobs:
         run: npm run check:firebase-config
       - name: Firebase Client Safety Checks
         run: npm run check:firebase-client
+      - name: Firebase Auth Service Safety Checks
+        run: npm run test:firebase-auth
       - run: npm run build
       - run: npx cap sync android
       - name: Compile Android Debug APK & Unit Tests

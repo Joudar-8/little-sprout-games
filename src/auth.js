@@ -1,0 +1,140 @@
+import {
+  createUserWithEmailAndPassword,
+  indexedDBLocalPersistence,
+  onAuthStateChanged,
+  reload,
+  sendEmailVerification,
+  sendPasswordResetEmail,
+  setPersistence,
+  signInWithEmailAndPassword,
+  signOut
+} from 'firebase/auth';
+import { initializeLocalFirebase } from './firebase.js';
+
+let authPersistenceReady = null;
+
+async function getReadyAuth() {
+  const { auth } = initializeLocalFirebase();
+
+  if (!authPersistenceReady) {
+    authPersistenceReady = setPersistence(auth, indexedDBLocalPersistence).catch((error) => {
+      authPersistenceReady = null;
+      throw error;
+    });
+  }
+
+  await authPersistenceReady;
+  return auth;
+}
+
+function normalizeIdentity(user) {
+  if (!user) return null;
+  return Object.freeze({
+    uid: user.uid,
+    email: user.email || null,
+    emailVerified: Boolean(user.emailVerified)
+  });
+}
+
+function validateCredentials(email, password) {
+  const normalizedEmail = String(email || '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+    throw new Error('Enter a valid email address.');
+  }
+  if (typeof password !== 'string' || password.length < 6) {
+    throw new Error('Password must contain at least 6 characters.');
+  }
+  return normalizedEmail;
+}
+
+/**
+ * Firebase Authentication service for the local Emulator Suite only.
+ * This module does not create parent Firestore documents or migrate local data.
+ */
+export async function registerParentCredentials({ email, password }) {
+  const normalizedEmail = validateCredentials(email, password);
+  const auth = await getReadyAuth();
+  const credential = await createUserWithEmailAndPassword(auth, normalizedEmail, password);
+
+  let verificationEmailSent = true;
+  try {
+    await sendEmailVerification(credential.user);
+  } catch {
+    // The Auth account exists; the caller can offer a resend action.
+    verificationEmailSent = false;
+  }
+
+  return Object.freeze({
+    identity: normalizeIdentity(credential.user),
+    verificationEmailSent
+  });
+}
+
+export async function signInParentCredentials({ email, password }) {
+  const normalizedEmail = validateCredentials(email, password);
+  const auth = await getReadyAuth();
+  const credential = await signInWithEmailAndPassword(auth, normalizedEmail, password);
+  return normalizeIdentity(credential.user);
+}
+
+export async function refreshEmailVerificationStatus() {
+  const auth = await getReadyAuth();
+  if (!auth.currentUser) throw new Error('No signed-in parent account.');
+  await reload(auth.currentUser);
+  return normalizeIdentity(auth.currentUser);
+}
+
+export async function resendParentVerificationEmail() {
+  const auth = await getReadyAuth();
+  if (!auth.currentUser) throw new Error('No signed-in parent account.');
+  if (auth.currentUser.emailVerified) return false;
+  await sendEmailVerification(auth.currentUser);
+  return true;
+}
+
+export async function requestParentPasswordReset(email) {
+  const normalizedEmail = String(email || '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+    throw new Error('Enter a valid email address.');
+  }
+  const auth = await getReadyAuth();
+  await sendPasswordResetEmail(auth, normalizedEmail);
+}
+
+export async function signOutParentAccount() {
+  const auth = await getReadyAuth();
+  await signOut(auth);
+}
+
+export async function subscribeToParentAuthState(callback) {
+  if (typeof callback !== 'function') throw new TypeError('Auth state callback is required.');
+  const auth = await getReadyAuth();
+  return onAuthStateChanged(auth, (user) => callback(normalizeIdentity(user)));
+}
+
+export async function getCurrentParentIdentity() {
+  const auth = await getReadyAuth();
+  return normalizeIdentity(auth.currentUser);
+}
+
+/** Return non-enumerating, user-safe messages; never expose raw Firebase errors. */
+export function getSafeAuthErrorMessage(error, operation = 'sign-in') {
+  const code = String(error?.code || '');
+
+  if (code === 'auth/network-request-failed') {
+    return 'A network error occurred. Check your connection and try again.';
+  }
+  if (code === 'auth/too-many-requests') {
+    return 'Too many attempts. Please wait a while and try again.';
+  }
+  if (code === 'auth/weak-password') {
+    return 'Choose a stronger password with at least 6 characters.';
+  }
+  if (code === 'auth/invalid-email') {
+    return 'Enter a valid email address.';
+  }
+  if (operation === 'register') {
+    return 'The account could not be created. Check the details or try signing in.';
+  }
+  return 'The email or password could not be verified. Check your details and try again.';
+}
