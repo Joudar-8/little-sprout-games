@@ -293,3 +293,61 @@ test('pending deletion retry remains recoverable after the parent tree has been 
   assert.equal(result.requestId, 'stable-tombstone-id');
   assert.equal(gateInput.requestId, 'stable-tombstone-id');
 });
+
+
+test('rebuilds a missing workflow ledger from the permanent tombstone after parent purge', async () => {
+  const documents = new Map([['deletionRequests/parent-1', {
+    requestId: 'permanent-request-id', status: 'FIRESTORE_PURGED',
+    requestedAtIso: '2026-12-30T10:00:00.000Z', schemaVersion: 1
+  }]]);
+  const db = {
+    doc(path) { return { path }; },
+    async runTransaction(callback) {
+      const writes = [];
+      const tx = {
+        async get(ref) {
+          const value = documents.get(ref.path);
+          return { exists: value !== undefined, data: () => value };
+        },
+        create(ref, value) { writes.push({ type: 'create', path: ref.path, value }); },
+        update(ref, value) { writes.push({ type: 'update', path: ref.path, value }); }
+      };
+      const result = await callback(tx);
+      for (const write of writes) {
+        if (write.type === 'create' && documents.has(write.path)) {
+          throw Object.assign(new Error('already exists'), { code: 'already-exists' });
+        }
+        documents.set(write.path, write.type === 'update'
+          ? { ...documents.get(write.path), ...write.value }
+          : write.value);
+      }
+      return result;
+    }
+  };
+  const gate = createFirestoreDeletionGate({ db, serverTimestamp: () => 'SERVER_TIME' });
+  let recoveredRecord;
+  const service = createAccountDeletionRequestService({
+    now: () => 1_800_000_000_000,
+    createRequestId: () => 'newly-generated-id',
+    deletionGate: gate,
+    parentProfileReader: {
+      async get() { throw new Error('transactional tombstone recovery must not require parent profile'); }
+    },
+    ledger: {
+      async get() { return null; },
+      async createRequest(input) {
+        recoveredRecord = { ...input, status: 'FIRESTORE_PURGED' };
+        return recoveredRecord;
+      }
+    }
+  });
+
+  const result = await service.request({
+    uid: 'parent-1', emailVerified: true, authTime: 1_800_000_000
+  });
+  assert.equal(result.requestId, 'permanent-request-id');
+  assert.equal(result.status, 'FIRESTORE_PURGED');
+  assert.equal(recoveredRecord.requestId, 'permanent-request-id');
+  assert.equal(documents.has('parents/parent-1'), false);
+  assert.equal(documents.get('deletionRequests/parent-1').requestId, 'permanent-request-id');
+});
