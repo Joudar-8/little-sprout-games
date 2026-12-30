@@ -101,6 +101,35 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
     const root = `parents/${uid}/migrationReceipts/${migrationId}`;
     return { receipt: db.doc(root), chunks: db.collection(`${root}/chunks`) };
   }
+  async function inspect(uid) {
+    if (!/^[A-Za-z0-9_-]{1,128}$/.test(uid || '')) fail('unauthenticated','Parent authentication is required.');
+    const parentSnap = await db.doc(`parents/${uid}`).get();
+    if (!parentSnap.exists) fail('failed-precondition','The parent profile was not found.');
+    const migrationId = parentSnap.data().guestMigrationId;
+    if (!migrationId) return { status:'NONE' };
+    uuid(migrationId);
+    const { receipt, chunks } = refs(uid, migrationId);
+    const [receiptSnap, chunkSnap] = await Promise.all([receipt.get(), chunks.get()]);
+    if (!receiptSnap.exists) fail('failed-precondition','The parent migration lock has no matching receipt.');
+    const manifest = receiptSnap.data();
+    if (!['IN_PROGRESS','COMPLETED'].includes(manifest.status)) {
+      fail('failed-precondition','The server migration state is not recoverable.');
+    }
+    const acceptedChunkIndexes = chunkSnap.docs
+      .map(doc => doc.data().chunkIndex)
+      .filter(index => Number.isInteger(index) && index >= 0 && index < manifest.expectedChunks)
+      .sort((a,b) => a-b);
+    return {
+      status:manifest.status,
+      migrationId,
+      payloadDigest:manifest.payloadDigest,
+      counts:manifest.counts,
+      expectedChunks:manifest.expectedChunks,
+      acceptedChunkIndexes,
+      schemaVersion:manifest.schemaVersion
+    };
+  }
+
   async function begin(uid, input) {
     if (!/^[A-Za-z0-9_-]{1,128}$/.test(uid || '')) fail('unauthenticated','Parent authentication is required.');
     const migrationId = uuid(input?.migrationId);
@@ -342,5 +371,5 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
       return {status:'COMPLETED',migrationId,counts:manifest.counts};
     });
   }
-  return { begin, submitChunk, finalize };
+  return { inspect, begin, submitChunk, finalize };
 }
