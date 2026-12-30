@@ -46,6 +46,8 @@ jobs:
         run: npm run test:firebase-parent-store
       - name: Firebase Parent Repository Contract Tests
         run: npm run test:firebase-parent-repository
+      - name: Offline Progress Outbox Tests
+        run: npm run test:progress-outbox
       - name: Install Firestore Rules Test Utility
         run: npm install --no-save --package-lock=false --no-audit --no-fund @firebase/rules-unit-testing@5.0.2
       - name: Set up Java 25 for Firebase Emulator
