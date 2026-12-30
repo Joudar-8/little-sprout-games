@@ -62,7 +62,8 @@ test('Functions emulator: callable enforces parent authentication and verified e
       'getGuestMigrationStatus',
       'beginGuestMigration',
       'submitGuestMigrationChunk',
-      'finalizeGuestMigration'
+      'finalizeGuestMigration',
+      'requestParentAccountDeletion'
     ];
 
     const unverifiedToken = await signIn(unverifiedEmail);
@@ -80,6 +81,10 @@ test('Functions emulator: callable enforces parent authentication and verified e
     const verified = await invoke('getGuestMigrationStatus', verifiedToken);
     assert.equal(verified.status, 200, JSON.stringify(verified.body));
     assert.deepEqual(verified.body?.result, { status: 'NONE' });
+
+    const deletionRequest = await invoke('requestParentAccountDeletion', verifiedToken);
+    assert.equal(deletionRequest.body?.error?.status, 'FAILED_PRECONDITION',
+      `Deletion request must fail closed until separate storage buckets are configured: ${JSON.stringify(deletionRequest)}`);
   } finally {
     await db.recursiveDelete(db.doc(`parents/${verifiedUid}`));
     for (const uid of [verifiedUid, unverifiedUid]) {
