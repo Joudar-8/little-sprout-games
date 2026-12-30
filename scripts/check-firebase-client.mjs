@@ -5,12 +5,14 @@ const source = await readFile(new URL('../src/firebase.js', import.meta.url), 'u
 assert.match(source, /from ['"]firebase\/app['"]/);
 assert.match(source, /from ['"]firebase\/auth['"]/);
 assert.match(source, /from ['"]firebase\/firestore['"]/);
+assert.match(source, /from ['"]firebase\/functions['"]/);
 assert.match(source, /Capacitor\.isNativePlatform\(\)/);
 assert.match(source, /if \(!import\.meta\.env\.DEV\)/);
 assert.match(source, /VITE_FIREBASE_PROJECT_ID/);
 assert.match(source, /demo-montisprout-dev/);
 assert.match(source, /connectAuthEmulator\(/);
 assert.match(source, /connectFirestoreEmulator\(/);
+assert.match(source, /connectFunctionsEmulator\(/);
 assert.match(source, /if \(!emulatorHost\)/);
 assert.match(source, /Firebase cloud access is disabled/);
 assert.doesNotMatch(source, /https:\/\/[^'`]*googleapis\.com/);
