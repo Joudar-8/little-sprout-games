@@ -591,7 +591,7 @@ export function bindParentDashboardEvents({ uiLang, identity, onChangeTab, onExi
     migrationPreviewButton.disabled = true;
     if (migrationStatus) migrationStatus.textContent = '';
     try {
-      const preview = await migrationClient.preview();
+      const preview = await migrationClient.preview({ identity });
       migrationPreviewCounts = preview.counts;
       if (migrationSummary) {
         const c = preview.counts;
