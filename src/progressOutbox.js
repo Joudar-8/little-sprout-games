@@ -277,6 +277,8 @@ export async function recoverStaleInFlightEvents(
 
   for (const record of records) {
     if (record.status !== 'in_flight') continue;
+    const lastAttemptMs = Date.parse(record.lastAttemptAt || '');
+    if (!Number.isFinite(lastAttemptMs) || lastAttemptMs > cutoff) continue;
     if (record.attemptCount >= MAX_DELIVERY_ATTEMPTS) {
       record.status = 'rejected';
       record.lastErrorCode = 'MAX_ATTEMPTS_EXCEEDED';
@@ -285,8 +287,6 @@ export async function recoverStaleInFlightEvents(
       recovered += 1;
       continue;
     }
-    const lastAttemptMs = Date.parse(record.lastAttemptAt || '');
-    if (!Number.isFinite(lastAttemptMs) || lastAttemptMs > cutoff) continue;
     record.status = 'pending';
     record.nextAttemptAt = new Date(now + getRetryDelayMs(Math.max(1, record.attemptCount))).toISOString();
     record.lastErrorCode = 'INTERRUPTED_ATTEMPT';
