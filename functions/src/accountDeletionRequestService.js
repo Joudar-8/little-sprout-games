@@ -54,11 +54,14 @@ export function createAccountDeletionRequestService({
       // Reconcile legacy/incomplete requests by restoring the Firestore write
       // gate before returning an already-pending deletion request.
       if (existing.status !== 'COMPLETED' && deletionGate) {
-        await deletionGate.lock({
+        const lock = await deletionGate.lock({
           uid,
           requestId: existing.requestId,
           requestedAt: existing.createdAt || new Date(now()).toISOString()
         });
+        if (lock.requestId !== existing.requestId) {
+          throw new AccountDeletionRequestError('failed-precondition', 'The Firestore deletion tombstone does not match the durable deletion request.');
+        }
       }
       return { status: existing.status, requestId: existing.requestId, alreadyRequested: true };
     }
