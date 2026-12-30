@@ -64,9 +64,15 @@ export function createAccountDeletionRequestService({
       return { status: existing.status, requestId: existing.requestId, alreadyRequested: true };
     }
 
-    const parent = await parentProfileReader.get(uid);
-    if (!parent?.exists || parent.data?.uid && parent.data.uid !== uid) {
-      throw new AccountDeletionRequestError('not-found', 'The registered parent profile was not found.');
+    // With a deletion gate, the transaction is the authoritative existence
+    // check: it permits recovery from the permanent tombstone even after the
+    // parent tree has been purged. A separate profile read would reintroduce
+    // the post-purge retry failure and a time-of-check/time-of-use race.
+    if (!deletionGate) {
+      const parent = await parentProfileReader.get(uid);
+      if (!parent?.exists || parent.data?.uid && parent.data.uid !== uid) {
+        throw new AccountDeletionRequestError('not-found', 'The registered parent profile was not found.');
+      }
     }
 
     let requestId = createRequestId();
