@@ -3,6 +3,7 @@ import { GAMES, resolveGameTitle } from './games.js';
 import { BEYOND_SCREEN_ACTIVITIES, getBeyondActivityText } from './beyondScreen.js';
 import { store } from './store.js';
 import { sound } from './audio.js';
+import { signOutParentAccount } from './auth.js';
 import { PRODUCTS, executePurchase, executeLanguageUpgrade, restorePurchases } from './billing.js';
 import { PRINTABLE_TEMPLATES, renderPrintablePreviewHtml, printWorksheet } from './printables.js';
 import { escapeHtml } from './utils.js';
@@ -577,9 +578,15 @@ export function bindParentDashboardEvents({ uiLang, onChangeTab, onExitDashboard
     URL.revokeObjectURL(url);
   });
 
-  document.getElementById('pd-signout-btn')?.addEventListener('click', () => {
-    store.signOut();
-    onExitDashboard();
+  document.getElementById('pd-signout-btn')?.addEventListener('click', async () => {
+    const status = document.getElementById('pd-settings-status');
+    try {
+      if (store.firebaseAuthenticated) await signOutParentAccount();
+      store.signOut();
+      onExitDashboard();
+    } catch {
+      if (status) status.textContent = 'Sign-out could not be completed. Check your connection and try again.';
+    }
   });
 
   document.getElementById('pd-delete-account-btn')?.addEventListener('click', () => {
