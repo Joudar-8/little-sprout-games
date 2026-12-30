@@ -319,3 +319,8 @@ A game is not “done” solely because it builds or renders. For each of IDs 1�
 - [ ] Physical-device smoke test is recorded before release sign-off.
 
 **Current decision:** Batch 1 specifications are draft proposals. No game is approved or declared complete by this document.
+
+
+## Session duration and pacing requirements
+
+The initial target for a complete play session is 4–6 minutes for ages 3–4, 5–8 minutes for ages 4–5, and 7–10 minutes for ages 5–6. These are design targets to validate with child usability testing, not mandatory minimums or maximums. Each game must reach a meaningful learning-and-feedback cycle before its natural ending, avoid padding rounds merely to fill time, and offer optional replay/extension rather than forced continuation. Provide a clear exit and safe progress handling. Do not add countdown pressure or autoplay. If a learning objective needs more time, split it into independently completable short sessions.
