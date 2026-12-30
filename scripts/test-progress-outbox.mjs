@@ -6,7 +6,8 @@ import {
   openProgressOutbox,
   enqueueLearningSession,
   listPendingLearningSessions,
-  updateOutboxStatus
+  updateOutboxStatus,
+  recoverStaleInFlightEvents
 } from '../src/progressOutbox.js';
 
 const now = Date.parse('2026-12-30T00:00:00.000Z');
@@ -92,6 +93,36 @@ try {
     () => updateOutboxStatus(db, valid.eventId, 'another_parent', 'accepted'),
     /OUTBOX_EVENT_NOT_FOUND/
   );
+  await updateOutboxStatus(db, valid.eventId, valid.parentUid, 'in_flight');
+
+  // Simulate the app being terminated after dispatch but before a response.
+  const interruptedTx = db.transaction('sessionOutbox', 'readwrite');
+  const interruptedStore = interruptedTx.objectStore('sessionOutbox');
+  const interrupted = await new Promise((resolve, reject) => {
+    const request = interruptedStore.get(valid.eventId);
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+  interrupted.lastAttemptAt = new Date(now - 10 * 60 * 1000).toISOString();
+  await new Promise((resolve, reject) => {
+    interruptedStore.put(interrupted).onsuccess = resolve;
+    interruptedStore.put; // keep transaction request completion explicit below
+  }).catch(() => {});
+  await new Promise((resolve, reject) => {
+    interruptedTx.oncomplete = resolve;
+    interruptedTx.onerror = () => reject(interruptedTx.error);
+    interruptedTx.onabort = () => reject(interruptedTx.error);
+  });
+
+  assert.equal(await recoverStaleInFlightEvents(db, valid.parentUid, {
+    staleAfterMs: 2 * 60 * 1000,
+    now
+  }), 1);
+  assert.equal((await listPendingLearningSessions(db, valid.parentUid)).length, 1);
+  const recoveredRecord = await (await import('../src/progressOutbox.js')).getOutboxEvent(db, valid.eventId);
+  assert.equal(recoveredRecord.lastErrorCode, 'INTERRUPTED_ATTEMPT');
+  assert.equal(recoveredRecord.status, 'pending');
+
   await updateOutboxStatus(db, valid.eventId, valid.parentUid, 'in_flight');
   await updateOutboxStatus(db, valid.eventId, valid.parentUid, 'accepted');
   assert.equal((await listPendingLearningSessions(db, valid.parentUid)).length, 0);
