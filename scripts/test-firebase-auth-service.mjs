@@ -41,6 +41,6 @@ assert.ok(source.includes("if (expectedUid && user.uid !== expectedUid)"),
   "Reauthentication must be bound to the expected parent UID");
 assert.ok(source.includes("EmailAuthProvider.credential(user.email, password)"),
   "Reauthentication must use the current parent email and supplied password");
-assert.doesNotMatch(source, /localStorage\\.setItem\\([^\\n]*password|sessionStorage\\.setItem\\([^\\n]*password/,
+assert.doesNotMatch(source, /localStorage\.setItem\([^\n]*password|sessionStorage\.setItem\([^\n]*password/,
   "Parent password must never be persisted");
 console.log('Firebase Auth service static safety checks passed.');
