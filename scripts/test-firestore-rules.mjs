@@ -175,6 +175,20 @@ try {
   await assertFails(getDoc(doc(parentB, 'parents/parent-a/entitlements/server-owned')),
     'Other parents may not read another tenant entitlement');
 
+  // The permanent tombstone is outside the recursively purged parent tree.
+  // Even if the parent document has been deleted, the same still-authenticated
+  // UID must not be able to recreate it.
+  await env.withSecurityRulesDisabled(async (context) => {
+    await deleteDoc(doc(context.firestore(), 'parents/parent-a'));
+    await setDoc(doc(context.firestore(), 'deletionRequests/parent-a'), {
+      requestId: 'delete-request-test',
+      status: 'REQUESTED',
+      schemaVersion: 1
+    });
+  });
+  await assertFails(setDoc(doc(parentA, 'parents/parent-a'), parentDocument('parent-a@example.com')),
+    'A parent profile must not be recreated after a durable deletion tombstone exists');
+
   console.log('Firestore security rules emulator tests passed.');
 } finally {
   await env.cleanup();
