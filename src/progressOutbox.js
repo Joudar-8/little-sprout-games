@@ -40,6 +40,13 @@ function canonicalEvent(event) {
 
 export function validateLearningSessionEvent(input, now = Date.now()) {
   if (!input || typeof input !== 'object') throw new TypeError('A learning session event is required.');
+  const allowedFields = new Set([
+    'schemaVersion', 'eventId', 'parentUid', 'childId', 'gameId', 'categoryId',
+    'learningLevel', 'starsEarned', 'durationSeconds', 'completedAt'
+  ]);
+  if (Object.keys(input).some((key) => !allowedFields.has(key))) {
+    throw new TypeError('Learning session event contains unsupported fields.');
+  }
   if (input.schemaVersion !== 1) throw new TypeError('Unsupported learning session schema.');
   if (typeof input.eventId !== 'string'
     || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(input.eventId)) {
