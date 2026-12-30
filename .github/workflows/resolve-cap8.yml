@@ -1,8 +1,6 @@
 name: Resolve Capacitor 8.x Lockfile
 
 on:
-  push:
-    branches: [phase-4-tech-foundation]
   workflow_dispatch:
 
 permissions:
