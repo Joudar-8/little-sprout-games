@@ -44,8 +44,23 @@ jobs:
         run: npm run test:firebase-auth-integration
       - name: Firebase Parent Store Isolation Tests
         run: npm run test:firebase-parent-store
+      - name: Install Firestore Rules Test Utility
+        run: npm install --no-save --package-lock=false --no-audit --no-fund @firebase/rules-unit-testing@5.0.2
+      - name: Set up Java 25 for Firebase Emulator
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Firestore Security Rules Emulator Tests
+        run: npx --yes firebase-tools@16.0.1 emulators:exec --project demo-montisprout-dev --only firestore "node scripts/test-firestore-rules.mjs"
+
       - run: npm run build
       - run: npx cap sync android
+      - name: Restore Java 21 for Android Gradle
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
       - name: Compile Android Debug APK & Unit Tests
         working-directory: android
         run: ./gradlew assembleDebug testDebugUnitTest
