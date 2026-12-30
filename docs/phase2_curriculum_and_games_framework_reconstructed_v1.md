@@ -1,0 +1,200 @@
+# MontiSprout — Curriculum & Learning Framework (Reconstructed Draft v1)
+
+> **Document status: PROPOSED RECONSTRUCTION — NOT THE RECOVERED ORIGINAL AND NOT YET APPROVED.**
+>
+> The original Phase 2 artifact was not found in the repository, local workspace, Git history, or Google Drive according to the independent recovery report dated 2026-12-30. This draft is reconstructed from the current product brief, source catalog, `src/montessori.js`, `src/gameCatalogMeta.js`, and the existing 36-game inventory. It must not be represented as the previously approved Phase 2 document.
+
+## 1. Product and learning philosophy
+
+MontiSprout is an early-learning companion for children approximately 3–6 years old. It is Montessori-inspired, but it is not Montessori-accredited and must not imply that digital play replaces physical materials, adult interaction, outdoor play, or classroom instruction.
+
+Design principles:
+
+1. **Concrete before abstract:** show objects, quantities, sounds, actions, and visual relationships before relying on symbols alone.
+2. **One primary learning goal per activity:** avoid mixing unrelated skills in one round.
+3. **Self-paced exploration:** no countdown pressure, punitive failure, public scores, or competitive ranking.
+4. **Meaningful repetition:** vary examples while preserving the underlying skill.
+5. **Gentle feedback:** explain or model the next step rather than marking the child as wrong.
+6. **Short, completable sessions:** activities should be interruptible and resume safely.
+7. **Adult-supported learning:** provide optional real-world extensions and parent guidance.
+8. **Inclusive interaction:** support touch, large targets, audio prompts, reduced motion, and non-color-only cues.
+
+## 2. Audience and progression bands
+
+Age is a starting point for content defaults, not a diagnosis or a strict ability measure. Parents should be able to choose a level and change it without penalty. Children may need different levels in different domains.
+
+| Product level | Typical age | Instructional emphasis | Interaction complexity |
+|---|---|---|---|
+| Little Sprout | 3–4 | exploration, naming, matching, simple sorting, counting small sets | one clear action at a time; usually 2–3 choices; optional spoken prompt |
+| Curious Explorer | 4–5 | classification, patterns, comparison, letter/sound awareness, counting and sequencing | 2–4 choices; short sequences; two-step tasks introduced gradually |
+| Little Builder | 5–6 | transfer, more complex patterns, sequencing, early symbolic reasoning, explaining choices | multi-step tasks; larger ranges only when mastery is demonstrated |
+
+Do not infer a child's age from analytics. Parent-selected age band is a content default; progression should be based on demonstrated engagement and parent choice, not a hidden high-stakes score.
+
+## 3. Learning domains
+
+Use the repository's existing taxonomy as the source of truth for category identifiers:
+
+| Domain key | Learning scope | Representative skills |
+|---|---|---|
+| language | oral language, phonological awareness, letters and sounds | listening, naming, letter recognition, sound association, alphabet order |
+| sensorial | visual and auditory discrimination, shape, color, size, spatial relations | matching, comparison, shape recognition, color discrimination, symmetry |
+| practical | everyday classification, routines, independence, care and safety | sorting, dressing, sequencing routines, recycling, safety awareness |
+| math | number sense, counting, quantity, order and early patterns | one-to-one correspondence, numeral recognition, counting, sequencing |
+| science/culture | nature, living things, weather, habitats and observation | noticing, classifying, cause/effect, natural-world vocabulary |
+| logic | reasoning, memory, patterns, spatial problem solving | odd-one-out, sequence completion, visual memory, path planning |
+| sel | social-emotional vocabulary and self-awareness | naming feelings, perspective-taking, calm-down choices |
+
+The code currently uses categories such as `science`, `logic`, and `sel` in metadata while `src/montessori.js` exposes a narrower set of Montessori areas. Preserve the existing category keys and map them to broad learning areas in reporting; do not silently rename stored category identifiers.
+
+## 4. Learning outcomes by band
+
+These are proposed observable outcomes. They should be treated as design targets, not claims that every child will achieve them at a particular age.
+
+### Little Sprout (3–4)
+
+- Match familiar objects by one visible feature.
+- Identify a small set of familiar colors and basic shapes when presented clearly.
+- Sort a small number of objects into one category at a time.
+- Count small collections with one-to-one pointing or placement, typically within 1–3 and extending toward 5 when ready.
+- Attend to a short spoken prompt and choose from a small set of responses.
+- Explore letter shapes and familiar initial sounds without requiring formal reading.
+- Recognize simple daily-routine steps using pictures.
+
+### Curious Explorer (4–5)
+
+- Sort by a stated attribute and begin comparing two attributes with support.
+- Recognize and extend simple repeating patterns (e.g. AB, then AAB when ready).
+- Match quantities to numerals in a familiar small range, building toward 1–5 and beyond when ready.
+- Identify selected letters and associate them with familiar sounds in the chosen content language.
+- Sequence familiar events and routine steps.
+- Compare size, shape, position, and simple spatial relationships.
+- Name common feelings and select a helpful response from a small set.
+
+### Little Builder (5–6)
+
+- Extend and explain simple patterns.
+- Count and match quantities to numerals with increasing range and reduced scaffolding.
+- Sequence familiar events and symbolic representations.
+- Recognize a broader set of letters and sounds appropriate to the selected language.
+- Solve multi-step classification and spatial tasks.
+- Compare, predict, and test simple natural-world relationships.
+- Identify feelings and consider more than one appropriate regulation or help-seeking strategy.
+
+## 5. Difficulty progression
+
+Each game should define at least three content configurations that map to the product bands, but must not merely change the number of items.
+
+Difficulty can be adjusted along these dimensions:
+
+- **Choice set:** number of distractors and similarity of alternatives.
+- **Stimulus complexity:** familiar concrete images before abstract symbols.
+- **Prompt support:** demonstration and spoken instruction before concise instruction.
+- **Sequence length:** one action before short and then longer sequences.
+- **Independence:** guided practice before unprompted practice.
+- **Transfer:** familiar examples before novel examples.
+
+Recommended adaptation:
+- Start with a successful demonstration or a very easy practice item.
+- Increase one difficulty dimension at a time.
+- After repeated difficulty, reduce complexity and offer a model.
+- Never punish mistakes, remove earned progress, or label a child as failing.
+- Do not use a fixed mastery threshold to lock content; allow parent override.
+
+## 6. Feedback, progress and assessment
+
+Record learning evidence in a privacy-conscious, low-stakes manner:
+
+- activity started/completed;
+- skill or objective identifier;
+- number of attempts or hints, only where useful;
+- content level/difficulty variant;
+- session duration in coarse form if needed for parent reporting;
+- optional parent observation.
+
+Do not infer intelligence, developmental delay, disability, diagnosis, or school readiness. Do not rank children. Do not present an accuracy percentage as a clinical or educational assessment.
+
+Progress should describe practice, e.g. “Practised matching quantities to numbers,” rather than “Mastered maths.” Use mastery language only if a validated, transparent rubric is approved and parents understand its limitations.
+
+## 7. Content, language and audio
+
+- `en-US` is the canonical source language for new authored text.
+- Preserve the existing language targets: `en-US`, `en-GB`, Arabic MSA, German, French, Slovak, Czech and Hungarian.
+- Interface language, game-content language and audio language are separate child-level preferences.
+- Arabic must use correct RTL layout and culturally/linguistically appropriate examples. Do not reverse numbers, math operations, or mixed-direction text mechanically.
+- Letter and phonics activities must use language-specific phoneme and orthography rules. Do not reuse English letter-sound mappings for Arabic, Slovak, Czech, German, French or Hungarian.
+- Audio must be optional where a visual equivalent is possible, replayable, and never autoplay loudly. Provide captions or visual instructions for important audio-only cues.
+- Missing translations fall back to the canonical source language without breaking layout.
+
+## 8. Accessibility and child-safe interaction
+
+- Large touch targets, generous spacing, clear focus/pressed states.
+- Do not rely on color alone; pair colors with shape, pattern, icon or spoken labels.
+- Respect system reduced-motion settings and offer reduced animation.
+- No flashing effects, rapid motion, forced time limits, deceptive prompts, or manipulative reward loops.
+- Avoid advertising, external links and purchases in the child play flow.
+- Parent gates must not depend solely on a trivial arithmetic question.
+- Make pause, exit and resume behavior predictable and parent-controlled.
+
+## 9. Proposed 36-game learning map
+
+This map uses the source catalog and existing aims. It is a planning taxonomy, not a replacement for the existing IDs, titles, translations, or entitlement flags.
+
+| ID | Existing game | Primary objective | Domain |
+|---:|---|---|---|
+| 1 | Bubble Letter Pop | phonemic awareness and letter–sound association | language |
+| 2 | Rainbow Jellyfish | visual discrimination of colors | sensorial |
+| 3 | Magic Laundry Sort | classification, order and clothing care | practical |
+| 4 | Shape Rocket | geometric shape recognition and spatial perception | sensorial |
+| 5 | Soup Pot Counting | one-to-one quantity–numeral correspondence, initially 1–5 | math |
+| 6 | Dino Fossil Dig | visual memory, concentration and natural-history curiosity | science/culture |
+| 7 | Space Cat Logic | categorization and identifying an item that does not belong | logic |
+| 8 | Jungle Patterns | repeating sequences and early algebraic thinking | logic/math |
+| 9 | Submarine Size Sort | visual size comparison and gradation | sensorial |
+| 10 | Cupcake Match | visual matching and working memory | logic |
+| 11 | Opposites Hourglass | vocabulary and recognition of opposites | language |
+| 12 | Puppy Paw Path | ordered number sequence, currently metadata suggests 1–5 | math |
+| 13 | Ice Cream Stack | color sequence and ordered stacking | sensorial |
+| 14 | Hatching Dino Egg | counting and quantity recognition | math |
+| 15 | Bunny Vet Clinic | care routines and empathy | practical/SEL |
+| 16 | Meadow Xylophone | listening, sound discrimination and musical exploration | sensorial |
+| 17 | Weather Dress-Up | weather recognition and context-appropriate clothing | science/practical |
+| 18 | Shadow Safari | visual matching of objects and shadows | logic/sensorial |
+| 19 | Farm Harvest Basket | classification of foods and harvest items | practical/science |
+| 20 | Firefly Night Jar | counting and quantity comparison | math |
+| 21 | Traffic Light Bus | basic road-safety concepts and signal sequencing | practical |
+| 22 | Emotion Monsters | naming and recognizing feelings | SEL |
+| 23 | Number Bubbles | numeral recognition and number range practice | math |
+| 24 | Garden Bug Homes | living things and habitat matching | science |
+| 25 | Color Mixing Lab | observation of color mixing and simple cause/effect | sensorial/science |
+| 26 | Star Constellations | connecting points and simple spatial sequencing | logic |
+| 27 | Alphabet Train | alphabet sequence and letter recognition | language |
+| 28 | Recycling Heroes | sorting materials and environmental care | practical/science |
+| 29 | Mirror Butterfly | visual symmetry and spatial reasoning | logic/sensorial |
+| 30 | Sleepy Owl Bedtime | familiar bedtime sequence and self-care | practical |
+| 31 | Color & Shape Detective | combined color and shape discrimination | sensorial |
+| 32 | Little Number Garden | counting and early mathematical reasoning | math |
+| 33 | Sound Detective | listening and phonological discrimination | language |
+| 34 | My Daily Routine | sequencing and independence | practical |
+| 35 | Feelings Garden | emotion vocabulary and self-awareness | SEL |
+| 36 | Nature Explorer | observation and classification of nature | science |
+
+## 10. Product catalog invariants
+
+- Preserve IDs 1–30 and signature IDs 31–36.
+- Preserve the existing six bonus IDs (2, 6, 12, 13, 16, 18) as separately recorded product decisions until their exact commercial meaning is revalidated; do not reinterpret the term “bonus” or alter entitlements in this curriculum document.
+- Do not change `free`, `signature`, category or engine identifiers as part of curriculum work without a separate product decision.
+- Curriculum content changes must not break historical progress identifiers or cloud sync schemas.
+
+## 11. Approval and validation checklist
+
+Before this document is treated as approved:
+- [ ] Product owner approves age bands and domain taxonomy.
+- [ ] Educational reviewer checks developmental appropriateness and wording.
+- [ ] Language reviewers validate phonics/number examples for each supported language.
+- [ ] Accessibility review checks color, audio, motion and touch requirements.
+- [ ] Parent-report language is reviewed for overclaiming.
+- [ ] Each game's detailed interaction spec maps to these objectives.
+- [ ] Automated tests verify objective/level configuration and content fallback.
+
+**Current decision:** This is a reconstructed working draft. No approval is implied by its creation or by passing technical CI.
