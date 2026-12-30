@@ -2,7 +2,7 @@ name: CI Verification (Phase Branch)
 
 on:
   pull_request:
-    branches: [master, main]
+    branches: [master, main, 'phase-*']
   push:
     branches: ['phase-*', 'guest-migration-consent']
   workflow_dispatch:
