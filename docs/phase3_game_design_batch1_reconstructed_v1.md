@@ -14,7 +14,7 @@ This document specifies the first five currently free numbered games:
 4. ID 4 — Shape Rocket
 5. ID 5 — Soup Pot Counting
 
-The repository already has game engines for these IDs. Work should be **implementation-led verification and targeted correction**, not replacement. Preserve the existing catalog IDs, engine identifiers, assets, mascot, and established UI conventions.
+The repository already has game engines for these IDs, but code presence is not a reason to preserve a weak learning design. Work should be **learning-outcome-led**: verify what works, correct what does not, and redesign or replace a game when the educational case supports it. Preserve IDs, engine identifiers, assets, mascot and UI conventions only where they remain useful; when a game is retired or replaced, provide a reviewed compatibility plan for progress history, entitlements and analytics.
 
 Each game must support:
 - the three parent-selected levels (Little Sprout 3–4, Curious Explorer 4–5, Little Builder 5–6);
@@ -25,6 +25,8 @@ Each game must support:
 - one completion event per completed session, safely deduplicated by the existing progress pipeline.
 
 ## 2. Shared interaction contract
+
+**Design authority:** the learning objective and developmental suitability take precedence over the existing theme, mechanic or catalog position. If a proposed change to IDs 1–5 is educationally justified, update the specification and engine. If a new game better serves an unmet objective, add it with a new stable ID and documented entitlement/analytics handling. Do not retain a game merely to preserve a count of 36.
 
 ### 2.1 Screen states
 
