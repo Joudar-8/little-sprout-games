@@ -128,3 +128,19 @@ This is a critical validity check: showing the expected shadow before the predic
 
 
 - [ ] On the prediction stage, verify the scene's accessible description says the screen is blank before prediction; after reveal, verify it describes the visible shadow. Ensure the wording does not announce the correct answer.
+
+
+### Additional checks — two-scene comparison diagram candidate
+
+Target: `docs/prototypes/gentle-shadow-garden-comparison-diagrams-v1.html`.
+
+- [ ] At 320px, 360px, and 412px, confirm the two diagrams stack cleanly with no horizontal overflow or clipped labels.
+- [ ] Confirm the lantern and screen remain in the same positions in both diagrams.
+- [ ] Confirm the same watering-can silhouette is used in both diagrams and remains recognisable at phone size.
+- [ ] Confirm the watering can is visibly nearer the lantern in the first diagram and nearer the screen in the second.
+- [ ] Confirm the larger and smaller shadows are both fully contained within the screen illustration and are clearly distinguishable without relying on colour.
+- [ ] Ask an early-years educator whether the diagrams make the causal relationship easier to understand than the existing shadow-only comparison cards.
+- [ ] Ask a science reviewer to check the visual metaphor and explanatory language; the beam/cone is decorative context and must not be interpreted as a precise ray diagram.
+- [ ] Verify Arabic labels, reading order, and visual direction in a real browser at phone size.
+
+**Evidence status:** source-level structure checks only; all browser, device, educator, science, and child usability checks remain unexecuted. This artifact is a comparison candidate, not an approved replacement.
