@@ -735,6 +735,18 @@ This is a product requirement, not a claim that the current app implements it. B
 | Daily-life activities | 7 | 7 | 7 | **21** |
 | **Total experiences** | **29** | **29** | **29** | **87** |
 
+The table above is the **long-term curriculum inventory**, not the first-release content count.
+
+| Release scope | Little Sprout 3–4 | Curious Explorer 4–5 | Little Builder 5–6 | Total |
+|---|---:|---:|---:|---:|
+| Wave 1 games | 10 | 10 | 10 | **30** |
+| Wave 2 games (proposed later update) | 5 | 5 | 5 | **15** |
+| Stories in first release | 7 | 7 | 7 | **21** |
+| Daily-life activities in first release | 7 | 7 | 7 | **21** |
+| **First-release planned items** | **24** | **24** | **24** | **72** |
+
+Free access proposal: 3 games + 1 story + 1 activity per age band (5 items per age band; 15 total). The other 19 first-release items per age band are subscription content (57 total across all bands).
+
 ## Appendix B — Item specification template (mandatory before implementation)
 
 For each approved game/story/activity, create a separate specification containing:
