@@ -43,16 +43,23 @@ async function readJsonObject(file) {
 /**
  * Cloud Storage-backed deletion ledger.
  *
- * The bucket must be a dedicated, separately controlled bucket—not a
- * Firestore export/backup bucket. This adapter creates an immutable tombstone
- * object separately from the mutable, generation-guarded workflow record.
- * It creates no cloud resources and is not wired to a callable.
+ * The mutable workflow ledger and immutable tombstones MUST use separate
+ * buckets. The tombstone bucket can enforce retention without blocking state
+ * updates in the workflow bucket. Neither bucket may be a Firestore backup
+ * bucket. This adapter creates no cloud resources and is not wired to a callable.
  */
-export function createCloudStorageDeletionLedger(bucket) {
-  if (!bucket?.file) throw new TypeError('A configured Cloud Storage bucket is required.');
+export function createCloudStorageDeletionLedger({ ledgerBucket, tombstoneBucket }) {
+  if (!ledgerBucket?.file || typeof ledgerBucket.getFiles !== 'function'
+    || !tombstoneBucket?.file) {
+    throw new TypeError('Separate workflow-ledger and tombstone Cloud Storage buckets are required.');
+  }
+  if (ledgerBucket === tombstoneBucket
+    || (ledgerBucket.name && tombstoneBucket.name && ledgerBucket.name === tombstoneBucket.name)) {
+    throw new TypeError('Workflow ledger and immutable tombstones must use different buckets.');
+  }
 
-  const requestFile = uid => bucket.file(`deletion-requests/v1/${uid}.json`);
-  const tombstoneFile = uid => bucket.file(`deletion-tombstones/v1/${uid}.json`);
+  const requestFile = uid => ledgerBucket.file(`deletion-requests/v1/${uid}.json`);
+  const tombstoneFile = uid => tombstoneBucket.file(`deletion-tombstones/v1/${uid}.json`);
 
   async function get(uid) {
     assertUid(uid);
@@ -136,7 +143,7 @@ export function createCloudStorageDeletionLedger(bucket) {
       error.code = 'invalid-argument';
       throw error;
     }
-    if (typeof bucket.getFiles !== 'function') {
+    if (typeof ledgerBucket.getFiles !== 'function') {
       throw new TypeError('The configured Cloud Storage bucket must support object listing.');
     }
 
@@ -149,7 +156,7 @@ export function createCloudStorageDeletionLedger(bucket) {
     };
 
     while (pageQuery && scanned < maxScanned && pending.length < limit) {
-      const [files, nextQuery] = await bucket.getFiles({
+      const [files, nextQuery] = await ledgerBucket.getFiles({
         ...pageQuery,
         maxResults: Math.min(100, maxScanned - scanned)
       });
