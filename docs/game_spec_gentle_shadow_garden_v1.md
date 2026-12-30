@@ -271,3 +271,8 @@ Use `docs/gentle_shadow_garden_learning_evidence_protocol_v1.md` for the observa
 - Use only non-identifying observation notes and stop when a child is uncomfortable.
 
 This addition defines a review method only. It does not claim that child testing has occurred, establish learning efficacy, or authorise runtime integration or catalogue changes.
+
+
+### Transfer-task answer visibility guardrail
+
+On the watering-can prediction screen, show the watering can at the stated position but keep the projection screen blank until the child has selected an answer. Do not display the cast shadow, a shadow-shaped placeholder, a correctness colour, or another cue that reveals the expected choice before prediction. After selection, reveal the comparison using the same watering-can silhouette in both positions. If the expected shadow is visible before the first choice, the transfer task is not a valid prediction task and must not be used to interpret learning.
