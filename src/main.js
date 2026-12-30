@@ -880,7 +880,7 @@ function render() {
         state.entryMode = 'verify';
         render();
         const message = document.getElementById('auth-error');
-        if (message && !result.verificationEmailSent) message.textContent = '${ps(state.uiLang, 'verificationRetryMessage')}';
+        if (message && !result.verificationEmailSent) message.textContent = ps(state.uiLang, 'verificationRetryMessage');
       } catch (ex) {
         if (err) err.textContent = getSafeAuthErrorMessage(ex, 'register');
         if (submit) submit.disabled = false;
@@ -896,7 +896,7 @@ function render() {
       if (submit) submit.disabled = true;
       try {
         const sent = await resendParentVerificationEmail({ email, password });
-        if (err) err.textContent = sent ? '${ps(state.uiLang, 'verificationEmailSent')}' : '${ps(state.uiLang, 'alreadyVerified')}';
+        if (err) err.textContent = sent ? ps(state.uiLang, 'verificationEmailSent') : ps(state.uiLang, 'alreadyVerified');
       } catch (ex) {
         if (err) err.textContent = getSafeAuthErrorMessage(ex, 'register');
       } finally {
