@@ -604,8 +604,12 @@ export function bindParentDashboardEvents({ uiLang, onChangeTab, onExitDashboard
       confirmLabel: ps(uiLang, 'deleteAccountBtn'),
       cancelLabel: t(uiLang, 'cancel'),
       onConfirm: () => {
-        store.deleteParentAccount();
         const st = document.getElementById('pd-settings-status');
+        if (parent.account_status === 'registered') {
+          if (st) st.textContent = ps(uiLang, 'secureDeletionPending');
+          return;
+        }
+        store.deleteParentAccount();
         if (st) st.textContent = ps(uiLang, 'deleteConfirmMsg');
         setTimeout(() => onExitDashboard(), 600);
       }
