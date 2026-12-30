@@ -114,13 +114,15 @@ try {
   );
   await updateOutboxStatus(db, valid.eventId, valid.parentUid, 'in_flight');
   assert.equal((await listPendingLearningSessions(db, valid.parentUid)).length, 0);
-  await updateOutboxStatus(db, valid.eventId, valid.parentUid, 'pending', { errorCode: 'NETWORK' });
-  assert.equal((await listPendingLearningSessions(db, valid.parentUid)).length, 1);
+  await updateOutboxStatus(db, valid.eventId, valid.parentUid, 'pending', { errorCode: 'NETWORK' }, now);
+  assert.equal((await listPendingLearningSessions(db, valid.parentUid, now)).length, 0);
+  assert.equal((await listPendingLearningSessions(db, valid.parentUid, now + 14_999)).length, 0);
+  assert.equal((await listPendingLearningSessions(db, valid.parentUid, now + 15_000)).length, 1);
   await assert.rejects(
     () => updateOutboxStatus(db, valid.eventId, 'another_parent', 'accepted'),
     /OUTBOX_EVENT_NOT_FOUND/
   );
-  await updateOutboxStatus(db, valid.eventId, valid.parentUid, 'in_flight');
+  await updateOutboxStatus(db, valid.eventId, valid.parentUid, 'in_flight', {}, now + 15_000);
 
   // Simulate the app being terminated after dispatch but before a response.
   await new Promise((resolve, reject) => {
@@ -143,7 +145,8 @@ try {
     staleAfterMs: 2 * 60 * 1000,
     now
   }), 1);
-  assert.equal((await listPendingLearningSessions(db, valid.parentUid)).length, 1);
+  assert.equal((await listPendingLearningSessions(db, valid.parentUid, now + 29_999)).length, 0);
+  assert.equal((await listPendingLearningSessions(db, valid.parentUid, now + 30_000)).length, 1);
   const recoveredRecord = await (await import('../src/progressOutbox.js')).getOutboxEvent(db, valid.eventId);
   assert.equal(recoveredRecord.lastErrorCode, 'INTERRUPTED_ATTEMPT');
   assert.equal(recoveredRecord.status, 'pending');
