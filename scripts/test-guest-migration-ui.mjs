@@ -32,3 +32,10 @@ assert.ok((locales.match(/guestMigrationConsent:/g) || []).length >= 8,
   'Parental consent must be represented in all eight locale dictionaries');
 
 console.log('Guest migration parent-dashboard integration checks passed.');
+
+assert.match(dashboard, /pd-migration-recover/);
+assert.match(dashboard, /migrationClient\.recover\(\{ identity \}\)/);
+assert.match(client, /getGuestMigrationStatus/);
+assert.match(client, /MIGRATION_RECOVERY_SOURCE_MISMATCH/);
+assert.ok((locales.match(/guestMigrationRecover:/g) || []).length >= 8,
+  'Recovery controls must be localized in all eight locale dictionaries');
