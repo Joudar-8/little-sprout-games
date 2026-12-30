@@ -2,7 +2,8 @@ import {
   openProgressOutbox,
   recoverStaleInFlightEvents,
   listPendingLearningSessions,
-  updateOutboxStatus
+  updateOutboxStatus,
+  MAX_DELIVERY_ATTEMPTS
 } from './progressOutbox.js';
 import { initializeLocalFirebase } from './firebase.js';
 import { httpsCallable } from 'firebase/functions';
@@ -96,6 +97,11 @@ export async function drainPendingLearningSessions({
         const code = callableErrorCode(error);
         if (PERMANENT_FUNCTION_ERRORS.has(code)) {
           await updateOutboxStatus(db, event.eventId, parentUid, 'rejected', { errorCode: code }, now);
+          rejected += 1;
+        } else if (event.attemptCount + 1 >= MAX_DELIVERY_ATTEMPTS) {
+          await updateOutboxStatus(db, event.eventId, parentUid, 'rejected', {
+            errorCode: 'MAX_ATTEMPTS_EXCEEDED'
+          }, now);
           rejected += 1;
         } else {
           await updateOutboxStatus(db, event.eventId, parentUid, 'pending', { errorCode: code }, now);
