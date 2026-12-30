@@ -5,7 +5,7 @@ const MAX_EVENT_DURATION_SECONDS = 60 * 60;
 const MAX_TIMESTAMP_SKEW_MS = 7 * 24 * 60 * 60 * 1000;
 const RETRY_BASE_DELAY_MS = 15 * 1000;
 const RETRY_MAX_DELAY_MS = 6 * 60 * 60 * 1000;
-const MAX_DELIVERY_ATTEMPTS = 8;
+export const MAX_DELIVERY_ATTEMPTS = 8;
 
 export function getRetryDelayMs(attemptCount) {
   if (!Number.isInteger(attemptCount) || attemptCount < 1) {
@@ -75,7 +75,7 @@ export function validateLearningSessionEvent(input, now = Date.now()) {
   if (typeof input.childId !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(input.childId)) {
     throw new TypeError('A valid child profile ID is required.');
   }
-  if (!Number.isInteger(input.gameId) || input.gameId < 1 || input.gameId > 1000) {
+  if (!Number.isInteger(input.gameId) || input.gameId < 1 || input.gameId > 36) {
     throw new TypeError('Invalid game ID.');
   }
   if (typeof input.categoryId !== 'string' || !/^[a-z][a-z0-9_-]{1,48}$/.test(input.categoryId)) {
