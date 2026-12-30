@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [master, main]
   push:
-    branches: ['phase-*']
+    branches: ['phase-*', 'guest-migration-consent']
   workflow_dispatch:
 
 concurrency:
