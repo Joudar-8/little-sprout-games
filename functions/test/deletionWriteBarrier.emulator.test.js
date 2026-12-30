@@ -9,7 +9,8 @@ import { createGuestMigrationService } from '../src/guestMigrationService.js';
 
 const emulatorAvailable = Boolean(process.env.FIRESTORE_EMULATOR_HOST);
 const now = Date.parse('2026-12-30T12:00:00.000Z');
-const canonical = value => Array.isArray(value) ? value.map(canonical) : value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])])) : value;\nconst hash = value => createHash('sha256').update(JSON.stringify(canonical(value))).digest('hex');
+const canonical = value => Array.isArray(value) ? value.map(canonical) : value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])])) : value;
+const hash = value => createHash('sha256').update(JSON.stringify(canonical(value))).digest('hex');
 
 test('Firestore emulator: deletion lock serializes against concurrent progress writes', {
   skip: !emulatorAvailable && 'Requires FIRESTORE_EMULATOR_HOST from Firebase Emulator Suite'
