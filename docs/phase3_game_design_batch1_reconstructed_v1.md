@@ -96,13 +96,10 @@ The child notices a target letter or sound and selects the matching letter. The 
 4. Provide positive feedback on a match; otherwise offer a gentle replay/hint and allow another attempt.
 5. After a small set of tasks, present a session-complete state.
 
-### Level variants
+### Primary age band and design boundary
 
-| Level | Suggested content |
-|---|---|
-| Little Sprout | familiar initial sounds and a very small set of clearly distinct letters; optional adult-guided audio; avoid requiring independent phoneme production |
-| Curious Explorer | expand the letter set; match a displayed letter to its corresponding sound or familiar picture cue |
-| Little Builder | mixed review of familiar letters, initial-sound association and simple sequencing where appropriate to the selected language |
+**Primary age band: Little Builder (5–6).** This game is assigned only to this band in the current catalogue proposal. It focuses on sound-to-symbol association and initial-sound awareness in the child's selected language, using familiar words and validated locale-specific phonemes. It is not shown to younger bands as the same letter-tapping game.
+
 
 ### Language rules
 
@@ -142,13 +139,10 @@ The child discriminates and matches colors using clear, accessible visual sample
 4. Confirm the match and move to a new sample after feedback.
 5. End after a short set or when the child chooses to stop.
 
-### Level variants
+### Primary age band and design boundary
 
-| Level | Suggested content |
-|---|---|
-| Little Sprout | match identical high-contrast color samples from two choices; use distinct patterns/icons as secondary cues |
-| Curious Explorer | choose among three or four colors; introduce common color names and simple sorting |
-| Little Builder | compare a wider set including secondary colors and carefully selected shades; introduce simple color grouping |
+**Primary age band: Little Sprout (3–4).** This is a sensory matching activity using a small familiar colour set, high-contrast samples and a secondary visual cue. It is not repeated in older bands by adding more colour choices.
+
 
 ### Acceptance criteria
 
@@ -181,13 +175,10 @@ The child classifies familiar clothing items using one clearly stated property a
 4. Give feedback and show the item in its destination.
 5. Continue with a short set of items.
 
-### Level variants
+### Primary age band and design boundary
 
-| Level | Suggested content |
-|---|---|
-| Little Sprout | sort a few familiar items by one obvious attribute, with a demonstrated example |
-| Curious Explorer | sort by color, clothing type or clean/dirty status, one rule per round |
-| Little Builder | switch between clearly explained sorting rules or identify the rule; do not combine multiple hidden rules |
+**Primary age band: Curious Explorer (4–5).** This is a practical-life classification mission. The child sorts familiar clothing by one meaningful, explicit rule (such as garment type or care context) and is invited to notice/name that rule. A colour-only basket activity is not sufficient.
+
 
 ### Acceptance criteria
 
@@ -220,13 +211,10 @@ The child identifies and matches basic geometric shapes, gradually attending to 
 4. Confirm with a calm visual effect and optional shape name.
 5. Repeat with a short progression.
 
-### Level variants
+### Primary age band and design boundary
 
-| Level | Suggested content |
-|---|---|
-| Little Sprout | match identical circles, squares and triangles with obvious differences |
-| Curious Explorer | identify shapes when color/size/orientation vary; add rectangle and other familiar shapes |
-| Little Builder | classify by defining properties and compare similar shapes; avoid requiring formal geometry vocabulary beyond the intended objective |
+**Primary age band: Little Sprout (3–4).** The child matches a small set of basic shapes and connects them with familiar objects. It is not reused in older bands merely by adding distractors or rotating shapes.
+
 
 ### Acceptance criteria
 
@@ -259,13 +247,10 @@ The child counts a small set by matching one object to one count and associates 
 4. Provide feedback that supports one-to-one counting.
 5. Repeat with a short sequence of quantities.
 
-### Level variants
+### Primary age band and design boundary
 
-| Level | Suggested content |
-|---|---|
-| Little Sprout | count 1–3 objects with clear spacing and optional spoken counting |
-| Curious Explorer | count and match quantities 1–5; use one-to-one placement |
-| Little Builder | compare quantities and practise a larger range only after 1–5 is secure; any extension beyond 5 must be separately reviewed and tested |
+**Primary age band: Little Sprout (3–4).** The core objective is one-to-one correspondence with small, clearly separated sets (initially 1–3). Numeral matching is optional and introduced only when appropriate; the activity is not repeated unchanged in older bands.
+
 
 ### Number and locale rules
 
