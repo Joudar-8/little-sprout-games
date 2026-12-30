@@ -50,14 +50,14 @@ return '<svg viewBox="0 0 160 90" role="img" aria-label="Object-shaped shadow ou
 }
 function sceneSvg(pos=72,shape="pot"){
 const x=110+pos*4.4;
-const projectedScale=Math.max(.82,Math.min(2.05,474/(x-74)));
+const projectedScale=Math.max(.82,Math.min(1.8,474/(x-74)));
 const potPath='M-20 -20 L20 -20 L16 18 L-16 18 Z M-15 -25 L15 -25';
 const canPath='M-21 -12 Q-20 -25 -7 -23 L9 -23 Q22 -22 20 -9 L15 18 L-15 18 Z M-9 -23 Q-6 -38 8 -34';
 const path=shape==="pot"?potPath:canPath;
 const fill=shape==="pot"?"#d97862":"#8bb9d8";
 const obj='<path d="'+path+'" fill="'+fill+'" stroke="#263746" stroke-width="3" stroke-linejoin="round"/>';
 const shadow='<path d="'+path+'" fill="#52606b" opacity=".92"/>';
-return '<svg viewBox="0 0 640 300" role="img" aria-label="A lantern, an object on a straight path, and the matching enlarged shadow on a broad screen"><circle cx="74" cy="198" r="44" fill="#f2c66d" opacity=".25"/><path d="M58 171 Q74 151 90 171 L94 216 L54 216 Z" fill="#f2c66d" stroke="#263746" stroke-width="4"/><path d="M62 169 Q74 148 86 169" fill="none" stroke="#263746" stroke-width="4" stroke-linecap="round"/><path d="M96 184 L520 150 L520 225 L96 218 Z" fill="#f2c66d" opacity=".13"/><rect x="520" y="95" width="94" height="138" rx="9" fill="#fff" stroke="#263746" stroke-width="4"/><rect x="529" y="104" width="76" height="120" rx="5" fill="#edf1eb"/><g transform="translate(567 164) scale('+projectedScale+') translate(-80 -45)">'+shadow+'</g><rect x="30" y="232" width="590" height="10" rx="5" fill="#a8c98a"/><path d="M110 245 H510" stroke="#63727b" stroke-width="3" stroke-dasharray="7 8"/><path d="M130 252 v-13 M500 252 v-13" stroke="#263746" stroke-width="3"/><text x="120" y="272" class="scene-label">Near lantern</text><text x="470" y="272" class="scene-label" text-anchor="middle">Near screen</text><g transform="translate('+x+' 205)">'+obj+'</g></svg>';
+return '<svg viewBox="0 0 640 300" role="img" aria-label="A lantern, an object on a straight path, and the matching enlarged shadow on a broad screen"><circle cx="74" cy="198" r="44" fill="#f2c66d" opacity=".25"/><path d="M58 171 Q74 151 90 171 L94 216 L54 216 Z" fill="#f2c66d" stroke="#263746" stroke-width="4"/><path d="M62 169 Q74 148 86 169" fill="none" stroke="#263746" stroke-width="4" stroke-linecap="round"/><path d="M96 184 L520 150 L520 225 L96 218 Z" fill="#f2c66d" opacity=".13"/><rect x="520" y="95" width="94" height="138" rx="9" fill="#fff" stroke="#263746" stroke-width="4"/><rect x="529" y="104" width="76" height="120" rx="5" fill="#edf1eb"/><g transform="translate(567 164) scale('+projectedScale+')">'+shadow+'</g><rect x="30" y="232" width="590" height="10" rx="5" fill="#a8c98a"/><path d="M110 245 H510" stroke="#63727b" stroke-width="3" stroke-dasharray="7 8"/><path d="M130 252 v-13 M500 252 v-13" stroke="#263746" stroke-width="3"/><text x="120" y="272" class="scene-label">Near lantern</text><text x="470" y="272" class="scene-label" text-anchor="middle">Near screen</text><g transform="translate('+x+' 205)">'+obj+'</g></svg>';
 }
 function setProgress(){document.querySelectorAll(".progress span").forEach((el,i)=>el.classList.toggle("on",i<=stage))}
 function render(){
