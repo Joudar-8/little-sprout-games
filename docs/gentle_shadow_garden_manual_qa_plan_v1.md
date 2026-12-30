@@ -89,3 +89,13 @@ Target: `docs/prototypes/gentle-shadow-garden-ar-three-state-v1.html`.
 - [ ] Confirm reduced-motion preference does not remove any information or control feedback.
 
 **Evidence status:** these checks are unexecuted until a tester records device/browser/viewport, date, tester role, and observed result. Passing repository CI or JavaScript syntax parsing does not mark any of these manual checks complete.
+
+
+### Follow-up checks for the screen clipping and guided comparison iteration
+
+- [ ] Verify the shadow is clipped to the inner screen area at all three object positions, including the watering-can silhouette and its handle/spout.
+- [ ] Activate “شاهد المقارنة” three times: first the near-lantern card is highlighted, then the near-screen card, then both highlights clear and the side-by-side comparison remains visible.
+- [ ] Confirm the live Arabic prompt matches the highlighted comparison card at each step.
+- [ ] Confirm the comparison button retains keyboard focus throughout the three-step cycle and does not change the activity stage.
+
+These are planned checks only; no browser or assistive-technology execution is claimed.
