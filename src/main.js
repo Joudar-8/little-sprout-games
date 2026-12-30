@@ -22,6 +22,7 @@ import { STORIES, getStoryTitle, getStoryPageText } from './stories.js';
 import { renderParentDashboard, bindParentDashboardEvents } from './parentDashboard.js';
 import { escapeHtml } from './utils.js';
 import { registerParentCredentials, signInParentCredentials, resendParentVerificationEmail, requestParentPasswordReset, getSafeAuthErrorMessage } from './auth.js';
+import { subscribeToParentAuthState } from './auth.js';
 
 const state = {
   uiLang: normalizeLang(store.getActiveChild()?.interface_language || localStorage.getItem('lsg_lang') || 'en-US'),
@@ -1124,6 +1125,15 @@ function render() {
         render();
       }
     });
+  });
+}
+
+if (import.meta.env.DEV && import.meta.env.VITE_FIREBASE_PROJECT_ID === 'demo-montisprout-dev') {
+  subscribeToParentAuthState((identity) => {
+    store.setFirebaseAuthState(identity);
+    render();
+  }).catch((error) => {
+    console.warn('Firebase Auth emulator is not available:', error?.message || error);
   });
 }
 
