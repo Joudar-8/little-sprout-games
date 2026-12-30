@@ -22,7 +22,8 @@
     "test:progress-lifecycle": "node scripts/test-progress-sync-lifecycle.mjs",
     "audit:dependencies": "node scripts/report-dependency-audit.mjs",
     "test:guest-migration-snapshot": "node scripts/test-guest-migration-snapshot.mjs",
-    "test:guest-migration-client": "node scripts/test-guest-migration-client.mjs"
+    "test:guest-migration-client": "node scripts/test-guest-migration-client.mjs",
+    "test:guest-migration-ui": "node scripts/test-guest-migration-ui.mjs"
   },
   "devDependencies": {
     "@capacitor/android": "8.7.2",
