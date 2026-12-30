@@ -137,11 +137,11 @@ export function createGuestMigrationClient({
     if (pending && pending.parentUid !== uid) throw new Error('MIGRATION_BELONGS_TO_DIFFERENT_PARENT');
     if (pending && pending.guestParentId !== guest.parent_id) throw new Error('MIGRATION_GUEST_SOURCE_CHANGED');
     if (!pending) throw new Error('MIGRATION_PREVIEW_REQUIRED');
+    if (pending.status === 'VERIFIED') {
+      return Object.freeze({ status:'VERIFIED', migrationId:pending.migrationId, counts:pending.counts });
+    }
     if (!['PREPARED','UPLOADING'].includes(pending.status)) {
       throw new Error('MIGRATION_PENDING_STATE_INVALID');
-    }
-    if (pending?.status === 'VERIFIED') {
-      return Object.freeze({ status:'VERIFIED', migrationId:pending.migrationId, counts:pending.counts });
     }
 
     const { functions, firestore } = getServices();
