@@ -144,6 +144,7 @@ class MontiStore {
 
   getChildren() {
     if (!this.db.parentAccount) return [];
+    if (this.db.parentAccount.account_status === 'registered' && !this.firebaseAuthenticated) return [];
     return this.db.childProfiles.filter((c) => c.parent_id === this.db.parentAccount.parent_id);
   }
 
