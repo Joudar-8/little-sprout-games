@@ -240,3 +240,14 @@ This document authorizes design critique and low-fidelity prototyping only. It d
 - merging to `master`, production Firebase changes, billing activation or Play Store publication.
 
 **Next gate:** create a screen-by-screen low-fidelity storyboard and verify the deterministic shadow model. Review the storyboard before writing game runtime code.
+
+
+## 10. Three-state qualitative prototype decision
+
+A separate Arabic prototype, `docs/prototypes/gentle-shadow-garden-ar-three-state-v1.html`, now explores the Option A approach from the geometry review. It replaces continuous position adjustment with three named states: near the lantern, middle, and near the screen. The lantern and screen remain fixed; only the object changes position. Each state uses an intentionally authored shadow size, with the same object silhouette retained across positions.
+
+This is a **qualitative teaching model**, not an optics simulation and not a quantitative projection. The three shadow sizes are authored visual states, not values calculated from a physical formula. Do not describe the prototype as a physically accurate simulation or infer exact distance/size ratios from it.
+
+The prototype keeps the initial observation activity separate from the transfer prediction using a watering can. It offers large tap targets, selected-state semantics, stage focus movement, a progress announcement, and reduced-motion CSS. These are source-level design choices only; they still require browser, Android viewport, keyboard, screen-reader, educator, science and child-usability review.
+
+The three-state version is an additional comparison artifact. It does not replace the slider or tap-position prototypes, does not authorise Android integration, and does not change catalogue game #18. The next decision should be based on observed usability and learning evidence, not preference for a simpler implementation alone.
