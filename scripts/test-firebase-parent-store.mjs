@@ -54,7 +54,30 @@ assert.equal(store.getParent().terms_accepted_at, acceptedAt,
 assert.equal(store.firebaseAuthenticated, true,
   'Matching verified Firebase identity should unlock the parent session');
 const parentChild = store.createChildProfile({ nickname: 'New Sprout', age_level: 1, interface_language: 'en-US' });
-assert.equal(store.getChildren().length, 1, 'Authenticated parent should access their own child profiles');
+assert.equal(store.getChildren().length, 0,
+  'New registered child profiles must remain hidden until Firestore confirms persistence');
+store.markChildCloudSynced(parentChild.child_id);
+assert.equal(store.getChildren().length, 1,
+  'A registered child becomes visible only after a successful cloud save');
+
+parentChild.stars = 7;
+store.mergeCloudChildProfiles('firebase-parent-uid', [{
+  child_id: parentChild.child_id,
+  parent_id: 'firebase-parent-uid',
+  nickname: 'Cloud Sprout',
+  age_level: 2,
+  unlocked_levels: [1, 2],
+  interface_language: 'en-US',
+  learning_language: 'en-GB',
+  audio_language: 'en-GB',
+  created_at: new Date().toISOString(),
+  updated_at: new Date().toISOString(),
+  cloud_synced: true
+}]);
+assert.equal(store.getActiveChild().nickname, 'Cloud Sprout',
+  'Cloud profile metadata must replace stale local profile metadata');
+assert.equal(store.getActiveChild().stars, 7,
+  'Profile refresh must preserve local-only learning progress until its separate sync phase');
 
 store.signOut();
 assert.equal(store.firebaseAuthenticated, false,
