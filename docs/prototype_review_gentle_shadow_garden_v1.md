@@ -199,3 +199,13 @@ Source-level features include large position buttons, `aria-pressed` selected st
 The latest repository CI run for commit `c9aadd95f56128e4431be1ac3868408f40515363` completed successfully (workflow run [52831426098](https://github.com/Joudar-8/little-sprout-games/actions/runs/52831426098)). That run predates this three-state prototype commit and does not validate its interaction behaviour. A new CI run must complete on the updated commit before claiming CI verification for this addition.
 
 **Decision remains unchanged:** this is a design comparison artifact only. No Android integration, runtime catalogue change, replacement of #18 Shadow Safari, production art, or release approval is authorised.
+
+
+## 11. Screen-bound shadow and guided comparison iteration
+
+The three-state Arabic prototype was refined after source inspection:
+
+- The screen's inner area now has an SVG clip path so the authored shadow is visually contained by the screen instead of spilling outside its frame.
+- The comparison action now guides attention in three user-controlled steps: near-lantern shadow, near-screen shadow, then an unhighlighted side-by-side view. The Arabic live message follows the highlighted card; the action does not advance the stage.
+
+This is still source-level inspection, not proof that the silhouette reads correctly at phone size or that the interaction is accessible in a real browser/screen reader. In particular, verify that clipping does not cut off the watering-can handle or spout. Manual checks have been added to the QA plan and remain unexecuted.
