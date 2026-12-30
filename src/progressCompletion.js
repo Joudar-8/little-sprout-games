@@ -44,10 +44,10 @@ function projectEventToStore(store, event) {
 }
 
 /**
- * Persist one registered-parent completion to the local durable outbox before
- * projecting it into the local progress store. This is not a cloud sync: the
- * server acceptance stage is intentionally unavailable until Cloud Functions
- * are deployed and approved.
+ * Persist a registered-parent completion to the durable local outbox before
+ * projecting it into the local progress store. The sync worker subsequently
+ * submits the event to the regional callable; cloud access remains disabled
+ * in release builds until a separately approved Firebase environment exists.
  */
 export async function persistRegisteredGameCompletion({
   identity, store, child, game, durationSeconds, starsEarned = 3,
