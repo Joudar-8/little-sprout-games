@@ -1205,8 +1205,9 @@ function render() {
   document.getElementById('btn-story-speak')?.addEventListener('click', () => {
     const s = STORIES.find((x) => x.id === state.activeStoryId);
     if (!s) return;
-    const txt = getStoryPageText(s.pages[state.storyPage], child?.audio_language || state.uiLang);
-    if (txt) sound.speak(txt, child?.audio_language || state.uiLang);
+    const storyAudioLang = child?.audio_language || child?.learning_language || state.uiLang;
+    const txt = getStoryPageText(s.pages[state.storyPage], storyAudioLang);
+    if (txt) sound.speak(txt, storyAudioLang);
   });
   document.getElementById('btn-story-prev')?.addEventListener('click', () => {
     if (state.storyPage > 0) { state.storyPage--; render(); }
