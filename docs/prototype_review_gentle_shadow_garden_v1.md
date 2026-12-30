@@ -227,8 +227,8 @@ A separate low-fidelity artifact, `docs/prototypes/gentle-shadow-garden-comparis
 - near-lantern state: the object is drawn closer to the lantern and its screen shadow is larger;
 - near-screen state: the same object is drawn closer to the screen and its screen shadow is smaller.
 
-The candidate is deliberately a separate comparison artifact. It does not replace the current three-state prototype or alter runtime. The diagrams are schematic, use authored shadow sizes, and must not be described as a physically accurate optical simulation.
+The candidate is deliberately a separate comparison artifact. It does not replace the current three-state prototype or alter runtime. The diagrams are schematic, use authored shadow sizes, and must not be described as a physically accurate optical simulation. The initial decorative light-cone wedge was removed because it could be mistaken for a precise ray path and distract from the fixed-light/object/screen relationship.
 
 **Source inspection:** two SVG diagrams are present, both reuse the same watering-can path, the lamp/screen are in fixed positions, Arabic RTL page structure is present, and a narrow-screen single-column layout is defined. These are source checks only. The visual proportions, silhouette legibility, Arabic text rendering, and explanatory clarity have not been verified in a browser or on a phone.
 
-**Open design question:** the beam/cone graphic is decorative context, not a ray model. If children interpret it as a precise light path or confuse the shadow with a second object, simplify or remove it after educator/science review. Compare this candidate against the current shadow-only cards before choosing either.
+**Open design question:** compare this candidate against the current shadow-only cards before choosing either. Check that the shadow is fully contained by the screen frame and that the enlarged screen does not dominate the object.
