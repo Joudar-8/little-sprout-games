@@ -7,7 +7,7 @@ function fakeBucket() {
   let generation = 1;
   return {
     objects,
-    async getFiles({ prefix }) { return [[...objects.keys()].filter(name => name.startsWith(prefix)).map(name => ({ name }))]; },
+    async getFiles({ prefix }) { return [[...objects.keys()].filter(name => name.startsWith(prefix)).map(name => ({ ...this.file(name), name }))]; },
     file(path) {
       return {
         async exists() { return [objects.has(path)]; },
