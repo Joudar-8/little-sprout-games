@@ -145,13 +145,66 @@ class MontiStore {
   getChildren() {
     if (!this.db.parentAccount) return [];
     if (this.db.parentAccount.account_status === 'registered' && !this.firebaseAuthenticated) return [];
-    return this.db.childProfiles.filter((c) => c.parent_id === this.db.parentAccount.parent_id);
+    return this.db.childProfiles.filter((c) =>
+      c.parent_id === this.db.parentAccount.parent_id
+      && (this.db.parentAccount.account_status !== 'registered' || c.cloud_synced === true)
+    );
   }
 
   getActiveChild() {
     const children = this.getChildren();
     if (!children.length) return null;
     return children.find((c) => c.child_id === this.db.activeChildId) || children[0];
+  }
+
+  mergeCloudChildProfiles(parentId, cloudChildren) {
+    if (!this.firebaseAuthenticated || this.db.parentAccount?.account_status !== 'registered'
+      || this.db.parentAccount.parent_id !== parentId || !Array.isArray(cloudChildren)) {
+      throw new Error('A matching authenticated parent session is required to merge cloud profiles.');
+    }
+
+    const cloudIds = new Set(cloudChildren.map((child) => child.child_id));
+    const existingById = new Map(this.db.childProfiles.map((child) => [child.child_id, child]));
+
+    this.db.childProfiles = this.db.childProfiles.map((child) => {
+      if (child.parent_id !== parentId || child.cloud_synced !== true || cloudIds.has(child.child_id)) return child;
+      return { ...child, cloud_synced: false };
+    });
+
+    for (const remoteChild of cloudChildren) {
+      const existing = existingById.get(remoteChild.child_id);
+      const merged = {
+        ...remoteChild,
+        stars: existing?.stars || 0,
+        achievements: existing?.achievements || [],
+        cloud_synced: true
+      };
+      const index = this.db.childProfiles.findIndex((child) => child.child_id === remoteChild.child_id);
+      if (index >= 0) this.db.childProfiles[index] = merged;
+      else this.db.childProfiles.push(merged);
+    }
+
+    const available = this.db.childProfiles.filter((child) =>
+      child.parent_id === parentId && child.cloud_synced === true
+    );
+    if (!available.some((child) => child.child_id === this.db.activeChildId)) {
+      this.db.activeChildId = available[0]?.child_id || null;
+    }
+    this.db.entryCompleted = Boolean(available.length);
+    this.save();
+    return available;
+  }
+
+  markChildCloudSynced(childId) {
+    const child = this.db.childProfiles.find((item) => item.child_id === childId);
+    if (!child || this.db.parentAccount?.account_status !== 'registered'
+      || child.parent_id !== this.db.parentAccount.parent_id || !this.firebaseAuthenticated) {
+      throw new Error('The child profile cannot be marked as synced for this parent session.');
+    }
+    child.cloud_synced = true;
+    this.db.entryCompleted = true;
+    this.save();
+    return child;
   }
 
   setActiveChild(childId) {
@@ -241,7 +294,8 @@ class MontiStore {
       audio_language: normalizeLang(audio_language || learning_language || interface_language || 'en-US'),
       stars: 0,
       achievements: [],
-      created_at: new Date().toISOString()
+      created_at: new Date().toISOString(),
+      cloud_synced: this.db.parentAccount.account_status !== 'registered'
     };
     this.db.childProfiles.push(child);
     this.db.activeChildId = child.child_id;
