@@ -115,10 +115,33 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
     if (!['IN_PROGRESS','COMPLETED'].includes(manifest.status)) {
       fail('failed-precondition','The server migration state is not recoverable.');
     }
-    const acceptedChunkIndexes = chunkSnap.docs
-      .map(doc => doc.data().chunkIndex)
-      .filter(index => Number.isInteger(index) && index >= 0 && index < manifest.expectedChunks)
-      .sort((a,b) => a-b);
+    if (!Number.isInteger(manifest.expectedChunks) || manifest.expectedChunks < 0
+      || manifest.expectedChunks > maxChunks || !/^[a-f0-9]{64}$/.test(manifest.payloadDigest || '')
+      || !manifest.counts || !Number.isInteger(manifest.schemaVersion)) {
+      fail('failed-precondition','The server migration manifest is invalid.');
+    }
+    if (chunkSnap.size > manifest.expectedChunks) {
+      fail('failed-precondition','The server migration contains too many accepted chunks.');
+    }
+    const acceptedChunkIndexes = [];
+    const seenIndexes = new Set();
+    for (const chunkDoc of chunkSnap.docs) {
+      const chunk = chunkDoc.data();
+      const index = chunk.chunkIndex;
+      if (!Number.isInteger(index) || index < 0 || index >= manifest.expectedChunks
+        || seenIndexes.has(index)
+        || chunkDoc.id !== `${migrationId}-${String(index).padStart(4, '0')}`
+        || !TYPES.has(chunk.recordType)
+        || !Array.isArray(chunk.records) || chunk.records.length < 1
+        || chunk.recordCount !== chunk.records.length
+        || typeof chunk.digest !== 'string'
+        || hash({ recordType:chunk.recordType, records:chunk.records }) !== chunk.digest) {
+        fail('failed-precondition','The server migration contains an invalid or inconsistent chunk.');
+      }
+      seenIndexes.add(index);
+      acceptedChunkIndexes.push(index);
+    }
+    acceptedChunkIndexes.sort((a,b) => a-b);
     return {
       status:manifest.status,
       migrationId,
