@@ -57,14 +57,24 @@ test('Functions emulator: callable enforces parent authentication and verified e
     await auth.createUser({ uid: unverifiedUid, email: unverifiedEmail, password, emailVerified: false });
     await db.doc(`parents/${verifiedUid}`).set({ email: verifiedEmail, schemaVersion: 1 });
 
-    const unauthenticated = await invoke('getGuestMigrationStatus', null);
-    assert.equal(unauthenticated.body?.error?.status, 'UNAUTHENTICATED',
-      `Expected unauthenticated rejection, got ${JSON.stringify(unauthenticated)}`);
+    const callableNames = [
+      'submitLearningSession',
+      'getGuestMigrationStatus',
+      'beginGuestMigration',
+      'submitGuestMigrationChunk',
+      'finalizeGuestMigration'
+    ];
 
     const unverifiedToken = await signIn(unverifiedEmail);
-    const unverified = await invoke('getGuestMigrationStatus', unverifiedToken);
-    assert.equal(unverified.body?.error?.status, 'PERMISSION_DENIED',
-      `Expected unverified-email rejection, got ${JSON.stringify(unverified)}`);
+    for (const callableName of callableNames) {
+      const unauthenticated = await invoke(callableName, null);
+      assert.equal(unauthenticated.body?.error?.status, 'UNAUTHENTICATED',
+        `Expected ${callableName} to reject unauthenticated requests, got ${JSON.stringify(unauthenticated)}`);
+
+      const unverified = await invoke(callableName, unverifiedToken);
+      assert.equal(unverified.body?.error?.status, 'PERMISSION_DENIED',
+        `Expected ${callableName} to reject unverified email, got ${JSON.stringify(unverified)}`);
+    }
 
     const verifiedToken = await signIn(verifiedEmail);
     const verified = await invoke('getGuestMigrationStatus', verifiedToken);
