@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const [main, store, auth, platform] = await Promise.all([
+const [main, store, auth, platform, dashboard] = await Promise.all([
   readFile(new URL('../src/main.js', import.meta.url), 'utf8'),
   readFile(new URL('../src/store.js', import.meta.url), 'utf8'),
   readFile(new URL('../src/auth.js', import.meta.url), 'utf8'),
-  readFile(new URL('../src/i18nPlatform.js', import.meta.url), 'utf8')
+  readFile(new URL('../src/i18nPlatform.js', import.meta.url), 'utf8'),
+  readFile(new URL('../src/parentDashboard.js', import.meta.url), 'utf8')
 ]);
 
 for (const capability of [
@@ -24,6 +25,14 @@ assert.match(main, /btn-password-reset[\s\S]*?requestParentPasswordReset/);
 assert.doesNotMatch(main, /246810|pendingReg|store\.registerParent\(|store\.signInParent\(/,
   'The demo verification and local password login flows must be removed');
 assert.match(store, /setFirebaseParent\(identity/);
+assert.match(store, /account_status === 'registered' && !this\.firebaseAuthenticated/,
+  'Registered parent access must be blocked without a live Firebase session');
+assert.match(store, /setFirebaseAuthState\(identity\)/,
+  'The persisted Firebase session must be reconciled with the local parent identity');
+assert.match(main, /subscribeToParentAuthState\(\(identity\)/,
+  'The app must restore Firebase Auth state on startup');
+assert.match(dashboard, /await signOutParentAccount\(\)/,
+  'Parent dashboard sign-out must terminate the Firebase session');
 assert.doesNotMatch(store, /password_hash:\s*btoa|btoa\s*\(/,
   'The local store must never create reversible password encodings');
 assert.match(store, /delete account\.password_hash/,
