@@ -4,6 +4,7 @@ import { createAccountDeletionService, accountDeletionStates as S, AccountDeleti
 
 function harness(overrides = {}) {
   const calls = [];
+  let transitionFailures = overrides.transitionFailures || 0;
   const records = new Map([['parent-1', {
     uid: 'parent-1', requestId: 'req-1', status: S.REQUESTED, createdAt: '2026-12-30T00:00:00.000Z'
   }]]);
@@ -15,6 +16,7 @@ function harness(overrides = {}) {
     },
     async transition(uid, expected, next, metadata) {
       calls.push(['transition', expected, next]);
+      if (transitionFailures > 0) { transitionFailures--; throw new Error('temporary ledger write failure'); }
       const current = records.get(uid);
       if (!current || current.status !== expected) {
         const error = new Error('Concurrent or invalid state transition.');
@@ -103,4 +105,24 @@ test('rejects invalid UIDs and missing deletion requests', async () => {
 
 test('rejects incomplete adapter wiring', () => {
   assert.throws(() => createAccountDeletionService({}), /adapters are required/);
+});
+
+
+test('retries safely when tombstone succeeds but state transition write fails', async () => {
+  const h = harness({ transitionFailures: 1 });
+  await assert.rejects(h.service.process('parent-1'), /temporary ledger write failure/);
+  assert.equal(h.records.get('parent-1').status, S.REQUESTED);
+  assert.equal(h.calls.some(c => c[0] === 'purge'), false);
+  assert.equal((await h.service.process('parent-1')).status, S.COMPLETED);
+  assert.equal(h.calls.filter(c => c[0] === 'tombstone').length, 2);
+});
+
+test('retries safely when Firestore purge succeeds but ledger transition fails', async () => {
+  const h = harness({ transitionFailures: 2 });
+  await assert.rejects(h.service.process('parent-1'), /temporary ledger write failure/);
+  assert.equal(h.records.get('parent-1').status, S.REQUESTED);
+  await assert.rejects(h.service.process('parent-1'), /temporary ledger write failure/);
+  assert.equal(h.records.get('parent-1').status, S.TOMBSTONED);
+  assert.equal((await h.service.process('parent-1')).status, S.COMPLETED);
+  assert.equal(h.calls.filter(c => c[0] === 'purge').length, 2);
 });
