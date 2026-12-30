@@ -399,6 +399,7 @@ export function renderParentDashboard({
           </div>
           <div class="pd-btn-row">
             <button type="button" id="pd-migration-preview" class="pill-btn">${ps(uiLang, 'guestMigrationPreview')}</button>
+            <button type="button" id="pd-migration-recover" class="pill-btn">${ps(uiLang, 'guestMigrationRecover')}</button>
           </div>
           <p class="demo-note" id="pd-migration-preview-summary" aria-live="polite"></p>
           <label class="pd-consent-row">
@@ -584,6 +585,29 @@ export function bindParentDashboardEvents({ uiLang, identity, onChangeTab, onExi
   let migrationPreviewCounts = null;
   let migrationBusy = false;
   const migrationClient = migrationPreviewButton ? createDefaultGuestMigrationClient(store) : null;
+
+  const migrationRecoverButton = document.getElementById('pd-migration-recover');
+  migrationRecoverButton?.addEventListener('click', async () => {
+    if (migrationBusy || !migrationClient) return;
+    migrationBusy = true;
+    migrationRecoverButton.disabled = true;
+    if (migrationStatus) migrationStatus.textContent = '';
+    try {
+      const recovered = await migrationClient.recover({ identity });
+      migrationPreviewCounts = recovered.counts;
+      if (migrationSummary) {
+        const c = recovered.counts;
+        migrationSummary.textContent = `${ps(uiLang, 'guestMigrationRecovered')} ${ps(uiLang, 'guestMigrationChildren')}: ${c.children}; ${ps(uiLang, 'guestMigrationSessions')}: ${c.sessions}; ${ps(uiLang, 'guestMigrationGameProgress')}: ${c.game_progress}; ${ps(uiLang, 'guestMigrationBeyondScreen')}: ${c.beyond_screen}.`;
+      }
+      if (migrationStatus) migrationStatus.textContent = ps(uiLang, 'guestMigrationRecoveryReady');
+    } catch (error) {
+      migrationPreviewCounts = null;
+      if (migrationStatus) migrationStatus.textContent = ps(uiLang, 'guestMigrationRecoveryFailed');
+    } finally {
+      migrationBusy = false;
+      migrationRecoverButton.disabled = false;
+    }
+  });
 
   migrationPreviewButton?.addEventListener('click', async () => {
     if (migrationBusy || !migrationClient) return;
