@@ -53,8 +53,8 @@ These are static source inspections, not browser, screen-reader, or child tests:
 
 - The range input has a live `aria-valuetext` update in Arabic and an `aria-describedby` hint.
 - Directional buttons are present alongside the range input, which gives a non-slider alternative but is not yet a clean A/B comparison.
-- Stage rendering replaces the contents of `#screen` with `innerHTML`. After a stage transition, keyboard focus is not explicitly moved to the new heading or first meaningful control. This should be fixed and tested before any accessibility claim.
-- The demo buttons update the range input and dispatch an input event; verify this interaction in real browsers and assistive technology.
+- Stage rendering replaces the contents of `#screen` with `innerHTML`; the Arabic slider and tap variants now move focus to the new stage heading. The completion action also focuses the newly created finish heading. These are source-level focus-management changes, not proof of correct behaviour across browsers or screen readers.
+- The directional buttons update the range input and dispatch an input event. Replay now also dispatches the same input event so the scene, hint text and Arabic `aria-valuetext` are refreshed together. Verify this interaction in real browsers and assistive technology.
 - The scene is deliberately LTR inside the RTL page. Keep that physical coordinate system stable.
 - The progress indicator's accessible label is static; consider exposing the current stage and total stages if it is useful and understandable, without creating noisy announcements.
 
@@ -70,4 +70,11 @@ These are static source inspections, not browser, screen-reader, or child tests:
 
 ## Current decision
 
-Keep the existing slider-plus-nudge prototype as **Variant A draft**. Design **Variant B** as a separate prototype before deciding. Do not replace the slider based on age assumptions alone, and do not integrate either variant into the Android runtime yet.
+Keep the slider-plus-nudge prototype as **Variant A draft** and the three-position tap prototype as **Variant B draft**. Both are now available as separate Arabic HTML artifacts. Variant B has a high-contrast selected state with a check mark; both variants have source-level stage and completion focus handling. Neither has been browser-tested, screen-reader-tested, or evaluated with children. Do not select a winner from code inspection or age assumptions alone, and do not integrate either variant into the Android runtime yet.
+
+
+## Follow-up source refinement (30 December 2026)
+
+Static review identified that the slider prototype's replay control changed the range value and scene but did not dispatch the input event. As a result, its hint text and Arabic accessible value text could remain stale after replay. Both English and Arabic slider prototypes now dispatch the input event during replay, keeping the scene, hint and accessible value description in sync. Their completion actions now move focus to the newly rendered finish heading. The Arabic tap variant has the same completion-heading focus behaviour and a selected state that uses a check mark plus high-contrast border/background rather than colour alone.
+
+These refinements have been checked by source inspection and JavaScript syntax parsing only. They are not browser or assistive-technology test results.
