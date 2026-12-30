@@ -218,3 +218,17 @@ A source inspection of the three-state prototype found that the watering-can pre
 The prototype now calls the scene renderer with the cast shadow hidden on the prediction stage. The object and its position remain visible; the screen remains blank until the comparison/reveal stage. The shared scene renderer defaults to showing the shadow in observation and comparison contexts.
 
 **Evidence boundary:** this is a source-level correction only. Verify in a real browser that the prediction screen is blank, the answer controls remain usable, and the reveal still shows both comparison states. No browser, Android, screen-reader or child testing is claimed.
+
+
+## 13. Two-scene comparison diagram candidate
+
+A separate low-fidelity artifact, `docs/prototypes/gentle-shadow-garden-comparison-diagrams-v1.html`, has been added to address a comprehension risk in the existing reveal cards. Instead of presenting only two shadow silhouettes, it places the same watering-can object, the fixed lantern, and the fixed screen in each state:
+
+- near-lantern state: the object is drawn closer to the lantern and its screen shadow is larger;
+- near-screen state: the same object is drawn closer to the screen and its screen shadow is smaller.
+
+The candidate is deliberately a separate comparison artifact. It does not replace the current three-state prototype or alter runtime. The diagrams are schematic, use authored shadow sizes, and must not be described as a physically accurate optical simulation.
+
+**Source inspection:** two SVG diagrams are present, both reuse the same watering-can path, the lamp/screen are in fixed positions, Arabic RTL page structure is present, and a narrow-screen single-column layout is defined. These are source checks only. The visual proportions, silhouette legibility, Arabic text rendering, and explanatory clarity have not been verified in a browser or on a phone.
+
+**Open design question:** the beam/cone graphic is decorative context, not a ray model. If children interpret it as a precise light path or confuse the shadow with a second object, simplify or remove it after educator/science review. Compare this candidate against the current shadow-only cards before choosing either.
