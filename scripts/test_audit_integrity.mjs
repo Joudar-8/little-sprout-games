@@ -334,7 +334,8 @@ testCase('1. Baseline repository passes (exit 0) with deferred security warnings
   assert.ok(res.stderr.includes('[WARN] SIG_TEXT (hu-HU) has 1 extra key(s) not in en-US: [washDone]'));
   assert.ok(res.stderr.includes("[WARN][DEFERRED] Hardcoded demo verification code '246810'"));
   assert.ok(res.stderr.includes('[WARN][DEFERRED] Reversible Base64 password encoding (btoa)'));
-  assert.ok(res.stderr.includes('[WARN][DEFERRED] Firebase Authentication is not yet integrated'));
+  assert.ok(!res.stderr.includes('[WARN][DEFERRED] Firebase Authentication is not yet integrated'),
+    'Firebase Authentication service is now implemented; the old deferred warning must not return');
   const firestoreRules = fs.readFileSync(path.join(REPO, 'firestore.rules'), 'utf8');
   assert.match(firestoreRules, /allow\s+read\s*,\s*write\s*:\s*if\s+false\s*;/,
     'Firestore rules must remain default-deny until authenticated ownership rules are implemented');
