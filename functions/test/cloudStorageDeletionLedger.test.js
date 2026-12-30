@@ -7,6 +7,7 @@ function fakeBucket() {
   let generation = 1;
   return {
     objects,
+    async getFiles({ prefix }) { return [[...objects.keys()].filter(name => name.startsWith(prefix)).map(name => ({ name }))]; },
     file(path) {
       return {
         async exists() { return [objects.has(path)]; },
@@ -86,4 +87,17 @@ test('rejects malformed UIDs and request IDs', async () => {
     ledger.createRequest({ uid: 'parent-4', requestId: 'x', createdAt: '2026-12-30' }),
     error => error.code === 'invalid-argument'
   );
+});
+
+test('lists only nonterminal deletion requests in creation order', async () => {
+  const ledger = createCloudStorageDeletionLedger(fakeBucket());
+  await ledger.createRequest({ uid: 'parent-z', requestId: 'request_zzzzzzzz', createdAt: '2026-12-30T02:00:00.000Z' });
+  await ledger.createRequest({ uid: 'parent-a', requestId: 'request_aaaaaaaa', createdAt: '2026-12-30T01:00:00.000Z' });
+  await ledger.transition('parent-a', 'REQUESTED', 'TOMBSTONED', {});
+  await ledger.transition('parent-a', 'TOMBSTONED', 'FIRESTORE_PURGED', {});
+  await ledger.transition('parent-a', 'FIRESTORE_PURGED', 'AUTH_PURGED', {});
+  await ledger.transition('parent-a', 'AUTH_PURGED', 'COMPLETED', {});
+  const pending = await ledger.listPending({ limit: 10 });
+  assert.deepEqual(pending.map(item => item.uid), ['parent-z']);
+  await assert.rejects(ledger.listPending({ limit: 101 }), error => error.code === 'invalid-argument');
 });
