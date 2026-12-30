@@ -32,6 +32,8 @@ jobs:
         run: npm run audit:dependencies
       - run: node --version && npm --version
       - run: npm ls @capacitor/core @capacitor/android @capacitor/cli vite
+      - name: Game Difficulty and Transition Regression Tests
+        run: npm run test:game-difficulty
       - name: Integrity Audit
         run: npm run check:integrity
       - name: Integrity Audit Tests
