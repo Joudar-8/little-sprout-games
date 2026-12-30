@@ -96,22 +96,20 @@ try {
   await updateOutboxStatus(db, valid.eventId, valid.parentUid, 'in_flight');
 
   // Simulate the app being terminated after dispatch but before a response.
-  const interruptedTx = db.transaction('sessionOutbox', 'readwrite');
-  const interruptedStore = interruptedTx.objectStore('sessionOutbox');
-  const interrupted = await new Promise((resolve, reject) => {
-    const request = interruptedStore.get(valid.eventId);
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-  interrupted.lastAttemptAt = new Date(now - 10 * 60 * 1000).toISOString();
   await new Promise((resolve, reject) => {
-    interruptedStore.put(interrupted).onsuccess = resolve;
-    interruptedStore.put; // keep transaction request completion explicit below
-  }).catch(() => {});
-  await new Promise((resolve, reject) => {
+    const interruptedTx = db.transaction('sessionOutbox', 'readwrite');
+    const interruptedStore = interruptedTx.objectStore('sessionOutbox');
     interruptedTx.oncomplete = resolve;
     interruptedTx.onerror = () => reject(interruptedTx.error);
     interruptedTx.onabort = () => reject(interruptedTx.error);
+    const getRequest = interruptedStore.get(valid.eventId);
+    getRequest.onerror = () => reject(getRequest.error);
+    getRequest.onsuccess = () => {
+      const interrupted = getRequest.result;
+      interrupted.lastAttemptAt = new Date(now - 10 * 60 * 1000).toISOString();
+      const putRequest = interruptedStore.put(interrupted);
+      putRequest.onerror = () => reject(putRequest.error);
+    };
   });
 
   assert.equal(await recoverStaleInFlightEvents(db, valid.parentUid, {
