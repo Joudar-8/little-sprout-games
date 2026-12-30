@@ -71,10 +71,10 @@ $("#screen").innerHTML='<h1 id="heading" tabindex="-1">'+copy[s].title+'</h1><p 
 const next=$("#next");if(next)next.addEventListener("click",()=>{if(stage===3&&!selected)return;if(stage===3)stage=4;else stage=Math.min(5,stage+1);render()});
 const move=$("#move");if(move)move.addEventListener("input",e=>{$("#demoScene").innerHTML=sceneSvg(+e.target.value);$("#demoHint").textContent=+e.target.value<50?"كلما اقترب الجسم من المصباح كبر الظل.":"كلما اقترب الجسم من الشاشة صغر الظل.";e.target.setAttribute("aria-valuetext",+e.target.value<50?"قرب المصباح":"قرب الشاشة")});
 const closerLamp=$("#closerLamp"),closerScreen=$("#closerScreen");[ [closerLamp,-15],[closerScreen,15] ].forEach(([btn,delta])=>{if(btn)btn.addEventListener("click",()=>{const m=$("#move");m.value=Math.max(10,Math.min(90,+m.value+delta));m.dispatchEvent(new Event("input",{bubbles:true}));});});
-const replay=$("#replay");if(replay)replay.addEventListener("click",()=>{if(stage===4){stage=1;render()}else{const m=$("#move");m.value=stage===1?88:10;$("#demoScene").innerHTML=sceneSvg(+m.value)}});
+const replay=$("#replay");if(replay)replay.addEventListener("click",()=>{if(stage===4){stage=1;render()}else{const m=$("#move");m.value=stage===1?88:10;m.dispatchEvent(new Event("input",{bubbles:true}))}});
 document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.choice;document.querySelectorAll("[data-choice]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("#feedback").textContent="تم اختيار الإجابة. يمكنك تغييرها قبل إظهار النتيجة.";$("#next").disabled=false}));
 const again=$("#again");if(again)again.addEventListener("click",()=>{stage=0;selected=null;object="pot";render()});
-const exit=$("#exit");if(exit)exit.addEventListener("click",()=>{$("#screen").innerHTML='<h1>شكراً لاستكشافك</h1><p class="sub">انتهى هذا النموذج الأولي.</p><button class="primary" id="restart">ابدأ من جديد</button>';$("#restart").addEventListener("click",()=>{stage=0;selected=null;render()})});
+const exit=$("#exit");if(exit)exit.addEventListener("click",()=>{$("#screen").innerHTML='<h1 id="finishHeading" tabindex="-1">شكراً لاستكشافك</h1><p class="sub">انتهى هذا النموذج الأولي.</p><button class="primary" id="restart">ابدأ من جديد</button>';$("#restart").addEventListener("click",()=>{stage=0;selected=null;render()});$("#finishHeading").focus()});
 const heading=$("#heading");if(heading)heading.focus();
 }
 render();
