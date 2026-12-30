@@ -25,6 +25,7 @@ import { registerParentCredentials, signInParentCredentials, resendParentVerific
 import { getCurrentParentIdentity, signOutParentAccount } from './auth.js';
 import { ensureParentProfile, listParentChildProfiles, saveParentChildProfile } from './parentRepository.js';
 import { persistRegisteredGameCompletion, recoverRegisteredGameCompletions } from './progressCompletion.js';
+import { drainPendingLearningSessions } from './progressSync.js';
 
 const state = {
   uiLang: normalizeLang(store.getActiveChild()?.interface_language || localStorage.getItem('lsg_lang') || 'en-US'),
@@ -57,6 +58,18 @@ function syncDocumentLang(langCode) {
 
 function getActiveChild() {
   return store.getActiveChild();
+}
+
+function scheduleRegisteredProgressSync(identity) {
+  void drainPendingLearningSessions({ identity, store }).then((result) => {
+    if (result.accepted || result.rejected || result.pending) {
+      console.info('Learning progress sync result:', result);
+    }
+  }).catch((error) => {
+    // Local progress remains durable in IndexedDB; the next authenticated
+    // startup or retry window can safely submit the same event ID again.
+    console.warn('Learning progress remains queued for cloud sync:', error?.message || error);
+  });
 }
 
 function isGamePlayable(game, child) {
@@ -740,6 +753,7 @@ async function showVictory(game) {
       if (store.getParent()?.account_status === 'registered') {
         const identity = await getCurrentParentIdentity();
         await persistRegisteredGameCompletion({ identity, store, child, game, durationSeconds: durationSec });
+        scheduleRegisteredProgressSync(identity);
       } else {
         store.recordGameCompletion({
           childId: child.child_id,
@@ -958,6 +972,7 @@ function render() {
         try {
           const recovery = await recoverRegisteredGameCompletions({ identity, store });
           if (recovery.applied || recovery.retained) console.info('Recovered local learning completions:', recovery);
+          scheduleRegisteredProgressSync(identity);
         } catch (recoveryError) {
           console.warn('Pending local learning completions could not be recovered yet:', recoveryError?.message || recoveryError);
         }
@@ -1203,6 +1218,7 @@ if (store.getParent()?.account_status === 'registered') {
       try {
         const recovery = await recoverRegisteredGameCompletions({ identity, store });
         if (recovery.applied || recovery.retained) console.info('Recovered local learning completions:', recovery);
+        scheduleRegisteredProgressSync(identity);
       } catch (recoveryError) {
         console.warn('Pending local learning completions could not be recovered yet:', recoveryError?.message || recoveryError);
       }
