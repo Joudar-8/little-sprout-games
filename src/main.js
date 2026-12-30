@@ -634,6 +634,7 @@ function openPaywall(targetGame = null) {
       `;
       document.getElementById('pw-go-reg')?.addEventListener('click', () => {
         dialog.close();
+        activeParentIdentity = null;
         store.signOut();
         state.entryMode = 'register';
         render();
@@ -1063,7 +1064,7 @@ function render() {
       uiLang: state.uiLang,
       onChangeTab: (tb) => { state.parentTab = tb; render(); },
       onExitDashboard: () => { state.inParentDashboard = false; render(); },
-      onOpenAuth: (mode) => { state.inParentDashboard = false; store.signOut(); state.entryMode = mode; render(); },
+      onOpenAuth: (mode) => { activeParentIdentity = null; state.inParentDashboard = false; store.signOut(); state.entryMode = mode; render(); },
       onRerender: render
     });
     return;
@@ -1237,6 +1238,7 @@ if (store.getParent()?.account_status === 'registered') {
       state.entryMode = cloudChildren.length ? 'choose' : 'new_child';
       render();
     }).catch(async (error) => {
+      activeParentIdentity = null;
       store.setFirebaseAuthState(null);
       state.entryMode = 'signin';
       state.pendingEmail = store.getParent()?.email || '';
