@@ -31,7 +31,7 @@ The current application code establishes these paths beneath an authenticated pa
 
 This inventory is based on the current repository code and rules, not a claim that no future service will add more paths. The implementation must include a recursive descendant purge and a test fixture containing every known path. A maintenance checklist must be updated whenever a new parent-scoped collection is introduced.
 
-The migration service also creates its own migration receipt hierarchy. Its exact root path must be preserved from `guestMigrationService.js` when implementation begins; do not assume it is nested beneath the parent profile merely because the parent document stores the active migration ID.
+The migration service receipt root is confirmed as `parents/{uid}/migrationReceipts/{migrationId}`, with `chunks` below the receipt and `records` below the receipt. These are descendants of the parent document and must be included in recursive deletion. Preserve this exact layout unless a separately reviewed migration changes it.
 
 ## 3. Required state machine
 
