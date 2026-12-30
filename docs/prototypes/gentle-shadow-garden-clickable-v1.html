@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263746">
+<title>MontiSprout — Gentle Shadow Garden prototype</title>
+<style>
+:root{--ink:#263746;--paper:#f7f6f0;--surface:#fff;--meadow:#2f7667;--leaf:#a8c98a;--sky:#8bb9d8;--sun:#f2c66d;--clay:#d97862;--lavender:#a99bcb;--line:#d8dfd8;--muted:#63727b;--shadow:#52606b}
+*{box-sizing:border-box}body{margin:0;background:#e9eee9;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #263746;outline-offset:3px}
+.shell{max-width:980px;margin:0 auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.brand{font-weight:800;letter-spacing:.02em}.tag{font-size:.78rem;color:var(--muted);background:#fff;padding:6px 10px;border-radius:99px;border:1px solid var(--line)}
+.panel{background:var(--paper);border:1px solid #dfe5dc;border-radius:24px;padding:clamp(16px,3vw,30px);box-shadow:0 12px 35px #26374612}
+.progress{display:flex;gap:6px;margin:0 0 18px}.progress span{height:6px;flex:1;background:#dce4dc;border-radius:8px}.progress span.on{background:var(--meadow)}
+h1{font-size:clamp(1.35rem,3vw,2rem);line-height:1.15;margin:0 0 8px}p{margin:0 0 16px}.sub{color:var(--muted);max-width:65ch}
+.scene{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(180deg,#e7edf1 0%,#f7f3e7 70%,#dce8d6 70%);border:1px solid #d7dfd8;min-height:270px;margin:18px 0}
+.scene svg{display:block;width:100%;height:auto;max-height:430px}.scene-label{font-size:12px;fill:var(--ink);font-weight:700}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.actions{display:flex;gap:10px;flex-wrap:wrap}
+.primary,.secondary,.choice{border:0;border-radius:14px;padding:12px 18px;font-weight:700;min-height:48px}.primary{background:var(--meadow);color:#fff}.secondary{background:#e5ebe5;color:var(--ink);border:1px solid #cbd6cc}.choice{background:#fff;border:2px solid #d8dfd8;min-width:130px;flex:1;display:grid;place-items:center;gap:8px}.choice[aria-pressed=true]{border-color:var(--meadow);box-shadow:0 0 0 2px #2f766722}.choice svg{width:100%;max-width:120px;height:76px}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.hint{background:#edf2eb;border-left:4px solid var(--meadow);padding:12px 14px;border-radius:10px;margin:14px 0}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.range-wrap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0}.range-wrap label{display:block;font-weight:700;margin-bottom:6px}.range-wrap input{width:100%;accent-color:var(--meadow)}.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem}
+.hidden{display:none!important}.footer{margin-top:14px;color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){.shell{padding:10px}.panel{border-radius:18px}.scene{min-height:210px}.controls{align-items:stretch}.actions{width:100%}.actions button{flex:1}.tag{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand">✦ MontiSprout</div><div class="tag">Design prototype · Not a production game</div></header>
+<section class="panel" aria-labelledby="heading">
+<div class="progress" aria-label="Prototype progress"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+<div id="screen"></div>
+<div class="footer"><span>Little Sprout · Age hypothesis 3–4</span><span>Prototype build 01 · No tracking or data collection</span></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let stage=0,position=72,selected=null,object="pot",revealed=false;
+const copy={
+intro:{title:"The Gentle Shadow Garden",text:"A little garden has a curious question. What happens to a shadow when we move an object?",button:"Let's look"},
+demo1:{title:"Watch the flower pot move",text:"The lantern stays still. The screen stays still. Watch what happens when the pot moves closer to the lantern.",button:"Next"},
+demo2:{title:"Now move it back",text:"Near the screen, the shadow becomes smaller. You can watch again whenever you like.",button:"Try it"},
+predict:{title:"What will its shadow look like?",text:"The object is near the lantern. Choose the shadow you think will appear.",button:"Show me"},
+reveal:{title:"Let's look together",text:"The shadow changes with the object's position. Notice its size on the screen.",button:"Next"},
+finish:{title:"A good noticing moment",text:"You explored how a shadow can change. Would you like another turn?",button:"Try again"}
+};
+function shadowSvg(scale=1){return '<svg viewBox="0 0 160 90" role="img" aria-label="Shadow outline"><ellipse cx="80" cy="72" rx="'+(28*scale)+'" ry="'+(12*scale)+'" fill="#52606b"/></svg>'}
+function sceneSvg(pos=72,shape="pot"){
+const x=110+pos*4.4,scale=0.42+(pos/100)*1.05;
+const obj=shape==="pot"?'<path d="M-20 -20 L20 -20 L16 18 L-16 18 Z M-15 -25 L15 -25" fill="#d97862" stroke="#263746" stroke-width="3" stroke-linejoin="round"/>':'<path d="M-21 -12 Q-20 -25 -7 -23 L9 -23 Q22 -22 20 -9 L15 18 L-15 18 Z M-9 -23 Q-6 -38 8 -34" fill="#8bb9d8" stroke="#263746" stroke-width="3" stroke-linejoin="round"/>';
+return '<svg viewBox="0 0 640 300" role="img" aria-label="A fixed lantern shines past an object onto a screen"><circle cx="74" cy="70" r="37" fill="#f2c66d" opacity=".32"/><path d="M60 52 Q74 35 88 52 L92 92 L56 92 Z" fill="#f2c66d" stroke="#263746" stroke-width="4"/><path d="M64 49 Q74 30 84 49" fill="none" stroke="#263746" stroke-width="4" stroke-linecap="round"/><path d="M92 75 L548 130 L548 230 L92 75" fill="#f2c66d" opacity=".12"/><rect x="548" y="58" width="18" height="172" rx="7" fill="#fff" stroke="#263746" stroke-width="4"/><rect x="30" y="232" width="590" height="10" rx="5" fill="#a8c98a"/><path d="M110 245 H520" stroke="#63727b" stroke-width="3" stroke-dasharray="7 8"/><path d="M130 252 v-13 M500 252 v-13" stroke="#263746" stroke-width="3"/><text x="120" y="272" class="scene-label">Near lantern</text><text x="470" y="272" class="scene-label" text-anchor="middle">Near screen</text><ellipse cx="548" cy="200" rx="'+(18*scale)+'" ry="'+(8*scale)+'" fill="#52606b" opacity=".95"/><g transform="translate('+x+' 205)">'+obj+'</g><path d="M'+(x+28)+' 205 L548 200" stroke="#d97862" stroke-width="2" stroke-dasharray="5 6" opacity=".35"/></svg>';
+}
+function setProgress(){document.querySelectorAll(".progress span").forEach((el,i)=>el.classList.toggle("on",i<=stage))}
+function render(){
+setProgress();const s=["intro","demo1","demo2","predict","reveal","finish"][stage];let body='';
+if(stage===0){body='<div class="scene">'+sceneSvg(72)+'</div><div class="controls"><span></span><div class="actions"><button class="primary" id="next">'+copy[s].button+'</button></div></div>'}
+if(stage===1||stage===2){body='<div class="scene" id="demoScene">'+sceneSvg(stage===1?10:88)+'</div><div class="range-wrap"><label for="move">Move the object along the path</label><input id="move" type="range" min="10" max="90" value="'+(stage===1?10:88)+'"><div class="ends"><span>Near lantern</span><span>Near screen</span></div></div><div class="hint" id="demoHint">Watch the shadow on the screen. The lantern and screen do not move.</div><div class="controls"><button class="secondary" id="replay">Replay demonstration</button><div class="actions"><button class="primary" id="next">'+copy[s].button+'</button></div></div>'}
+if(stage===3){body='<div class="scene">'+sceneSvg(16,object)+'</div><p class="sub">The watering can is close to the lantern. Which shadow will be larger?</p><div class="choices"><button class="choice" data-choice="small" aria-pressed="false"><span>Smaller shadow</span>'+shadowSvg(.55)+'</button><button class="choice" data-choice="large" aria-pressed="false"><span>Larger shadow</span>'+shadowSvg(1.15)+'</button></div><div class="controls"><span id="feedback" aria-live="polite"></span><div class="actions"><button class="primary" id="next" disabled>Show me</button></div></div>'}
+if(stage===4){const correct=selected==="large";body='<div class="scene">'+sceneSvg(16,object)+'</div><div class="hint" aria-live="polite">'+(correct?"Yes. Near the lantern, the shadow grows.":"Let's look together. Near the lantern, the shadow grows.")+'</div><div class="choices"><div class="choice">'+(correct?"Your choice":"A smaller shadow") + shadowSvg(.55)+'</div><div class="choice" aria-pressed="true">The shadow on the screen'+shadowSvg(1.15)+'</div></div><div class="controls"><button class="secondary" id="replay">See the demonstration again</button><div class="actions"><button class="primary" id="next">Next</button></div></div>'}
+if(stage===5){body='<div class="scene">'+sceneSvg(16,object)+'</div><div class="hint">You noticed how a shadow can change. There is no hurry. You can finish here or explore again.</div><div class="controls"><span></span><div class="actions"><button class="secondary" id="again">Try again</button><button class="primary" id="exit">Finished</button></div></div>'}
+$("#screen").innerHTML='<h1 id="heading">'+copy[s].title+'</h1><p class="sub">'+copy[s].text+'</p>'+body;
+const next=$("#next");if(next)next.addEventListener("click",()=>{if(stage===3&&!selected)return;if(stage===3)stage=4;else stage=Math.min(5,stage+1);render()});
+const move=$("#move");if(move)move.addEventListener("input",e=>{$("#demoScene").innerHTML=sceneSvg(+e.target.value);$("#demoHint").textContent=+e.target.value<50?"Closer to the lantern: the shadow grows.":"Closer to the screen: the shadow gets smaller."});
+const replay=$("#replay");if(replay)replay.addEventListener("click",()=>{if(stage===4){stage=1;render()}else{const m=$("#move");m.value=stage===1?10:88;$("#demoScene").innerHTML=sceneSvg(+m.value)}});
+document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.choice;document.querySelectorAll("[data-choice]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("#feedback").textContent="Choice selected. You can change it before revealing.";$("#next").disabled=false}));
+const again=$("#again");if(again)again.addEventListener("click",()=>{stage=0;selected=null;object="pot";render()});
+const exit=$("#exit");if(exit)exit.addEventListener("click",()=>{$("#screen").innerHTML='<h1>Thank you for exploring</h1><p class="sub">This prototype has reached its stopping point.</p><button class="primary" id="restart">Start again</button>';$("#restart").addEventListener("click",()=>{stage=0;selected=null;render()})});
+}
+render();
+</script>
+</body></html>
