@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { GAME_META, SIGNATURE_GAMES } from '../../src/gameCatalogMeta.js';
 import {
   createProgressService,
   ProgressError,
@@ -49,8 +50,16 @@ function createFakeDb({ childExists = true } = {}) {
   return db;
 }
 
-test('catalog maps every current game ID to one supported category', () => {
-  assert.equal(Object.keys(supportedGameCategories).length, 36);
+test('server category allowlist exactly matches the app 36-game catalog', () => {
+  const appCategories = {
+    ...Object.fromEntries(Object.entries(GAME_META).map(([id, meta]) => [id, meta.category])),
+    ...Object.fromEntries(SIGNATURE_GAMES.map((game) => [game.id, game.category]))
+  };
+  assert.equal(Object.keys(appCategories).length, 36);
+  assert.deepEqual(
+    Object.fromEntries(Object.entries(supportedGameCategories).map(([id, category]) => [id, category])),
+    Object.fromEntries(Object.entries(appCategories).map(([id, category]) => [id, category]))
+  );
   assert.equal(supportedGameCategories[5], 'math');
   assert.equal(supportedGameCategories[35], 'sel');
 });
