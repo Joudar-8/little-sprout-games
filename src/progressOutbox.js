@@ -184,8 +184,15 @@ export async function listPendingLearningSessions(db, parentUid) {
 }
 
 export async function updateOutboxStatus(db, eventId, parentUid, status, details = {}) {
-  const allowed = new Set(['in_flight', 'pending', 'accepted', 'rejected']);
-  if (!allowed.has(status)) throw new TypeError('Invalid outbox status.');
+  const transitions = {
+    pending: ['in_flight'],
+    in_flight: ['pending', 'accepted', 'rejected'],
+    accepted: [],
+    rejected: []
+  };
+  if (!Object.prototype.hasOwnProperty.call(transitions, status)) {
+    throw new TypeError('Invalid outbox status.');
+  }
   const tx = db.transaction(STORE_NAME, 'readwrite');
   const done = transactionDone(tx);
   const store = tx.objectStore(STORE_NAME);
@@ -195,6 +202,10 @@ export async function updateOutboxStatus(db, eventId, parentUid, status, details
       const record = request.result;
       if (!record || record.parentUid !== parentUid) {
         reject(new Error('OUTBOX_EVENT_NOT_FOUND'));
+        return;
+      }
+      if (!transitions[record.status]?.includes(status)) {
+        reject(new Error('INVALID_OUTBOX_STATE_TRANSITION'));
         return;
       }
       record.status = status;
