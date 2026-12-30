@@ -164,13 +164,17 @@ export function createCloudStorageDeletionLedger({ ledgerBucket, tombstoneBucket
 
       for (const file of files) {
         scanned++;
-        const match = /^deletion-requests\\/v1\\/([A-Za-z0-9_-]{1,128})\\.json$/.exec(file.name || '');
-        if (!match) continue;
+        const objectName = typeof file.name === 'string' ? file.name : '';
+        const objectPrefix = 'deletion-requests/v1/';
+        const objectSuffix = '.json';
+        if (!objectName.startsWith(objectPrefix) || !objectName.endsWith(objectSuffix)) continue;
+        const uid = objectName.slice(objectPrefix.length, -objectSuffix.length);
+        if (!/^[A-Za-z0-9_-]{1,128}$/.test(uid)) continue;
         const record = await readJsonObject(file);
-        if (!record || record.value.uid !== match[1]) continue;
+        if (!record || record.value.uid !== uid) continue;
         if (['REQUESTED', 'TOMBSTONED', 'FIRESTORE_PURGED', 'AUTH_PURGED'].includes(record.value.status)) {
           pending.push({
-            uid: match[1],
+            uid,
             requestId: record.value.requestId,
             status: record.value.status,
             createdAt: record.value.createdAt
