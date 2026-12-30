@@ -4,17 +4,68 @@ import { buildGuestMigrationSnapshot, chunkMigrationRecords } from './guestMigra
 import { initializeLocalFirebase } from './firebase.js';
 
 const CALLABLE_TIMEOUT_MS = 60_000;
+const MIGRATION_DB = 'montisprout_guest_migration_v1';
+const MIGRATION_STORE = 'pending';
+
+function openMigrationDb() {
+  if (!globalThis.indexedDB) throw new Error('MIGRATION_STORAGE_UNAVAILABLE');
+  return new Promise((resolve,reject) => {
+    const request = indexedDB.open(MIGRATION_DB,1);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(MIGRATION_STORE)) db.createObjectStore(MIGRATION_STORE,{keyPath:'key'});
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error('MIGRATION_STORAGE_OPEN_FAILED'));
+    request.onblocked = () => reject(new Error('MIGRATION_STORAGE_BLOCKED'));
+  });
+}
+
+export function createIndexedDbMigrationStorage() {
+  async function request(mode, action, value) {
+    const db = await openMigrationDb();
+    try {
+      return await new Promise((resolve,reject) => {
+        const tx = db.transaction(MIGRATION_STORE,mode);
+        const store = tx.objectStore(MIGRATION_STORE);
+        const req = action === 'get' ? store.get('active') : store.put({key:'active',...value});
+        let result;
+        req.onsuccess = () => { result = req.result; };
+        req.onerror = () => reject(req.error || new Error('MIGRATION_STORAGE_REQUEST_FAILED'));
+        tx.oncomplete = () => resolve(result || null);
+        tx.onerror = () => reject(tx.error || new Error('MIGRATION_STORAGE_TRANSACTION_FAILED'));
+        tx.onabort = () => reject(tx.error || new Error('MIGRATION_STORAGE_TRANSACTION_ABORTED'));
+      });
+    } finally { db.close(); }
+  }
+  return Object.freeze({
+    get: async () => {
+      const value = await request('readonly','get');
+      if (!value) return null;
+      const {key,...pending} = value;
+      return pending;
+    },
+    put: async (pending) => { await request('readwrite','put',pending); },
+    clear: async () => {
+      const db = await openMigrationDb();
+      try {
+        await new Promise((resolve,reject) => {
+          const tx = db.transaction(MIGRATION_STORE,'readwrite');
+          tx.objectStore(MIGRATION_STORE).delete('active');
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error || new Error('MIGRATION_STORAGE_CLEAR_FAILED'));
+          tx.onabort = () => reject(tx.error || new Error('MIGRATION_STORAGE_CLEAR_ABORTED'));
+        });
+      } finally { db.close(); }
+    }
+  });
+}
 
 function requireIdentity(identity) {
   if (!identity?.uid || identity.emailVerified !== true) {
     throw new Error('VERIFIED_PARENT_REQUIRED');
   }
   return identity.uid;
-}
-
-function persist(store) {
-  if (typeof store?.save !== 'function') throw new TypeError('A persistent MontiSprout store is required.');
-  store.save();
 }
 
 function sameCounts(a, b) {
@@ -34,14 +85,16 @@ export function createGuestMigrationClient({
   serverRead = getDocFromServer,
   snapshotBuilder = buildGuestMigrationSnapshot,
   chunker = chunkMigrationRecords,
+  storage = createIndexedDbMigrationStorage(),
   cryptoImpl = globalThis.crypto
 } = {}) {
   if (!store?.db || typeof store.save !== 'function') throw new TypeError('A MontiSprout store is required.');
+  if (!storage || typeof storage.get !== 'function' || typeof storage.put !== 'function') throw new TypeError('Durable migration storage is required.');
 
   async function preview() {
     const guest = store.db.guestParentAccount;
     if (!guest || guest.account_status !== 'guest') throw new Error('NO_GUEST_SNAPSHOT');
-    const pending = store.db.guestMigrationPending;
+    const pending = await storage.get();
     if (pending?.status === 'VERIFIED') return Object.freeze({ alreadyMigrated:true, counts:pending.counts });
     const migrationId = pending?.migrationId || cryptoImpl?.randomUUID?.();
     if (!migrationId) throw new Error('SECURE_UUID_UNAVAILABLE');
@@ -55,7 +108,7 @@ export function createGuestMigrationClient({
     const guest = store.db.guestParentAccount;
     if (!guest || guest.account_status !== 'guest') throw new Error('NO_GUEST_SNAPSHOT');
 
-    let pending = store.db.guestMigrationPending;
+    let pending = await storage.get();
     if (pending?.status === 'VERIFIED') return Object.freeze({ status:'VERIFIED', counts:pending.counts });
     if (pending && pending.parentUid !== uid) throw new Error('MIGRATION_BELONGS_TO_DIFFERENT_PARENT');
 
@@ -70,8 +123,7 @@ export function createGuestMigrationClient({
         counts:snapshot.manifest.counts, expectedChunks:chunks.length,
         acceptedChunkIndexes:[], createdAt:new Date().toISOString()
       };
-      store.db.guestMigrationPending = pending;
-      persist(store);
+      await storage.put(pending);
     }
 
     const { functions, firestore } = getServices();
@@ -80,7 +132,7 @@ export function createGuestMigrationClient({
     const finalize = callableFactory(functions,'finalizeGuestMigration',{timeout:CALLABLE_TIMEOUT_MS});
 
     pending.status = 'UPLOADING';
-    persist(store);
+    await storage.put(pending);
     const beginResult = await begin({
       migrationId:pending.migrationId,
       payloadDigest:pending.digest,
@@ -105,7 +157,7 @@ export function createGuestMigrationClient({
         }
         if (!pending.acceptedChunkIndexes.includes(chunk.chunk_index)) {
           pending.acceptedChunkIndexes.push(chunk.chunk_index);
-          persist(store);
+          await storage.put(pending);
         }
         onProgress(Object.freeze({
           completed:pending.acceptedChunkIndexes.length,
@@ -139,7 +191,7 @@ export function createGuestMigrationClient({
       counts:pending.counts,
       completedAt:receipt.completedAt.toDate?.()?.toISOString?.() || null
     };
-    persist(store);
+    await storage.put(pending);
     return Object.freeze({ status:'VERIFIED', migrationId:pending.migrationId, counts:pending.counts });
   }
 
