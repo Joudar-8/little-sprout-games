@@ -7,7 +7,10 @@ import {
   enqueueLearningSession,
   listPendingLearningSessions,
   updateOutboxStatus,
-  recoverStaleInFlightEvents
+  recoverStaleInFlightEvents,
+  listUnappliedLearningSessions,
+  markLearningSessionLocallyApplied,
+  getOutboxEvent
 } from '../src/progressOutbox.js';
 
 const now = Date.parse('2026-12-30T00:00:00.000Z');
