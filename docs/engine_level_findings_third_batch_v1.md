@@ -1,0 +1,205 @@
+# MontiSprout — Engine-Level Findings: Third Review Batch
+
+**Branch:** `phase-content-roadmap-and-game-audit`  
+**Reviewed source:** `src/engines.js` at the branch source commit recorded in the curriculum map.  
+**Scope:** Games #11, #13, #15–18, #21, #22, #24–25 and #29.  
+**Status:** Source-code inspection only. No child testing, educator approval, locale specialist sign-off or runtime/device verification is implied.
+
+## 1. #13 Ice Cream Stack — sequence copying
+
+**Observed implementation**
+- Creates three colour/flavour entries (pink, yellow, green).
+- Randomises an order card and asks the child to build the same order by selecting colours.
+- Completes after all three items are placed.
+- The round wrapper repeats the task with another shuffled order.
+
+**What it currently practises**
+- Visual sequence observation and reproduction, with colour discrimination and ordered selection.
+
+**Limitations**
+- The sequence has only three items and a fixed set of three colours.
+- It does not currently establish a progression from AB patterns to AAB/ABC or longer sequences.
+- Colour is the primary distinguishing cue; no non-colour shape/texture cue is shown in this engine branch.
+- The instruction is presented as the game title and the speak button is disabled for this interaction.
+
+**Disposition**
+- Keep only if the product objective is explicitly sequence copying. Redesign with a carefully scaffolded progression and redundant non-colour cues; otherwise it risks overlapping #2 and #31.
+
+## 2. #16 Meadow Xylophone — auditory sequence recall
+
+**Observed implementation**
+- Generates a random three-note sequence from four tones.
+- Plays the sequence and visually lights each corresponding key.
+- Allows the child to reproduce the sequence; an error resets the response to the first note.
+- A new random melody is generated on the next round.
+
+**What it currently practises**
+- Short auditory sequence attention and immediate recall, with visual support.
+
+**Limitations**
+- Three notes are used in each round; no explicit difficulty progression is visible in this engine branch.
+- The visual lights provide a parallel visual cue, so the task is not audio-only listening.
+- An error resets the entire sequence without an intermediate scaffold or replay control visible in this branch.
+- The prompt's speak button is disabled; the melody itself is the instructional cue.
+
+**Disposition**
+- Retain as a candidate auditory-memory/sequence activity only if that objective is deliberate. Add optional replay, gentle chunking or progressive support; verify sound accessibility and provide a non-audio alternative without changing the objective invisibly.
+
+## 3. #15 Bunny Vet Clinic — care-object vocabulary
+
+**Observed implementation**
+- Uses three fixed prompt-and-match examples linking a bandage, thermometer and stethoscope to matching care-related objects.
+- Distractors include other care objects and medicine/food imagery.
+
+**What it currently practises**
+- Recognition of basic care-object vocabulary and visual matching.
+
+**Limitations**
+- The title may imply that a child is learning to diagnose or treat an animal, while the implementation is primarily object matching.
+- The thermometer/medicine relationship must not imply that children should independently measure, choose or administer treatment.
+- No explicit adult-help or animal-welfare boundary is conveyed by the engine.
+
+**Disposition**
+- Narrow the objective to recognising care tools and asking a trusted adult for help. Review every prompt with a veterinary/child-safety educator; do not frame this as veterinary diagnosis or treatment.
+
+## 4. #17 Weather Dress-Up — weather/object association
+
+**Observed implementation**
+- Three fixed examples associate rain with an umbrella, snow with scarf/gloves vocabulary, and sun with sunglasses.
+- Each round asks the child to select the matching object from three choices.
+
+**What it currently practises**
+- Weather vocabulary and simple contextual association.
+
+**Limitations**
+- Clothing and weather choices are not universal rules; climate, culture, personal needs and actual conditions vary.
+- The snow example uses a scarf label but a glove emoji in the inspected data, creating a possible text/visual mismatch.
+- Three fixed associations do not provide observation, reasoning or flexible decision-making.
+
+**Disposition**
+- Rebuild around context-sensitive choices (for example, “What might help today?”) and explicitly allow more than one reasonable option where appropriate. Audit text/icon agreement in every locale.
+
+## 5. #18 Shadow Safari — silhouette matching
+
+**Observed implementation**
+- Presents an animal emoji with a shadow-style filter and asks the child to match it to the named animal.
+- Three fixed animal prompts are used.
+
+**What it currently practises**
+- Visual shape recognition and object-to-silhouette matching.
+
+**Limitations**
+- The silhouette is generated by applying a CSS brightness filter to the same emoji, not from a separately authored, controlled silhouette.
+- Recognition may depend on platform-specific emoji contours and details rather than robust shape features.
+- The task does not explore how shadows change with light direction or object position.
+
+**Disposition**
+- Replace emoji-filter shadows with purpose-drawn silhouettes. Decide whether the learning objective is silhouette recognition or light/shadow science; these require different interactions.
+
+## 6. #21 Traffic Light Bus — colour/signal matching, not pedestrian safety
+
+**Observed implementation**
+- Shows a traffic-light colour and asks the child to select the same colour from three choices.
+- The associated emoji include a moving bus for green, a stop sign for red and a warning sign for yellow.
+
+**What it currently practises**
+- Colour-word and signal-colour matching.
+
+**Limitations**
+- It does not teach a safe pedestrian sequence, checking traffic, crossing at a designated place or staying with an adult.
+- A green traffic signal does not mean that it is always safe for a child to cross.
+- The bus-motion emoji beside green can create a misleading signal association.
+
+**Disposition**
+- Do not market or label this implementation as a safety-learning game. Either narrow it to traffic-light colour recognition or rebuild it around adult-supervised pedestrian safety with explicit caveats and safe behaviour modelling. This is a release-critical content review.
+
+## 7. #22 Emotion Monsters — expression matching
+
+**Observed implementation**
+- Presents happy, sad and sleepy labels and asks the child to match each label to an emoji expression.
+- Each round uses one fixed expression association.
+
+**What it currently practises**
+- Recognition and naming of a small set of emotion/state labels.
+
+**Limitations**
+- “Sleepy” is a state, not necessarily an emotion; the current set is narrow.
+- Facial emoji are not reliable universal representations of how people feel.
+- The task does not invite the child to notice context, tolerate mixed feelings or recognise that people may express feelings differently.
+
+**Disposition**
+- Retain only as an introductory vocabulary component, then redesign with varied illustrated faces/scenarios, non-judgmental language and caregiver conversation prompts. Never label emotions as good or bad.
+
+## 8. #24 Garden Bug Homes — organism relationship matching
+
+**Observed implementation**
+- Three fixed pairs: bee→flower, frog→lily pad, butterfly→leaf.
+- Each asks for one matching object from a small set of distractors.
+
+**What it currently practises**
+- Basic association between selected organisms and environmental features.
+
+**Limitations**
+- These are not comprehensive or exclusive habitats; the wording/title can imply a false one-to-one home relationship.
+- Bees use flowers as food sources but do not live in flowers; butterflies do not simply “live” on leaves.
+- A lily pad is not a frog's complete habitat.
+
+**Disposition**
+- Rewrite as precise ecological relationships (for example, “Where might a frog find water?” or “What does a bee visit for nectar?”), distinguish food/shelter/habitat and review by an ecology educator.
+
+## 9. #25 Color Mixing Lab — fixed additive-looking colour outcomes
+
+**Observed implementation**
+- Presents three fixed pairs: red+yellow→orange, blue+yellow→green, red+blue→purple.
+- Child selects the expected resulting colour.
+
+**What it currently practises**
+- Recall of conventional primary-pigment mixing outcomes.
+
+**Limitations**
+- Real paint/pigment results depend on the actual pigments and proportions; screen RGB colours do not physically mix like paint.
+- The implementation is a recall quiz, not an experiment: no mixing, observation or adjustment occurs.
+- The three fixed examples do not provide progression or investigate why outcomes vary.
+
+**Disposition**
+- Either narrow to “remember common paint-mixing results” or rebuild as an interactive simulated paint experiment, clearly distinguishing a simplified model from real materials. Use accessible labels/patterns as well as colour.
+
+## 10. #29 Mirror Butterfly — matching, not demonstrated symmetry
+
+**Observed implementation**
+- Uses three emoji patterns (star, heart, flower).
+- Shows the target emoji and asks the child to select the same emoji in a preview formatted as target | candidate.
+
+**What it currently practises**
+- Same-symbol matching.
+
+**Limitations**
+- The engine does not construct mirrored halves, a reflection axis or a symmetric figure.
+- The title and skill label “Symmetry” overstate what the interaction demonstrates.
+- The three rounds repeat a same-symbol recognition action.
+
+**Disposition**
+- Rename/narrow to visual matching, or rebuild with a clear axis and half-image completion. Do not retain “symmetry” as the learning claim until the child manipulates or recognises actual symmetry.
+
+## 11. Cross-game conclusions
+
+1. **Labels must match the child action.** #21 is colour matching rather than pedestrian safety; #29 is same-symbol matching rather than symmetry; #25 is recall rather than an experiment.
+2. **Visual representation is part of the learning task.** Emoji and CSS filters are not reliable source material for silhouette, facial expression, animal habitat or traffic-safety teaching.
+3. **Fixed three-round content is not enough.** Several games use three examples without a designed progression or transfer prompt.
+4. **Context matters.** Weather, health/care, emotions, ecology and road safety should not be taught as rigid one-to-one rules where the real world is variable.
+5. **No automatic deletion.** These findings support a choice between narrowing the objective, redesigning the interaction, merging it into a stronger game or replacing it. The final choice should follow curriculum review and formative testing.
+
+## 12. Recommended priority decisions
+
+| Game | Immediate decision to take into curriculum review |
+|---|---|
+| #13 Ice Cream Stack | Confirm sequence-copying objective and add non-colour cues/progression |
+| #15 Bunny Vet Clinic | Reframe as care-object recognition and adult-help awareness |
+| #16 Meadow Xylophone | Confirm auditory sequence objective; add replay/scaffold and accessible alternative |
+| #17 Weather Dress-Up | Fix label/visual mismatch and remove rigid cultural assumptions |
+| #18 Shadow Safari | Replace emoji-filter silhouette with authored silhouettes |
+| #21 Traffic Light Bus | Rebuild for safety or narrow the claim to signal-colour recognition |
+| #22 Emotion Monsters | Expand emotion vocabulary and contextual, non-judgmental interpretation |
+| #24 Garden Bug Homes | Correct ecological relationships and wording |
+| #25 Color Mixing Lab | Clarify simplified pigment model or build an actual interactive simulation |
+| #29 Mirror Butterfly | Rebuild real symmetry or remove the symmetry claim |

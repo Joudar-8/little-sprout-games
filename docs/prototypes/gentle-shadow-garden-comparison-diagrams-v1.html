@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263746">
+<title>MontiSprout — مقارنة مشهد الظل</title>
+<style>
+:root{color-scheme:light;--ink:#263746;--paper:#f7f6f0;--line:#d8dfd8;--muted:#63727b;--green:#2f7667;--sun:#f2c66d}
+*{box-sizing:border-box}
+body{margin:0;background:#e9eee9;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:900px;margin:auto;padding:16px}
+header,.intro,.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px}
+header{margin-bottom:14px}h1{font-size:1.55rem;line-height:1.25;margin:0 0 8px}h2{font-size:1.08rem;margin:0 0 8px}
+p{margin:0 0 10px}.muted{color:var(--muted);font-size:.92rem}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.card{min-width:0}.diagram{direction:ltr;background:#e8eff0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto}.labels{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--muted);direction:ltr;padding:4px 3px}
+.key{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:.85rem}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:5px}
+.note{background:#edf2eb;border-inline-start:4px solid var(--green);padding:12px;border-radius:10px}
+@media(max-width:620px){main{padding:9px}.cards{grid-template-columns:1fr}.card{padding:12px}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>لماذا يكبر الظل قرب المصباح؟</h1>
+<p class="muted">نموذج مقارنة بصري منخفض الدقة — إبريق الري نفسه في حالتين، والمصباح والشاشة ثابتان.</p>
+</header>
+<section class="intro">
+<p>الفكرة التي نريد أن يلاحظها الطفل: الجسم يتحرك على المسار، أما المصباح والشاشة فلا يتحركان. نعرض موضع الجسم والظل معاً حتى لا تصبح المقارنة مجرد اختيار بين شكلين منفصلين.</p>
+<div class="key"><span><i class="dot" style="background:#f2c66d"></i>المصباح</span><span><i class="dot" style="background:#8bb9d8"></i>إبريق الري</span><span><i class="dot" style="background:#52606b"></i>الظل</span></div>
+</section>
+<div class="cards">
+<article class="card">
+<h2>الجسم قريب من المصباح</h2>
+<div class="diagram">
+<svg viewBox="0 0 320 150" role="img" aria-label="المصباح على اليسار، إبريق الري في منتصف المسار قريب من المصباح، وظله كبير داخل الشاشة على اليمين">
+<rect width="320" height="150" fill="#e8eff0"/>
+<path d="M24 96H293" stroke="#a8c98a" stroke-width="7" stroke-linecap="round"/>
+<circle cx="27" cy="61" r="16" fill="#f2c66d" stroke="#263746" stroke-width="2"/>
+
+<rect x="250" y="24" width="64" height="91" rx="4" fill="#fff" stroke="#263746" stroke-width="2"/>
+<rect x="257" y="29" width="50" height="81" rx="2" fill="#edf1eb"/>
+<defs><clipPath id="lampScreenClip"><rect x="257" y="29" width="50" height="81" rx="2"/></clipPath></defs>
+<g clip-path="url(#lampScreenClip)"><path d="M-23 -10 Q-22 -25 -8 -24 L10 -24 Q24 -22 22 -7 L16 20 L-17 20 Z M-8 -24 Q-6 -39 9 -34 M-23 -8 Q-40 -15 -39 1 Q-38 15 -18 13" transform="translate(282 69) scale(.72)" fill="#52606b"/></g>
+<path d="M-23 -10 Q-22 -25 -8 -24 L10 -24 Q24 -22 22 -7 L16 20 L-17 20 Z M-8 -24 Q-6 -39 9 -34 M-23 -8 Q-40 -15 -39 1 Q-38 15 -18 13" transform="translate(116 89) scale(.48)" fill="#8bb9d8" stroke="#263746" stroke-width="3" stroke-linejoin="round"/>
+<path d="M116 105V117" stroke="#263746" stroke-dasharray="3 3"/>
+<text x="27" y="137" text-anchor="middle" font-size="10" fill="#263746">مصباح</text><text x="116" y="137" text-anchor="middle" font-size="10" fill="#263746">الجسم</text><text x="282" y="137" text-anchor="middle" font-size="10" fill="#263746">الشاشة</text>
+</svg>
+</div>
+<p class="muted">الجسم أقرب إلى المصباح، والظل أكبر.</p>
+</article>
+<article class="card">
+<h2>الجسم قريب من الشاشة</h2>
+<div class="diagram">
+<svg viewBox="0 0 320 150" role="img" aria-label="المصباح على اليسار، إبريق الري في منتصف المسار قريب من الشاشة، وظله أصغر داخل الشاشة على اليمين">
+<rect width="320" height="150" fill="#e8eff0"/>
+<path d="M24 96H293" stroke="#a8c98a" stroke-width="7" stroke-linecap="round"/>
+<circle cx="27" cy="61" r="16" fill="#f2c66d" stroke="#263746" stroke-width="2"/>
+
+<rect x="250" y="24" width="64" height="91" rx="4" fill="#fff" stroke="#263746" stroke-width="2"/>
+<rect x="257" y="29" width="50" height="81" rx="2" fill="#edf1eb"/>
+<defs><clipPath id="screenScreenClip"><rect x="257" y="29" width="50" height="81" rx="2"/></clipPath></defs>
+<g clip-path="url(#screenScreenClip)"><path d="M-23 -10 Q-22 -25 -8 -24 L10 -24 Q24 -22 22 -7 L16 20 L-17 20 Z M-8 -24 Q-6 -39 9 -34 M-23 -8 Q-40 -15 -39 1 Q-38 15 -18 13" transform="translate(282 69) scale(.38)" fill="#52606b"/></g>
+<path d="M-23 -10 Q-22 -25 -8 -24 L10 -24 Q24 -22 22 -7 L16 20 L-17 20 Z M-8 -24 Q-6 -39 9 -34 M-23 -8 Q-40 -15 -39 1 Q-38 15 -18 13" transform="translate(232 89) scale(.48)" fill="#8bb9d8" stroke="#263746" stroke-width="3" stroke-linejoin="round"/>
+<path d="M232 105V117" stroke="#263746" stroke-dasharray="3 3"/>
+<text x="27" y="137" text-anchor="middle" font-size="10" fill="#263746">مصباح</text><text x="232" y="137" text-anchor="middle" font-size="10" fill="#263746">الجسم</text><text x="282" y="137" text-anchor="middle" font-size="10" fill="#263746">الشاشة</text>
+</svg>
+</div>
+<p class="muted">الجسم أقرب إلى الشاشة، والظل أصغر.</p>
+</article>
+</div>
+<section class="note">
+<strong>حدود النموذج:</strong> هذا رسم تخطيطي نوعي، وليس محاكاة ضوئية دقيقة. أحجام الظلال موضوعة لتوضيح العلاقة التعليمية فقط. يجب مراجعة الرسم على شاشة هاتف، والتحقق من أن شكل إبريق الري والظل واضحان وأن الطفل لا يخلط بين موقع الجسم وموقع الظل.
+</section>
+</main>
+</body>
+</html>

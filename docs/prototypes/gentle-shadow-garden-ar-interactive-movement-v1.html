@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263746">
+<title>MontiSprout — حديقة الظلال التفاعلية</title>
+<style>
+:root{color-scheme:light;--ink:#263746;--paper:#fbfaf5;--line:#d8dfd8;--muted:#63727b;--green:#2f7667;--green-soft:#e5f0e9;--sun:#f2c66d}
+*{box-sizing:border-box}
+body{margin:0;background:#e9eee9;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:680px;margin:auto;padding:14px}
+header,.panel,.controls,.note{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px}
+header{margin-bottom:12px}h1{font-size:1.45rem;line-height:1.3;margin:0 0 7px}h2{font-size:1.08rem;margin:0 0 8px}
+p{margin:0 0 9px}.muted{color:var(--muted);font-size:.92rem}
+.scene{direction:ltr;background:#e8eff0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+svg{display:block;width:100%;height:auto}
+.controls{margin-top:12px}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+button{font:inherit;font-weight:650;color:var(--ink);background:#fff;border:2px solid #bdcbc4;border-radius:12px;padding:12px 6px;min-height:54px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+button:focus-visible{outline:3px solid #b66b25;outline-offset:3px}
+#feedback{margin:12px 0 0;padding:11px 12px;border-radius:10px;background:#edf2eb;min-height:48px}
+.note{margin-top:12px;font-size:.88rem;color:var(--muted)}
+@media(max-width:390px){main{padding:9px}.choices{gap:5px}button{font-size:.88rem;padding:10px 3px}}
+@media(prefers-reduced-motion:no-preference){#can{transition:transform .35s ease}#shadow{transition:transform .35s ease}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>حديقة الظلال: حرّك إبريق الري</h1>
+<p class="muted">اختر مكان إبريق الري. راقب كيف يتغير ظله على الشاشة.</p>
+</header>
+<section class="panel" aria-labelledby="scene-title">
+<h2 id="scene-title">المصباح والشاشة ثابتان</h2>
+<div class="scene">
+<svg viewBox="0 0 320 158" role="img" aria-labelledby="scene-label scene-desc">
+<title id="scene-label">مشهد إبريق الري والظل</title>
+<desc id="scene-desc">مصباح ثابت على اليسار، ومسار يتحرك عليه إبريق الري، وشاشة ثابتة على اليمين. الظل يظهر داخل الشاشة.</desc>
+<defs>
+<clipPath id="screenClip"><rect x="257" y="29" width="50" height="81" rx="2"/></clipPath>
+<path id="canShape" d="M-23 -10 Q-22 -25 -8 -24 L10 -24 Q24 -22 22 -7 L16 20 L-17 20 Z M-8 -24 Q-6 -39 9 -34 M-23 -8 Q-40 -15 -39 1 Q-38 15 -18 13"/>
+</defs>
+<rect width="320" height="158" fill="#e8eff0"/>
+<path d="M24 96H293" stroke="#a8c98a" stroke-width="7" stroke-linecap="round"/>
+<circle cx="27" cy="61" r="16" fill="#f2c66d" stroke="#263746" stroke-width="2"/>
+<path d="M27 79V91" stroke="#263746" stroke-width="2"/>
+<rect x="250" y="24" width="64" height="91" rx="4" fill="#fff" stroke="#263746" stroke-width="2"/>
+<rect x="257" y="29" width="50" height="81" rx="2" fill="#edf1eb"/>
+<g clip-path="url(#screenClip)">
+<use id="shadow" href="#canShape" transform="translate(282 69) scale(.72)" fill="#52606b"/>
+</g>
+<g id="can" transform="translate(110 89)">
+<use href="#canShape" transform="scale(.48)" fill="#8bb9d8" stroke="#263746" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<path d="M110 105V117" stroke="#263746" stroke-dasharray="3 3"/>
+<text x="27" y="139" text-anchor="middle" font-size="10" fill="#263746">مصباح ثابت</text>
+<text x="282" y="139" text-anchor="middle" font-size="10" fill="#263746">شاشة ثابتة</text>
+</svg>
+</div>
+<p class="muted" style="margin-top:8px">إبريق الري يتحرك على المسار بين المصباح والشاشة.</p>
+</section>
+<section class="controls" aria-label="اختيار مكان إبريق الري">
+<h2>أين نضع إبريق الري؟</h2>
+<div class="choices">
+<button type="button" data-position="lamp" aria-pressed="true">قرب المصباح</button>
+<button type="button" data-position="middle" aria-pressed="false">في المنتصف</button>
+<button type="button" data-position="screen" aria-pressed="false">قرب الشاشة</button>
+</div>
+<p id="feedback" role="status" aria-live="polite">إبريق الري قريب من المصباح. انظر إلى ظله الكبير.</p>
+</section>
+<section class="note">
+<strong>ملاحظة:</strong> هذا نموذج تعليمي نوعي بثلاثة مواضع، وليس محاكاة ضوئية دقيقة. الهدف ملاحظة العلاقة: عندما يقترب الجسم من المصباح يكبر ظله، وعندما يقترب من الشاشة يصغر.
+</section>
+</main>
+<script>
+(function(){
+ const can=document.getElementById('can');
+ const shadow=document.getElementById('shadow');
+ const feedback=document.getElementById('feedback');
+ const desc=document.getElementById('scene-desc');
+ const buttons=[...document.querySelectorAll('button[data-position]')];
+ const states={
+  lamp:{x:110,scale:.72,message:'إبريق الري قريب من المصباح. ظله كبير على الشاشة.'},
+  middle:{x:174,scale:.55,message:'إبريق الري في المنتصف. حجم ظله متوسط.'},
+  screen:{x:232,scale:.38,message:'إبريق الري قريب من الشاشة. ظله صغير على الشاشة.'}
+ };
+ function choose(name){
+  const s=states[name]; if(!s)return;
+  can.setAttribute('transform','translate('+s.x+' 89)');
+  shadow.setAttribute('transform','translate(282 69) scale('+s.scale+')');
+  feedback.textContent=s.message;
+  desc.textContent=s.message+' المصباح والشاشة ثابتان.';
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.position===name)));
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.position)));
+ choose('lamp');
+})();
+</script>
+</body>
+</html>
