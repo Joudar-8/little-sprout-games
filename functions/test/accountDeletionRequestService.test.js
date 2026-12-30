@@ -5,11 +5,12 @@ import {
   AccountDeletionRequestError
 } from '../src/accountDeletionRequestService.js';
 
-function setup({ existing = null, parent = { exists: true, data: { uid: 'parent-1' } }, now = 1_800_000_000_000 } = {}) {
+function setup({ existing = null, parent = { exists: true, data: { uid: 'parent-1' } }, deletionGate = null, now = 1_800_000_000_000 } = {}) {
   const calls = [];
   let record = existing;
   const service = createAccountDeletionRequestService({
     now: () => now,
+    deletionGate,
     createRequestId: () => 'server-request-id-123',
     ledger: {
       async get(uid) { calls.push(['ledger.get', uid]); return record; },
@@ -110,4 +111,24 @@ test('concurrent request creation returns the winning durable request', async ()
   assert.equal(reads, 2);
   assert.equal(result.requestId, 'winner-request-123');
   assert.equal(result.alreadyRequested, true);
+});
+
+
+test('repeated pending requests restore the Firestore write gate before returning', async () => {
+  const gateCalls = [];
+  const { service, calls } = setup({
+    existing: { requestId: 'original-request', status: 'TOMBSTONED', createdAt: '2026-12-30T10:00:00.000Z' },
+    deletionGate: { async lock(input) { gateCalls.push(input); return { requestId: input.requestId, alreadyLocked: false }; } }
+  });
+  const result = await service.request({
+    uid: 'parent-1', emailVerified: true, authTime: 1_800_000_000
+  });
+  assert.equal(result.requestId, 'original-request');
+  assert.equal(result.alreadyRequested, true);
+  assert.deepEqual(gateCalls, [{
+    uid: 'parent-1',
+    requestId: 'original-request',
+    requestedAt: '2026-12-30T10:00:00.000Z'
+  }]);
+  assert.equal(calls.some(call => call[0] === 'ledger.createRequest'), false);
 });
