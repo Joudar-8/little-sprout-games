@@ -137,14 +137,15 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
     const digest = hash({ recordType: type, records: input.records });
     return db.runTransaction(async tx => {
       const receiptSnap = await tx.get(receipt);
-      if (!receiptSnap.exists || receiptSnap.data().status !== 'IN_PROGRESS') fail('failed-precondition','Migration is not accepting chunks.');
+      if (!receiptSnap.exists) fail('failed-precondition','Migration manifest was not found.');
       const manifest = receiptSnap.data();
-      if (input.chunkIndex >= manifest.expectedChunks) fail('invalid-argument','Chunk index exceeds the manifest.');
       const existing = await tx.get(chunkRef);
       if (existing.exists) {
         if (existing.data().digest !== digest) fail('already-exists','Chunk ID was reused with different content.');
         return { status:'already_accepted', chunkId };
       }
+      if (manifest.status !== 'IN_PROGRESS') fail('failed-precondition','Migration is not accepting new chunks.');
+      if (input.chunkIndex >= manifest.expectedChunks) fail('invalid-argument','Chunk index exceeds the manifest.');
       const accepted = manifest.acceptedCounts || {};
       const currentTypeCount = accepted[type] || 0;
       if (currentTypeCount + input.records.length > manifest.counts[type]) fail('invalid-argument','Chunk exceeds the declared record count.');
@@ -174,6 +175,19 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
       if (type === 'game_progress') recordRefs = normalized.map(record => db.doc(`parents/${uid}/children/${record.child_id}/gameProgress/${record.game_id}`));
       if (type === 'beyond_screen') recordRefs = normalized.map(record => db.doc(`parents/${uid}/children/${record.child_id}/beyondScreen/${record.activity_id}`));
       const recordSnaps = await Promise.all(recordRefs.map(ref => tx.get(ref)));
+      const dailyGroups = new Map();
+      if (type === 'sessions') {
+        for (let i=0;i<normalized.length;i++) if (!recordSnaps[i].exists) {
+          const event = normalized[i];
+          const date = event.completed_at.slice(0,10);
+          const key = `${event.child_id}/${date}`;
+          if (!dailyGroups.has(key)) dailyGroups.set(key,{childId:event.child_id,date,sessions:[]});
+          dailyGroups.get(key).sessions.push(event);
+        }
+      }
+      const dailyEntries = [...dailyGroups.values()];
+      const dailyRefs = dailyEntries.map(group => db.doc(`parents/${uid}/children/${group.childId}/dailyActivity/${group.date}`));
+      const dailySnaps = await Promise.all(dailyRefs.map(ref => tx.get(ref)));
 
       if (type === 'children') {
         for (let i=0;i<normalized.length;i++) {
@@ -204,12 +218,31 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
           audioLanguage:child.audio_language, createdAt:new Date(child.created_at),
           updatedAt:serverTimestamp(), schemaVersion:1 });
       }
-      if (type === 'sessions') for (let i=0;i<normalized.length;i++) if (!recordSnaps[i].exists) {
-        const event = normalized[i];
-        tx.create(recordRefs[i], { gameId:event.game_id, categoryId:event.category_id,
-          learningLevel:event.level, starsEarned:event.stars, durationSeconds:event.duration_seconds,
-          completedAt:new Date(event.completed_at), payloadDigest:hash(event),
-          source:'guest_migration', migrationId, acceptedAt:serverTimestamp() });
+      if (type === 'sessions') {
+        for (let i=0;i<normalized.length;i++) if (!recordSnaps[i].exists) {
+          const event = normalized[i];
+          tx.create(recordRefs[i], { gameId:event.game_id, categoryId:event.category_id,
+            learningLevel:event.level, starsEarned:event.stars, durationSeconds:event.duration_seconds,
+            completedAt:new Date(event.completed_at), payloadDigest:hash(event),
+            source:'guest_migration', migrationId, acceptedAt:serverTimestamp() });
+        }
+        for (let i=0;i<dailyEntries.length;i++) {
+          const group = dailyEntries[i], snap = dailySnaps[i], current = snap.exists ? snap.data() : {};
+          const categoryCounts = {...(current.categoryCounts || {})};
+          const gameCounts = {...(current.gameCounts || {})};
+          let stars = 0, seconds = 0;
+          for (const event of group.sessions) {
+            categoryCounts[event.category_id] = (categoryCounts[event.category_id] || 0) + 1;
+            gameCounts[String(event.game_id)] = (gameCounts[String(event.game_id)] || 0) + 1;
+            stars += event.stars; seconds += event.duration_seconds;
+          }
+          const lastCompletedAt = group.sessions.reduce((latest,event) =>
+            event.completed_at > latest ? event.completed_at : latest, current.lastCompletedAt || '');
+          tx.set(dailyRefs[i], { sessionsCompleted:(current.sessionsCompleted || 0) + group.sessions.length,
+            starsEarned:(current.starsEarned || 0) + stars,
+            totalDurationSeconds:(current.totalDurationSeconds || 0) + seconds,
+            categoryCounts, gameCounts, lastCompletedAt, updatedAt:serverTimestamp() }, {merge:true});
+        }
       }
       if (type === 'game_progress') for (let i=0;i<normalized.length;i++) {
         const p = normalized[i], snap = recordSnaps[i], current = snap.exists ? snap.data() : {};
