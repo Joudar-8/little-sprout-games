@@ -293,6 +293,42 @@ The suggested route is not a daily obligation. Do not use streaks, guilt message
 
 Session-duration ranges in v0.1 remain design guidance, not recommended daily allowances. Before publishing daily screen-time guidance, verify the current age-specific recommendations from authoritative public-health sources and distinguish sedentary screen time from video calls or other categories where the source does so. Parent controls should be configurable rather than hard-coding one universal limit for all families.
 
+
+### 11.1 Parent-configurable session timer and protected completion
+
+The parent timer is an **optional, parent-controlled session limit**, configured before the child starts a game or story. It is not a child-facing countdown challenge and must never pressure the child to play faster.
+
+**Configuration**
+- Provide simple presets of **3, 5 and 10 minutes**.
+- Also provide a custom duration chosen by the parent.
+- The setting is optional; the parent may choose no session timer.
+- Protect timer settings and changes behind the parent-gated area.
+- The selected duration applies to the child's active session, including game play and story reading, rather than resetting every time the child opens a new screen within that session.
+
+**Expiry behavior**
+1. When the selected time expires, mark the session as “time reached / finish current activity”; do not abruptly close the game, stop narration mid-sentence, or eject the child from a story.
+2. Allow the child to finish the **current bounded activity or story section**. Do not allow starting another game, another story, or a new activity after the expiry has been reached.
+3. For an activity with no clear natural endpoint, provide a short, safe completion point (for example, finish the current small round or save at the next natural checkpoint). Do not require an open-ended task to continue indefinitely.
+4. Then show a calm closing message and a gentle reminder to take a break.
+5. Return to the app's home screen only after this graceful ending, not at the instant the timer expires.
+
+The timer is a limit on starting/continuing new content, not a reason to interrupt a child mid-action. The completion grace is only for the current activity/section; it is not a fresh full session or an unlimited extension.
+
+**Progress protection**
+- Save progress continuously or at reliable checkpoints, not only when the child exits.
+- Persist completed rounds, story position, and the last safe checkpoint so an unexpected app close, device interruption or navigation event does not erase earned progress.
+- When the child returns later, offer a clear and age-appropriate “continue” option where resuming is meaningful; do not force replay of already completed content.
+- Distinguish “activity completed” from “session ended by timer”. A session ending must not mark an unfinished activity as completed.
+- The app must not claim that a child mastered a skill merely because a round or story was completed.
+
+**Parent visibility**
+- In the parent area, show the selected limit, actual session duration, content used (game/story/activity), and whether the session ended normally or because the limit was reached.
+- The parent may review session history and change the limit. Any override or extension must be performed by the parent in the gated area, not by a child-facing button or persuasive prompt.
+- Do not use alarm sounds, red failure states, shame language, streak loss or rewards for extending screen time.
+
+**Implementation and validation boundary**
+This is a product requirement for future design and implementation, not a claim that the current app already supports it. Before implementation, define the session lifecycle, background/foreground behavior, persistence and recovery semantics, accessibility, offline behavior, and tests for expiry during each supported game/story state. No runtime, database or progress-schema changes are authorized by this proposal alone.
+
 ## 12. Quality gates and acceptance criteria
 
 Retain the v0.1 scorecard but make the gate explicit.
