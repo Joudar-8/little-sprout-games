@@ -209,3 +209,12 @@ The three-state Arabic prototype was refined after source inspection:
 - The comparison action now guides attention in three user-controlled steps: near-lantern shadow, near-screen shadow, then an unhighlighted side-by-side view. The Arabic live message follows the highlighted card; the action does not advance the stage.
 
 This is still source-level inspection, not proof that the silhouette reads correctly at phone size or that the interaction is accessible in a real browser/screen reader. In particular, verify that clipping does not cut off the watering-can handle or spout. Manual checks have been added to the QA plan and remain unexecuted.
+
+
+## 12. Transfer-prediction answer leakage found and corrected
+
+A source inspection of the three-state prototype found that the watering-can prediction stage rendered the large cast shadow on the screen before the child selected an answer. Because the prompt already stated that the watering can was near the lantern, this made the expected answer visible and undermined the intended transfer check.
+
+The prototype now calls the scene renderer with the cast shadow hidden on the prediction stage. The object and its position remain visible; the screen remains blank until the comparison/reveal stage. The shared scene renderer defaults to showing the shadow in observation and comparison contexts.
+
+**Evidence boundary:** this is a source-level correction only. Verify in a real browser that the prediction screen is blank, the answer controls remain usable, and the reveal still shows both comparison states. No browser, Android, screen-reader or child testing is claimed.
