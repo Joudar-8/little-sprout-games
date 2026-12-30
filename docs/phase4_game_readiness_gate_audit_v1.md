@@ -55,14 +55,14 @@ No dedicated automated gameplay test suite was found in the repository tree. Rec
 
 ### Signature catalog (IDs 31–36)
 
-| ID | Existing title | Engine |
+| ID | Existing title | Engine | Current free flag |
 |---:|---|---|
-| 31 | Color & Shape Detective | `color-shape-detective` |
-| 32 | Little Number Garden | `little-number-garden` |
-| 33 | Sound Detective | `sound-detective` |
-| 34 | My Daily Routine | `my-daily-routine` |
-| 35 | Feelings Garden | `feelings-garden` |
-| 36 | Nature Explorer | `nature-explorer` |
+| 31 | Color & Shape Detective | `color-shape-detective` | Yes |
+| 32 | Little Number Garden | `little-number-garden` | Yes |
+| 33 | Sound Detective | `sound-detective` | No |
+| 34 | My Daily Routine | `my-daily-routine` | Yes |
+| 35 | Feelings Garden | `feelings-garden` | No |
+| 36 | Nature Explorer | `nature-explorer` | No |
 
 **Catalog review status:** the 36 existing entries are the current inventory, not a fixed educational ceiling or a requirement to keep every game. Games may be redesigned, renamed, replaced, retired or supplemented when curriculum review shows a better option. Preserve stable IDs and historical progress/entitlements where practical; any retirement or replacement requires an explicit compatibility and entitlement decision. Do not silently reassign an old ID to a different learning objective.
 
@@ -134,3 +134,41 @@ A code-informed first allocation and risk review is recorded in `docs/game_catal
 - Any game ID retirement, split, merge or reassignment must include explicit progress, parent-report, offline-sync, guest-migration and entitlement compatibility rules. Historical progress must not silently become mastery of a different learning objective.
 
 **Gate A remains NOT PASSED.** Passing technical tests or fixing existing engines does not demonstrate age appropriateness or pedagogical quality. PR #3's initial engine corrections remain provisional technical work and do not satisfy this age-specific catalogue requirement.
+
+
+## Product-owner commercial decision — free and premium catalogue balance (2026-12-30)
+
+### Verified current implementation
+
+A source inspection of `src/games.js` and `src/gameCatalogMeta.js` finds eight entries currently marked `free: true`: core IDs 1–5 and signature IDs 31, 32 and 34. The other 28 of the current 36 entries are marked paid. This is a global flag distribution only: the current catalogue has no explicit primary age-band field, so it is not possible to claim that each age level currently has a defined free allocation. The audit table above records the six signature flags as well as the core flags.
+
+### Recommended target for the proposed 45-game catalogue
+
+Adopt a provisional **5 free + 10 premium games per age band**:
+
+| Age band | Total target | Free starter games | Premium games |
+|---|---:|---:|---:|
+| Little Sprout (3–4) | 15 | 5 | 10 |
+| Curious Explorer (4–5) | 15 | 5 | 10 |
+| Little Builder (5–6) | 15 | 5 | 10 |
+| **Total** | **45** | **15 (33.3%)** | **30 (66.7%)** |
+
+The five free games in each band should collectively introduce the main learning domains, rather than five games from one subject. Select one strong representative from each of five broad areas: language/communication, mathematics/early STEM, science/discovery, practical life/independence, and creativity/social-emotional learning. If a band needs a different domain balance to be educationally coherent, document the reason rather than forcing a mechanical quota.
+
+This is a product and pricing hypothesis, not a proven conversion optimum. It gives families a substantial, permanent, no-card-needed sample in the child's own age band while preserving twice as many premium experiences for a sustainable paid offer. The 15 free entries must be genuinely useful and complete; do not make them deliberately weak demos.
+
+### Commercial and child-trust guardrails
+
+- Free games remain playable without a time-limited trial, payment card, ads, or repeated purchase prompts.
+- Do not use third-party advertising in the child experience. Avoid ad-based monetization for this preschool product.
+- Paid access should unlock the remaining age-appropriate catalogue and future premium content; it must not block safety, privacy, account deletion, basic progress visibility, or essential parent controls.
+- A family subscription should unlock all three age bands, so siblings are not forced to buy separate age-level subscriptions. Consider a one-time full-library purchase alongside subscription to serve families who dislike recurring payments.
+- Basic parent progress summaries and screen-time/safety controls should remain available in the free tier. Premium can add deeper historical insights, downloadable/offline content, family convenience and new content—not essential safeguarding.
+- Do not promise that payment improves learning outcomes. Explain what content and convenience the purchase unlocks.
+- Keep entitlement checks server-authoritative when billing is implemented; never rely on a client-side `free` flag as the only purchase/security boundary.
+
+### Validation before locking the split
+
+Test 3, 4 and 5 free games per band with parent interviews and store-page conversion experiments where feasible. Track free-to-paid conversion, 7/30-day retention, completion and repeat use of free games, paywall exits, refunds/cancellations, and parent trust feedback. Do not optimise solely for purchase prompts or screen time. Revisit the 5+10 split if evidence shows the free tier is too thin or the paid tier does not offer clear value.
+
+**Status:** recommended product direction for planning; not yet implemented in the app, not an approved price point, and not a claim about current per-level free availability.
