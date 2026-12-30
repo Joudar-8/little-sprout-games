@@ -65,3 +65,14 @@ These are targeted implementation changes, not Phase 4 completion. Batch 1 must 
 ## Session duration and pacing guardrails
 
 Initial target durations for a complete session: 4–6 minutes (ages 3–4), 5–8 minutes (ages 4–5), and 7–10 minutes (ages 5–6). These are targets for design and later validation, not required minimum play times. Do not pad rounds to fill time. Give the child a meaningful learning task, feedback, and a calm completion point; allow safe exit and optional replay/extension. No autoplay, countdown pressure, or reward loops intended to prolong play. If the learning task needs more time, divide it into independently completable sessions.
+
+## Product-owner requirement: different games for each age level
+
+
+## Product-owner requirement: different games for each age level
+
+**Important acceptance limitation:** the product owner requires different, age-appropriate games/activities for Little Sprout (3–4), Curious Explorer (4–5), and Little Builder (5–6). Reusing the same game in every level with only different choice counts, target quantities, or difficulty parameters is not acceptable. The code changes in this branch are provisional technical corrections; they do not meet or prove this product requirement by themselves.
+
+The next educational design pass must define distinct age-band experiences, including different learning outcomes, scenarios/rules, interaction patterns and reasoning demands. Shared internal engine utilities may be reused, but the child-facing activities must be meaningfully different. Some existing games may be assigned to only one age band; others may be redesigned, split, merged, replaced or supplemented. Catalog size and preservation of old game IDs are secondary to developmental suitability. Any ID changes require an explicit progress/entitlement migration map.
+
+CI for this branch passed on commit `89a52e09768b2dd383230dbd1d636016c59ad9ea` (workflow run `52749266223`), including the new difficulty/transition regression tests, Firebase emulator checks, frontend build, Capacitor sync and Android Debug APK/unit tests. This is technical verification only. It does not validate the age-band design, actual play duration, child comprehension, or physical-device behavior. Keep the PR unmerged until the age-specific redesign and subsequent acceptance checks are complete.
