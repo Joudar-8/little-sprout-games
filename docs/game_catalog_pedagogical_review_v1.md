@@ -186,3 +186,27 @@ The catalogue is not ready for implementation/release merely because every entry
 - `src/signatureEngines.js` — signature activity mechanics.
 - `src/montessori.js` — stated Montessori area and learning aims.
 
+
+
+## 11. Freemium allocation proposal for the 45-game target
+
+The current source catalogue contains 36 candidates and eight global `free: true` flags (IDs 1–5, 31, 32 and 34). Because no primary age-band field exists yet, those flags do not establish how many free games are available in any particular age level. Do not infer a per-level free count from the current global list.
+
+For the proposed 45-game product target, use this provisional commercial split:
+
+| Age band | Total target | Free | Premium |
+|---|---:|---:|---:|
+| Little Sprout (3–4) | 15 | 5 | 10 |
+| Curious Explorer (4–5) | 15 | 5 | 10 |
+| Little Builder (5–6) | 15 | 5 | 10 |
+| **Total** | **45** | **15** | **30** |
+
+Each age band should have five complete, permanently free starter games. Aim for coverage across five broad learning areas: language/communication, mathematics/early STEM, science/discovery, practical life/independence, and creativity/social-emotional learning. The actual titles must be chosen only after the age-specific curriculum and 45-game catalogue are reviewed; do not assign free status merely to preserve today's IDs or because a game is already free.
+
+The ten premium games in each band should offer additional depth, variety and distinct learning experiences—not essential safety or core parent functionality. The premium family offer should unlock all three bands for siblings, rather than requiring separate purchases for each age. Consider both subscription and one-time full-library purchase options. Keep the free tier ad-free, usable without a payment card or trial expiry, and sufficiently valuable to demonstrate product quality.
+
+Basic parent progress visibility, privacy controls, account deletion and essential safety controls must not be paywalled. A purchase may add richer historical insights, offline downloads, extra convenience and future premium content. Never imply that premium access guarantees better educational outcomes.
+
+This 5-free/10-premium split is a hypothesis to test, not a market-proven optimum. Before finalising, compare parent trust and conversion across 3, 4 and 5 free games per band, monitor retention/refunds/cancellations as well as conversion, and ensure the free starter set is not intentionally weakened to force payment. The commercial allocation must follow the final pedagogical review.
+
+**Status:** planning recommendation only. The app's current flags have not been changed and no age-specific entitlement enforcement has been implemented.
