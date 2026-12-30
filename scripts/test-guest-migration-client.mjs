@@ -27,8 +27,9 @@ function harness({failSecondOnce=false,receiptDigest=snapshot.manifest.digest}={
     status:'COMPLETED',payloadDigest:receiptDigest,serverVerifiedDigest:receiptDigest,
     schemaVersion:1,counts,completedAt:{toDate:()=>new Date('2026-12-30T00:00:00Z')}
   };
+  const store={db:{guestParentAccount:{parent_id:'guest_parent',account_status:'guest'}},save(){}};
   const client = createGuestMigrationClient({
-    store:{db:{guestParentAccount:{parent_id:'guest_parent',account_status:'guest'}},save(){}},
+    store,
     storage,
     cryptoImpl:{randomUUID:()=>migrationId},
     snapshotBuilder:async()=>snapshot,
@@ -48,7 +49,7 @@ function harness({failSecondOnce=false,receiptDigest=snapshot.manifest.digest}={
     documentFactory:()=>({path:'receipt'}),
     serverRead:async()=>({exists:()=>true,data:()=>receipt})
   });
-  return {client,storage,calls};
+  return {client,storage,calls,store};
 }
 
 test('migration requires affirmative consent and a verified parent before any network call', async()=>{
@@ -61,6 +62,7 @@ test('migration requires affirmative consent and a verified parent before any ne
 test('migration resumes with the same ID after interruption and verifies server receipt',async()=>{
   const {client,storage,calls}=harness({failSecondOnce:true});
   const identity={uid:'parent_uid',emailVerified:true};
+  await client.preview({identity});
   await assert.rejects(client.execute({identity,consent:true}),/simulated network interruption/);
   const pendingAfterFailure=await storage.get();
   assert.equal(pendingAfterFailure.migrationId,migrationId);
@@ -75,6 +77,30 @@ test('migration resumes with the same ID after interruption and verifies server 
 
 test('migration rejects a mismatched server receipt and keeps the local pending snapshot',async()=>{
   const {client,storage}=harness({receiptDigest:'c'.repeat(64)});
+  const identity={uid:'parent_uid',emailVerified:true};
+  await client.preview({identity});
   await assert.rejects(client.execute({identity:{uid:'parent_uid',emailVerified:true},consent:true}),/MIGRATION_SERVER_RECEIPT_MISMATCH/);
   assert.equal((await storage.get()).status,'UPLOADING');
+});
+
+test('execution requires a prepared preview and cannot rebuild from changed guest data',async()=>{
+  const {client,storage,calls,store}=harness();
+  const identity={uid:'parent_uid',emailVerified:true};
+  await assert.rejects(client.execute({identity,consent:true}),/MIGRATION_PREVIEW_REQUIRED/);
+  const prepared=await client.preview({identity});
+  store.db.guestParentAccount={parent_id:'guest_parent',account_status:'guest'};
+  store.db.guestParentAccount.children=[{child_id:'changed_after_preview'}];
+  await client.execute({identity,consent:true});
+  const uploaded=calls.find(call=>call.name==='submitGuestMigrationChunk');
+  assert.equal(uploaded.args.migrationId,prepared.migrationId);
+  assert.deepEqual(uploaded.args.records,chunks[0].records);
+  assert.equal((await storage.get()).digest,snapshot.manifest.digest);
+});
+
+test('prepared migration is bound to the previewing parent and guest source',async()=>{
+  const {client,store}=harness();
+  await client.preview({identity:{uid:'parent_uid',emailVerified:true}});
+  await assert.rejects(client.execute({identity:{uid:'other_uid',emailVerified:true},consent:true}),/MIGRATION_BELONGS_TO_DIFFERENT_PARENT/);
+  store.db.guestParentAccount.parent_id='different_guest';
+  await assert.rejects(client.execute({identity:{uid:'parent_uid',emailVerified:true},consent:true}),/MIGRATION_GUEST_SOURCE_CHANGED/);
 });
