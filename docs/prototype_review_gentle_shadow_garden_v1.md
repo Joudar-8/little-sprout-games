@@ -47,6 +47,16 @@ The latest clickable draft now includes:
 
 These are design-prototype improvements only. The projected silhouette is a bounded visual approximation, not a validated optics simulation. The before/after comparison uses deliberately simplified silhouettes and still needs visual review at actual phone size.
 
+## 3C. Feedback comparison correction
+
+A review of the actual HTML source found that the reveal screen could label the selected answer as correct while displaying a smaller shadow beneath the "Your choice" label, regardless of what the child selected. That mismatch could undermine trust and teach the wrong association.
+
+The reveal screen has been corrected to show a consistent side-by-side comparison of the same watering-can silhouette:
+- near the screen — smaller shadow;
+- near the lantern — larger shadow.
+
+The feedback sentence now describes the relationship and separately reflects whether the child's prediction matched it. This is a source-level correction, not evidence of browser, Android, accessibility or child testing.
+
 ## 3B. Screen-plane and input iteration
 
 The latest HTML draft now places the cast silhouette visibly inside a broad screen panel, rather than rotating it onto a narrow edge-on rectangle. The silhouette is centered on the screen plane and its size is clamped to remain legible within the panel. This is a visual teaching model; it does not claim to be a full ray-tracing simulation.
