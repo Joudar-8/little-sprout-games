@@ -584,11 +584,12 @@ export function bindParentDashboardEvents({ uiLang, identity, onChangeTab, onExi
   const migrationSummary = document.getElementById('pd-migration-preview-summary');
   let migrationPreviewCounts = null;
   let migrationBusy = false;
+  let migrationCompleted = false;
   const migrationClient = migrationPreviewButton ? createDefaultGuestMigrationClient(store) : null;
 
   const migrationRecoverButton = document.getElementById('pd-migration-recover');
   migrationRecoverButton?.addEventListener('click', async () => {
-    if (migrationBusy || !migrationClient) return;
+    if (migrationBusy || migrationCompleted || !migrationClient) return;
     migrationBusy = true;
     migrationRecoverButton.disabled = true;
     if (migrationStatus) migrationStatus.textContent = '';
@@ -605,18 +606,19 @@ export function bindParentDashboardEvents({ uiLang, identity, onChangeTab, onExi
       if (migrationStatus) migrationStatus.textContent = ps(uiLang, 'guestMigrationRecoveryFailed');
     } finally {
       migrationBusy = false;
-      migrationRecoverButton.disabled = false;
+      migrationRecoverButton.disabled = migrationCompleted;
     }
   });
 
   migrationPreviewButton?.addEventListener('click', async () => {
-    if (migrationBusy || !migrationClient) return;
+    if (migrationBusy || migrationCompleted || !migrationClient) return;
     migrationBusy = true;
     migrationPreviewButton.disabled = true;
     if (migrationStatus) migrationStatus.textContent = '';
     try {
       const preview = await migrationClient.preview({ identity });
       migrationPreviewCounts = preview.counts;
+      if (preview.alreadyMigrated) migrationCompleted = true;
       if (migrationSummary) {
         const c = preview.counts;
         migrationSummary.textContent = preview.alreadyMigrated
@@ -628,7 +630,9 @@ export function bindParentDashboardEvents({ uiLang, identity, onChangeTab, onExi
       if (migrationStatus) migrationStatus.textContent = ps(uiLang, 'guestMigrationPreviewFailed');
     } finally {
       migrationBusy = false;
-      migrationPreviewButton.disabled = false;
+      migrationPreviewButton.disabled = migrationCompleted;
+      if (migrationStartButton) migrationStartButton.disabled = migrationCompleted;
+      if (migrationRecoverButton) migrationRecoverButton.disabled = migrationCompleted;
     }
   });
 
@@ -668,6 +672,7 @@ export function bindParentDashboardEvents({ uiLang, identity, onChangeTab, onExi
         }
       });
       if (result.status !== 'VERIFIED') throw new Error('MIGRATION_NOT_VERIFIED');
+      migrationCompleted = true;
       if (migrationStatus) migrationStatus.textContent = ps(uiLang, 'guestMigrationVerified');
       if (consentInput) consentInput.checked = false;
       migrationPreviewCounts = null;
@@ -683,8 +688,9 @@ export function bindParentDashboardEvents({ uiLang, identity, onChangeTab, onExi
       }
     } finally {
       migrationBusy = false;
-      if (migrationStartButton && migrationPreviewCounts) migrationStartButton.disabled = false;
-      if (migrationPreviewButton) migrationPreviewButton.disabled = false;
+      if (migrationStartButton) migrationStartButton.disabled = migrationCompleted || !migrationPreviewCounts;
+      if (migrationPreviewButton) migrationPreviewButton.disabled = migrationCompleted;
+      if (migrationRecoverButton) migrationRecoverButton.disabled = migrationCompleted;
     }
   });
 
