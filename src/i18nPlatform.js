@@ -68,12 +68,7 @@ export const PLATFORM_STRINGS = {
     guestMigrationPreview: "Preview guest data",
     guestMigrationRecover: "Recover previous transfer",
     guestMigrationRecovered: "Recovered transfer:",
-    guestMigrationRecoveryReady: "The previous transfer is ready to resume. Review the summary, confirm consent, and re-enter your password.",
-    guestMigrationRecoveryFailed: "The previous transfer could not be recovered. Guest data has not been changed."
-    guestMigrationRecover: "Recover previous transfer",
-    guestMigrationRecovered: "Recovered transfer:",
-    guestMigrationRecoveryReady: "The previous transfer is ready to resume. Review the summary, confirm consent, and re-enter your password.",
-    guestMigrationRecoveryFailed: "The previous transfer could not be recovered. Guest data has not been changed."
+    guestMigrationRecoveryReady: "The previous transfer is ready to resume. Review the summary, confirm consent, and re-enter your password.",    guestMigrationRecoveryFailed: "The previous transfer could not be recovered. Guest data has not been changed.",
     guestMigrationConsent: "I am the parent and I approve transferring the guest child profiles and learning records to this account.",
     guestMigrationStart: "Verify and transfer guest data",
     guestMigrationPreviewReady: "Transfer preview:",
@@ -242,6 +237,10 @@ export const PLATFORM_STRINGS = {
     guestMigrationDescription: "Review the guest data summary, re-enter your parent password, and explicitly approve the transfer. Guest data remains on this device after verification.",
     guestMigrationPassword: "Parent account password",
     guestMigrationPreview: "Preview guest data",
+    guestMigrationRecover: "Recover previous transfer",
+    guestMigrationRecovered: "Recovered transfer:",
+    guestMigrationRecoveryReady: "The previous transfer is ready to resume. Review the summary, confirm consent, and re-enter your password.",
+    guestMigrationRecoveryFailed: "The previous transfer could not be recovered. Guest data has not been changed.",
     guestMigrationConsent: "I am the parent and I approve transferring the guest child profiles and learning records to this account.",
     guestMigrationStart: "Verify and transfer guest data",
     guestMigrationPreviewReady: "Transfer preview:",
@@ -405,7 +404,7 @@ export const PLATFORM_STRINGS = {
     guestMigrationRecover: "استعادة عملية نقل سابقة",
     guestMigrationRecovered: "تمت استعادة بيانات النقل:",
     guestMigrationRecoveryReady: "أصبحت عملية النقل السابقة جاهزة للاستئناف. راجع الملخص وأكد موافقتك وأعد إدخال كلمة المرور.",
-    guestMigrationRecoveryFailed: "تعذرت استعادة عملية النقل السابقة. لم تتغير بيانات الضيف."
+    guestMigrationRecoveryFailed: "تعذرت استعادة عملية النقل السابقة. لم تتغير بيانات الضيف.",
     guestMigrationConsent: "أنا ولي الأمر وأوافق على نقل ملفات الأطفال وسجلات التعلّم الخاصة بالضيف إلى هذا الحساب.",
     guestMigrationStart: "التحقق ونقل بيانات الضيف",
     guestMigrationPreviewReady: "ملخص البيانات المراد نقلها:",
@@ -569,7 +568,7 @@ export const PLATFORM_STRINGS = {
     guestMigrationRecover: "Récupérer le transfert précédent",
     guestMigrationRecovered: "Transfert récupéré :",
     guestMigrationRecoveryReady: "Le transfert précédent peut reprendre. Vérifiez le résumé, confirmez votre accord et saisissez à nouveau votre mot de passe.",
-    guestMigrationRecoveryFailed: "Impossible de récupérer le transfert précédent. Les données invité n’ont pas été modifiées."
+    guestMigrationRecoveryFailed: "Impossible de récupérer le transfert précédent. Les données invité n’ont pas été modifiées.",
     guestMigrationConsent: "Je suis le parent et j’autorise le transfert des profils enfants et des données d’apprentissage vers ce compte.",
     guestMigrationStart: "Vérifier et transférer",
     guestMigrationPreviewReady: "Résumé du transfert :",
@@ -733,7 +732,7 @@ export const PLATFORM_STRINGS = {
     guestMigrationRecover: "Obnoviť predchádzajúci prenos",
     guestMigrationRecovered: "Obnovený prenos:",
     guestMigrationRecoveryReady: "Predchádzajúci prenos je pripravený na pokračovanie. Skontrolujte súhrn, potvrďte súhlas a znova zadajte heslo.",
-    guestMigrationRecoveryFailed: "Predchádzajúci prenos sa nepodarilo obnoviť. Údaje hosťa sa nezmenili."
+    guestMigrationRecoveryFailed: "Predchádzajúci prenos sa nepodarilo obnoviť. Údaje hosťa sa nezmenili.",
     guestMigrationConsent: "Som rodič a súhlasím s prenosom detských profilov a záznamov o učení do tohto účtu.",
     guestMigrationStart: "Overiť a preniesť údaje",
     guestMigrationPreviewReady: "Prehľad prenosu:",
@@ -897,7 +896,7 @@ export const PLATFORM_STRINGS = {
     guestMigrationRecover: "Obnovit předchozí přenos",
     guestMigrationRecovered: "Obnovený přenos:",
     guestMigrationRecoveryReady: "Předchozí přenos je připraven k pokračování. Zkontrolujte souhrn, potvrďte souhlas a znovu zadejte heslo.",
-    guestMigrationRecoveryFailed: "Předchozí přenos se nepodařilo obnovit. Údaje hosta nebyly změněny."
+    guestMigrationRecoveryFailed: "Předchozí přenos se nepodařilo obnovit. Údaje hosta nebyly změněny.",
     guestMigrationConsent: "Jsem rodič a souhlasím s přenosem dětských profilů a záznamů o učení do tohoto účtu.",
     guestMigrationStart: "Ověřit a přenést údaje",
     guestMigrationPreviewReady: "Přehled přenosu:",
@@ -1061,7 +1060,7 @@ export const PLATFORM_STRINGS = {
     guestMigrationRecover: "Vorherige Übertragung wiederherstellen",
     guestMigrationRecovered: "Wiederhergestellte Übertragung:",
     guestMigrationRecoveryReady: "Die vorherige Übertragung kann fortgesetzt werden. Prüfen Sie die Übersicht, bestätigen Sie Ihre Zustimmung und geben Sie Ihr Passwort erneut ein.",
-    guestMigrationRecoveryFailed: "Die vorherige Übertragung konnte nicht wiederhergestellt werden. Die Gastdaten wurden nicht geändert."
+    guestMigrationRecoveryFailed: "Die vorherige Übertragung konnte nicht wiederhergestellt werden. Die Gastdaten wurden nicht geändert.",
     guestMigrationConsent: "Ich bin der Elternteil und stimme der Übertragung der Kinderprofile und Lernaufzeichnungen in dieses Konto zu.",
     guestMigrationStart: "Überprüfen und übertragen",
     guestMigrationPreviewReady: "Übertragungsübersicht:",
@@ -1225,7 +1224,7 @@ export const PLATFORM_STRINGS = {
     guestMigrationRecover: "Korábbi átvitel helyreállítása",
     guestMigrationRecovered: "Helyreállított átvitel:",
     guestMigrationRecoveryReady: "A korábbi átvitel folytatható. Ellenőrizze az összesítést, hagyja jóvá a műveletet, és adja meg újra a jelszavát.",
-    guestMigrationRecoveryFailed: "A korábbi átvitel nem állítható helyre. A vendégadatok nem változtak."
+    guestMigrationRecoveryFailed: "A korábbi átvitel nem állítható helyre. A vendégadatok nem változtak.",
     guestMigrationConsent: "Szülő vagyok, és jóváhagyom a gyermekprofilok és tanulási adatok átvitelét ebbe a fiókba.",
     guestMigrationStart: "Ellenőrzés és átvitel",
     guestMigrationPreviewReady: "Átviteli összesítés:",
