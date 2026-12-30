@@ -114,3 +114,14 @@ Use `docs/gentle_shadow_garden_learning_evidence_protocol_v1.md` alongside the i
 - [ ] Record prototype version, device/viewport, reviewer role, interaction variant and non-identifying observations only.
 
 **Interpretation guardrail:** choice accuracy, completion and one-session transfer are descriptive signals, not validated measures or evidence of durable learning. These checks remain unexecuted until a reviewer records dated observations. Do not collect child names, faces, voice or persistent child-level performance profiles.
+
+
+### Transfer-prediction answer-leakage guardrail
+
+- [ ] On the watering-can prediction stage, confirm the watering can is shown near the lantern but **no cast shadow is visible on the screen before the child selects an answer**.
+- [ ] Confirm both answer options remain available and neither is preselected or visually emphasised.
+- [ ] Confirm the “show me” action remains unavailable until one answer is selected.
+- [ ] After selection and reveal, confirm the comparison shows the same watering-can silhouette near the lantern (larger shadow) and near the screen (smaller shadow).
+- [ ] Restart and repeat the check to ensure the prediction screen does not retain a previous reveal state.
+
+This is a critical validity check: showing the expected shadow before the prediction would disclose the answer and invalidate the transfer observation.
