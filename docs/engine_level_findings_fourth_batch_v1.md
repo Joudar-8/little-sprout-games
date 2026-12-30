@@ -51,6 +51,12 @@ This batch closes several gaps in the first-pass engine inventory. It records wh
 - **Limitations:** it does not ask the child to count objects or connect numerals to cardinality. Spatial arrangement changes, but cognitive difficulty does not. There is no graduated sequence (e.g. 1–3 before 1–5, missing-number reasoning, or counting real objects). The engine completes independently of the signature #26 star sequence, which shares the same basic mechanic.
 - **Disposition:** retain only as an introductory numeral-order activity. Differentiate the two themed catalogue entries or consolidate them; add an intentional progression and avoid claiming counting/number sense from numeral ordering alone.
 
+### #31 — Color & Shape Detective (`color-shape-detective`)
+- Combines a colour and a shape in one prompt (for example, find the red triangle). Level 1 offers two shapes and three choices; higher levels expand to four shapes and four choices. Colours are drawn from a fixed four-colour set.
+- **What it currently practises:** attending to two visual attributes simultaneously and selecting the item matching their conjunction.
+- **Limitations:** it is not a pattern task despite the catalogue skill label "Colors & Patterns". The distractor generator creates random non-target combinations rather than deliberately testing one-attribute errors (right shape/wrong colour, right colour/wrong shape). It therefore does not reliably reveal which attribute the child is confusing. The code uses level to change shape variety and number of choices, but does not document prerequisite checks or an age-appropriate progression. Colour must not be the only distinguishing cue.
+- **Disposition:** retain provisionally as a two-attribute discrimination task, not as evidence of pattern learning. Redesign distractors systematically, include a shape-only warm-up before conjunction trials, use varied sizes/orientations and object contexts, and offer non-colour cues/accessibility support. Educator review should determine whether and when the dual-attribute task is appropriate for each age band.
+
 ## Cross-game conclusions
 1. The #2 and #4 tasks are valid narrow recognition exercises, but they should not be marketed as broad mastery of colours or shapes.
 2. #7 and #8 need deeper reasoning than fixed obvious selection. Add explanation, pattern construction, and varied examples rather than merely increasing the number of rounds.
