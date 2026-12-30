@@ -5,7 +5,9 @@ import {
   createLearningSessionEvent,
   openProgressOutbox,
   enqueueLearningSession,
-  getOutboxEvent
+  getOutboxEvent,
+  MAX_DELIVERY_ATTEMPTS,
+  getRetryDelayMs
 } from '../src/progressOutbox.js';
 import { drainPendingLearningSessions } from '../src/progressSync.js';
 
@@ -78,4 +80,26 @@ test('unverified or mismatched parent sessions cannot drain events', async () =>
     store: createStore(), indexedDBImpl: indexedDB, now,
     sendEvent: async () => ({ status: 'accepted' })
   }), /verified parent session/);
+});
+
+test('retry budget exhaustion moves an event to rejected instead of leaving it permanently pending', async () => {
+  const event = await seededOutbox();
+  let current = now;
+  let result;
+  for (let attempt = 1; attempt <= MAX_DELIVERY_ATTEMPTS; attempt += 1) {
+    result = await drainPendingLearningSessions({
+      identity, store: createStore(), indexedDBImpl: indexedDB, now: current,
+      sendEvent: async () => { throw Object.assign(new Error('offline'), { code: 'functions/unavailable' }); }
+    });
+    if (attempt < MAX_DELIVERY_ATTEMPTS) {
+      current += getRetryDelayMs(attempt);
+    }
+  }
+  assert.deepEqual(result, { accepted: 0, rejected: 1, pending: 0 });
+  const db = await openProgressOutbox(indexedDB);
+  const record = await getOutboxEvent(db, event.eventId);
+  db.close();
+  assert.equal(record.status, 'rejected');
+  assert.equal(record.lastErrorCode, 'MAX_ATTEMPTS_EXCEEDED');
+  assert.equal(record.attemptCount, MAX_DELIVERY_ATTEMPTS);
 });
