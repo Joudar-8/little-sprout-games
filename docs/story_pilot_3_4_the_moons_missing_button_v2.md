@@ -25,7 +25,7 @@ She brushed a cloud from her cheek. She smoothed her blue nightcoat. Then—
 
 *plink!*
 
-Something small bounced off the Moon's sleeve.
+Something small slipped from the Moon's sleeve, caught a moonbeam and slid down towards the garden below.
 
 "Oh!" said the Moon. "My silver button!"
 
@@ -41,7 +41,7 @@ Down below, in a garden, Pip the owl heard the tiny *plink*.
 
 ### 2. A request for help
 
-Pip flew to the Moon's garden gate.
+Pip flew to the garden gate beneath the moonbeam.
 
 "Are you looking for something?" he called.
 
