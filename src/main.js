@@ -12,7 +12,7 @@ import {
   normalizeLang,
   getLangMeta
 } from './i18n.js';
-import { GAMES, resolveGameTitle, resolveGameSkill } from './games.js';
+import { GAMES, getGamesForAgeBand, resolveGameTitle, resolveGameSkill } from './games.js';
 import { sound } from './audio.js';
 import { mountGame } from './engines.js';
 import { store } from './store.js';
@@ -356,7 +356,8 @@ function renderHub(child) {
 
   let contentHtml = '';
   if (state.hubTab === 'games') {
-    const filtered = GAMES.filter((g) => state.categoryFilter === 'all' || g.category === state.categoryFilter);
+    const ageGames = getGamesForAgeBand(child?.age_level || 1);
+    const filtered = ageGames.filter((g) => state.categoryFilter === 'all' || g.category === state.categoryFilter);
     const perPage = 15;
     const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
     if (state.page >= totalPages) state.page = 0;
@@ -396,7 +397,7 @@ function renderHub(child) {
                   ${g.signature ? `<span class="tile-badge is-sig">★</span>` : ''}
                 </div>
                 <span class="tile-title">${title}</span>
-                <span class="tile-skill">${skill} · L${g.minLevel}</span>
+                <span class="tile-skill">${skill}</span>
               </button>
             `;
           })
@@ -787,8 +788,9 @@ async function showVictory(game) {
   const learnLang = child?.learning_language || lang;
   const beyond = BEYOND_SCREEN_ACTIVITIES.find((a) => a.id === game.beyondId) || BEYOND_SCREEN_ACTIVITIES[0];
   const beyondTxt = getBeyondActivityText(beyond, learnLang);
-  const nextIdx = GAMES.findIndex((g) => g.id === game.id) + 1;
-  const nextGame = nextIdx < GAMES.length ? GAMES[nextIdx] : GAMES[0];
+  const ageGames = getGamesForAgeBand(child?.age_level || 1);
+  const nextIdx = ageGames.findIndex((g) => g.id === game.id) + 1;
+  const nextGame = ageGames.length ? ageGames[nextIdx % ageGames.length] : null;
 
   stage.innerHTML = `
     <div class="victory-box">
@@ -821,14 +823,14 @@ async function showVictory(game) {
   document.getElementById('btn-next-game')?.addEventListener('click', () => {
     state.completionInProgress = false;
     state.completionSaveWarning = false;
-    if (isGamePlayable(nextGame, getActiveChild()) && store.isLevelUnlocked(getActiveChild(), nextGame.minLevel)) {
+    if (nextGame && isGamePlayable(nextGame, getActiveChild()) && store.isLevelUnlocked(getActiveChild(), nextGame.minLevel)) {
       state.activeGameId = nextGame.id;
       state.gameStartTime = Date.now();
       render();
     } else {
       state.activeGameId = null;
       render();
-      openPaywall(nextGame);
+      if (nextGame) openPaywall(nextGame);
     }
   });
 }
@@ -1152,7 +1154,7 @@ function render() {
   document.querySelectorAll('.game-tile').forEach((tile) => {
     tile.addEventListener('click', () => {
       const id = Number(tile.dataset.gameId);
-      const game = GAMES.find((g) => g.id === id);
+      const game = getGamesForAgeBand(child?.age_level || 1).find((g) => g.id === id);
       if (!game) return;
       sound.playPop();
       if (!store.isLevelUnlocked(child, game.minLevel)) {
