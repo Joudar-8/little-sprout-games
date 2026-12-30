@@ -14,7 +14,8 @@
     "test:firebase-auth": "node scripts/test-firebase-auth-service.mjs",
     "test:firebase-auth-integration": "node scripts/test-firebase-auth-integration.mjs",
     "test:firebase-parent-store": "node scripts/test-firebase-parent-store.mjs",
-    "test:firestore-rules": "node scripts/test-firestore-rules.mjs"
+    "test:firestore-rules": "node scripts/test-firestore-rules.mjs",
+    "test:firebase-parent-repository": "node scripts/test-firebase-parent-repository.mjs"
   },
   "devDependencies": {
     "@capacitor/android": "8.7.2",
