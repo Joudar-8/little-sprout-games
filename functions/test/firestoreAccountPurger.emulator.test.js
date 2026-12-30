@@ -52,5 +52,5 @@ test('recursive account purger removes parent and all known and future nested co
 test('rejects malformed parent UIDs before constructing a Firestore path', () => {
   const db = { doc() { throw new Error('must not be called'); }, recursiveDelete() {} };
   const purger = createFirestoreAccountPurger(db);
-  assert.throws(() => purger.verifyParentTreeAbsent('../other'), /valid parent UID/i);
+  await assert.rejects(purger.verifyParentTreeAbsent('../other'), /valid parent UID/i);
 });
