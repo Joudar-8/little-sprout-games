@@ -258,6 +258,9 @@ test('Firestore emulator: deletion lock blocks migration begin, chunk writes, an
       email:'parent@example.test',schemaVersion:1,
       deletionStatus:'REQUESTED',deletionRequestId:'delete-request-1'
     });
+    await db.doc(`deletionRequests/${uid}`).set({
+      requestId:'delete-request-1',status:'REQUESTED',schemaVersion:1
+    });
     const manifest = {status:'IN_PROGRESS',schemaVersion:1,payloadDigest:digest(payload),
       expectedChunks:1,counts:{children:1,sessions:0,game_progress:0,beyond_screen:0},
       acceptedCounts:{children:0,sessions:0,game_progress:0,beyond_screen:0}};
