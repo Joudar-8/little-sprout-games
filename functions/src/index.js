@@ -5,6 +5,14 @@ import { logger } from 'firebase-functions';
 import { createProgressService, ProgressError } from './progressService.js';
 import { createGuestMigrationService, MigrationError } from './guestMigrationService.js';
 
+// App Check remains enforced in every deployed environment. The explicit
+// two-variable opt-out exists only for local callable integration tests because
+// the Firebase Local Emulator Suite does not provide production App Check attestation.
+const enforceCallableAppCheck = !(
+  process.env.FUNCTIONS_EMULATOR === 'true'
+  && process.env.MONTISPROUT_EMULATOR_SKIP_APPCHECK === 'true'
+);
+
 const adminApp = getApps().length ? getApps()[0] : initializeApp();
 const db = getFirestore(adminApp);
 const submit = createProgressService({
@@ -15,7 +23,7 @@ const submit = createProgressService({
 
 export const submitLearningSession = onCall({
   region: 'europe-west1',
-  enforceAppCheck: true,
+  enforceAppCheck: enforceCallableAppCheck,
   maxInstances: 10,
   timeoutSeconds: 30,
   memory: '256MiB'
@@ -78,7 +86,7 @@ function migrationCallableError(error) {
 }
 
 export const getGuestMigrationStatus = onCall({
-  region:'europe-west1', enforceAppCheck:true, maxInstances:5,
+  region:'europe-west1', enforceAppCheck:enforceCallableAppCheck, maxInstances:5,
   timeoutSeconds:30, memory:'256MiB'
 }, async request => {
   const uid = requireVerifiedParent(request);
@@ -87,7 +95,7 @@ export const getGuestMigrationStatus = onCall({
 });
 
 export const beginGuestMigration = onCall({
-  region:'europe-west1', enforceAppCheck:true, maxInstances:5,
+  region:'europe-west1', enforceAppCheck:enforceCallableAppCheck, maxInstances:5,
   timeoutSeconds:30, memory:'256MiB'
 }, async request => {
   const uid = requireVerifiedParent(request);
@@ -96,7 +104,7 @@ export const beginGuestMigration = onCall({
 });
 
 export const submitGuestMigrationChunk = onCall({
-  region:'europe-west1', enforceAppCheck:true, maxInstances:5,
+  region:'europe-west1', enforceAppCheck:enforceCallableAppCheck, maxInstances:5,
   timeoutSeconds:60, memory:'512MiB'
 }, async request => {
   const uid = requireVerifiedParent(request);
@@ -105,7 +113,7 @@ export const submitGuestMigrationChunk = onCall({
 });
 
 export const finalizeGuestMigration = onCall({
-  region:'europe-west1', enforceAppCheck:true, maxInstances:5,
+  region:'europe-west1', enforceAppCheck:enforceCallableAppCheck, maxInstances:5,
   timeoutSeconds:60, memory:'512MiB'
 }, async request => {
   const uid = requireVerifiedParent(request);
