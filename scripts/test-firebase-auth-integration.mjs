@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const [main, store, auth, platform] = await Promise.all([
+  readFile(new URL('../src/main.js', import.meta.url), 'utf8'),
+  readFile(new URL('../src/store.js', import.meta.url), 'utf8'),
+  readFile(new URL('../src/auth.js', import.meta.url), 'utf8'),
+  readFile(new URL('../src/i18nPlatform.js', import.meta.url), 'utf8')
+]);
+
+for (const capability of [
+  'registerParentCredentials',
+  'signInParentCredentials',
+  'resendParentVerificationEmail',
+  'requestParentPasswordReset',
+  'getSafeAuthErrorMessage'
+]) {
+  assert.ok(main.includes(capability), 'Main UI must import and call ' + capability);
+}
+assert.match(main, /register-form[\s\S]*?addEventListener\('submit', async/);
+assert.match(main, /verify-form[\s\S]*?resendParentVerificationEmail/);
+assert.match(main, /signin-form[\s\S]*?signInParentCredentials/);
+assert.match(main, /btn-password-reset[\s\S]*?requestParentPasswordReset/);
+assert.doesNotMatch(main, /246810|pendingReg|store\.registerParent\(|store\.signInParent\(/,
+  'The demo verification and local password login flows must be removed');
+assert.match(store, /setFirebaseParent\(identity/);
+assert.doesNotMatch(store, /password_hash:\s*btoa|btoa\s*\(/,
+  'The local store must never create reversible password encodings');
+assert.match(store, /delete account\.password_hash/,
+  'Legacy reversible password encodings must be scrubbed on load');
+assert.match(auth, /sendEmailVerification/);
+assert.match(auth, /sendPasswordResetEmail/);
+assert.match(platform, /verifyEmailInstructions/);
+assert.match(platform, /resendVerificationBtn/);
+assert.match(platform, /verifiedContinueBtn/);
+assert.match(platform, /passwordResetSent/);
+assert.equal((platform.match(/verifyEmailInstructions:/g) || []).length, 8,
+  'Parent auth instructions must be translated for all eight supported locales');
+assert.equal((platform.match(/resendVerificationBtn:/g) || []).length, 8,
+  'Verification resend label must be translated for all eight supported locales');
+
+console.log('Firebase parent authentication UI integration checks passed.');
