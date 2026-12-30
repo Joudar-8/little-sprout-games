@@ -1,0 +1,126 @@
+# MontiSprout — Gentle Shadow Garden Prototype Review v1
+
+**Prototype reviewed:** `docs/prototypes/gentle-shadow-garden-clickable-v1.html`  
+**Review status:** Internal design critique; not educator-approved, child-tested, scientifically validated, or release-ready.  
+**Purpose:** Identify what must improve before the prototype is treated as an implementation candidate.
+
+## 1. Overall decision
+
+**Keep the concept moving, but do not promote this prototype to production implementation yet.**
+
+The core interaction is worth testing: a fixed lantern, a fixed screen, one opaque object moving along a single path, and a prediction about the resulting shadow. This is a more meaningful learning task than the current #18 Shadow Safari silhouette-matching mechanic.
+
+The HTML prototype is useful for reviewing flow and rough interaction. Its artwork is deliberately schematic. It is not yet a coherent MontiSprout illustration system or a polished child-facing experience.
+
+## 2. What is working
+
+- The lantern and screen remain fixed while the object position changes.
+- The child sees a demonstration before being asked to predict.
+- The prediction has two large, explicit choices rather than a speed or memory challenge.
+- Feedback is calm and non-punitive; the child can replay.
+- The final object differs from the demonstration object, providing a first transfer opportunity.
+- The prototype has six clear stages, a responsive layout, visible keyboard focus, and a reduced-motion preference.
+- No tracking, account flow, external assets, or network calls are required by this standalone prototype.
+
+## 3. Corrections made in this review cycle
+
+### Shadow scale
+
+The first prototype used a hand-tuned linear scale. That was visually serviceable but not a good representation of the simplified point-light model described in the game specification.
+
+The current prototype derives shadow scale from the fixed geometry: as the object approaches the light, the projected shadow grows; as it approaches the screen, it shrinks. The result is still a deliberately clamped visual approximation, not a physics engine.
+
+Before implementation, a science reviewer should verify that the chosen geometry and narration remain accurate enough for the age band. The simulation should never imply that the shadow changes independently of object position.
+
+### Demonstration starting positions
+
+The first demonstration starts with the object near the screen and moves it toward the lantern. The second starts near the lantern and moves it back toward the screen. This now matches the storyboard narration.
+
+## 4. Important issues still open
+
+### A. The child interaction is too slider-centric
+
+A standard range slider is accessible and useful for adult review, but it may demand more fine-motor precision than necessary for some 3–4-year-olds.
+
+**Next design test:** compare the slider with two large tap-to-move controls or a large draggable object with generous touch tolerance. Do not assume drag is automatically easier; test both with children and caregivers.
+
+### B. The shadow is still an abstract oval
+
+The current oval communicates size but does not convincingly read as the object's cast shadow. This risks teaching “an oval grows” rather than helping the child connect the object, light and silhouette.
+
+**Next design test:** render a recognisable, filled silhouette of the same object on the screen. The shadow must stay aligned with the light/object/screen arrangement. Avoid adding decorative shadow details that make the shape harder to compare.
+
+### C. The comparison moment needs strengthening
+
+The storyboard asks the child to see both end states together. The current flow lets the child scrub between positions but does not yet provide a strong, persistent before/after comparison at the end of the demonstration.
+
+**Next design test:** after each demonstration, briefly show the two end states side-by-side using the same object, same screen and consistent scale. Keep labels short and do not rely on text alone.
+
+### D. The transfer round needs a fairer visual test
+
+The watering-can outline is currently schematic. Before using it as a transfer test, ensure that its silhouette remains recognisable at child viewing size and that its shadow preserves the same defining outline. Avoid making the second object harder to recognise than the learning task itself.
+
+### E. The visual identity is not yet art-directed
+
+The present CSS colours are prototype tokens, not approved brand colours. The SVG objects and scene are geometry placeholders. A final art pass should define:
+- a consistent lantern, pot, watering can and screen silhouette language;
+- a calm garden setting with one visual focal point;
+- character placement only if it supports attention and emotional warmth;
+- clear separation between the object, its path and its shadow;
+- high-contrast task shapes that do not depend on colour alone.
+
+Do not add a mascot animation, reward burst, decorative particles or extra scenery unless it improves understanding or emotional comfort.
+
+### F. Accessibility and language work remains
+
+- Test all controls with keyboard, touch and screen-reader semantics.
+- Give the demonstration state a concise live announcement without repeatedly interrupting screen-reader users.
+- Verify that all choices are understandable without colour.
+- Add a proper Arabic RTL pass, including punctuation, mixed numerals and control order.
+- Review each translated prompt with a fluent early-years language reviewer; direct translation is not enough.
+- Offer optional narration and captions/transcripts; do not autoplay audio.
+- Confirm tap target sizes on small Android screens and at enlarged text settings.
+
+## 5. Learning-quality risks to test
+
+The child may learn the answer from the demonstration without understanding the relationship. A correct answer alone is not evidence of conceptual understanding.
+
+A useful validation session should observe:
+1. Whether the child attends to the fixed lantern and screen.
+2. Whether the child notices the object's position changing.
+3. Whether the child can predict the direction of shadow-size change after the demonstration.
+4. Whether the child can apply the relationship to the second object.
+5. Whether the child can explain or indicate what changed, without requiring formal vocabulary.
+
+Do not score children publicly, use streaks, impose a timer, or treat an incorrect first choice as failure. Record only consented, minimal research observations; do not collect identifiable child data in the game.
+
+## 6. Proposed next prototype iteration
+
+| Priority | Change | Acceptance evidence |
+|---|---|---|
+| P0 | Replace oval with object-specific cast silhouette | Object and shadow are visibly related at phone size |
+| P0 | Add stable side-by-side end-state comparison | Both positions can be compared without remembering a previous screen |
+| P0 | Test slider against large tap controls | A child can complete the movement without precise dragging |
+| P1 | Refine watering-can transfer object | Silhouette remains recognisable and comparable |
+| P1 | Add accessible state announcements and narration controls | Keyboard/touch/screen-reader review passes |
+| P1 | Create Arabic RTL and one European-language layout proof | No clipped, reversed or confusing controls |
+| P2 | Commission final illustration direction | Art supports the learning task and MontiSprout identity |
+
+## 7. Manual review checklist
+
+- [ ] Open the HTML prototype on a desktop browser.
+- [ ] Open it on a narrow Android viewport.
+- [ ] Complete all six stages using touch.
+- [ ] Complete all six stages using keyboard only.
+- [ ] Verify that reduced-motion settings do not hide information.
+- [ ] Verify that the demonstration narration and starting positions agree.
+- [ ] Verify that the shadow grows near the lantern and shrinks near the screen.
+- [ ] Review the object silhouette and shadow at actual phone size.
+- [ ] Conduct educator/science review before child testing.
+- [ ] Conduct consented, supervised child usability research before any release decision.
+
+## 8. Catalogue relationship
+
+This remains a **replacement candidate** for #18 Shadow Safari, not an approved replacement. Do not remove, rename, hide or alter the existing game in runtime until the revised design has passed review and the product owner approves the catalogue change.
+
+**Current evidence boundary:** a standalone HTML interaction prototype and internal design review only. No Android integration, child testing, educator approval, production art, release build or production deployment is claimed.
