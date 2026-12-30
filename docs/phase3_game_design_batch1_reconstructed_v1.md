@@ -306,7 +306,7 @@ Implement deterministic unit tests for pure game rules where possible, then inte
 
 A game is not “done” solely because it builds or renders. For each of IDs 1–5:
 
-- [ ] Product/education reviewer approves the objective and level variants.
+- [ ] Product/education reviewer approves the objective and the single primary age-band assignment.
 - [ ] Current implementation is mapped to this spec; defects are logged before code edits.
 - [ ] Unit tests cover core answer logic and boundaries.
 - [ ] UI tests cover lifecycle and repeated-input protection.
