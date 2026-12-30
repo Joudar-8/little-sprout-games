@@ -1,7 +1,7 @@
 import { createAccountDeletionService } from './accountDeletionService.js';
 import { createCloudStorageDeletionLedger } from './cloudStorageDeletionLedger.js';
 import { createFirestoreAccountPurger } from './firestoreAccountPurger.js';
-import { createAccountDeletionRequestService } from './accountDeletionRequestService.js';
+import { createAccountDeletionRequestService, createFirestoreDeletionGate } from './accountDeletionRequestService.js';
 import { runAccountDeletionRetryBatch } from './accountDeletionRetryWorker.js';
 
 /**
@@ -32,8 +32,10 @@ export function createAccountDeletionRuntime({
     authAdmin,
     now: () => new Date(now()).toISOString()
   });
+  const deletionGate = createFirestoreDeletionGate({ db, serverTimestamp: () => new Date(now()) });
   const requestService = createAccountDeletionRequestService({
     ledger,
+    deletionGate,
     parentProfileReader: {
       async get(uid) {
         const snapshot = await db.doc(`parents/${uid}`).get();
