@@ -145,3 +145,18 @@ test('rejects using one bucket for mutable workflow state and retained tombstone
     /different buckets/i
   );
 });
+
+test('returns oldest pending requests rather than the first lexicographic UIDs', async () => {
+  const { ledger } = makeLedger();
+  await ledger.createRequest({
+    uid: 'z-parent', requestId: 'request_zzzzzzzz',
+    createdAt: '2026-12-30T01:00:00.000Z'
+  });
+  await ledger.createRequest({
+    uid: 'a-parent', requestId: 'request_aaaaaaaa',
+    createdAt: '2026-12-30T02:00:00.000Z'
+  });
+  const pending = await ledger.listPending({ limit: 1, maxScanned: 10 });
+  assert.equal(pending.length, 1);
+  assert.equal(pending[0].uid, 'z-parent');
+});
