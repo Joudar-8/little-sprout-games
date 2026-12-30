@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263746">
+<title>MontiSprout — حديقة الظلال اللطيفة</title>
+<style>
+:root{--ink:#263746;--paper:#f7f6f0;--surface:#fff;--meadow:#2f7667;--leaf:#a8c98a;--sky:#8bb9d8;--sun:#f2c66d;--clay:#d97862;--lavender:#a99bcb;--line:#d8dfd8;--muted:#63727b;--shadow:#52606b}
+*{box-sizing:border-box}body{margin:0;background:#e9eee9;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;direction:rtl;text-align:right}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #263746;outline-offset:3px}
+.shell{max-width:980px;margin:0 auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.brand{font-weight:800;letter-spacing:.02em}.tag{font-size:.78rem;color:var(--muted);background:#fff;padding:6px 10px;border-radius:99px;border:1px solid var(--line)}
+.panel{background:var(--paper);border:1px solid #dfe5dc;border-radius:24px;padding:clamp(16px,3vw,30px);box-shadow:0 12px 35px #26374612}
+.progress{display:flex;gap:6px;margin:0 0 18px}.progress span{height:6px;flex:1;background:#dce4dc;border-radius:8px}.progress span.on{background:var(--meadow)}
+h1{font-size:clamp(1.35rem,3vw,2rem);line-height:1.15;margin:0 0 8px}p{margin:0 0 16px}.sub{color:var(--muted);max-width:65ch}
+ .scene{position:relative;overflow:hidden;direction:ltr;border-radius:20px;background:linear-gradient(180deg,#e7edf1 0%,#f7f3e7 70%,#dce8d6 70%);border:1px solid #d7dfd8;min-height:270px;margin:18px 0}
+.scene svg{display:block;width:100%;height:auto;max-height:430px}.scene-label{font-size:12px;fill:var(--ink);font-weight:700}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.actions{display:flex;gap:10px;flex-wrap:wrap}
+.primary,.secondary,.choice{border:0;border-radius:14px;padding:12px 18px;font-weight:700;min-height:48px}.primary{background:var(--meadow);color:#fff}.secondary{background:#e5ebe5;color:var(--ink);border:1px solid #cbd6cc}.choice{background:#fff;border:2px solid #d8dfd8;min-width:130px;flex:1;display:grid;place-items:center;gap:8px}.choice[aria-pressed=true]{border-color:var(--meadow);box-shadow:0 0 0 2px #2f766722}.choice svg{width:100%;max-width:120px;height:76px}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.hint{background:#edf2eb;border-inline-start:4px solid var(--meadow);padding:12px 14px;border-radius:10px;margin:14px 0}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.range-wrap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0}.range-wrap label{display:block;font-weight:700;margin-bottom:6px}.range-wrap input{width:100%;accent-color:var(--meadow);direction:ltr}.ends{display:flex;direction:ltr;justify-content:space-between;color:var(--muted);font-size:.85rem}
+.hidden{display:none!important}.footer{margin-top:14px;color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){.shell{padding:10px}.panel{border-radius:18px}.scene{min-height:210px}.controls{align-items:stretch}.actions{width:100%}.actions button{flex:1}.tag{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand">✦ MontiSprout</div><div class="tag">نموذج تصميم · ليس لعبة نهائية</div></header>
+<section class="panel" aria-labelledby="heading">
+<div class="progress" role="progressbar" aria-label="تقدم النموذج" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-valuetext="المرحلة 1 من 6"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+<div id="screen"></div>
+<div class="footer"><span>Little Sprout · الفئة العمرية المقترحة 3–4</span><span>نموذج أولي · لا تتبع ولا جمع بيانات</span></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let stage=0,selected=null,object="pot";
+const copy={
+intro:{title:"حديقة الظلال اللطيفة",text:"في الحديقة سؤال صغير: ماذا يحدث للظل عندما نحرّك جسماً؟",button:"هيا نلاحظ"},
+demo1:{title:"شاهد الأصيص وهو يتحرك",text:"يبقى المصباح والشاشة ثابتين. شاهد ما يحدث عندما نقرّب الأصيص من المصباح.",button:"التالي"},
+demo2:{title:"والآن أعده إلى الخلف",text:"عندما يقترب الجسم من الشاشة يصبح الظل أصغر. يمكنك المشاهدة مرة أخرى متى شئت.",button:"جرّب"},
+predict:{title:"كيف سيبدو ظله؟",text:"الجسم قريب من المصباح. اختر حجم الظل الذي تتوقع ظهوره.",button:"أرني"},
+reveal:{title:"لنتأمل معاً",text:"يتغير حجم الظل عندما يتغير موضع الجسم. لاحظ حجمه على الشاشة.",button:"التالي"},
+finish:{title:"لحظة ملاحظة جميلة",text:"لقد استكشفت كيف يتغير الظل. هل ترغب في المحاولة مرة أخرى؟",button:"حاول مرة أخرى"}
+};
+function shadowSvg(scale=1,shape="can"){
+const d=shape==="pot"?"M60 18 L100 18 L96 70 L64 70 Z M65 12 L95 12":"M59 40 Q58 23 72 22 L88 22 Q102 23 101 40 L95 72 L65 72 Z M72 22 Q74 8 88 12";
+return '<svg viewBox="0 0 160 90" role="img" aria-label="حدود ظل الجسم"><path d="'+d+'" transform="translate(80 45) scale('+scale+') translate(-80 -45)" fill="#52606b"/></svg>';
+}
+function sceneSvg(pos=72,shape="pot"){
+const x=110+pos*4.4;
+const projectedScale=Math.max(.82,Math.min(1.8,474/(x-74)));
+const potPath='M-20 -20 L20 -20 L16 18 L-16 18 Z M-15 -25 L15 -25';
+const canPath='M-21 -12 Q-20 -25 -7 -23 L9 -23 Q22 -22 20 -9 L15 18 L-15 18 Z M-9 -23 Q-6 -38 8 -34';
+const path=shape==="pot"?potPath:canPath;
+const fill=shape==="pot"?"#d97862":"#8bb9d8";
+const obj='<path d="'+path+'" fill="'+fill+'" stroke="#263746" stroke-width="3" stroke-linejoin="round"/>';
+const shadow='<path d="'+path+'" fill="#52606b" opacity=".92"/>';
+return '<svg viewBox="0 0 640 300" role="img" aria-label="مصباح وجسم على مسار مستقيم وظله على شاشة واسعة"><circle cx="74" cy="198" r="44" fill="#f2c66d" opacity=".25"/><path d="M58 171 Q74 151 90 171 L94 216 L54 216 Z" fill="#f2c66d" stroke="#263746" stroke-width="4"/><path d="M62 169 Q74 148 86 169" fill="none" stroke="#263746" stroke-width="4" stroke-linecap="round"/><path d="M96 184 L520 150 L520 225 L96 218 Z" fill="#f2c66d" opacity=".13"/><rect x="520" y="95" width="94" height="138" rx="9" fill="#fff" stroke="#263746" stroke-width="4"/><rect x="529" y="104" width="76" height="120" rx="5" fill="#edf1eb"/><g transform="translate(567 164) scale('+projectedScale+')">'+shadow+'</g><rect x="30" y="232" width="590" height="10" rx="5" fill="#a8c98a"/><path d="M110 245 H510" stroke="#63727b" stroke-width="3" stroke-dasharray="7 8"/><path d="M130 252 v-13 M500 252 v-13" stroke="#263746" stroke-width="3"/><text x="120" y="272" class="scene-label">قرب المصباح</text><text x="470" y="272" class="scene-label" text-anchor="middle">قرب الشاشة</text><g transform="translate('+x+' 205)">'+obj+'</g></svg>';
+}
+function setProgress(){document.querySelectorAll(".progress span").forEach((el,i)=>el.classList.toggle("on",i<=stage));const p=$(".progress");p.setAttribute("aria-valuenow",String(stage+1));p.setAttribute("aria-valuetext","المرحلة "+(stage+1)+" من 6")}
+function render(){
+setProgress();const s=["intro","demo1","demo2","predict","reveal","finish"][stage];let body='';
+if(stage===0){body='<div class="scene">'+sceneSvg(72)+'</div><div class="controls"><span></span><div class="actions"><button class="primary" id="next">'+copy[s].button+'</button></div></div>'}
+if(stage===1||stage===2){body='<div class="scene" id="demoScene">'+sceneSvg(stage===1?88:10)+'</div><div class="tap-control-group" role="group" aria-label="اختر موضع الجسم على المسار"><p><strong>اختر موضع الجسم:</strong></p><div class="actions tap-positions"><button class="secondary" type="button" data-position="10" aria-pressed="false">قرب المصباح</button><button class="secondary" type="button" data-position="50" aria-pressed="false">في المنتصف</button><button class="secondary" type="button" data-position="90" aria-pressed="false">قرب الشاشة</button></div></div>+(stage===2?'<div class="choices"><div class="choice">قرب المصباح'+shadowSvg(1.25,"pot")+'</div><div class="choice">قرب الشاشة'+shadowSvg(.8,"pot")+'</div></div>':'')+'<div class="hint" id="demoHint" aria-live="polite">راقب الظل على الشاشة. المصباح والشاشة لا يتحركان.</div><div class="controls"><button class="secondary" id="replay">أعد العرض</button><div class="actions"><button class="primary" id="next">'+copy[s].button+'</button></div></div>'}
+if(stage===3){object="can";body='<div class="scene">'+sceneSvg(16,object)+'</div><p class="sub">إبريق الري قريب من المصباح. أي الظلين سيكون أكبر؟</p><div class="choices"><button class="choice" data-choice="small" aria-pressed="false"><span>ظل أصغر</span>'+shadowSvg(.65,"can")+'</button><button class="choice" data-choice="large" aria-pressed="false"><span>ظل أكبر</span>'+shadowSvg(1.1,"can")+'</button></div><div class="controls"><span id="feedback" aria-live="polite"></span><div class="actions"><button class="primary" id="next" disabled>أرني</button></div></div>'}
+if(stage===4){const correct=selected==="large";body='<div class="scene">'+sceneSvg(16,object)+'</div><div class="hint" aria-live="polite">'+(correct?"صحيح. إبريق الري قريب من المصباح، لذلك يكون ظله أكبر.":"لنتأمل معاً. إبريق الري قريب من المصباح، لذلك يكون ظله أكبر.")+'</div><p class="sub">قارن إبريق الري نفسه في الموضعين:</p><div class="choices"><div class="choice" aria-label="قرب الشاشة: ظل أصغر"><span>قرب الشاشة · ظل أصغر</span>'+shadowSvg(.72,"can")+'</div><div class="choice" aria-label="قرب المصباح: ظل أكبر"><span>قرب المصباح · ظل أكبر</span>'+shadowSvg(1.55,"can")+'</div></div><p class="sub">'+(correct?"توقعت الظل الأكبر.":"اخترت الظل الأصغر. يمكنك الآن مقارنة الموضعين.")+'</p><div class="controls"><button class="secondary" id="replay">شاهد العرض مرة أخرى</button><div class="actions"><button class="primary" id="next">التالي</button></div></div>'}
+if(stage===5){body='<div class="scene">'+sceneSvg(16,object)+'</div><div class="hint">لقد لاحظت كيف يتغير الظل. لا داعي للاستعجال. يمكنك إنهاء النشاط أو الاستكشاف مرة أخرى.</div><div class="controls"><span></span><div class="actions"><button class="secondary" id="again">حاول مرة أخرى</button><button class="primary" id="exit">انتهيت</button></div></div>'}
+$("#screen").innerHTML='<h1 id="heading" tabindex="-1">'+copy[s].title+'</h1><p class="sub">'+copy[s].text+'</p>'+body;
+const next=$("#next");if(next)next.addEventListener("click",()=>{if(stage===3&&!selected)return;if(stage===3)stage=4;else stage=Math.min(5,stage+1);render()});
+const initialPosition=stage===1?90:10;
+document.querySelectorAll("[data-position]").forEach(btn=>{
+  btn.setAttribute("aria-pressed",String(Number(btn.dataset.position)===initialPosition));
+  btn.addEventListener("click",()=>{
+    const pos=Number(btn.dataset.position);
+    $("#demoScene").innerHTML=sceneSvg(pos);
+    document.querySelectorAll("[data-position]").forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));
+    $("#demoHint").textContent=pos<35?"الجسم قريب من المصباح، والظل أكبر.":pos>65?"الجسم قريب من الشاشة، والظل أصغر.":"الجسم في منتصف المسار. لاحظ حجم الظل.";
+  });
+});
+const replay=$("#replay");if(replay)replay.addEventListener("click",()=>{if(stage===4){stage=1;render()}else{const m=$("#move");m.value=stage===1?88:10;$("#demoScene").innerHTML=sceneSvg(+m.value)}});
+document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.choice;document.querySelectorAll("[data-choice]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("#feedback").textContent="تم اختيار الإجابة. يمكنك تغييرها قبل إظهار النتيجة.";$("#next").disabled=false}));
+const again=$("#again");if(again)again.addEventListener("click",()=>{stage=0;selected=null;object="pot";render()});
+const exit=$("#exit");if(exit)exit.addEventListener("click",()=>{$("#screen").innerHTML='<h1>شكراً لاستكشافك</h1><p class="sub">انتهى هذا النموذج الأولي.</p><button class="primary" id="restart">ابدأ من جديد</button>';$("#restart").addEventListener("click",()=>{stage=0;selected=null;render()})});
+const heading=$("#heading");if(heading)heading.focus();
+}
+render();
+</script>
+</body></html>
