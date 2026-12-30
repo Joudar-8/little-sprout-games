@@ -78,3 +78,7 @@ Keep the slider-plus-nudge prototype as **Variant A draft** and the three-positi
 Static review identified that the slider prototype's replay control changed the range value and scene but did not dispatch the input event. As a result, its hint text and Arabic accessible value text could remain stale after replay. Both English and Arabic slider prototypes now dispatch the input event during replay, keeping the scene, hint and accessible value description in sync. Their completion actions now move focus to the newly rendered finish heading. The Arabic tap variant has the same completion-heading focus behaviour and a selected state that uses a check mark plus high-contrast border/background rather than colour alone.
 
 These refinements have been checked by source inspection and JavaScript syntax parsing only. They are not browser or assistive-technology test results.
+
+### Control-position alignment correction
+
+The slider uses a minimum of 10, maximum of 90 and step size of 5. Static review found that the first demonstration had been authored at position 88, which does not lie on that step grid, while the tap variant selected the 90 endpoint. All three prototypes now use position 90 for the near-screen starting state and replay, so the rendered scene, slider value and selected tap endpoint share the same intended position. This is a source consistency correction; actual browser range-input rendering still requires manual verification.
