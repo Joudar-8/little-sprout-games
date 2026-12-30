@@ -3,6 +3,23 @@ const DB_VERSION = 1;
 const STORE_NAME = 'sessionOutbox';
 const MAX_EVENT_DURATION_SECONDS = 60 * 60;
 const MAX_TIMESTAMP_SKEW_MS = 7 * 24 * 60 * 60 * 1000;
+const RETRY_BASE_DELAY_MS = 15 * 1000;
+const RETRY_MAX_DELAY_MS = 6 * 60 * 60 * 1000;
+const MAX_DELIVERY_ATTEMPTS = 8;
+
+export function getRetryDelayMs(attemptCount) {
+  if (!Number.isInteger(attemptCount) || attemptCount < 1) {
+    throw new TypeError('A positive retry attempt count is required.');
+  }
+  return Math.min(RETRY_BASE_DELAY_MS * (2 ** Math.min(attemptCount - 1, 20)), RETRY_MAX_DELAY_MS);
+}
+
+export function isRetryDue(record, now = Date.now()) {
+  if (!record || record.status !== 'pending') return false;
+  if (record.attemptCount >= MAX_DELIVERY_ATTEMPTS) return false;
+  const dueAt = record.nextAttemptAt ? Date.parse(record.nextAttemptAt) : 0;
+  return Number.isFinite(dueAt) && dueAt <= now;
+}
 
 const SUPPORTED_LANGUAGES = new Set([
   'en-US', 'en-GB', 'ar', 'de-DE', 'fr-FR', 'sk-SK', 'cs-CZ', 'hu-HU'
@@ -173,7 +190,7 @@ export async function getOutboxEvent(db, eventId) {
   return result || null;
 }
 
-export async function listPendingLearningSessions(db, parentUid) {
+export async function listPendingLearningSessions(db, parentUid, now = Date.now()) {
   if (typeof parentUid !== 'string' || !parentUid) throw new TypeError('Parent UID is required.');
   const tx = db.transaction(STORE_NAME, 'readonly');
   const done = transactionDone(tx);
@@ -184,7 +201,7 @@ export async function listPendingLearningSessions(db, parentUid) {
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 }
 
-export async function updateOutboxStatus(db, eventId, parentUid, status, details = {}) {
+export async function updateOutboxStatus(db, eventId, parentUid, status, details = {}, now = Date.now()) {
   const transitions = {
     pending: ['in_flight'],
     in_flight: ['pending', 'accepted', 'rejected'],
@@ -212,7 +229,7 @@ export async function updateOutboxStatus(db, eventId, parentUid, status, details
       record.status = status;
       if (status === 'in_flight') {
         record.attemptCount += 1;
-        record.lastAttemptAt = new Date().toISOString();
+        record.lastAttemptAt = new Date(now).toISOString();\n        record.nextAttemptAt = null;
       }
       if (status === 'pending' || status === 'rejected') {
         record.lastErrorCode = typeof details.errorCode === 'string'
@@ -254,7 +271,7 @@ export async function recoverStaleInFlightEvents(
   let recovered = 0;
 
   for (const record of records) {
-    if (record.status !== 'in_flight') continue;
+    if (record.status !== 'in_flight') continue;\n    if (record.attemptCount >= MAX_DELIVERY_ATTEMPTS) {\n      record.status = 'rejected';\n      record.lastErrorCode = 'MAX_ATTEMPTS_EXCEEDED';\n      record.nextAttemptAt = null;\n      store.put(record);\n      recovered += 1;\n      continue;\n    }
     const lastAttemptMs = Date.parse(record.lastAttemptAt || '');
     if (!Number.isFinite(lastAttemptMs) || lastAttemptMs > cutoff) continue;
     record.status = 'pending';
