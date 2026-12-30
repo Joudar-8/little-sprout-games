@@ -9,7 +9,8 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "check": "node --check src/index.js && node --check src/progressService.js && node --check src/guestMigrationService.js",
-    "test:emulator": "node --test test/*.emulator.test.js"
+    "test:emulator": "node --test test/*.emulator.test.js",
+    "test:callable-emulator": "node --test test/callable-emulator.integration.test.js"
   },
   "dependencies": {
     "firebase-admin": "13.6.0",
