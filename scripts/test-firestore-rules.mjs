@@ -86,6 +86,19 @@ try {
     'Parent may read their own child');
   await assertSucceeds(getDocs(collection(parentA, 'parents/parent-a/children')),
     'Parent may list their own child profiles');
+  await assertSucceeds(updateDoc(doc(parentA, 'parents/parent-a/children/child-a'), {
+    nickname: 'Updated Sprout',
+    ageLevel: 2,
+    updatedAt: Timestamp.now()
+  }), 'Parent may update allowlisted child profile fields');
+  await assertFails(updateDoc(doc(parentA, 'parents/parent-a/children/child-a'), {
+    createdAt: Timestamp.fromMillis(1),
+    updatedAt: Timestamp.now()
+  }), 'Child creation timestamp must be immutable');
+  await assertFails(updateDoc(doc(parentA, 'parents/parent-a/children/child-a'), {
+    schemaVersion: 2,
+    updatedAt: Timestamp.now()
+  }), 'Child schema version must be immutable');
   await assertFails(getDoc(doc(parentB, 'parents/parent-a/children/child-a')),
     'Parent B must not read Parent A child data');
   await assertFails(getDocs(collection(parentB, 'parents/parent-a/children')),
