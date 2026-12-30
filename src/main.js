@@ -964,8 +964,9 @@ function render() {
       const lLang = document.getElementById('onb-lang-l')?.value;
       const aLang = document.getElementById('onb-lang-a')?.value;
       const existing = store.getActiveChild();
+      let child;
       if (existing && existing.nickname === 'Sprout' && store.getChildren().length === 1) {
-        store.updateChildProfile(existing.child_id, {
+        child = store.updateChildProfile(existing.child_id, {
           nickname: nick,
           age_level: lvl,
           interface_language: iLang,
@@ -973,7 +974,7 @@ function render() {
           audio_language: aLang
         });
       } else {
-        store.createChildProfile({
+        child = store.createChildProfile({
           nickname: nick,
           age_level: lvl,
           interface_language: iLang,
@@ -981,7 +982,6 @@ function render() {
           audio_language: aLang
         });
       }
-      const child = store.getActiveChild();
       const parentId = store.getParent()?.parent_id;
       try {
         if (store.getParent()?.account_status === 'registered') {
