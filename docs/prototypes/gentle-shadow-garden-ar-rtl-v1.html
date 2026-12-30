@@ -28,7 +28,7 @@ h1{font-size:clamp(1.35rem,3vw,2rem);line-height:1.15;margin:0 0 8px}p{margin:0 
 <main class="shell">
 <header class="top"><div class="brand">✦ MontiSprout</div><div class="tag">نموذج تصميم · ليس لعبة نهائية</div></header>
 <section class="panel" aria-labelledby="heading">
-<div class="progress" aria-label="تقدم النموذج"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="progress" role="progressbar" aria-label="تقدم النموذج" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-valuetext="المرحلة 1 من 6"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
 <div id="screen"></div>
 <div class="footer"><span>Little Sprout · الفئة العمرية المقترحة 3–4</span><span>نموذج أولي · لا تتبع ولا جمع بيانات</span></div>
 </section>
@@ -59,7 +59,7 @@ const obj='<path d="'+path+'" fill="'+fill+'" stroke="#263746" stroke-width="3" 
 const shadow='<path d="'+path+'" fill="#52606b" opacity=".92"/>';
 return '<svg viewBox="0 0 640 300" role="img" aria-label="مصباح وجسم على مسار مستقيم وظله على شاشة واسعة"><circle cx="74" cy="198" r="44" fill="#f2c66d" opacity=".25"/><path d="M58 171 Q74 151 90 171 L94 216 L54 216 Z" fill="#f2c66d" stroke="#263746" stroke-width="4"/><path d="M62 169 Q74 148 86 169" fill="none" stroke="#263746" stroke-width="4" stroke-linecap="round"/><path d="M96 184 L520 150 L520 225 L96 218 Z" fill="#f2c66d" opacity=".13"/><rect x="520" y="95" width="94" height="138" rx="9" fill="#fff" stroke="#263746" stroke-width="4"/><rect x="529" y="104" width="76" height="120" rx="5" fill="#edf1eb"/><g transform="translate(567 164) scale('+projectedScale+')">'+shadow+'</g><rect x="30" y="232" width="590" height="10" rx="5" fill="#a8c98a"/><path d="M110 245 H510" stroke="#63727b" stroke-width="3" stroke-dasharray="7 8"/><path d="M130 252 v-13 M500 252 v-13" stroke="#263746" stroke-width="3"/><text x="120" y="272" class="scene-label">قرب المصباح</text><text x="470" y="272" class="scene-label" text-anchor="middle">قرب الشاشة</text><g transform="translate('+x+' 205)">'+obj+'</g></svg>';
 }
-function setProgress(){document.querySelectorAll(".progress span").forEach((el,i)=>el.classList.toggle("on",i<=stage))}
+function setProgress(){document.querySelectorAll(".progress span").forEach((el,i)=>el.classList.toggle("on",i<=stage));const p=$(".progress");p.setAttribute("aria-valuenow",String(stage+1));p.setAttribute("aria-valuetext","المرحلة "+(stage+1)+" من 6")}
 function render(){
 setProgress();const s=["intro","demo1","demo2","predict","reveal","finish"][stage];let body='';
 if(stage===0){body='<div class="scene">'+sceneSvg(72)+'</div><div class="controls"><span></span><div class="actions"><button class="primary" id="next">'+copy[s].button+'</button></div></div>'}
@@ -67,7 +67,7 @@ if(stage===1||stage===2){body='<div class="scene" id="demoScene">'+sceneSvg(stag
 if(stage===3){object="can";body='<div class="scene">'+sceneSvg(16,object)+'</div><p class="sub">إبريق الري قريب من المصباح. أي الظلين سيكون أكبر؟</p><div class="choices"><button class="choice" data-choice="small" aria-pressed="false"><span>ظل أصغر</span>'+shadowSvg(.65,"can")+'</button><button class="choice" data-choice="large" aria-pressed="false"><span>ظل أكبر</span>'+shadowSvg(1.1,"can")+'</button></div><div class="controls"><span id="feedback" aria-live="polite"></span><div class="actions"><button class="primary" id="next" disabled>أرني</button></div></div>'}
 if(stage===4){const correct=selected==="large";body='<div class="scene">'+sceneSvg(16,object)+'</div><div class="hint" aria-live="polite">'+(correct?"صحيح. إبريق الري قريب من المصباح، لذلك يكون ظله أكبر.":"لنتأمل معاً. إبريق الري قريب من المصباح، لذلك يكون ظله أكبر.")+'</div><p class="sub">قارن إبريق الري نفسه في الموضعين:</p><div class="choices"><div class="choice" aria-label="قرب الشاشة: ظل أصغر"><span>قرب الشاشة · ظل أصغر</span>'+shadowSvg(.72,"can")+'</div><div class="choice" aria-label="قرب المصباح: ظل أكبر"><span>قرب المصباح · ظل أكبر</span>'+shadowSvg(1.55,"can")+'</div></div><p class="sub">'+(correct?"توقعت الظل الأكبر.":"اخترت الظل الأصغر. يمكنك الآن مقارنة الموضعين.")+'</p><div class="controls"><button class="secondary" id="replay">شاهد العرض مرة أخرى</button><div class="actions"><button class="primary" id="next">التالي</button></div></div>'}
 if(stage===5){body='<div class="scene">'+sceneSvg(16,object)+'</div><div class="hint">لقد لاحظت كيف يتغير الظل. لا داعي للاستعجال. يمكنك إنهاء النشاط أو الاستكشاف مرة أخرى.</div><div class="controls"><span></span><div class="actions"><button class="secondary" id="again">حاول مرة أخرى</button><button class="primary" id="exit">انتهيت</button></div></div>'}
-$("#screen").innerHTML='<h1 id="heading">'+copy[s].title+'</h1><p class="sub">'+copy[s].text+'</p>'+body;
+$("#screen").innerHTML='<h1 id="heading" tabindex="-1">'+copy[s].title+'</h1><p class="sub">'+copy[s].text+'</p>'+body;
 const next=$("#next");if(next)next.addEventListener("click",()=>{if(stage===3&&!selected)return;if(stage===3)stage=4;else stage=Math.min(5,stage+1);render()});
 const move=$("#move");if(move)move.addEventListener("input",e=>{$("#demoScene").innerHTML=sceneSvg(+e.target.value);$("#demoHint").textContent=+e.target.value<50?"كلما اقترب الجسم من المصباح كبر الظل.":"كلما اقترب الجسم من الشاشة صغر الظل.";e.target.setAttribute("aria-valuetext",+e.target.value<50?"قرب المصباح":"قرب الشاشة")});
 const closerLamp=$("#closerLamp"),closerScreen=$("#closerScreen");[ [closerLamp,-15],[closerScreen,15] ].forEach(([btn,delta])=>{if(btn)btn.addEventListener("click",()=>{const m=$("#move");m.value=Math.max(10,Math.min(90,+m.value+delta));m.dispatchEvent(new Event("input",{bubbles:true}));});});
@@ -75,6 +75,7 @@ const replay=$("#replay");if(replay)replay.addEventListener("click",()=>{if(stag
 document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.choice;document.querySelectorAll("[data-choice]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("#feedback").textContent="تم اختيار الإجابة. يمكنك تغييرها قبل إظهار النتيجة.";$("#next").disabled=false}));
 const again=$("#again");if(again)again.addEventListener("click",()=>{stage=0;selected=null;object="pot";render()});
 const exit=$("#exit");if(exit)exit.addEventListener("click",()=>{$("#screen").innerHTML='<h1>شكراً لاستكشافك</h1><p class="sub">انتهى هذا النموذج الأولي.</p><button class="primary" id="restart">ابدأ من جديد</button>';$("#restart").addEventListener("click",()=>{stage=0;selected=null;render()})});
+const heading=$("#heading");if(heading)heading.focus();
 }
 render();
 </script>
