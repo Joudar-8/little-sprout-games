@@ -3042,10 +3042,17 @@ export async function runIntegrityAudit(rootDir) {
   let usesAppCheck = false;
   for (const rel of allSrcFiles) {
     const content = readTextIfExists(path.join(srcDir, rel)) || '';
-    const importsFirebaseAuth = /from\\s+['"]firebase\\/auth['"]/.test(content);
-    const invokesFirebaseAuthFlow = /\\b(createUserWithEmailAndPassword|signInWithEmailAndPassword|onAuthStateChanged|sendEmailVerification|sendPasswordResetEmail)\\s*\\(/.test(content);
+    const importsFirebaseAuth = content.includes("from 'firebase/auth'") || content.includes('from "firebase/auth"');
+    const authFlowMethods = [
+      'createUserWithEmailAndPassword',
+      'signInWithEmailAndPassword',
+      'onAuthStateChanged',
+      'sendEmailVerification',
+      'sendPasswordResetEmail'
+    ];
+    const invokesFirebaseAuthFlow = authFlowMethods.some((method) => content.includes(method + '('));
     if (importsFirebaseAuth && invokesFirebaseAuthFlow) usesFirebaseAuth = true;
-    if (/from\\s+['"]firebase\\/app-check['"]/.test(content)) usesAppCheck = true;
+    if (/from\s+['"]firebase\/app-check['"]/.test(content)) usesAppCheck = true;
   }
   const hasFirestoreRules = fs.existsSync(path.join(root, 'firestore.rules'));
   if (!usesFirebaseAuth) {
