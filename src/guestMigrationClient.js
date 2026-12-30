@@ -91,28 +91,38 @@ export function createGuestMigrationClient({
   if (!store?.db || typeof store.save !== 'function') throw new TypeError('A MontiSprout store is required.');
   if (!storage || typeof storage.get !== 'function' || typeof storage.put !== 'function') throw new TypeError('Durable migration storage is required.');
 
-  async function preview() {
+  async function preview({ identity } = {}) {
+    const uid = requireIdentity(identity);
     const guest = store.db.guestParentAccount;
     if (!guest || guest.account_status !== 'guest') throw new Error('NO_GUEST_SNAPSHOT');
-    const pending = await storage.get();
+    let pending = await storage.get();
+    if (pending && pending.parentUid !== uid) throw new Error('MIGRATION_BELONGS_TO_DIFFERENT_PARENT');
     if (pending && pending.guestParentId !== guest.parent_id) {
       throw new Error('MIGRATION_GUEST_SOURCE_CHANGED');
     }
     if (pending?.status === 'VERIFIED') {
       return Object.freeze({ alreadyMigrated:true, counts:pending.counts, migrationId:pending.migrationId });
     }
-    if (pending) {
-      return Object.freeze({
-        alreadyMigrated:false,
-        migrationId:pending.migrationId,
-        counts:pending.counts,
-        resumable:true
-      });
+    if (!pending) {
+      const migrationId = cryptoImpl?.randomUUID?.();
+      if (!migrationId) throw new Error('SECURE_UUID_UNAVAILABLE');
+      const snapshot = await snapshotBuilder(store.db, { migrationId, cryptoImpl });
+      const chunks = chunker(snapshot);
+      pending = {
+        status:'PREPARED', parentUid:uid, guestParentId:guest.parent_id, migrationId,
+        chunks, digest:snapshot.manifest.digest,
+        counts:snapshot.manifest.counts, expectedChunks:chunks.length,
+        acceptedChunkIndexes:[], createdAt:new Date().toISOString()
+      };
+      // Persist the exact reviewed payload before asking the parent to authorize upload.
+      await storage.put(pending);
     }
-    const migrationId = cryptoImpl?.randomUUID?.();
-    if (!migrationId) throw new Error('SECURE_UUID_UNAVAILABLE');
-    const snapshot = await snapshotBuilder(store.db, { migrationId, cryptoImpl });
-    return Object.freeze({ alreadyMigrated:false, migrationId, counts:snapshot.manifest.counts, resumable:false });
+    return Object.freeze({
+      alreadyMigrated:false,
+      migrationId:pending.migrationId,
+      counts:pending.counts,
+      resumable:pending.status !== 'PREPARED'
+    });
   }
 
   async function execute({ identity, consent, onProgress = () => {} } = {}) {
@@ -126,22 +136,12 @@ export function createGuestMigrationClient({
     // registered parent before accepting even a previously verified state.
     if (pending && pending.parentUid !== uid) throw new Error('MIGRATION_BELONGS_TO_DIFFERENT_PARENT');
     if (pending && pending.guestParentId !== guest.parent_id) throw new Error('MIGRATION_GUEST_SOURCE_CHANGED');
+    if (!pending) throw new Error('MIGRATION_PREVIEW_REQUIRED');
+    if (!['PREPARED','UPLOADING'].includes(pending.status)) {
+      throw new Error('MIGRATION_PENDING_STATE_INVALID');
+    }
     if (pending?.status === 'VERIFIED') {
       return Object.freeze({ status:'VERIFIED', migrationId:pending.migrationId, counts:pending.counts });
-    }
-
-    if (!pending) {
-      const migrationId = cryptoImpl?.randomUUID?.();
-      if (!migrationId) throw new Error('SECURE_UUID_UNAVAILABLE');
-      const snapshot = await snapshotBuilder(store.db, { migrationId, cryptoImpl });
-      const chunks = chunker(snapshot);
-      pending = {
-        status:'PREPARED', parentUid:uid, guestParentId:guest.parent_id, migrationId,
-        chunks, digest:snapshot.manifest.digest,
-        counts:snapshot.manifest.counts, expectedChunks:chunks.length,
-        acceptedChunkIndexes:[], createdAt:new Date().toISOString()
-      };
-      await storage.put(pending);
     }
 
     const { functions, firestore } = getServices();
