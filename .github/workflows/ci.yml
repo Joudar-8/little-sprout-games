@@ -28,6 +28,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm ci
+      - name: Inventory dependency security advisories
+        run: npm run audit:dependencies
       - run: node --version && npm --version
       - run: npm ls @capacitor/core @capacitor/android @capacitor/cli vite
       - name: Integrity Audit
