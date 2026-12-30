@@ -14,7 +14,7 @@ const chunks = [
   {chunk_id:migrationId+'-0000',chunk_index:0,record_type:'children',records:snapshot.children},
   {chunk_id:migrationId+'-0001',chunk_index:1,record_type:'sessions',records:snapshot.sessions}
 ];
-function harness({failSecondOnce=false,receiptDigest=snapshot.manifest.digest}={}) {
+function harness({failSecondOnce=false,receiptDigest=snapshot.manifest.digest,statusResponse={status:'IN_PROGRESS',migrationId,payloadDigest:snapshot.manifest.digest,counts,expectedChunks:2,acceptedChunkIndexes:[0],schemaVersion:1}}={}) {
   const values = new Map();
   const storage = {
     async get(){return values.get('active') || null;},
@@ -37,6 +37,7 @@ function harness({failSecondOnce=false,receiptDigest=snapshot.manifest.digest}={
     getServices:()=>({functions:{},firestore:{}}),
     callableFactory:(_functions,name)=>async(args)=>{
       calls.push({name,args});
+      if(name==='getGuestMigrationStatus') return {data:statusResponse};
       if(name==='beginGuestMigration') return {data:{status:'IN_PROGRESS'}};
       if(name==='submitGuestMigrationChunk' && failSecondOnce && args.chunkIndex===1 && !failed) {
         failed=true;
@@ -103,4 +104,28 @@ test('prepared migration is bound to the previewing parent and guest source',asy
   await assert.rejects(client.execute({identity:{uid:'other_uid',emailVerified:true},consent:true}),/MIGRATION_BELONGS_TO_DIFFERENT_PARENT/);
   store.db.guestParentAccount.parent_id='different_guest';
   await assert.rejects(client.execute({identity:{uid:'parent_uid',emailVerified:true},consent:true}),/MIGRATION_GUEST_SOURCE_CHANGED/);
+});
+
+
+test('recovery rebuilds the exact guest snapshot from the server manifest after local state loss',async()=>{
+  const {client,storage,calls}=harness();
+  const identity={uid:'parent_uid',emailVerified:true};
+  const result=await client.recover({identity});
+  assert.equal(result.status,'RECOVERED');
+  assert.equal(result.migrationId,migrationId);
+  assert.equal(result.acceptedChunks,1);
+  const pending=await storage.get();
+  assert.equal(pending.status,'UPLOADING');
+  assert.equal(pending.acceptedChunkIndexes[0],0);
+  assert.equal(pending.digest,snapshot.manifest.digest);
+  assert.equal(calls[0].name,'getGuestMigrationStatus');
+});
+
+test('recovery rejects a changed guest source without persisting a pending migration',async()=>{
+  const {client,storage}=harness({statusResponse:{
+    status:'IN_PROGRESS',migrationId,payloadDigest:'c'.repeat(64),counts,expectedChunks:2,
+    acceptedChunkIndexes:[0],schemaVersion:1
+  }});
+  await assert.rejects(client.recover({identity:{uid:'parent_uid',emailVerified:true}}),/MIGRATION_RECOVERY_SOURCE_MISMATCH/);
+  assert.equal(await storage.get(),null);
 });
