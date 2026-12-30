@@ -197,7 +197,7 @@ export async function listPendingLearningSessions(db, parentUid, now = Date.now(
   const request = tx.objectStore(STORE_NAME).index('byParentUid').getAll(parentUid);
   const records = await requestValue(request);
   await done;
-  return records.filter((record) => record.status === 'pending')
+  return records.filter((record) => isRetryDue(record, now))
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 }
 
@@ -229,8 +229,13 @@ export async function updateOutboxStatus(db, eventId, parentUid, status, details
       record.status = status;
       if (status === 'in_flight') {
         record.attemptCount += 1;
-        record.lastAttemptAt = new Date(now).toISOString();\n        record.nextAttemptAt = null;
+        record.lastAttemptAt = new Date(now).toISOString();
+        record.nextAttemptAt = null;
       }
+      if (status === 'pending') {
+        record.nextAttemptAt = new Date(now + getRetryDelayMs(Math.max(1, record.attemptCount))).toISOString();
+      }
+      if (status === 'rejected') record.nextAttemptAt = null;
       if (status === 'pending' || status === 'rejected') {
         record.lastErrorCode = typeof details.errorCode === 'string'
           ? details.errorCode.slice(0, 64) : null;
@@ -271,10 +276,19 @@ export async function recoverStaleInFlightEvents(
   let recovered = 0;
 
   for (const record of records) {
-    if (record.status !== 'in_flight') continue;\n    if (record.attemptCount >= MAX_DELIVERY_ATTEMPTS) {\n      record.status = 'rejected';\n      record.lastErrorCode = 'MAX_ATTEMPTS_EXCEEDED';\n      record.nextAttemptAt = null;\n      store.put(record);\n      recovered += 1;\n      continue;\n    }
+    if (record.status !== 'in_flight') continue;
+    if (record.attemptCount >= MAX_DELIVERY_ATTEMPTS) {
+      record.status = 'rejected';
+      record.lastErrorCode = 'MAX_ATTEMPTS_EXCEEDED';
+      record.nextAttemptAt = null;
+      store.put(record);
+      recovered += 1;
+      continue;
+    }
     const lastAttemptMs = Date.parse(record.lastAttemptAt || '');
     if (!Number.isFinite(lastAttemptMs) || lastAttemptMs > cutoff) continue;
     record.status = 'pending';
+    record.nextAttemptAt = new Date(now + getRetryDelayMs(Math.max(1, record.attemptCount))).toISOString();
     record.lastErrorCode = 'INTERRUPTED_ATTEMPT';
     record.recoveredAt = new Date(now).toISOString();
     store.put(record);
