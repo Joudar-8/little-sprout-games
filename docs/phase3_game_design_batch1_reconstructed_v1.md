@@ -324,3 +324,23 @@ A game is not “done” solely because it builds or renders. For each of IDs 1�
 ## Session duration and pacing requirements
 
 The initial target for a complete play session is 4–6 minutes for ages 3–4, 5–8 minutes for ages 4–5, and 7–10 minutes for ages 5–6. These are design targets to validate with child usability testing, not mandatory minimums or maximums. Each game must reach a meaningful learning-and-feedback cycle before its natural ending, avoid padding rounds merely to fill time, and offer optional replay/extension rather than forced continuation. Provide a clear exit and safe progress handling. Do not add countdown pressure or autoplay. If a learning objective needs more time, split it into independently completable short sessions.
+
+## Mandatory age-specific game design contract
+
+
+## Mandatory age-specific game design contract
+
+The product owner has clarified that **each age level must have different games/activities**. It is not acceptable to present the same game in every level and merely increase the number of choices or difficulty. This requirement overrides any earlier assumption in this draft that all five numbered games should be delivered unchanged to all three levels.
+
+For every proposed game, specify:
+1. Exact target age band(s) and developmental rationale.
+2. A distinct learning objective and observable evidence of learning.
+3. The actual child-facing scenario, rules, actions and reasoning demand.
+4. Why this activity is different from the corresponding activities in the other age bands.
+5. Entry support, hints, feedback and how scaffolding is reduced appropriately.
+6. Expected session duration, meaningful task count and a natural stopping point.
+7. Accessibility, localization, audio, parent extension and off-screen transfer.
+
+A shared technical engine is permitted, but reuse of an engine does not justify reuse of the same game experience. Differences must be educationally substantive: objective, mechanic, scenario, complexity of reasoning and/or independence. Merely changing distractor count, target quantity, speed, or artwork is insufficient.
+
+The current Batch 1 engine corrections are therefore **provisional technical work only**. They demonstrate transition reliability and some parameterized complexity, but they do not prove compliance with age-specific game differentiation. Before Batch 1 is accepted, redesign the age-band catalogue and either assign each game to suitable age band(s) or create genuinely distinct activities for the bands. Do not retain IDs or game count at the expense of age suitability. If IDs are retired or split, provide a migration mapping for historical progress and entitlements.
