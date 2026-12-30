@@ -765,21 +765,21 @@ async function showVictory(game) {
   const nextIdx = GAMES.findIndex((g) => g.id === game.id) + 1;
   const nextGame = nextIdx < GAMES.length ? GAMES[nextIdx] : GAMES[0];
 
-  stage.innerHTML = \`
+  stage.innerHTML = `
     <div class="victory-box">
       <div class="victory-stars">⭐⭐⭐</div>
-      <h2 class="modal-title">\${t(lang, 'greatJob')}</h2>
-      \${state.completionSaveWarning ? '<p class="modal-desc" role="status">Progress saving needs attention. Your completion could not be confirmed as saved on this device.</p>' : ''}
+      <h2 class="modal-title">${t(lang, 'greatJob')}</h2>
+      ${state.completionSaveWarning ? '<p class="modal-desc" role="status">Progress saving needs attention. Your completion could not be confirmed as saved on this device.</p>' : ''}
       <div class="beyond-tip-box">
-        <strong>🌿 \${ps(lang, 'beyondTitle')}:</strong> \${beyondTxt.title} — \${beyondTxt.instructions}
+        <strong>🌿 ${ps(lang, 'beyondTitle')}:</strong> ${beyondTxt.title} — ${beyondTxt.instructions}
       </div>
       <div class="victory-actions">
-        <button type="button" id="btn-replay" class="pill-btn is-gold">🔄 \${t(lang, 'playAgain')}</button>
-        <button type="button" id="btn-next-game" class="pill-btn">➡️ \${t(lang, 'nextGame')}</button>
-        <button type="button" id="btn-home-win" class="pill-btn">🏡 \${t(lang, 'backHome')}</button>
+        <button type="button" id="btn-replay" class="pill-btn is-gold">🔄 ${t(lang, 'playAgain')}</button>
+        <button type="button" id="btn-next-game" class="pill-btn">➡️ ${t(lang, 'nextGame')}</button>
+        <button type="button" id="btn-home-win" class="pill-btn">🏡 ${t(lang, 'backHome')}</button>
       </div>
     </div>
-  \`;
+  `;
 
   document.getElementById('btn-replay')?.addEventListener('click', () => {
     state.completionInProgress = false;
