@@ -63,6 +63,14 @@ The latest HTML draft now places the cast silhouette visibly inside a broad scre
 
 The movement demonstration in the slider prototype offers two directional nudge buttons alongside the range slider; these are not a full discrete-position alternative. A separate three-position tap prototype has since been added, allowing a cleaner comparison of continuous slider input against fixed tap positions. Neither input method should be declared superior until observed usability testing.
 
+## 3F. Replay consistency and completion focus follow-up
+
+A further source review found that replay in the slider prototypes reset the range input and scene directly, but did not dispatch the input event used to refresh the hint and Arabic accessible value text. Both English and Arabic slider prototypes now dispatch that input event during replay, keeping the visible scene and associated text in sync. The slider prototypes also move focus to the newly rendered completion heading when the activity is ended. The Arabic tap variant has the same completion-heading focus behaviour.
+
+The tap-position selected state now uses a check mark plus a high-contrast background and border, rather than colour alone. This is an implementation-level improvement, not evidence that the state is understandable to children with different visual or cognitive needs.
+
+**Evidence boundary:** these changes have passed static JavaScript syntax parsing. They have not been verified through browser interaction, keyboard-only walkthrough, screen-reader use, narrow viewport rendering, or child observation.
+
 ## 3E. Focus management and discrete tap-control variant
 
 The Arabic slider-plus-nudge prototype now moves keyboard focus to the newly rendered stage heading after each stage render. Its six-step progress indicator also exposes the current step through progressbar values and Arabic value text. These are source-level accessibility improvements; they still require keyboard and screen-reader testing in supported browsers.
