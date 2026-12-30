@@ -19,6 +19,44 @@ Design principles:
 7. **Adult-supported learning:** provide optional real-world extensions and parent guidance.
 8. **Inclusive interaction:** support touch, large targets, audio prompts, reduced motion, and non-color-only cues.
 
+## 1A. Pedagogical models and design authority
+
+Montessori is one useful influence, not an exclusive constraint and not a marketing certification. Choose the educational approach that best serves the specific learning objective and developmental stage. A game may combine compatible approaches, but it must state its primary learning mechanism and avoid superficial method labels.
+
+Approved design toolkit for consideration:
+
+- **Montessori-inspired practice:** purposeful choice, repetition, self-correction, concrete-to-abstract progression, practical-life activities, orderly presentation and independence.
+- **Play-based and guided play:** child agency, meaningful pretend scenarios, exploration, curiosity and adult-supported discovery without turning every activity into a quiz.
+- **Scaffolding and gradual release:** demonstrate first, practise with support, then reduce prompts as the child becomes ready; never assume age alone proves mastery.
+- **Developmentally appropriate practice:** short instructions, realistic motor demands, familiar contexts, flexible pacing and respect for individual differences.
+- **Language-rich interaction:** naming, describing, listening, vocabulary, phonological awareness, storytelling and conversation prompts.
+- **Early mathematics and inquiry:** manipulatives/visual quantities, one-to-one correspondence, classification, prediction, experimentation and explaining simple observations.
+- **Social-emotional learning:** emotion vocabulary, perspective-taking, co-regulation, help-seeking and respectful everyday problem solving.
+- **Executive-function support:** working memory, attention shifting, inhibition and sequencing through playful tasks, without diagnostic claims or performance labels.
+- **Universal Design for Learning (UDL):** multiple ways to perceive instructions, interact and demonstrate understanding; captions/visual alternatives, audio controls, adjustable complexity and accessible input.
+
+### Mandatory design questions for every game
+
+1. What specific, observable child learning outcome does this activity practise?
+2. Why is a digital game a suitable way to practise it, and what should remain an offline/real-world experience?
+3. What is the child doing mentally and physically—not merely tapping?
+4. What prior skill is assumed, and how is the task scaffolded if that skill is not yet secure?
+5. How does the activity progress across 3–4, 4–5 and 5–6 without relying only on adding more choices?
+6. What feedback helps the child notice, reason, retry or self-correct?
+7. How will we know the mechanic teaches the intended skill rather than a shortcut such as guessing, memorising positions or following colour alone?
+8. What accessibility, language, cultural and safeguarding risks need to be handled?
+
+### Product authority over the game catalogue
+
+The educational purpose takes priority over preserving the current game list. Existing games are candidates, not untouchable requirements. The team is explicitly authorised to:
+- redesign a weak or misleading game mechanic;
+- rename or replace a game when its theme obscures the learning objective;
+- combine redundant games where that improves coherence;
+- retire games that cannot meet quality, safety or developmental requirements;
+- add new games when they fill a meaningful learning gap.
+
+Preserve existing IDs, progress history, entitlements and analytics mappings where practical. If a game is replaced, keep a compatibility mapping or migration plan; never silently reassign an existing ID to a different learning activity where that could corrupt a child's history or purchased access. New games require new stable IDs and an explicit catalog/entitlement decision.
+
 ## 2. Audience and progression bands
 
 Age is a starting point for content defaults, not a diagnosis or a strict ability measure. Parents should be able to choose a level and change it without penalty. Children may need different levels in different domains.
