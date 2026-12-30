@@ -61,7 +61,7 @@ The feedback sentence now describes the relationship and separately reflects whe
 
 The latest HTML draft now places the cast silhouette visibly inside a broad screen panel, rather than rotating it onto a narrow edge-on rectangle. The silhouette is centered on the screen plane and its size is clamped to remain legible within the panel. This is a visual teaching model; it does not claim to be a full ray-tracing simulation.
 
-The movement demonstration now offers two large tap controls — move toward the lantern and move toward the screen — alongside the range slider. This creates a practical comparison between coarse step-based movement and continuous slider movement. Neither input method should be declared superior until observed usability testing.
+The movement demonstration in the slider prototype offers two directional nudge buttons alongside the range slider; these are not a full discrete-position alternative. A separate three-position tap prototype has since been added, allowing a cleaner comparison of continuous slider input against fixed tap positions. Neither input method should be declared superior until observed usability testing.
 
 ## 3E. Focus management and discrete tap-control variant
 
