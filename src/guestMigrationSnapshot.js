@@ -7,6 +7,7 @@ const GAME_CATEGORIES = Object.freeze({
 });
 const MAX_CHUNK_BYTES = 180 * 1024;
 const MAX_CHUNK_RECORDS = 100;
+const MAX_MIGRATION_CHUNKS = 40;
 
 function deepFreeze(value) {
   if (value && typeof value === 'object' && !Object.isFrozen(value)) {
@@ -156,6 +157,7 @@ export function chunkMigrationRecords(snapshot, { maxBytes = MAX_CHUNK_BYTES, ma
     }
     if (current.length) chunks.push({ record_type: recordType, records: current });
   }
+  if (chunks.length > MAX_MIGRATION_CHUNKS) throw new RangeError('Guest migration exceeds the safe 40-chunk limit; retain the local guest data and request assisted migration.');
   return chunks.map((chunk, index) => ({
     ...chunk,
     chunk_index: index,
