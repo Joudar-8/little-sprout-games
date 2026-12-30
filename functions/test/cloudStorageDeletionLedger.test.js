@@ -44,9 +44,18 @@ function fakeBucket() {
   };
 }
 
+function makeLedger() {
+  const ledgerBucket = fakeBucket();
+  const tombstoneBucket = fakeBucket();
+  return {
+    ledger: createCloudStorageDeletionLedger({ ledgerBucket, tombstoneBucket }),
+    ledgerBucket,
+    tombstoneBucket
+  };
+}
+
 test('creates a request and writes a separately immutable verified tombstone', async () => {
-  const bucket = fakeBucket();
-  const ledger = createCloudStorageDeletionLedger(bucket);
+  const { ledger, ledgerBucket, tombstoneBucket } = makeLedger();
   const created = await ledger.createRequest({
     uid: 'parent-1', requestId: 'request_12345678', createdAt: '2026-12-30T00:00:00.000Z'
   });
@@ -55,12 +64,12 @@ test('creates a request and writes a separately immutable verified tombstone', a
     uid: 'parent-1', requestId: 'request_12345678', createdAt: created.createdAt
   });
   assert.equal(tombstone.verified, true);
-  assert.equal(bucket.objects.has('deletion-tombstones/v1/parent-1.json'), true);
-  assert.equal(bucket.objects.has('deletion-requests/v1/parent-1.json'), true);
+  assert.equal(tombstoneBucket.objects.has('deletion-tombstones/v1/parent-1.json'), true);
+  assert.equal(ledgerBucket.objects.has('deletion-requests/v1/parent-1.json'), true);
 });
 
 test('retries are idempotent and conflicting request identities are rejected', async () => {
-  const ledger = createCloudStorageDeletionLedger(fakeBucket());
+  const ledger = makeLedger().ledger;
   const input = { uid: 'parent-2', requestId: 'request_abcdefgh', createdAt: '2026-12-30T00:00:00.000Z' };
   await ledger.createRequest(input);
   await ledger.createRequest(input);
