@@ -26,6 +26,7 @@ import { getCurrentParentIdentity, signOutParentAccount } from './auth.js';
 import { ensureParentProfile, listParentChildProfiles, saveParentChildProfile } from './parentRepository.js';
 import { persistRegisteredGameCompletion, recoverRegisteredGameCompletions } from './progressCompletion.js';
 import { drainPendingLearningSessions } from './progressSync.js';
+import { createProgressSyncLifecycle } from './progressSyncLifecycle.js';
 
 const state = {
   uiLang: normalizeLang(store.getActiveChild()?.interface_language || localStorage.getItem('lsg_lang') || 'en-US'),
@@ -47,6 +48,13 @@ const state = {
 };
 
 const app = document.getElementById('app');
+let activeParentIdentity = null;
+
+const disposeProgressSyncLifecycle = createProgressSyncLifecycle({
+  getIdentity: () => activeParentIdentity,
+  getStore: () => store,
+  sync: (identity, currentStore) => scheduleRegisteredProgressSync(identity, currentStore)
+});
 
 function syncDocumentLang(langCode) {
   const meta = getLangMeta(langCode);
@@ -60,8 +68,8 @@ function getActiveChild() {
   return store.getActiveChild();
 }
 
-function scheduleRegisteredProgressSync(identity) {
-  void drainPendingLearningSessions({ identity, store }).then((result) => {
+function scheduleRegisteredProgressSync(identity, currentStore = store) {
+  void drainPendingLearningSessions({ identity, store: currentStore }).then((result) => {
     if (result.accepted || result.rejected || result.pending) {
       console.info('Learning progress sync result:', result);
     }
@@ -848,6 +856,7 @@ function render() {
       onOpenAuth: async (mode) => {
         try {
           if (store.firebaseAuthenticated) await signOutParentAccount();
+          activeParentIdentity = null;
           store.signOut();
           state.inParentDashboard = false;
           state.entryMode = mode;
@@ -965,6 +974,7 @@ function render() {
       if (submit) submit.disabled = true;
       try {
         const identity = await signInParentCredentials({ email, password });
+        activeParentIdentity = identity;
         store.setFirebaseParent(identity, { claimGuest: false });
         await ensureParentProfile(identity);
         const cloudChildren = await listParentChildProfiles(identity.uid);
@@ -980,6 +990,7 @@ function render() {
         state.entryMode = cloudChildren.length ? 'choose' : 'new_child';
         render();
       } catch (ex) {
+        activeParentIdentity = null;
         try { await signOutParentAccount(); } catch { /* session cleanup is best effort */ }
         store.setFirebaseAuthState(null);
         store.signOut();
@@ -1207,6 +1218,7 @@ function render() {
 if (store.getParent()?.account_status === 'registered') {
   if (import.meta.env.DEV && import.meta.env.VITE_FIREBASE_PROJECT_ID === 'demo-montisprout-dev') {
     getCurrentParentIdentity().then(async (identity) => {
+      activeParentIdentity = identity?.emailVerified ? identity : null;
       if (!store.setFirebaseAuthState(identity)) {
         state.entryMode = 'signin';
         render();
