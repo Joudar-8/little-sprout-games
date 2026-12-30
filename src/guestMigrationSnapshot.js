@@ -1,5 +1,10 @@
 const SUPPORTED_LANGUAGES = new Set(['en-US','en-GB','ar','de-DE','fr-FR','sk-SK','cs-CZ','hu-HU']);
-const CATEGORIES = new Set(['language_and_phonics','early_mathematics','sensory_learning_and_sorting','logic_and_puzzles','practical_life_skills','nature_and_early_science','social_and_emotional_learning']);
+const GAME_CATEGORIES = Object.freeze({
+  1:'language',2:'sensorial',3:'practical',4:'sensorial',5:'math',6:'science',7:'logic',8:'logic',9:'sensorial',10:'logic',
+  11:'language',12:'math',13:'sensorial',14:'math',15:'practical',16:'sensorial',17:'science',18:'logic',19:'practical',20:'math',
+  21:'practical',22:'sel',23:'math',24:'science',25:'sensorial',26:'logic',27:'language',28:'practical',29:'logic',30:'practical',
+  31:'sensorial',32:'math',33:'language',34:'practical',35:'sel',36:'science'
+});
 const MAX_CHUNK_BYTES = 180 * 1024;
 const MAX_CHUNK_RECORDS = 100;
 
@@ -40,8 +45,8 @@ function cleanHistory(source, childIds, migrationId) {
   if (!source || !childIds.has(source.child_id)) throw new TypeError('Learning history references a non-guest child.');
   const originalId = text(source.id, 'history.id', 160);
   const gameId = integer(source.game_id, 'history.game_id', 1, 1000);
-  const category = text(source.category, 'history.category', 64).toLowerCase().replaceAll(' ', '_');
-  if (!CATEGORIES.has(category)) throw new TypeError('Unsupported learning history category.');
+  const categoryId = GAME_CATEGORIES[integer(source.game_id, 'history.game_id', 1, 36)];
+  if (!categoryId) throw new TypeError('Unsupported learning history game ID.');
   const level = integer(source.level, 'history.level', 1, 3);
   const stars = integer(source.stars, 'history.stars', 0, 3);
   const duration = integer(source.duration_seconds, 'history.duration_seconds', 1, 3600);
@@ -50,7 +55,7 @@ function cleanHistory(source, childIds, migrationId) {
     original_record_id: originalId,
     child_id: source.child_id,
     game_id: gameId,
-    category,
+    category_id: categoryId,
     level,
     stars,
     duration_seconds: duration,
@@ -60,12 +65,13 @@ function cleanHistory(source, childIds, migrationId) {
 }
 function cleanGameProgress(source, childIds) {
   if (!source || !childIds.has(source.child_id)) throw new TypeError('Game progress references a non-guest child.');
-  const category = text(source.category, 'gameProgress.category', 64).toLowerCase().replaceAll(' ', '_');
-  if (!CATEGORIES.has(category)) throw new TypeError('Unsupported game progress category.');
+  const gameId = integer(source.game_id, 'gameProgress.game_id', 1, 36);
+  const categoryId = GAME_CATEGORIES[gameId];
+  if (!categoryId) throw new TypeError('Unsupported game progress game ID.');
   return {
     child_id: source.child_id,
-    game_id: integer(source.game_id, 'gameProgress.game_id', 1, 1000),
-    category,
+    game_id: gameId,
+    category_id: categoryId,
     progress: integer(source.progress, 'gameProgress.progress', 0, 100),
     stars: integer(source.stars, 'gameProgress.stars', 0, 1000000),
     completion_status: text(source.completion_status, 'gameProgress.completion_status', 32),
