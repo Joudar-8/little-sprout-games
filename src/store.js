@@ -21,6 +21,7 @@ function defaultDb() {
     version: 2,
     entryCompleted: false,
     parentAccount: null,
+    guestParentAccount: null,
     registeredAccounts: [], // local registry for sign-in / guest upgrade
     activeChildId: null,
     childProfiles: [],
@@ -86,6 +87,10 @@ class MontiStore {
         const parsed = JSON.parse(raw);
         if (parsed && parsed.version === 2) {
           let scrubbed = false;
+          if (!Object.prototype.hasOwnProperty.call(parsed, 'guestParentAccount')) {
+            parsed.guestParentAccount = null;
+            scrubbed = true;
+          }
           for (const account of parsed.registeredAccounts || []) {
             if (Object.prototype.hasOwnProperty.call(account, 'password_hash')) {
               delete account.password_hash;
@@ -160,6 +165,10 @@ class MontiStore {
       this.db.parentAccount = null;
       this.db.activeChildId = null;
     }
+    if (!this.db.parentAccount && this.db.guestParentAccount) {
+      this.db.parentAccount = this.db.guestParentAccount;
+      this.db.guestParentAccount = null;
+    }
     if (!this.db.parentAccount) {
       this.db.parentAccount = {
         parent_id: uid('guest'),
@@ -185,7 +194,7 @@ class MontiStore {
     return this.db.parentAccount;
   }
 
-  setFirebaseParent(identity, { claimGuest = false, termsAcceptedAt = null } = {}) {
+  setFirebaseParent(identity, { claimGuest = false, claimLegacy = false, termsAcceptedAt = null } = {}) {
     if (!identity || typeof identity.uid !== 'string' || !identity.uid.trim()) throw new TypeError('A Firebase identity is required.');
     const parentId = identity.uid;
     this.firebaseAuthenticated = Boolean(identity.emailVerified);
@@ -194,19 +203,20 @@ class MontiStore {
     const legacyAccount = this.db.registeredAccounts.find((account) => account.email === email);
     const sourceParentIds = new Set();
     if (claimGuest && previousParent?.account_status === 'guest') sourceParentIds.add(previousParent.parent_id);
-    if (legacyAccount?.parent_id) sourceParentIds.add(legacyAccount.parent_id);
+    if (claimLegacy && legacyAccount?.parent_id) sourceParentIds.add(legacyAccount.parent_id);
+    if (previousParent?.account_status === 'guest' && !claimGuest) this.db.guestParentAccount = previousParent;
     for (const child of this.db.childProfiles) if (sourceParentIds.has(child.parent_id)) child.parent_id = parentId;
     for (const purchase of this.db.purchases) if (sourceParentIds.has(purchase.parent_id)) purchase.parent_id = parentId;
     for (const entitlement of this.db.entitlements) if (sourceParentIds.has(entitlement.parent_id)) entitlement.parent_id = parentId;
-    this.db.registeredAccounts = this.db.registeredAccounts.filter((account) => account.email !== email);
-    this.db.parentAccount = { parent_id: parentId, email: email || null, account_status: 'registered', email_verified: Boolean(identity.emailVerified), terms_accepted_at: termsAcceptedAt || legacyAccount?.terms_accepted_at || previousParent?.terms_accepted_at || null, created_at: legacyAccount?.created_at || previousParent?.created_at || new Date().toISOString() };
+    if (claimLegacy) this.db.registeredAccounts = this.db.registeredAccounts.filter((account) => account.email !== email);
+    if (claimGuest) this.db.guestParentAccount = null;
+    this.db.parentAccount = { parent_id: parentId, email: email || null, account_status: 'registered', email_verified: Boolean(identity.emailVerified), terms_accepted_at: termsAcceptedAt || (claimLegacy ? legacyAccount?.terms_accepted_at : null) || null, created_at: new Date().toISOString() };
     const children = this.getChildren();
     this.db.activeChildId = children[0]?.child_id || null;
     this.db.entryCompleted = Boolean(identity.emailVerified && children.length);
     this.save();
     return this.db.parentAccount;
   }
-
   // Local password authentication is retired; Firebase Auth is the sole credential provider.
   registerParent() { throw new Error('Parent registration must use Firebase Authentication.'); }
   signInParent() { throw new Error('Parent sign-in must use Firebase Authentication.'); }
