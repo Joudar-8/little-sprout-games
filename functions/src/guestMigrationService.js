@@ -406,8 +406,10 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
     const migrationId = uuid(input?.migrationId);
     const { receipt, chunks } = refs(uid, migrationId);
     const parentRef = db.doc(`parents/${uid}`);
+    const deletionRef = db.doc(`deletionRequests/${uid}`);
     return db.runTransaction(async tx => {
-      const [parentSnap, receiptSnap] = await Promise.all([tx.get(parentRef), tx.get(receipt)]);
+      const [parentSnap, deletionSnap, receiptSnap] = await Promise.all([tx.get(parentRef), tx.get(deletionRef), tx.get(receipt)]);
+      if (deletionSnap.exists) fail('failed-precondition','This parent account has a deletion tombstone.');
       if (!parentSnap.exists) fail('failed-precondition','The parent profile was not found.');
       if (parentSnap.data().deletionStatus && parentSnap.data().deletionStatus !== 'ACTIVE') fail('failed-precondition','This parent account is locked for deletion.');
       if (!receiptSnap.exists) fail('not-found','Migration manifest was not found.');
