@@ -64,6 +64,7 @@ assert.match(source, /record\.status === 'pending'/);
 assert.match(source, /status === 'in_flight'/);
 assert.match(source, /status === 'accepted'/);
 assert.match(source, /status === 'rejected'/);
+assert.match(source, /INVALID_OUTBOX_STATE_TRANSITION/);
 assert.match(source, /MAX_EVENT_DURATION_SECONDS/);
 assert.match(source, /MAX_TIMESTAMP_SKEW_MS/);
 
@@ -91,8 +92,13 @@ try {
     () => updateOutboxStatus(db, valid.eventId, 'another_parent', 'accepted'),
     /OUTBOX_EVENT_NOT_FOUND/
   );
+  await updateOutboxStatus(db, valid.eventId, valid.parentUid, 'in_flight');
   await updateOutboxStatus(db, valid.eventId, valid.parentUid, 'accepted');
   assert.equal((await listPendingLearningSessions(db, valid.parentUid)).length, 0);
+  await assert.rejects(
+    () => updateOutboxStatus(db, valid.eventId, valid.parentUid, 'pending'),
+    /INVALID_OUTBOX_STATE_TRANSITION/
+  );
 } finally {
   db.close();
   indexedDB.deleteDatabase('montisprout_sync_v1');
