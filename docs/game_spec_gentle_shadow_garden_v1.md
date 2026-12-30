@@ -256,3 +256,18 @@ The three-state version is an additional comparison artifact. It does not replac
 ## 11. Three-state prototype visual guardrail
 
 In the three-state qualitative prototype, keep the shadow inside the screen's visible inner area. The prototype uses an SVG clip path for containment; review the watering-can handle and spout at phone sizes to ensure the clipping does not damage object recognition. The side-by-side comparison may use a short, child-controlled visual emphasis sequence, but it must not imply measurement or introduce time pressure.
+
+
+## 16. Learning evidence and formative interpretation
+
+A correct selection is not sufficient evidence that the child understands the cause-and-effect relationship. Reviewers should distinguish choice success, attention to the object's movement and transfer to the watering can. Do not require a spoken explanation from a 3–4-year-old; pointing, gestures and deliberate choices may provide useful evidence, but gaze alone is not proof of understanding.
+
+Use `docs/gentle_shadow_garden_learning_evidence_protocol_v1.md` for the observation rubric, anti-cueing safeguards, order-effect considerations, privacy limits and decision rules. In particular:
+
+- The first prediction must occur before answer-revealing highlights, animations or adult cues.
+- The watering-can task should be considered transfer only when the child predicts before reveal; choices made after replay or prompting must be recorded separately.
+- Supervised formative reviewers should record demonstration order and vary it across sessions where feasible. This is a review method, not a requirement to randomise the in-app sequence.
+- Do not require speech, reading or scientific vocabulary, and do not infer learning from completion or a single correct tap.
+- Use only non-identifying observation notes and stop when a child is uncomfortable.
+
+This addition defines a review method only. It does not claim that child testing has occurred, establish learning efficacy, or authorise runtime integration or catalogue changes.
