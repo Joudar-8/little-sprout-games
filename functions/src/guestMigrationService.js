@@ -114,6 +114,10 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
     return db.runTransaction(async tx => {
       const [parentSnap, snap] = await Promise.all([tx.get(parentRef), tx.get(receipt)]);
       if (!parentSnap.exists) fail('failed-precondition','The verified parent profile must exist before migration.');
+      const parent = parentSnap.data();
+      if (parent.guestMigrationId && parent.guestMigrationId !== migrationId) {
+        fail('already-exists','This parent account already has a guest migration bound to it.');
+      }
       const manifest = { payloadDigest: input.payloadDigest, counts, expectedChunks: input.expectedChunks, schemaVersion: 1 };
       if (snap.exists) {
         const old = snap.data();
@@ -123,6 +127,7 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
       }
       tx.create(receipt, { ...manifest, status: 'IN_PROGRESS', acceptedCounts: { children:0,sessions:0,game_progress:0,beyond_screen:0 },
         createdAt: serverTimestamp(), completedAt: null });
+      tx.update(parentRef,{guestMigrationId:migrationId,guestMigrationStartedAt:serverTimestamp()});
       return { status: 'IN_PROGRESS', migrationId };
     });
   }
