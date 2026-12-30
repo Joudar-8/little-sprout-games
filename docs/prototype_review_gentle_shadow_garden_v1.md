@@ -63,6 +63,12 @@ The latest HTML draft now places the cast silhouette visibly inside a broad scre
 
 The movement demonstration now offers two large tap controls — move toward the lantern and move toward the screen — alongside the range slider. This creates a practical comparison between coarse step-based movement and continuous slider movement. Neither input method should be declared superior until observed usability testing.
 
+## 3D. Arabic RTL layout proof
+
+A separate Arabic prototype file has been added at `docs/prototypes/gentle-shadow-garden-ar-rtl-v1.html`. It provides an initial Arabic-language pass for the six-stage flow, uses `lang="ar"` and `dir="rtl"`, applies right-to-left text layout and logical inline borders, and deliberately keeps the physical lantern-to-screen diagram left-to-right so the spatial experiment does not become visually inverted. The slider track and its endpoint labels are also kept aligned with that physical path.
+
+**Evidence boundary:** this is a first layout and translation proof, not a validated Arabic localization. It has not been reviewed by a native Arabic early-years educator, tested with Arabic-speaking children, checked across Android browsers, or audited for every screen-reader and mixed-direction edge case. The Arabic prototype is a separate file and does not replace the English source.
+
 ## 4. Important issues still open
 
 ### A. The child interaction needs comparative usability testing
