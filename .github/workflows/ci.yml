@@ -50,6 +50,8 @@ jobs:
         run: npm run test:firebase-parent-repository
       - name: Install Firestore and IndexedDB Test Utilities
         run: npm install --no-save --package-lock=false --no-audit --no-fund @firebase/rules-unit-testing@5.0.2 fake-indexeddb@6.2.4
+      - name: Guest Migration Snapshot Tests
+        run: npm run test:guest-migration-snapshot
       - name: Offline Progress Outbox Tests
         run: npm run test:progress-outbox
       - name: Registered Game Completion Persistence Tests
