@@ -1,5 +1,5 @@
 import { initializeApp, getApps } from 'firebase-admin/app';
-import { getFirestore } from 'firebase-admin/firestore';
+import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { logger } from 'firebase-functions';
 import { createProgressService, ProgressError } from './progressService.js';
@@ -8,7 +8,7 @@ const adminApp = getApps().length ? getApps()[0] : initializeApp();
 const db = getFirestore(adminApp);
 const submit = createProgressService({
   db,
-  serverTimestamp: () => new Date(),
+  serverTimestamp: () => FieldValue.serverTimestamp(),
   now: () => Date.now()
 });
 
