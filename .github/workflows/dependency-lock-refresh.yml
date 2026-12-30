@@ -1,3 +1,4 @@
+# Temporary isolated workflow used only to regenerate lockfiles with npm 10 / Node 22.
 name: Generate Firebase security-upgrade lockfiles
 
 on:
