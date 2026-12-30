@@ -14,7 +14,7 @@ const chunks = [
   {chunk_id:migrationId+'-0000',chunk_index:0,record_type:'children',records:snapshot.children},
   {chunk_id:migrationId+'-0001',chunk_index:1,record_type:'sessions',records:snapshot.sessions}
 ];
-function harness({failSecondOnce=false,receiptDigest=snapshot.manifest.digest,statusResponse={status:'IN_PROGRESS',migrationId,payloadDigest:snapshot.manifest.digest,counts,expectedChunks:2,acceptedChunkIndexes:[0],schemaVersion:1}}={}) {
+function harness({failSecondOnce=false,beginStatus='IN_PROGRESS',receiptDigest=snapshot.manifest.digest,statusResponse={status:'IN_PROGRESS',migrationId,payloadDigest:snapshot.manifest.digest,counts,expectedChunks:2,acceptedChunkIndexes:[0],schemaVersion:1}}={}) {
   const values = new Map();
   const storage = {
     async get(){return values.get('active') || null;},
@@ -38,7 +38,7 @@ function harness({failSecondOnce=false,receiptDigest=snapshot.manifest.digest,st
     callableFactory:(_functions,name)=>async(args)=>{
       calls.push({name,args});
       if(name==='getGuestMigrationStatus') return {data:statusResponse};
-      if(name==='beginGuestMigration') return {data:{status:'IN_PROGRESS'}};
+      if(name==='beginGuestMigration') return {data:{status:beginStatus}};
       if(name==='submitGuestMigrationChunk' && failSecondOnce && args.chunkIndex===1 && !failed) {
         failed=true;
         throw new Error('simulated network interruption');
@@ -128,4 +128,22 @@ test('recovery rejects a changed guest source without persisting a pending migra
   }});
   await assert.rejects(client.recover({identity:{uid:'parent_uid',emailVerified:true}}),/MIGRATION_RECOVERY_SOURCE_MISMATCH/);
   assert.equal(await storage.get(),null);
+});
+
+
+test('completed server migration can be recovered after local state loss and verified without re-upload',async()=>{
+  const {client,calls,storage}=harness({beginStatus:'COMPLETED',statusResponse:{
+    status:'COMPLETED',migrationId,payloadDigest:snapshot.manifest.digest,counts,
+    expectedChunks:2,acceptedChunkIndexes:[0,1],schemaVersion:1
+  }});
+  const identity={uid:'parent_uid',emailVerified:true};
+  const recovered=await client.recover({identity});
+  assert.equal(recovered.status,'RECOVERED');
+  assert.equal(recovered.acceptedChunks,2);
+  const result=await client.execute({identity,consent:true});
+  assert.equal(result.status,'VERIFIED');
+  assert.equal((await storage.get()).status,'VERIFIED');
+  assert.equal(calls.filter(call=>call.name==='submitGuestMigrationChunk').length,0);
+  assert.equal(calls.filter(call=>call.name==='finalizeGuestMigration').length,0);
+  assert.equal(calls.filter(call=>call.name==='beginGuestMigration').length,1);
 });
