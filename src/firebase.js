@@ -19,8 +19,8 @@ function readPort(value, fallback, name) {
 /**
  * Initializes Firebase only against the local Emulator Suite.
  *
- * This deliberately has no production configuration path. Authentication and
- * Firestore integration will be implemented in later, separately tested steps.
+ * This deliberately has no production configuration path. Authentication, Firestore, and Functions remain emulator-only until a separately
+ * approved production environment and App Check integration are implemented.
  */
 export function initializeLocalFirebase() {
   if (!import.meta.env.DEV) {
