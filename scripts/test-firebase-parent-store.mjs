@@ -79,6 +79,37 @@ assert.equal(store.getActiveChild().nickname, 'Cloud Sprout',
 assert.equal(store.getActiveChild().stars, 7,
   'Profile refresh must preserve local-only learning progress until its separate sync phase');
 
+// A retried completion event must be idempotent across local projection replay.
+const completionEvent = {
+  childId: parentChild.child_id,
+  gameId: 7,
+  category: 'early_mathematics',
+  level: 2,
+  starsEarned: 3,
+  durationSeconds: 95,
+  eventId: '123e4567-e89b-42d3-a456-426614174000',
+  completedAt: '2026-12-30T00:00:00.000Z'
+};
+const beforeStars = parentChild.stars || 0;
+const beforeHistory = store.db.learningHistory.length;
+const beforeProgress = store.db.gameProgress.find((p) => p.child_id === parentChild.child_id && p.game_id === 7);
+const beforePlayCount = beforeProgress?.play_count || 0;
+assert.deepEqual(store.recordGameCompletion(completionEvent), {
+  status: 'applied', eventId: completionEvent.eventId
+});
+assert.deepEqual(store.recordGameCompletion(completionEvent), {
+  status: 'already_applied', eventId: completionEvent.eventId
+});
+assert.equal(parentChild.stars, beforeStars + 3, 'A duplicate event must not award stars twice');
+assert.equal(store.db.learningHistory.length, beforeHistory + 1, 'A duplicate event must not add history twice');
+const afterProgress = store.db.gameProgress.find((p) => p.child_id === parentChild.child_id && p.game_id === 7);
+assert.equal(afterProgress.play_count, beforePlayCount + 1, 'A duplicate event must not increment play count twice');
+assert.throws(
+  () => store.recordGameCompletion({ ...completionEvent, starsEarned: 2 }),
+  /COMPLETION_EVENT_ID_CONFLICT/,
+  'An event ID reused with a different payload must be rejected'
+);
+
 store.signOut();
 assert.equal(store.firebaseAuthenticated, false,
   'Local session state must clear on sign-out');
