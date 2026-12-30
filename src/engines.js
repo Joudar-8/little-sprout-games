@@ -1,6 +1,7 @@
 import { sound } from './audio.js';
 import { UI_STRINGS, t, gc, normalizeLang } from './i18n.js';
 import { runSignatureEngine } from './signatureEngines.js';
+import { getChoiceCountForLevel, getCountTargetForLevelRound, createGameTransitionGuard } from './gameDifficulty.js';
 
 const COLOR_HEX = {
   red: '#EF4444',
@@ -37,6 +38,18 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
   let round = 1;
   const totalRounds = 3;
   let cleanupFns = [];
+  let disposed = false;
+  const pendingTimers = new Set();
+  const transition = createGameTransitionGuard();
+
+  function schedule(fn, delay) {
+    const timer = setTimeout(() => {
+      pendingTimers.delete(timer);
+      if (!disposed) fn();
+    }, delay);
+    pendingTimers.add(timer);
+    return timer;
+  }
 
   const normLang = normalizeLang(lang);
   const speakLang = normalizeLang(audioLang || lang);
@@ -67,14 +80,17 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
   }
 
   function nextRoundOrWin() {
+    if (!transition.lock()) return;
     sound.playSuccess();
     if (round < totalRounds) {
-      setTimeout(() => {
+      schedule(() => {
         setRound(round + 1);
+        transition.unlock();
         renderRound();
       }, 650);
     } else {
-      setTimeout(() => {
+      schedule(() => {
+        if (!transition.complete()) return;
         sound.playFanfare();
         onComplete();
       }, 550);
@@ -150,6 +166,7 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
     attachSpeak(promptText, speakTextOverride);
     container.querySelectorAll('.choice-card').forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (transition.isLocked()) return;
         const idx = Number(btn.dataset.idx);
         onPick(options[idx], btn);
       });
@@ -178,12 +195,12 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
       const pool = Array.isArray(content?.alphabet) ? content.alphabet : [];
       if (!pool.length) return;
       const targetObj = pool[(round * 2 + Math.floor(Math.random() * 3)) % pool.length];
+      const choiceCount = Math.min(pool.length, getChoiceCountForLevel(level, { min: 2, max: 5 }));
       const distractors = pickRandom(
         pool.filter((x) => x.letter !== targetObj.letter),
-        4
+        choiceCount - 1
       );
-      const items = shuffle([targetObj, targetObj, ...distractors]);
-      let remaining = 2;
+      const items = shuffle([targetObj, ...distractors]);
       const prompt = content.prompts.popLetter
         .replace('{l}', targetObj.letter)
         .replace('{w}', targetObj.word);
@@ -209,15 +226,12 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
       attachSpeak(`${targetObj.letter}, ${targetObj.word}`, audioPrompt);
       container.querySelectorAll('.bubble-btn').forEach((b) => {
         b.addEventListener('click', () => {
-          if (b.classList.contains('popped')) return;
+          if (transition.isLocked() || b.classList.contains('popped')) return;
           if (b.dataset.val === targetObj.letter) {
             sound.playPop();
             b.classList.add('popped');
-            remaining--;
-            if (remaining <= 0) {
-              showFeedback(true);
-              nextRoundOrWin();
-            }
+            showFeedback(true);
+            nextRoundOrWin();
           } else {
             sound.playOops();
             b.classList.add('wobble');
@@ -283,7 +297,8 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
     // 2. Rainbow Jellyfish Colors (#2)
     if (eng === 'jellyfish-colors') {
       const keys = Object.keys(COLOR_HEX);
-      const choices = pickRandom(keys, 4);
+      const choiceCount = Math.min(keys.length, getChoiceCountForLevel(level, { min: 2, max: 4 }));
+      const choices = pickRandom(keys, choiceCount);
       const target = choices[0];
       const shuffled = shuffle(choices);
       const prompt = content.prompts.findColor.replace('{c}', dict.colors[target]);
@@ -291,7 +306,7 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
       const options = shuffled.map((k) => ({
         id: k,
         bg: COLOR_HEX[k],
-        visual: `<span class="color-blob" style="background:${COLOR_HEX[k]}"></span>`,
+        visual: `<span class="color-blob" style="background:${COLOR_HEX[k]}"><span class="color-mark" aria-hidden="true">${({ red: '▲', blue: '■', yellow: '★', green: '●', purple: '◆', orange: '⬢', pink: '♥' })[k]}</span></span>`,
         label: dict.colors[k]
       }));
       const audioColor = adict?.colors?.[target];
@@ -325,9 +340,9 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
       let categories, items;
       if (eng === 'laundry-sort') {
         categories = [
-          { id: 'red', label: dict.colors.red, audioLabel: adict?.colors?.red ?? null, color: COLOR_HEX.red, icon: '🧺' },
-          { id: 'blue', label: dict.colors.blue, audioLabel: adict?.colors?.blue ?? null, color: COLOR_HEX.blue, icon: '🧺' },
-          { id: 'yellow', label: dict.colors.yellow, audioLabel: adict?.colors?.yellow ?? null, color: COLOR_HEX.yellow, icon: '🧺' }
+          { id: 'red', label: dict.colors.red, audioLabel: adict?.colors?.red ?? null, color: COLOR_HEX.red, icon: '🧺', marker: '▲' },
+          { id: 'blue', label: dict.colors.blue, audioLabel: adict?.colors?.blue ?? null, color: COLOR_HEX.blue, icon: '🧺', marker: '■' },
+          { id: 'yellow', label: dict.colors.yellow, audioLabel: adict?.colors?.yellow ?? null, color: COLOR_HEX.yellow, icon: '🧺', marker: '★' }
         ];
         items = [
           { cat: 'red', visual: '🧦', tint: COLOR_HEX.red },
@@ -359,14 +374,18 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
       }
       const currentItem = items[(round - 1) % items.length];
       const targetCat = categories.find((c) => c.id === currentItem.cat);
+      const laundryChoiceCount = Math.min(categories.length, getChoiceCountForLevel(level, { min: 2, max: 3 }));
+      const visibleCategories = eng === 'laundry-sort'
+        ? [targetCat, ...pickRandom(categories.filter((c) => c.id !== targetCat.id), laundryChoiceCount - 1)]
+        : categories;
       const prompt = targetCat.label;
       renderChoiceGrid(
         prompt,
         `<span class="big-emoji" style="${currentItem.tint ? `filter:drop-shadow(0 0 8px ${currentItem.tint})` : ''}">${currentItem.visual}</span>`,
-        categories.map((c) => ({
+        visibleCategories.map((c) => ({
           id: c.id,
           bg: c.color,
-          visual: `<span class="basket-icon" style="background:${c.color}">${c.icon}</span>`,
+          visual: `<span class="basket-icon" style="background:${c.color}">${c.icon}${c.marker ? `<span class="basket-marker" aria-hidden="true">${c.marker}</span>` : ''}</span>`,
           label: c.label
         })),
         (opt, btn) => {
@@ -389,7 +408,8 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
     // 4. Shape Rocket (#4)
     if (eng === 'shape-rocket') {
       const shapeKeys = Object.keys(SHAPE_SVGS);
-      const picked = pickRandom(shapeKeys, 4);
+      const shapeChoiceCount = Math.min(shapeKeys.length, getChoiceCountForLevel(level, { min: 2, max: 4 }));
+      const picked = pickRandom(shapeKeys, shapeChoiceCount);
       const target = picked[0];
       const prompt = content.prompts.findShape.replace('{s}', dict.shapes[target]);
       const options = shuffle(picked).map((s) => ({
@@ -425,8 +445,7 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
 
     // 5. Count Objects (#5 Soup Pot, #20 Fireflies) — localized prompt & number glyphs!
     if (eng === 'soup-count' || eng === 'firefly-count') {
-      const count = round + 1 + Math.floor(Math.random() * 2);
-      const clamped = Math.min(5, Math.max(1, count));
+      const clamped = getCountTargetForLevelRound(level, round);
       const itemEmoji = eng === 'soup-count' ? ['🥕', '🥔', '🌽', '🍅'][round % 4] : '✨';
       const frameEmoji = eng === 'soup-count' ? '🍲' : '🫙';
       const nums = [1, 2, 3, 4, 5];
@@ -1102,5 +1121,10 @@ export function mountGame({ game, lang, audioLang, level = 1, container, onRound
 
   setRound(1);
   renderRound();
-  return () => clearStage();
+  return () => {
+    disposed = true;
+    pendingTimers.forEach((timer) => clearTimeout(timer));
+    pendingTimers.clear();
+    clearStage();
+  };
 }
