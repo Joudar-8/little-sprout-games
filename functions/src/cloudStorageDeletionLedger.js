@@ -125,36 +125,57 @@ export function createCloudStorageDeletionLedger(bucket) {
     };
   }
 
-  async function listPending({ limit = 50 } = {}) {
+  async function listPending({ limit = 50, maxScanned = 500 } = {}) {
     if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
       const error = new Error('Pending deletion limit must be from 1 to 100.');
+      error.code = 'invalid-argument';
+      throw error;
+    }
+    if (!Number.isInteger(maxScanned) || maxScanned < limit || maxScanned > 5000) {
+      const error = new Error('Pending deletion scan limit must be between batch size and 5000.');
       error.code = 'invalid-argument';
       throw error;
     }
     if (typeof bucket.getFiles !== 'function') {
       throw new TypeError('The configured Cloud Storage bucket must support object listing.');
     }
-    const [files] = await bucket.getFiles({
-      prefix: 'deletion-requests/v1/',
-      autoPaginate: true
-    });
+
     const pending = [];
-    for (const file of files) {
-      const match = /^deletion-requests\/v1\/([A-Za-z0-9_-]{1,128})\.json$/.exec(file.name || '');
-      if (!match) continue;
-      const record = await readJsonObject(file);
-      if (!record || record.value.uid !== match[1]) continue;
-      if (['REQUESTED', 'TOMBSTONED', 'FIRESTORE_PURGED', 'AUTH_PURGED'].includes(record.value.status)) {
-        pending.push({
-          uid: match[1],
-          requestId: record.value.requestId,
-          status: record.value.status,
-          createdAt: record.value.createdAt
-        });
+    let scanned = 0;
+    let pageQuery = {
+      prefix: 'deletion-requests/v1/',
+      autoPaginate: false,
+      maxResults: Math.min(100, maxScanned)
+    };
+
+    while (pageQuery && scanned < maxScanned && pending.length < limit) {
+      const [files, nextQuery] = await bucket.getFiles({
+        ...pageQuery,
+        maxResults: Math.min(100, maxScanned - scanned)
+      });
+      if (!Array.isArray(files) || files.length === 0) break;
+
+      for (const file of files) {
+        scanned++;
+        const match = /^deletion-requests\\/v1\\/([A-Za-z0-9_-]{1,128})\\.json$/.exec(file.name || '');
+        if (!match) continue;
+        const record = await readJsonObject(file);
+        if (!record || record.value.uid !== match[1]) continue;
+        if (['REQUESTED', 'TOMBSTONED', 'FIRESTORE_PURGED', 'AUTH_PURGED'].includes(record.value.status)) {
+          pending.push({
+            uid: match[1],
+            requestId: record.value.requestId,
+            status: record.value.status,
+            createdAt: record.value.createdAt
+          });
+          if (pending.length >= limit || scanned >= maxScanned) break;
+        }
       }
+      pageQuery = nextQuery || null;
     }
+
     pending.sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
-    return pending.slice(0, limit);
+    return pending;
   }
 
   async function transition(uid, expectedState, nextState, metadata = {}) {
