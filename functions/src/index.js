@@ -159,6 +159,9 @@ export const requestParentAccountDeletion = onCall({
   memory: '256MiB'
 }, async request => {
   const uid = requireVerifiedParent(request);
+  if (enforceCallableAppCheck && request.app?.alreadyConsumed === true) {
+    throw new HttpsError('unauthenticated', 'The App Check token has already been used.');
+  }
   try {
     const runtime = getAccountDeletionRuntime();
     return await runtime.requestService.request({
