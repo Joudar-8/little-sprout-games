@@ -12,7 +12,8 @@
     "check:firebase-config": "node scripts/check-firebase-emulator-config.mjs",
     "check:firebase-client": "node scripts/check-firebase-client.mjs",
     "test:firebase-auth": "node scripts/test-firebase-auth-service.mjs",
-    "test:firebase-auth-integration": "node scripts/test-firebase-auth-integration.mjs"
+    "test:firebase-auth-integration": "node scripts/test-firebase-auth-integration.mjs",
+    "test:firebase-parent-store": "node scripts/test-firebase-parent-store.mjs"
   },
   "devDependencies": {
     "@capacitor/android": "8.7.2",
