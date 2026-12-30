@@ -265,3 +265,20 @@ These are starting design ranges, not developmental limits or a requirement that
 
 ### Measurement and acceptance
 Record coarse session duration for parent reporting only where consent and privacy design permit. Evaluate completion, repeated attempts, abandonment points, instruction comprehension, and observed frustration—not duration alone. A longer session is not automatically a better learning outcome. Validate targets with representative children and caregivers before treating them as final.
+
+## Mandatory age-band differentiation policy
+
+
+## Mandatory age-band differentiation policy
+
+**The same game must not simply be repeated across all three age levels with only more answer choices or faster/harder settings.** Each age band must receive a meaningfully distinct game experience, selected for that developmental stage. This is a product-owner requirement.
+
+- **Little Sprout (3–4):** concrete, familiar, single-step play; large targets; simple cause-and-effect; matching, sorting and naming with demonstration and generous repetition.
+- **Curious Explorer (4–5):** richer classification and comparison; two-step sequences; simple prediction and explanation; broader stimulus variety and less direct prompting.
+- **Little Builder (5–6):** multi-step planning; rule discovery; early phonological and mathematical reasoning; sequencing, debugging, flexible problem-solving and transfer to new examples.
+
+A shared code engine or visual component may be reused internally, but the child-facing activity must differ meaningfully in its learning objective, scenario, rules, interaction pattern, and/or reasoning demand—not merely its number of options. If the same core skill is intentionally revisited, it must be a clearly documented developmental progression with distinct age-appropriate activities, not a reskinned duplicate.
+
+Every game catalogue entry must state its intended age band(s). If an activity is suitable for only one band, do not force it into the other bands. Build distinct age-specific catalogues and learning paths; a child should not be shown an inappropriate game merely because it exists in the global catalogue. Difficulty is calibrated within an age-appropriate activity, but difficulty scaling alone does not satisfy age-band differentiation.
+
+Acceptance evidence must include a side-by-side comparison of the three age experiences, the developmental rationale for each, and a check that each activity is neither trivial nor frustrating for its intended age. Validate with educators/parents and age-appropriate user testing; do not claim validated learning outcomes from code tests alone.
