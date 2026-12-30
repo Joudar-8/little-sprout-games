@@ -24,7 +24,7 @@ After a short demonstration, the child can predict which of two shadow outlines 
 - The full physics of light, optics or ray diagrams.
 - All real-world shadow behaviour under multiple light sources or outdoor conditions.
 - Measurement, fractions, units or formal distance concepts.
-- That every light source behaves identically; the simulation uses one simplified point-like source and one fixed screen.
+- That every light source behaves identically; the activity depicts one fixed lamp-like source and one fixed screen. The three-state prototype uses authored qualitative shadow sizes, not a physical optics simulation.
 
 ## 3. Developmental rationale and prerequisites
 
