@@ -38,6 +38,7 @@ store.setFirebaseParent({
   emailVerified: false
 }, { termsAcceptedAt: new Date().toISOString() });
 
+const acceptedAt = store.getParent().terms_accepted_at;
 assert.equal(store.db.guestParentAccount.parent_id, guestParentId,
   'Guest identity must be retained separately after parent registration');
 assert.equal(guestChild.parent_id, guestParentId,
@@ -48,6 +49,8 @@ assert.equal(store.isEntryCompleted(), false,
   'An unverified Firebase parent must not enter the learning hub');
 
 store.setFirebaseAuthState({ uid: 'firebase-parent-uid', emailVerified: true });
+assert.equal(store.getParent().terms_accepted_at, acceptedAt,
+  'Terms acceptance timestamp must survive later Firebase sign-in');
 assert.equal(store.firebaseAuthenticated, true,
   'Matching verified Firebase identity should unlock the parent session');
 const parentChild = store.createChildProfile({ nickname: 'New Sprout', age_level: 1, interface_language: 'en-US' });
