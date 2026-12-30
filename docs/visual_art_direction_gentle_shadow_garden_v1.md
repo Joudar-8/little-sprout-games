@@ -129,3 +129,8 @@ The current HTML scene is schematic. Its shadow scaling is a bounded visual appr
 This brief authorises only visual exploration and critique. It does not approve final colours, characters, illustrations, production assets, Android runtime integration, replacement of game #18, or release.
 
 **Next design action:** create two low-detail visual treatments of the same stable scene — one without a character and one with a small firefly guide — then review which better directs attention to the object and shadow. Do not produce a large asset batch yet.
+
+
+## 11. Low-detail comparison artifact
+
+A side-by-side vector exploration is available at `docs/prototypes/gentle-shadow-garden-art-direction-comparison-v1.html`. It keeps the physical scene consistent and compares a no-character baseline with a small, static firefly placed away from the object path and screen. The artifact is intended to expose the distraction trade-off, not to choose a winner. Its ray cone and shadow silhouette are schematic and must not be interpreted as validated optics.
