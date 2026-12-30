@@ -1,0 +1,44 @@
+name: Resolve Firebase Functions Lockfile
+
+on:
+  push:
+    branches:
+      - phase-4-tech-foundation
+    paths:
+      - 'functions/**'
+      - '.github/workflows/resolve-functions-lock.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  resolve-lockfile:
+    if: ${{ !contains(github.event.head_commit.message, '[skip functions lock]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout phase branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate and verify Functions lockfile
+        run: |
+          npm install --prefix functions --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm ci --prefix functions --ignore-scripts --no-audit --no-fund
+          npm run --prefix functions check
+          npm run --prefix functions test
+      - name: Commit lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add functions/package-lock.json
+          if git diff --cached --quiet; then
+            echo "Functions lockfile is already current."
+            exit 0
+          fi
+          git commit -m "chore: generate Firebase Functions lockfile [skip functions lock]"
+          git push origin "HEAD:${{ github.ref_name }}"
