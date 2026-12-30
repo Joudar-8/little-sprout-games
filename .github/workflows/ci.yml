@@ -38,6 +38,8 @@ jobs:
         run: npm run test:firebase-auth
       - name: Firebase Auth UI Integration Checks
         run: npm run test:firebase-auth-integration
+      - name: Firebase Parent Store Isolation Tests
+        run: npm run test:firebase-parent-store
       - run: npm run build
       - run: npx cap sync android
       - name: Compile Android Debug APK & Unit Tests
