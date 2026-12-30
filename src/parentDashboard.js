@@ -3,7 +3,8 @@ import { GAMES, resolveGameTitle } from './games.js';
 import { BEYOND_SCREEN_ACTIVITIES, getBeyondActivityText } from './beyondScreen.js';
 import { store } from './store.js';
 import { sound } from './audio.js';
-import { signOutParentAccount } from './auth.js';
+import { reauthenticateParentAccount, signOutParentAccount } from './auth.js';
+import { createDefaultGuestMigrationClient } from './guestMigrationClient.js';
 import { PRODUCTS, executePurchase, executeLanguageUpgrade, restorePurchases } from './billing.js';
 import { PRINTABLE_TEMPLATES, renderPrintablePreviewHtml, printWorksheet } from './printables.js';
 import { escapeHtml } from './utils.js';
@@ -387,6 +388,28 @@ export function renderParentDashboard({
           </div>
         </div>
 
+        ${store.isRegistered() && identity?.emailVerified && identity.uid === store.getParent()?.parent_id && store.db.guestParentAccount?.account_status === 'guest' ? `
+        <section class="voice-box" aria-labelledby="pd-guest-migration-title">
+          <h4 class="voice-title" id="pd-guest-migration-title">🔄 ${ps(uiLang, 'guestMigrationTitle')}</h4>
+          <p class="demo-note">${ps(uiLang, 'guestMigrationDescription')}</p>
+          <div class="entry-auth-row">
+            <label for="pd-migration-password">${ps(uiLang, 'guestMigrationPassword')}</label>
+            <input id="pd-migration-password" type="password" autocomplete="current-password" minlength="6" />
+          </div>
+          <div class="pd-btn-row">
+            <button type="button" id="pd-migration-preview" class="pill-btn">${ps(uiLang, 'guestMigrationPreview')}</button>
+          </div>
+          <p class="demo-note" id="pd-migration-preview-summary" aria-live="polite"></p>
+          <label class="pd-consent-row">
+            <input type="checkbox" id="pd-migration-consent" />
+            <span>${ps(uiLang, 'guestMigrationConsent')}</span>
+          </label>
+          <div class="pd-btn-row">
+            <button type="button" id="pd-migration-start" class="pill-btn is-gold">${ps(uiLang, 'guestMigrationStart')}</button>
+          </div>
+          <p class="demo-note" id="pd-migration-status" role="status" aria-live="polite"></p>
+        </section>
+        ` : ''}
         <div class="pd-btn-row">
           <button type="button" id="pd-export-btn" class="pill-btn">📦 ${ps(uiLang, 'exportDataBtn')}</button>
           <button type="button" id="pd-signout-btn" class="pill-btn">🚪 ${ps(uiLang, 'signOutBtn')}</button>
@@ -422,7 +445,7 @@ export function renderParentDashboard({
   `;
 }
 
-export function bindParentDashboardEvents({ uiLang, onChangeTab, onExitDashboard, onOpenAuth, onRerender }) {
+export function bindParentDashboardEvents({ uiLang, identity, onChangeTab, onExitDashboard, onOpenAuth, onRerender }) {
   document.getElementById('pd-back-btn')?.addEventListener('click', onExitDashboard);
   document.querySelectorAll('.pd-tab').forEach((btn) => {
     btn.addEventListener('click', () => onChangeTab(btn.dataset.tab));
@@ -550,6 +573,94 @@ export function bindParentDashboardEvents({ uiLang, onChangeTab, onExitDashboard
     await restorePurchases();
     sound.playSuccess();
     onRerender();
+  });
+
+  // Explicit, reauthenticated guest-to-registered migration. Guest data is never deleted here.
+  const migrationPreviewButton = document.getElementById('pd-migration-preview');
+  const migrationStartButton = document.getElementById('pd-migration-start');
+  const migrationStatus = document.getElementById('pd-migration-status');
+  const migrationSummary = document.getElementById('pd-migration-preview-summary');
+  let migrationPreviewCounts = null;
+  let migrationBusy = false;
+  const migrationClient = migrationPreviewButton ? createDefaultGuestMigrationClient(store) : null;
+
+  migrationPreviewButton?.addEventListener('click', async () => {
+    if (migrationBusy || !migrationClient) return;
+    migrationBusy = true;
+    migrationPreviewButton.disabled = true;
+    if (migrationStatus) migrationStatus.textContent = '';
+    try {
+      const preview = await migrationClient.preview();
+      migrationPreviewCounts = preview.counts;
+      if (migrationSummary) {
+        const c = preview.counts;
+        migrationSummary.textContent = preview.alreadyMigrated
+          ? ps(uiLang, 'guestMigrationAlreadyVerified')
+          : `${ps(uiLang, 'guestMigrationPreviewReady')} ${ps(uiLang, 'guestMigrationChildren')}: ${c.children}; ${ps(uiLang, 'guestMigrationSessions')}: ${c.sessions}; ${ps(uiLang, 'guestMigrationGameProgress')}: ${c.game_progress}; ${ps(uiLang, 'guestMigrationBeyondScreen')}: ${c.beyond_screen}.`;
+      }
+    } catch (error) {
+      migrationPreviewCounts = null;
+      if (migrationStatus) migrationStatus.textContent = ps(uiLang, 'guestMigrationPreviewFailed');
+    } finally {
+      migrationBusy = false;
+      migrationPreviewButton.disabled = false;
+    }
+  });
+
+  migrationStartButton?.addEventListener('click', async () => {
+    if (migrationBusy || !migrationClient) return;
+    const passwordInput = document.getElementById('pd-migration-password');
+    const consentInput = document.getElementById('pd-migration-consent');
+    const password = passwordInput?.value || '';
+    if (!consentInput?.checked) {
+      if (migrationStatus) migrationStatus.textContent = ps(uiLang, 'guestMigrationConsentRequired');
+      return;
+    }
+    if (!migrationPreviewCounts) {
+      if (migrationStatus) migrationStatus.textContent = ps(uiLang, 'guestMigrationPreviewFirst');
+      return;
+    }
+    if (password.length < 6) {
+      if (migrationStatus) migrationStatus.textContent = ps(uiLang, 'guestMigrationPasswordRequired');
+      return;
+    }
+    migrationBusy = true;
+    migrationStartButton.disabled = true;
+    if (migrationPreviewButton) migrationPreviewButton.disabled = true;
+    if (migrationStatus) migrationStatus.textContent = ps(uiLang, 'guestMigrationReauthenticating');
+    try {
+      const confirmedIdentity = await reauthenticateParentAccount(password, identity?.uid || null);
+      passwordInput.value = '';
+      if (confirmedIdentity.uid !== identity?.uid || confirmedIdentity.uid !== store.getParent()?.parent_id) {
+        throw new Error('MIGRATION_PARENT_IDENTITY_CHANGED');
+      }
+      if (migrationStatus) migrationStatus.textContent = ps(uiLang, 'guestMigrationUploading');
+      const result = await migrationClient.execute({
+        identity: confirmedIdentity,
+        consent: true,
+        onProgress: ({ completed, total }) => {
+          if (migrationStatus) migrationStatus.textContent = `${ps(uiLang, 'guestMigrationUploading')} ${completed}/${total}`;
+        }
+      });
+      if (result.status !== 'VERIFIED') throw new Error('MIGRATION_NOT_VERIFIED');
+      if (migrationStatus) migrationStatus.textContent = ps(uiLang, 'guestMigrationVerified');
+      if (consentInput) consentInput.checked = false;
+      migrationPreviewCounts = null;
+      if (migrationStartButton) migrationStartButton.disabled = true;
+      if (migrationPreviewButton) migrationPreviewButton.disabled = true;
+    } catch (error) {
+      passwordInput.value = '';
+      const code = String(error?.code || error?.message || '');
+      if (migrationStatus) {
+        migrationStatus.textContent = code.includes('wrong-password') || code.includes('invalid-credential')
+          ? ps(uiLang, 'guestMigrationReauthFailed')
+          : ps(uiLang, 'guestMigrationFailed');
+      }
+    } finally {
+      migrationBusy = false;
+      if (migrationStartButton && migrationPreviewCounts) migrationStartButton.disabled = false;
+      if (migrationPreviewButton) migrationPreviewButton.disabled = false;
+    }
   });
 
   // Printables
