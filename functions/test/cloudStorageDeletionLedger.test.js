@@ -25,7 +25,7 @@ function fakeBucket() {
           const expected = options.preconditionOpts?.ifGenerationMatch;
           if (expected === 0 && current) throw Object.assign(new Error('precondition'), { code: 412 });
           if (expected !== undefined && expected !== 0
-            && (!current || current.generation !== expected)) {
+            && (!current || String(current.generation) !== String(expected))) {
             throw Object.assign(new Error('precondition'), { code: 412 });
           }
           objects.set(path, { body: String(body), generation: generation++ });
