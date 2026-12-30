@@ -14,6 +14,10 @@ for (const language of LANGUAGES) {
 
 const incompleteStory = { id: 'test-incomplete', titles: { 'en-US': 'English only' }, pages: [{ text: { 'en-US': 'English page' } }, { text: { 'en-US': 'Another English page' } }] };
 assert.equal(getStoryTitle(incompleteStory, 'nl-NL'), null, 'Missing title must not silently fall back to English');
+assert.equal(getStoryTitle(incompleteStory, 'nl-NL'), null, 'Unregistered locale must not normalize to English');
+assert.equal(getStoryPageText(incompleteStory.pages[0], 'nl-NL'), null, 'Unregistered locale page must not normalize to English');
+assert.equal(isStoryAvailable(incompleteStory, 'nl-NL'), false, 'Unregistered Dutch locale must remain unavailable');
+
 assert.equal(getStoryPageText(incompleteStory.pages[0], 'nl-NL'), null, 'Missing page must not silently fall back to English');
 assert.equal(isStoryAvailable(incompleteStory, 'nl-NL'), false, 'Incomplete Dutch story must not be listed');
 assert.equal(isStoryAvailable(incompleteStory, 'en-US'), true, 'Complete English story remains available');
