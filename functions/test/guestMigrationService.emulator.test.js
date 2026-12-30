@@ -183,6 +183,13 @@ test('Firestore emulator: migration status inspection exposes only resumable met
     assert.deepEqual(status.counts,{children:1,sessions:0,game_progress:0,beyond_screen:0});
     assert.deepEqual(status.acceptedChunkIndexes,[0]);
     assert.equal(Object.hasOwn(status,'chunks'),false);
+    const tamperedChunkRef = db.doc(`parents/${uid}/migrationReceipts/${migrationId}/chunks/tampered-extra`);
+    await tamperedChunkRef.set({
+      chunkIndex:0,recordType:'children',records:[child],recordCount:1,
+      digest:digest({recordType:'children',records:[child]})
+    });
+    await assert.rejects(service.inspect(uid),{code:'failed-precondition'});
+    await tamperedChunkRef.delete();
     await service.finalize(uid,{migrationId});
     assert.equal((await service.inspect(uid)).status,'COMPLETED');
   } finally {
