@@ -38,5 +38,6 @@ jobs:
             echo "Lockfiles are already current."
           else
             git commit -m "security: regenerate Firebase dependency lockfiles"
+            git pull --rebase origin dependency-refresh-firebase-security
             git push origin HEAD:dependency-refresh-firebase-security
           fi
