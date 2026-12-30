@@ -73,3 +73,19 @@ Before testing, record browser and version, operating system, device or emulator
 Do not promote the prototype to Android implementation until critical layout, interaction, accessibility, and science checks have evidence; the selected interaction has a documented rationale; and the product owner explicitly approves the next scope. Child research and educator review remain separate gates.
 
 **Current status:** all checks above are unexecuted unless a dated test record is added. Source inspection and repository CI are not substitutes for these checks.
+## 7. Additional checks — Arabic three-state qualitative prototype
+
+Target: `docs/prototypes/gentle-shadow-garden-ar-three-state-v1.html`.
+
+- [ ] Verify the five-stage flow: introduction, three-position exploration, watering-can prediction, comparison, finish/restart.
+- [ ] Confirm the three position buttons show exactly one selected state after each tap.
+- [ ] Confirm the scene keeps the lantern and screen fixed while the pot changes between near-lantern, middle and near-screen positions.
+- [ ] Confirm the shadow is largest near the lantern, intermediate in the middle, and smallest near the screen; do not assess or describe the authored sizes as physically measured values.
+- [ ] Confirm the watering-can transfer question requires a selected answer before continuing and permits changing the answer before reveal.
+- [ ] Confirm the comparison replay action updates the live comparison text without changing the stage or moving focus unexpectedly.
+- [ ] Verify the progressbar updates through all five stages and stage-heading focus moves after each render.
+- [ ] Test Arabic RTL at 320px, 360px and 412px, including button wrapping, no horizontal overflow and readable SVG labels.
+- [ ] Test keyboard-only operation and at least one supported screen reader/browser combination.
+- [ ] Confirm reduced-motion preference does not remove any information or control feedback.
+
+**Evidence status:** these checks are unexecuted until a tester records device/browser/viewport, date, tester role, and observed result. Passing repository CI or JavaScript syntax parsing does not mark any of these manual checks complete.
