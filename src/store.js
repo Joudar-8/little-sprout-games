@@ -206,7 +206,7 @@ class MontiStore {
     if (previousParent?.account_status === 'guest') this.db.guestParentAccount = previousParent;
     this.db.parentAccount = {
       parent_id: parentId, email: email || null, account_status: 'registered',
-      email_verified: Boolean(identity.emailVerified), terms_accepted_at: termsAcceptedAt || null,
+      email_verified: Boolean(identity.emailVerified), terms_accepted_at: termsAcceptedAt || (previousParent?.parent_id === parentId ? previousParent.terms_accepted_at : null) || null,
       created_at: previousParent?.parent_id === parentId ? previousParent.created_at : new Date().toISOString()
     };
     const children = this.getChildren();
