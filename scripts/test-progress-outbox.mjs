@@ -88,6 +88,21 @@ try {
   );
   assert.equal((await listPendingLearningSessions(db, valid.parentUid)).length, 1);
   assert.equal((await listPendingLearningSessions(db, 'another_parent')).length, 0);
+  assert.equal((await listUnappliedLearningSessions(db, valid.parentUid)).length, 1,
+    'New events must remain eligible for crash-recovery local projection');
+  assert.equal((await listUnappliedLearningSessions(db, 'another_parent')).length, 0,
+    'Unapplied event recovery must be parent-scoped');
+  await markLearningSessionLocallyApplied(db, valid.eventId, valid.parentUid, '2026-12-30T00:00:01.000Z');
+  await markLearningSessionLocallyApplied(db, valid.eventId, valid.parentUid, '2026-12-30T00:00:02.000Z');
+  assert.equal((await listUnappliedLearningSessions(db, valid.parentUid)).length, 0,
+    'Marking a local projection twice must remain idempotent');
+  const locallyApplied = await getOutboxEvent(db, valid.eventId);
+  assert.equal(locallyApplied.localAppliedAt, '2026-12-30T00:00:01.000Z',
+    'The first local projection marker must be preserved');
+  await assert.rejects(
+    () => markLearningSessionLocallyApplied(db, valid.eventId, 'another_parent'),
+    /OUTBOX_EVENT_NOT_FOUND/
+  );
   await updateOutboxStatus(db, valid.eventId, valid.parentUid, 'in_flight');
   assert.equal((await listPendingLearningSessions(db, valid.parentUid)).length, 0);
   await updateOutboxStatus(db, valid.eventId, valid.parentUid, 'pending', { errorCode: 'NETWORK' });
