@@ -128,3 +128,10 @@ These require browser/game integration tests and Android emulator/device testing
 - **Ready to declare Batch 1 complete:** no.
 
 Do not rewrite the five engines wholesale. First resolve the P0 questions, add tests around current behavior, then make the smallest evidence-backed corrections.
+
+## Product-owner clarification: age-specific experiences
+
+
+## Product-owner clarification: age-specific experiences
+
+The product owner has explicitly required different games/activities for the three age levels. A single activity reused across ages with only a larger choice set or harder values does **not** satisfy the requirement. Accordingly, the earlier candidate fixes that add level-based choice counts or target sequences are technical improvements only; they are not educational sign-off. The review must now compare the actual child-facing activity, objective, rules, cognitive demand, prompts and session pacing for each age band. Shared engine code is acceptable, but the experiences must be meaningfully distinct. Revisit all five games under this requirement before marking Batch 1 complete; redesign, reassign, split, merge or replace them where appropriate. Preserve progress/entitlement compatibility through an explicit migration plan rather than preserving unsuitable content.
