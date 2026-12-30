@@ -230,3 +230,66 @@ test('request service retries the external ledger with the canonical Firestore t
   assert.equal(documents.get('deletionRequests/parent-1').requestId, 'fresh-random-id-1');
   assert.equal(attempts, 2);
 });
+
+
+test('already-exists race winner must match the permanent Firestore tombstone', async () => {
+  let reads = 0;
+  const winner = { uid: 'parent-1', requestId: 'winner-request-123', status: 'TOMBSTONED' };
+  const gateCalls = [];
+  const service = createAccountDeletionRequestService({
+    now: () => 1_800_000_000_000,
+    createRequestId: () => 'losing-request-456',
+    parentProfileReader: { async get() { return { exists: true, data: { uid: 'parent-1' } }; } },
+    deletionGate: {
+      async lock(input) {
+        gateCalls.push(input);
+        return { requestId: 'different-tombstone-id' };
+      }
+    },
+    ledger: {
+      async get() { reads++; return reads === 1 ? null : winner; },
+      async createRequest() {
+        throw Object.assign(new Error('already exists'), { code: 'already-exists' });
+      }
+    }
+  });
+
+  await assert.rejects(service.request({
+    uid: 'parent-1', emailVerified: true, authTime: 1_800_000_000
+  }), error => error instanceof AccountDeletionRequestError && error.code === 'failed-precondition');
+  assert.equal(gateCalls.length, 1);
+  assert.equal(gateCalls[0].requestId, winner.requestId);
+});
+
+test('pending deletion retry remains recoverable after the parent tree has been purged', async () => {
+  let gateInput;
+  const service = createAccountDeletionRequestService({
+    now: () => 1_800_000_000_000,
+    parentProfileReader: {
+      async get() { throw new Error('parent reader must not be called for a durable pending request'); }
+    },
+    deletionGate: {
+      async lock(input) {
+        gateInput = input;
+        return { requestId: 'stable-tombstone-id' };
+      }
+    },
+    ledger: {
+      async get() {
+        return {
+          requestId: 'stable-tombstone-id',
+          status: 'FIRESTORE_PURGED',
+          createdAt: '2026-12-30T10:00:00.000Z'
+        };
+      },
+      async createRequest() { throw new Error('must not create a second request'); }
+    }
+  });
+
+  const result = await service.request({
+    uid: 'parent-1', emailVerified: true, authTime: 1_800_000_000
+  });
+  assert.equal(result.status, 'FIRESTORE_PURGED');
+  assert.equal(result.requestId, 'stable-tombstone-id');
+  assert.equal(gateInput.requestId, 'stable-tombstone-id');
+});
