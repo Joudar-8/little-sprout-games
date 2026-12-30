@@ -12,10 +12,9 @@ service cloud.firestore {
     }
 
     function parentWritable(parentId) {
-      let parent = get(/databases/$(database)/documents/parents/$(parentId));
-      return parent.exists()
-        && (!('deletionStatus' in parent.data)
-          || parent.data.deletionStatus == 'ACTIVE');
+      return exists(/databases/$(database)/documents/parents/$(parentId))
+        && (!('deletionStatus' in get(/databases/$(database)/documents/parents/$(parentId)).data)
+          || get(/databases/$(database)/documents/parents/$(parentId)).data.deletionStatus == 'ACTIVE');
     }
 
     function parentNotDeleted(parentId) {
