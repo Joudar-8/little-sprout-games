@@ -182,6 +182,26 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
       if (type === 'game_progress') recordRefs = normalized.map(record => db.doc(`parents/${uid}/children/${record.child_id}/gameProgress/${record.game_id}`));
       if (type === 'beyond_screen') recordRefs = normalized.map(record => db.doc(`parents/${uid}/children/${record.child_id}/beyondScreen/${record.activity_id}`));
       const recordSnaps = await Promise.all(recordRefs.map(ref => tx.get(ref)));
+
+      // A record may be accepted only once per migration, even if a malicious
+      // or buggy client places the same logical record in different chunks.
+      const migrationRecordKeys = normalized.map(record => {
+        if (type === 'children') return record.child_id;
+        if (type === 'sessions') return record.event_id;
+        if (type === 'game_progress') return `${record.child_id}_${record.game_id}`;
+        return `${record.child_id}_${record.activity_id}`;
+      });
+      if (new Set(migrationRecordKeys).size !== migrationRecordKeys.length) {
+        fail('already-exists','A migration chunk contains duplicate logical records.');
+      }
+      const migrationRecordRefs = migrationRecordKeys.map(key =>
+        receipt.collection('records').doc(`${type}_${key}`)
+      );
+      const migrationRecordSnaps = await Promise.all(migrationRecordRefs.map(ref => tx.get(ref)));
+      if (migrationRecordSnaps.some(snap => snap.exists)) {
+        fail('already-exists','A logical record was already accepted in another migration chunk.');
+      }
+
       const dailyGroups = new Map();
       if (type === 'sessions') {
         for (let i=0;i<normalized.length;i++) if (!recordSnaps[i].exists) {
@@ -274,6 +294,15 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
           const existingAt = snap.data().completedAt?.toDate?.();
           if (existingAt && incoming < existingAt) tx.update(recordRefs[i], { completedAt:incoming, importedFromGuestMigration:migrationId });
         }
+      }
+      for (let i=0;i<migrationRecordRefs.length;i++) {
+        tx.create(migrationRecordRefs[i], {
+          recordType:type,
+          recordKey:migrationRecordKeys[i],
+          payloadDigest:type === 'sessions' ? hash(normalized[i]) : hash(normalized[i]),
+          chunkIndex:input.chunkIndex,
+          acceptedAt:serverTimestamp()
+        });
       }
       tx.create(chunkRef, { chunkIndex:input.chunkIndex, recordType:type, records:normalized,
         digest, recordCount:normalized.length, acceptedAt:serverTimestamp() });
