@@ -357,6 +357,12 @@ function renderHub(child) {
   let contentHtml = '';
   if (state.hubTab === 'games') {
     const ageGames = getGamesForAgeBand(child?.age_level || 1);
+    const availableCategories = CATEGORIES.filter((category) =>
+      ageGames.some((game) => game.category === category.id)
+    );
+    if (state.categoryFilter !== 'all' && !availableCategories.some((category) => category.id === state.categoryFilter)) {
+      state.categoryFilter = 'all';
+    }
     const filtered = ageGames.filter((g) => state.categoryFilter === 'all' || g.category === state.categoryFilter);
     const perPage = 15;
     const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
@@ -367,7 +373,7 @@ function renderHub(child) {
     contentHtml = `
       ${renderLearningRoad(child?.stars || 0)}
       <div class="category-bar" role="tablist">
-        ${CATEGORIES.map(
+        ${availableCategories.map(
           (c) => `
           <button type="button" class="cat-chip ${state.categoryFilter === c.id ? 'is-active' : ''}" data-cat="${c.id}">
             ${c.icon} ${cats[c.id]}
