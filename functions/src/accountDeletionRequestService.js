@@ -18,6 +18,7 @@ export class AccountDeletionRequestError extends Error {
 export function createAccountDeletionRequestService({
   ledger,
   parentProfileReader,
+  deletionGate,
   now = () => Date.now(),
   maxAuthAgeSeconds = MAX_AUTH_AGE_SECONDS,
   createRequestId = randomUUID
@@ -56,8 +57,14 @@ export function createAccountDeletionRequestService({
       return { status: existing.status, requestId: existing.requestId, alreadyRequested: true };
     }
 
-    const requestId = createRequestId();
+    let requestId = createRequestId();
     const createdAt = new Date(now()).toISOString();
+    // Lock Firestore first. Every progress/migration writer checks this field
+    // inside its own transaction, so the lock serializes against concurrent writes.
+    if (deletionGate) {
+      const lock = await deletionGate.lock({ uid, requestId, requestedAt: createdAt });
+      requestId = lock.requestId;
+    }
     try {
       const record = await ledger.createRequest({ uid, requestId, createdAt });
       return { status: record.status, requestId: record.requestId, alreadyRequested: false };
@@ -73,4 +80,42 @@ export function createAccountDeletionRequestService({
   }
 
   return Object.freeze({ request });
+}
+
+/**
+ * Atomically closes the parent's write gate. If a prior invocation locked the
+ * account but failed before writing the external ledger, retries reuse its ID.
+ */
+export function createFirestoreDeletionGate({ db, serverTimestamp = () => new Date() }) {
+  if (!db?.doc || typeof db.runTransaction !== 'function') {
+    throw new TypeError('A Firestore database with transactions is required.');
+  }
+  return Object.freeze({
+    async lock({ uid, requestId, requestedAt }) {
+      const parentRef = db.doc(`parents/${uid}`);
+      return db.runTransaction(async tx => {
+        const parentSnap = await tx.get(parentRef);
+        if (!parentSnap.exists) {
+          throw new AccountDeletionRequestError('not-found', 'The registered parent profile was not found.');
+        }
+        const parent = parentSnap.data();
+        if (parent.deletionStatus === 'REQUESTED') {
+          if (typeof parent.deletionRequestId !== 'string' || !parent.deletionRequestId) {
+            throw new AccountDeletionRequestError('failed-precondition', 'The account deletion lock is incomplete.');
+          }
+          return { requestId: parent.deletionRequestId, alreadyLocked: true };
+        }
+        if (parent.deletionStatus && parent.deletionStatus !== 'ACTIVE') {
+          throw new AccountDeletionRequestError('failed-precondition', 'The account is already being deleted.');
+        }
+        tx.update(parentRef, {
+          deletionStatus: 'REQUESTED',
+          deletionRequestId: requestId,
+          deletionRequestedAt: serverTimestamp(),
+          deletionRequestedAtIso: requestedAt
+        });
+        return { requestId, alreadyLocked: false };
+      });
+    }
+  });
 }
