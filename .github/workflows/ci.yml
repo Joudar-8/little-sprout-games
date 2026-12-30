@@ -36,6 +36,8 @@ jobs:
         run: npm run check:integrity
       - name: Integrity Audit Tests
         run: npm run test:integrity
+      - name: Story Locale Completeness Regression Tests
+        run: npm run test:story-localization
       - name: Firebase Emulator Configuration Checks
         run: npm run check:firebase-config
       - name: Firebase Client Safety Checks
