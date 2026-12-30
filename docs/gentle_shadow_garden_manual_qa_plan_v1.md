@@ -99,3 +99,18 @@ Target: `docs/prototypes/gentle-shadow-garden-ar-three-state-v1.html`.
 - [ ] Confirm the comparison button retains keyboard focus throughout the three-step cycle and does not change the activity stage.
 
 These are planned checks only; no browser or assistive-technology execution is claimed.
+
+
+### Learning-evidence review (planned; not yet executed)
+
+Use `docs/gentle_shadow_garden_learning_evidence_protocol_v1.md` alongside the interaction checklist. Do not treat a correct tap or completed round as proof of understanding.
+
+- [ ] Observe whether the child attends to the object's movement while the lantern and screen remain fixed.
+- [ ] Record any observable indication that the shadow changes; do not require a spoken explanation.
+- [ ] Check that the first prediction is made before any answer-revealing highlight, animation or adult cue.
+- [ ] Check transfer to the watering can before revealing the answer; distinguish independent prediction from a choice made after replay or prompting.
+- [ ] Record whether the child uses replay comfortably and can change an answer without pressure.
+- [ ] In supervised formative sessions, record demonstration order and vary it across sessions where feasible to identify sequence effects.
+- [ ] Record prototype version, device/viewport, reviewer role, interaction variant and non-identifying observations only.
+
+**Interpretation guardrail:** choice accuracy, completion and one-session transfer are descriptive signals, not validated measures or evidence of durable learning. These checks remain unexecuted until a reviewer records dated observations. Do not collect child names, faces, voice or persistent child-level performance profiles.
