@@ -74,6 +74,15 @@ export async function signInParentCredentials({ email, password }) {
   const normalizedEmail = validateCredentials(email, password);
   const auth = await getReadyAuth();
   const credential = await signInWithEmailAndPassword(auth, normalizedEmail, password);
+
+  // Firebase Auth may authenticate an account before its email is verified.
+  // Do not let an unverified identity proceed into the parent application.
+  if (!credential.user.emailVerified) {
+    const error = new Error('Verify your email address before signing in.');
+    error.code = 'auth/email-not-verified';
+    throw error;
+  }
+
   return normalizeIdentity(credential.user);
 }
 
@@ -132,6 +141,9 @@ export function getSafeAuthErrorMessage(error, operation = 'sign-in') {
   }
   if (code === 'auth/invalid-email') {
     return 'Enter a valid email address.';
+  }
+  if (code === 'auth/email-not-verified') {
+    return 'Please verify your email address before signing in. You can resend the verification email.';
   }
   if (operation === 'register') {
     return 'The account could not be created. Check the details or try signing in.';
