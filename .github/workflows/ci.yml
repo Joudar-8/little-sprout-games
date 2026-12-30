@@ -54,6 +54,8 @@ jobs:
         run: npm run test:progress-completion
       - name: Authenticated Progress Sync Tests
         run: npm run test:progress-sync
+      - name: Progress Sync Lifecycle Tests
+        run: npm run test:progress-lifecycle
       - name: Install and test Firebase Functions
         run: |
           npm install --prefix functions --no-audit --no-fund
