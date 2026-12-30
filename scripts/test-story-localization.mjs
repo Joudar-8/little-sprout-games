@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import { STORIES, getStoryTitle, getStoryPageText, isStoryAvailable } from '../src/stories.js';
+import { LANGUAGES } from '../src/i18nPlatform.js';
+
+for (const language of LANGUAGES) {
+  for (const story of STORIES) {
+    assert.ok(getStoryTitle(story, language.code), `Missing title: ${story.id} / ${language.code}`);
+    assert.ok(isStoryAvailable(story, language.code), `Story should be complete: ${story.id} / ${language.code}`);
+    for (const [index, page] of story.pages.entries()) {
+      assert.ok(getStoryPageText(page, language.code), `Missing page: ${story.id} / ${index} / ${language.code}`);
+    }
+  }
+}
+
+const incompleteStory = { id: 'test-incomplete', titles: { 'en-US': 'English only' }, pages: [{ text: { 'en-US': 'English page' } }, { text: { 'en-US': 'Another English page' } }] };
+assert.equal(getStoryTitle(incompleteStory, 'nl-NL'), null, 'Missing title must not silently fall back to English');
+assert.equal(getStoryPageText(incompleteStory.pages[0], 'nl-NL'), null, 'Missing page must not silently fall back to English');
+assert.equal(isStoryAvailable(incompleteStory, 'nl-NL'), false, 'Incomplete Dutch story must not be listed');
+assert.equal(isStoryAvailable(incompleteStory, 'en-US'), true, 'Complete English story remains available');
+
+const incompletePageStory = { id: 'test-incomplete-page', titles: { 'nl-NL': 'Nederlandse titel' }, pages: [{ text: { 'nl-NL': 'Nederlandse pagina' } }, { text: { 'en-US': 'English-only page' } }] };
+assert.equal(isStoryAvailable(incompletePageStory, 'nl-NL'), false, 'One untranslated page makes the full story unavailable');
+
+console.log(`Story locale tests passed: ${STORIES.length} stories × ${LANGUAGES.length} supported locales, plus missing-locale fallback guards.`);
