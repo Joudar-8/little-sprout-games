@@ -50,12 +50,15 @@ assert.equal(store.isEntryCompleted(), false,
 store.setFirebaseAuthState({ uid: 'firebase-parent-uid', emailVerified: true });
 assert.equal(store.firebaseAuthenticated, true,
   'Matching verified Firebase identity should unlock the parent session');
+const parentChild = store.createChildProfile({ nickname: 'New Sprout', age_level: 1, interface_language: 'en-US' });
+assert.equal(store.getChildren().length, 1, 'Authenticated parent should access their own child profiles');
 
 store.signOut();
 assert.equal(store.firebaseAuthenticated, false,
   'Local session state must clear on sign-out');
 assert.equal(store.isEntryCompleted(), false,
   'Registered parent access must be blocked after sign-out');
+assert.equal(store.getChildren().length, 0, 'Registered child profiles must be hidden after sign-out');
 
 store.continueAsGuest('en-US');
 assert.equal(store.getParent().parent_id, guestParentId,
