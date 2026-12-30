@@ -64,10 +64,11 @@ export async function registerParentCredentials({ email, password }) {
     verificationEmailSent = false;
   }
 
-  return Object.freeze({
-    identity: normalizeIdentity(credential.user),
-    verificationEmailSent
-  });
+  const identity = normalizeIdentity(credential.user);
+  // Do not retain an authenticated session while the email is unverified.
+  await signOut(auth);
+
+  return Object.freeze({ identity, verificationEmailSent });
 }
 
 export async function signInParentCredentials({ email, password }) {
@@ -78,6 +79,7 @@ export async function signInParentCredentials({ email, password }) {
   // Firebase Auth may authenticate an account before its email is verified.
   // Do not let an unverified identity proceed into the parent application.
   if (!credential.user.emailVerified) {
+    await signOut(auth);
     const error = new Error('Verify your email address before signing in.');
     error.code = 'auth/email-not-verified';
     throw error;
@@ -93,12 +95,20 @@ export async function refreshEmailVerificationStatus() {
   return normalizeIdentity(auth.currentUser);
 }
 
-export async function resendParentVerificationEmail() {
+export async function resendParentVerificationEmail({ email, password }) {
+  const normalizedEmail = validateCredentials(email, password);
   const auth = await getReadyAuth();
-  if (!auth.currentUser) throw new Error('No signed-in parent account.');
-  if (auth.currentUser.emailVerified) return false;
-  await sendEmailVerification(auth.currentUser);
-  return true;
+  const credential = await signInWithEmailAndPassword(auth, normalizedEmail, password);
+
+  try {
+    await reload(credential.user);
+    if (credential.user.emailVerified) return false;
+    await sendEmailVerification(credential.user);
+    return true;
+  } finally {
+    // The verification-only flow must never leave a parent session active.
+    await signOut(auth);
+  }
 }
 
 export async function requestParentPasswordReset(email) {
