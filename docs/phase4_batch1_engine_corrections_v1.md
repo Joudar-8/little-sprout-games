@@ -60,3 +60,8 @@ Coverage includes:
 
 ## Acceptance status
 These are targeted implementation changes, not Phase 4 completion. Batch 1 must still pass CI, game UI tests, locale/RTL review, accessibility review, and Android runtime smoke testing before being marked complete.
+
+
+## Session duration and pacing guardrails
+
+Initial target durations for a complete session: 4–6 minutes (ages 3–4), 5–8 minutes (ages 4–5), and 7–10 minutes (ages 5–6). These are targets for design and later validation, not required minimum play times. Do not pad rounds to fill time. Give the child a meaningful learning task, feedback, and a calm completion point; allow safe exit and optional replay/extension. No autoplay, countdown pressure, or reward loops intended to prolong play. If the learning task needs more time, divide it into independently completable sessions.
