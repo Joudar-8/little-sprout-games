@@ -21,5 +21,9 @@ assert.doesNotMatch(source, /localStorage|sessionStorage|password_hash|btoa\s*\(
 assert.doesNotMatch(source, /https:\/\/[^'`]*googleapis\.com/,
   'Auth service must not contain a production endpoint');
 assert.match(source, /emailVerified/);
+assert.match(source, /if\s*\(!credential\.user\.emailVerified\)/,
+  'Sign-in must reject Firebase identities whose email address is not verified');
+assert.match(source, /auth\/email-not-verified/,
+  'Unverified sign-in must return a stable, safe error code');
 assert.match(source, /getSafeAuthErrorMessage/);
 console.log('Firebase Auth service static safety checks passed.');
