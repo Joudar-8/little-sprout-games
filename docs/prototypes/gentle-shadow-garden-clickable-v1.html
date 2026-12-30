@@ -46,9 +46,14 @@ finish:{title:"A good noticing moment",text:"You explored how a shadow can chang
 };
 function shadowSvg(scale=1){return '<svg viewBox="0 0 160 90" role="img" aria-label="Shadow outline"><ellipse cx="80" cy="72" rx="'+(28*scale)+'" ry="'+(12*scale)+'" fill="#52606b"/></svg>'}
 function sceneSvg(pos=72,shape="pot"){
-const x=110+pos*4.4,scale=Math.max(.34,Math.min(1.42,.22*474/(x-74)));
-const obj=shape==="pot"?'<path d="M-20 -20 L20 -20 L16 18 L-16 18 Z M-15 -25 L15 -25" fill="#d97862" stroke="#263746" stroke-width="3" stroke-linejoin="round"/>':'<path d="M-21 -12 Q-20 -25 -7 -23 L9 -23 Q22 -22 20 -9 L15 18 L-15 18 Z M-9 -23 Q-6 -38 8 -34" fill="#8bb9d8" stroke="#263746" stroke-width="3" stroke-linejoin="round"/>';
-return '<svg viewBox="0 0 640 300" role="img" aria-label="A fixed lantern shines past an object onto a screen"><circle cx="74" cy="70" r="37" fill="#f2c66d" opacity=".32"/><path d="M60 52 Q74 35 88 52 L92 92 L56 92 Z" fill="#f2c66d" stroke="#263746" stroke-width="4"/><path d="M64 49 Q74 30 84 49" fill="none" stroke="#263746" stroke-width="4" stroke-linecap="round"/><path d="M92 75 L548 130 L548 230 L92 75" fill="#f2c66d" opacity=".12"/><rect x="548" y="58" width="18" height="172" rx="7" fill="#fff" stroke="#263746" stroke-width="4"/><rect x="30" y="232" width="590" height="10" rx="5" fill="#a8c98a"/><path d="M110 245 H520" stroke="#63727b" stroke-width="3" stroke-dasharray="7 8"/><path d="M130 252 v-13 M500 252 v-13" stroke="#263746" stroke-width="3"/><text x="120" y="272" class="scene-label">Near lantern</text><text x="470" y="272" class="scene-label" text-anchor="middle">Near screen</text><ellipse cx="548" cy="200" rx="'+(18*scale)+'" ry="'+(8*scale)+'" fill="#52606b" opacity=".95"/><g transform="translate('+x+' 205)">'+obj+'</g><path d="M'+(x+28)+' 205 L548 200" stroke="#d97862" stroke-width="2" stroke-dasharray="5 6" opacity=".35"/></svg>';
+const x=110+pos*4.4,scale=Math.max(.78,Math.min(3.2,474/(x-74)));
+const potPath='M-20 -20 L20 -20 L16 18 L-16 18 Z M-15 -25 L15 -25';
+const canPath='M-21 -12 Q-20 -25 -7 -23 L9 -23 Q22 -22 20 -9 L15 18 L-15 18 Z M-9 -23 Q-6 -38 8 -34';
+const path=shape==="pot"?potPath:canPath;
+const fill=shape==="pot"?"#d97862":"#8bb9d8";
+const obj='<path d="'+path+'" fill="'+fill+'" stroke="#263746" stroke-width="3" stroke-linejoin="round"/>';
+const shadow='<path d="'+path+'" fill="#52606b" opacity=".92"/>';
+return '<svg viewBox="0 0 640 300" role="img" aria-label="A fixed lantern shines past an object onto a screen"><circle cx="74" cy="70" r="37" fill="#f2c66d" opacity=".32"/><path d="M60 52 Q74 35 88 52 L92 92 L56 92 Z" fill="#f2c66d" stroke="#263746" stroke-width="4"/><path d="M64 49 Q74 30 84 49" fill="none" stroke="#263746" stroke-width="4" stroke-linecap="round"/><path d="M92 75 L548 130 L548 230 L92 75" fill="#f2c66d" opacity=".12"/><rect x="548" y="58" width="18" height="172" rx="7" fill="#fff" stroke="#263746" stroke-width="4"/><g transform="translate(557 145) rotate(90) scale('+scale+')">'+shadow+'</g><rect x="30" y="232" width="590" height="10" rx="5" fill="#a8c98a"/><path d="M110 245 H520" stroke="#63727b" stroke-width="3" stroke-dasharray="7 8"/><path d="M130 252 v-13 M500 252 v-13" stroke="#263746" stroke-width="3"/><text x="120" y="272" class="scene-label">Near lantern</text><text x="470" y="272" class="scene-label" text-anchor="middle">Near screen</text><g transform="translate('+x+' 205)">'+obj+'</g></svg>';
 }
 function setProgress(){document.querySelectorAll(".progress span").forEach((el,i)=>el.classList.toggle("on",i<=stage))}
 function render(){
