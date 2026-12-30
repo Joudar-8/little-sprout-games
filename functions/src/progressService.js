@@ -130,20 +130,23 @@ export function createProgressService({ db, serverTimestamp = () => new Date(), 
     const digest = digestEvent(event);
     const root = `parents/${parentUid}/children/${event.childId}`;
     const parentRef = db.doc(`parents/${parentUid}`);
+    const deletionRef = db.doc(`deletionRequests/${parentUid}`);
     const childRef = db.doc(root);
     const sessionRef = db.doc(`${root}/sessions/${event.eventId}`);
     const dailyRef = db.doc(`${root}/dailyActivity/${utcDateKey(event.completedAt)}`);
     const gameRef = db.doc(`${root}/gameProgress/${event.gameId}`);
 
     return db.runTransaction(async (transaction) => {
-      const [parentSnap, childSnap, sessionSnap, dailySnap, gameSnap] = await Promise.all([
+      const [parentSnap, deletionSnap, childSnap, sessionSnap, dailySnap, gameSnap] = await Promise.all([
         transaction.get(parentRef),
+        transaction.get(deletionRef),
         transaction.get(childRef),
         transaction.get(sessionRef),
         transaction.get(dailyRef),
         transaction.get(gameRef)
       ]);
       if (!parentSnap.exists) fail('permission-denied', 'The parent profile does not exist.');
+      if (deletionSnap.exists) fail('failed-precondition', 'This parent account has a deletion tombstone.');
       if (parentSnap.data().deletionStatus && parentSnap.data().deletionStatus !== 'ACTIVE') {
         fail('failed-precondition', 'This parent account is locked for deletion.');
       }
