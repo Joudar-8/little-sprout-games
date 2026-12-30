@@ -153,3 +153,39 @@ test('Firestore emulator: duplicate logical records across different chunks are 
     await deleteApp(app);
   }
 });
+
+
+test('Firestore emulator: migration status inspection exposes only resumable metadata', {
+  skip: !emulatorAvailable && 'Requires FIRESTORE_EMULATOR_HOST from Firebase Emulator Suite'
+}, async () => {
+  const app = initializeApp({projectId:'demo-montisprout-dev'},'guest-migration-inspect-test');
+  const db = getFirestore(app);
+  const uid = 'emulator_guest_migration_inspect';
+  const migrationId = '523e4567-e89b-42d3-a456-426614174000';
+  const child = {child_id:'inspect_child',nickname:'Sprout',age_level:1,
+    interface_language:'en-US',learning_language:'en-US',audio_language:'en-US',
+    created_at:'2026-01-01T00:00:00.000Z',schema_version:1};
+  const payload = {schema_version:1,migration_id:migrationId,children:[child],sessions:[],game_progress:[],beyond_screen:[]};
+  const service = createGuestMigrationService({db});
+  try {
+    await db.doc(`parents/${uid}`).set({email:'parent@example.test',schemaVersion:1});
+    assert.deepEqual(await service.inspect(uid),{status:'NONE'});
+    await service.begin(uid,{migrationId,payloadDigest:digest(payload),expectedChunks:1,
+      counts:{children:1,sessions:0,game_progress:0,beyond_screen:0}});
+    const chunk = {chunk_id:`${migrationId}-0000`,chunk_index:0,record_type:'children',records:[child]};
+    await service.submitChunk(uid,{migrationId,chunkId:chunk.chunk_id,chunkIndex:0,
+      recordType:chunk.record_type,records:chunk.records});
+    const status = await service.inspect(uid);
+    assert.equal(status.status,'IN_PROGRESS');
+    assert.equal(status.migrationId,migrationId);
+    assert.equal(status.payloadDigest,digest(payload));
+    assert.deepEqual(status.counts,{children:1,sessions:0,game_progress:0,beyond_screen:0});
+    assert.deepEqual(status.acceptedChunkIndexes,[0]);
+    assert.equal(Object.hasOwn(status,'chunks'),false);
+    await service.finalize(uid,{migrationId});
+    assert.equal((await service.inspect(uid)).status,'COMPLETED');
+  } finally {
+    await db.recursiveDelete(db.doc(`parents/${uid}`));
+    await deleteApp(app);
+  }
+});
