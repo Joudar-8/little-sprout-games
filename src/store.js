@@ -194,23 +194,20 @@ class MontiStore {
     return this.db.parentAccount;
   }
 
-  setFirebaseParent(identity, { claimGuest = false, claimLegacy = false, termsAcceptedAt = null } = {}) {
+  setFirebaseParent(identity, { termsAcceptedAt = null } = {}) {
     if (!identity || typeof identity.uid !== 'string' || !identity.uid.trim()) throw new TypeError('A Firebase identity is required.');
     const parentId = identity.uid;
     this.firebaseAuthenticated = Boolean(identity.emailVerified);
     const email = String(identity.email || '').trim().toLowerCase();
     const previousParent = this.db.parentAccount;
-    const legacyAccount = this.db.registeredAccounts.find((account) => account.email === email);
-    const sourceParentIds = new Set();
-    if (claimGuest && previousParent?.account_status === 'guest') sourceParentIds.add(previousParent.parent_id);
-    if (claimLegacy && legacyAccount?.parent_id) sourceParentIds.add(legacyAccount.parent_id);
-    if (previousParent?.account_status === 'guest' && !claimGuest) this.db.guestParentAccount = previousParent;
-    for (const child of this.db.childProfiles) if (sourceParentIds.has(child.parent_id)) child.parent_id = parentId;
-    for (const purchase of this.db.purchases) if (sourceParentIds.has(purchase.parent_id)) purchase.parent_id = parentId;
-    for (const entitlement of this.db.entitlements) if (sourceParentIds.has(entitlement.parent_id)) entitlement.parent_id = parentId;
-    if (claimLegacy) this.db.registeredAccounts = this.db.registeredAccounts.filter((account) => account.email !== email);
-    if (claimGuest) this.db.guestParentAccount = null;
-    this.db.parentAccount = { parent_id: parentId, email: email || null, account_status: 'registered', email_verified: Boolean(identity.emailVerified), terms_accepted_at: termsAcceptedAt || (claimLegacy ? legacyAccount?.terms_accepted_at : null) || null, created_at: new Date().toISOString() };
+    // Preserve guest and legacy local data separately. Cloud migration is a
+    // later, explicit-consent workflow and must not happen during sign-in.
+    if (previousParent?.account_status === 'guest') this.db.guestParentAccount = previousParent;
+    this.db.parentAccount = {
+      parent_id: parentId, email: email || null, account_status: 'registered',
+      email_verified: Boolean(identity.emailVerified), terms_accepted_at: termsAcceptedAt || null,
+      created_at: previousParent?.parent_id === parentId ? previousParent.created_at : new Date().toISOString()
+    };
     const children = this.getChildren();
     this.db.activeChildId = children[0]?.child_id || null;
     this.db.entryCompleted = Boolean(identity.emailVerified && children.length);
