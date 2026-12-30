@@ -21,11 +21,12 @@ import { BEYOND_SCREEN_ACTIVITIES, getBeyondActivityText } from './beyondScreen.
 import { STORIES, getStoryTitle, getStoryPageText } from './stories.js';
 import { renderParentDashboard, bindParentDashboardEvents } from './parentDashboard.js';
 import { escapeHtml } from './utils.js';
+import { registerParentCredentials, signInParentCredentials, resendParentVerificationEmail, requestParentPasswordReset, getSafeAuthErrorMessage } from './auth.js';
 
 const state = {
   uiLang: normalizeLang(store.getActiveChild()?.interface_language || localStorage.getItem('lsg_lang') || 'en-US'),
   entryMode: 'choose', // 'choose' | 'register' | 'verify' | 'signin' | 'new_child'
-  pendingReg: null,
+  pendingEmail: '',
   hubTab: 'games', // 'games' | 'stories' | 'beyond'
   categoryFilter: 'all',
   page: 0,
@@ -188,11 +189,15 @@ function renderEntryScreen() {
         <h3>${ps(lang, 'verifyEmailTitle')}</h3>
         <p class="demo-note">${ps(lang, 'verifyEmailDesc')}</p>
         <label>${ps(lang, 'verifyCodeLabel')}
-          <input type="text" id="verify-code" inputmode="numeric" value="246810" required />
+          <input type="email" id="verify-email" value="${escapeHtml(state.pendingEmail)}" readonly />
+        </label>
+        <label>${ps(lang, 'parentPasswordLabel')}
+          <input type="password" id="verify-pass" minlength="6" required />
         </label>
         <p class="gate-error" id="auth-error" aria-live="polite"></p>
         <div class="entry-auth-row">
-          <button type="submit" class="pill-btn is-gold">${ps(lang, 'verifyConfirmBtn')}</button>
+          <button type="submit" class="pill-btn is-gold">Resend verification email</button>
+          <button type="button" id="btn-verified-continue" class="pill-btn">I have verified my email</button>
           <button type="button" id="btn-auth-back" class="pill-btn">${ps(lang, 'backBtn')}</button>
         </div>
       </form>
@@ -202,7 +207,7 @@ function renderEntryScreen() {
       <form id="signin-form" class="auth-form">
         <h3>${ps(lang, 'signInBtn')}</h3>
         <label>${ps(lang, 'parentEmailLabel')}
-          <input type="email" id="signin-email" placeholder="${ps(lang, 'parentEmailPlaceholder')}" required />
+          <input type="email" id="signin-email" value="${escapeHtml(state.pendingEmail)}" placeholder="${ps(lang, 'parentEmailPlaceholder')}" required />
         </label>
         <label>${ps(lang, 'parentPasswordLabel')}
           <input type="password" id="signin-pass" required />
@@ -210,6 +215,7 @@ function renderEntryScreen() {
         <p class="gate-error" id="auth-error" aria-live="polite"></p>
         <div class="entry-auth-row">
           <button type="submit" class="pill-btn is-gold">${ps(lang, 'signInBtn')}</button>
+          <button type="button" id="btn-password-reset" class="pill-btn">Forgot password?</button>
           <button type="button" id="btn-auth-back" class="pill-btn">${ps(lang, 'backBtn')}</button>
         </div>
       </form>
@@ -857,47 +863,78 @@ function render() {
       render();
     });
 
-    document.getElementById('register-form')?.addEventListener('submit', (e) => {
+    document.getElementById('register-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      state.pendingReg = {
-        email: document.getElementById('reg-email')?.value,
-        password: document.getElementById('reg-pass')?.value
-      };
-      state.entryMode = 'verify';
+      const err = document.getElementById('auth-error');
+      const submit = e.currentTarget.querySelector('button[type="submit"]');
+      const email = document.getElementById('reg-email')?.value || '';
+      const password = document.getElementById('reg-pass')?.value || '';
+      if (!document.getElementById('reg-terms')?.checked) return;
+      if (submit) submit.disabled = true;
+      try {
+        const result = await registerParentCredentials({ email, password });
+        state.pendingEmail = result.identity.email || email.trim().toLowerCase();
+        store.setFirebaseParent(result.identity, { claimGuest: true, termsAcceptedAt: new Date().toISOString() });
+        state.entryMode = 'verify';
+        render();
+        const message = document.getElementById('auth-error');
+        if (message && !result.verificationEmailSent) message.textContent = 'Account created, but the verification email could not be sent. Enter your password to retry.';
+      } catch (ex) {
+        if (err) err.textContent = getSafeAuthErrorMessage(ex, 'register');
+        if (submit) submit.disabled = false;
+      }
+    });
+
+    document.getElementById('verify-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('auth-error');
+      const submit = e.currentTarget.querySelector('button[type="submit"]');
+      const email = document.getElementById('verify-email')?.value || state.pendingEmail;
+      const password = document.getElementById('verify-pass')?.value || '';
+      if (submit) submit.disabled = true;
+      try {
+        const sent = await resendParentVerificationEmail({ email, password });
+        if (err) err.textContent = sent ? 'A new verification email has been sent.' : 'This email is already verified. Continue to sign in.';
+      } catch (ex) {
+        if (err) err.textContent = getSafeAuthErrorMessage(ex, 'register');
+      } finally {
+        if (submit) submit.disabled = false;
+      }
+    });
+
+    document.getElementById('btn-verified-continue')?.addEventListener('click', () => {
+      state.entryMode = 'signin';
       render();
     });
 
-    document.getElementById('verify-form')?.addEventListener('submit', (e) => {
+    document.getElementById('signin-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const code = document.getElementById('verify-code')?.value.trim();
       const err = document.getElementById('auth-error');
-      if (code !== '246810') {
-        if (err) err.textContent = 'Invalid verification code (demo: 246810).';
-        return;
-      }
+      const submit = e.currentTarget.querySelector('button[type="submit"]');
+      const email = document.getElementById('signin-email')?.value || '';
+      const password = document.getElementById('signin-pass')?.value || '';
+      if (submit) submit.disabled = true;
       try {
-        store.registerParent({ ...state.pendingReg, defaultLang: state.uiLang });
-        state.pendingReg = null;
-        state.entryMode = 'new_child';
+        const identity = await signInParentCredentials({ email, password });
+        store.setFirebaseParent(identity, { claimGuest: false });
+        state.pendingEmail = identity.email || '';
+        state.entryMode = store.getChildren().length ? 'choose' : 'new_child';
         store.db.entryCompleted = false;
         render();
       } catch (ex) {
-        if (err) err.textContent = ex.message;
+        if (err) err.textContent = getSafeAuthErrorMessage(ex, 'sign-in');
+        if (submit) submit.disabled = false;
       }
     });
 
-    document.getElementById('signin-form')?.addEventListener('submit', (e) => {
-      e.preventDefault();
+    document.getElementById('btn-password-reset')?.addEventListener('click', async () => {
       const err = document.getElementById('auth-error');
+      const email = document.getElementById('signin-email')?.value || '';
       try {
-        store.signInParent({
-          email: document.getElementById('signin-email')?.value,
-          password: document.getElementById('signin-pass')?.value
-        });
-        state.entryMode = 'choose';
-        render();
+        await requestParentPasswordReset(email);
+        if (err) err.textContent = 'If an account exists for this address, a password reset email has been sent.';
       } catch (ex) {
-        if (err) err.textContent = ex.message;
+        if (err) err.textContent = getSafeAuthErrorMessage(ex, 'sign-in');
       }
     });
 
