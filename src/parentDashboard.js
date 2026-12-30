@@ -87,6 +87,7 @@ function getRecommendations(child) {
 export function renderParentDashboard({
   activeTab,
   uiLang,
+  identity,
   onChangeTab,
   onExitDashboard,
   onOpenAuth,
