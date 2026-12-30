@@ -1,0 +1,30 @@
+name: Generate Firebase security-upgrade lockfiles
+
+on:
+  push:
+    branches: ['dependency-refresh-firebase-security']
+
+permissions:
+  contents: read
+
+jobs:
+  lockfiles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Regenerate root lockfile
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Regenerate Functions lockfile
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund --prefix functions
+      - name: Upload generated lockfiles
+        uses: actions/upload-artifact@v4
+        with:
+          name: firebase-security-upgrade-lockfiles
+          path: |
+            package-lock.json
+            functions/package-lock.json
+          if-no-files-found: error
+          retention-days: 3
