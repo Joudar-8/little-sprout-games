@@ -223,9 +223,10 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
       if (type === 'sessions') {
         for (let i=0;i<normalized.length;i++) if (!recordSnaps[i].exists) {
           const event = normalized[i];
-          tx.create(recordRefs[i], { gameId:event.game_id, categoryId:event.category_id,
-            learningLevel:event.level, starsEarned:event.stars, durationSeconds:event.duration_seconds,
-            completedAt:new Date(event.completed_at), payloadDigest:hash(event),
+          tx.create(recordRefs[i], { schemaVersion:1, eventId:event.event_id, childId:event.child_id,
+            gameId:event.game_id, categoryId:event.category_id, learningLevel:event.level,
+            starsEarned:event.stars, durationSeconds:event.duration_seconds,
+            completedAt:event.completed_at, payloadDigest:hash(event),
             source:'guest_migration', migrationId, acceptedAt:serverTimestamp() });
         }
         for (let i=0;i<dailyEntries.length;i++) {
@@ -249,11 +250,16 @@ export function createGuestMigrationService({ db, serverTimestamp = () => new Da
       if (type === 'game_progress') for (let i=0;i<normalized.length;i++) {
         const p = normalized[i], snap = recordSnaps[i], current = snap.exists ? snap.data() : {};
         const currentLast = current.lastPlayed?.toDate?.()?.getTime?.() || 0;
+        const incomingLast = Date.parse(p.last_played);
         tx.set(recordRefs[i], { gameId:p.game_id, categoryId:p.category_id,
           progress:Math.max(current.progress || 0,p.progress), stars:Math.max(current.stars || 0,p.stars),
           completionStatus:(current.completionStatus === 'completed' || p.completion_status === 'completed') ? 'completed' : p.completion_status,
           playCount:Math.max(current.playCount || 0,p.play_count), totalSeconds:Math.max(current.totalSeconds || 0,p.total_seconds),
-          lastPlayed:new Date(Math.max(currentLast,Date.parse(p.last_played))),
+          sessionsCompleted:Math.max(current.sessionsCompleted || 0,p.play_count),
+          starsEarned:Math.max(current.starsEarned || 0,p.stars),
+          totalDurationSeconds:Math.max(current.totalDurationSeconds || 0,p.total_seconds),
+          lastPlayed:new Date(Math.max(currentLast,incomingLast)),
+          lastCompletedAt:new Date(Math.max(current.lastCompletedAt?.toDate?.()?.getTime?.() || Date.parse(current.lastCompletedAt || '') || 0,incomingLast)).toISOString(),
           updatedAt:serverTimestamp(), schemaVersion:1, importedFromGuestMigration:migrationId }, {merge:true});
       }
       if (type === 'beyond_screen') for (let i=0;i<normalized.length;i++) {
