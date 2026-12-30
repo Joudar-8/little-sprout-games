@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+
+const values = new Map();
+const legacyDb = {
+  version: 2,
+  entryCompleted: false,
+  parentAccount: null,
+  guestParentAccount: null,
+  registeredAccounts: [{ parent_id: 'legacy-parent', email: 'old@example.com', password_hash: 'reversible-base64-secret' }],
+  activeChildId: null,
+  childProfiles: [],
+  gameProgress: [],
+  learningHistory: [],
+  beyondScreenCompleted: {},
+  purchases: [],
+  entitlements: [],
+  updatedAt: new Date().toISOString()
+};
+values.set('montisprout_db_v2', JSON.stringify(legacyDb));
+globalThis.localStorage = {
+  getItem(key) { return values.has(key) ? values.get(key) : null; },
+  setItem(key, value) { values.set(key, String(value)); },
+  removeItem(key) { values.delete(key); }
+};
+
+const { store } = await import('../src/store.js');
+assert.equal(store.db.registeredAccounts[0].password_hash, undefined,
+  'Legacy reversible password encodings must be scrubbed on load');
+
+store.continueAsGuest('en-US');
+const guestParentId = store.getParent().parent_id;
+const guestChild = store.getActiveChild();
+assert.ok(guestChild, 'Guest should have a local child profile');
+
+store.setFirebaseParent({
+  uid: 'firebase-parent-uid',
+  email: 'parent@example.com',
+  emailVerified: false
+}, { termsAcceptedAt: new Date().toISOString() });
+
+assert.equal(store.db.guestParentAccount.parent_id, guestParentId,
+  'Guest identity must be retained separately after parent registration');
+assert.equal(guestChild.parent_id, guestParentId,
+  'Guest child data must not be silently reassigned to the new parent');
+assert.equal(store.getChildren().length, 0,
+  'New Firebase parent must not inherit guest profiles without explicit migration consent');
+assert.equal(store.isEntryCompleted(), false,
+  'An unverified Firebase parent must not enter the learning hub');
+
+store.setFirebaseAuthState({ uid: 'firebase-parent-uid', emailVerified: true });
+assert.equal(store.firebaseAuthenticated, true,
+  'Matching verified Firebase identity should unlock the parent session');
+
+store.signOut();
+assert.equal(store.firebaseAuthenticated, false,
+  'Local session state must clear on sign-out');
+assert.equal(store.isEntryCompleted(), false,
+  'Registered parent access must be blocked after sign-out');
+
+store.continueAsGuest('en-US');
+assert.equal(store.getParent().parent_id, guestParentId,
+  'Guest mode must restore the preserved guest identity');
+assert.equal(store.getActiveChild().child_id, guestChild.child_id,
+  'Guest mode must restore the original child profile');
+assert.equal(store.getChildren().length, 1,
+  'Guest profile must remain available after account switching');
+
+console.log('Firebase parent store isolation tests passed.');
