@@ -51,6 +51,8 @@ assert.match(platform, /verifiedContinueBtn/);
 assert.match(platform, /passwordResetSent/);
 assert.equal((platform.match(/verifyEmailInstructions:/g) || []).length, 8,
   'Parent auth instructions must be translated for all eight supported locales');
+assert.equal((platform.match(/guestProgressSeparateNotice:/g) || []).length, 8,
+  'Guest data isolation notice must be translated for all eight supported locales');
 assert.equal((platform.match(/resendVerificationBtn:/g) || []).length, 8,
   'Verification resend label must be translated for all eight supported locales');
 
