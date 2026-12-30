@@ -83,9 +83,9 @@ Ada showed her the map and explained the three choices.
 
 "Even though it is longer?" asked Nico.
 
-"Yes," said the ranger. "It is the suitable route today. Stay on the marked path, and I will let the gatekeeper know you are coming."
+"Yes," said the ranger. "It is the suitable route today. I will walk with you and let the gatekeeper know you are coming."
 
-The friends thanked her.
+The friends thanked her, and the ranger set off beside them.
 
 Now they had more than a guess. They had checked the map, looked at the real paths and asked someone who knew the current conditions.
 
@@ -121,9 +121,11 @@ A small direction sign stood beside the path. It showed a short connecting trail
 
 "Let's check the sign and the map together," said Ada.
 
-The sign and map matched. The connecting trail was open.
+The sign and map matched. The connecting trail was marked, but the friends paused to check with the ranger.
 
-They took the marked detour, keeping the lantern basket steady and staying together.
+"That is the signed detour," she confirmed. "We will use it together."
+
+They followed the marked path, keeping the lantern basket steady and staying together.
 
 ### 7. The garden at last
 
@@ -131,7 +133,7 @@ Soon, music floated through the trees.
 
 "The festival!" cried Nico.
 
-They reached the main road and saw the garden glowing ahead. The festival ranger waved from the gate.
+With the ranger beside them, they reached the main road and saw the garden glowing ahead. The gatekeeper welcomed them.
 
 Nico placed the seed lantern in the empty patch of soil.
 
