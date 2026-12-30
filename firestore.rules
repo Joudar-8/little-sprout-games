@@ -19,7 +19,8 @@ service cloud.firestore {
     }
 
     function parentNotDeleted(parentId) {
-      return !exists(/databases/$(database)/documents/deletionRequests/$(parentId));
+      let tombstone = get(/databases/$(database)/documents/deletionRequests/$(parentId));
+      return !tombstone.exists();
     }
 
     function validLanguage(code) {
