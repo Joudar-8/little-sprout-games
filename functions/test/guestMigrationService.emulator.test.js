@@ -189,3 +189,41 @@ test('Firestore emulator: migration status inspection exposes only resumable met
     await deleteApp(app);
   }
 });
+
+
+test('Firestore emulator: distinct child and activity ID tuples cannot collide in the migration ledger', {
+  skip: !emulatorAvailable && 'Requires FIRESTORE_EMULATOR_HOST from Firebase Emulator Suite'
+}, async () => {
+  const app = initializeApp({projectId:'demo-montisprout-dev'},'guest-migration-ledger-collision-test');
+  const db = getFirestore(app);
+  const uid = 'emulator_guest_migration_ledger_collision';
+  const migrationId = '623e4567-e89b-42d3-a456-426614174000';
+  const childA = 'child_a';
+  const childB = 'child';
+  const activityA = 'b_c';
+  const activityB = 'a_b_c';
+  const service = createGuestMigrationService({db});
+  try {
+    await db.doc(`parents/${uid}`).set({email:'parent@example.test',schemaVersion:1});
+    for (const childId of [childA,childB]) {
+      await db.doc(`parents/${uid}/children/${childId}`).set({
+        nickname:'Sprout',ageLevel:1,interfaceLanguage:'en-US',learningLanguage:'en-US',
+        audioLanguage:'en-US',createdAt:new Date('2026-01-01T00:00:00.000Z'),schemaVersion:1
+      });
+    }
+    await service.begin(uid,{migrationId,payloadDigest:'f'.repeat(64),expectedChunks:2,
+      counts:{children:0,sessions:0,game_progress:0,beyond_screen:2}});
+    const first = {child_id:childA,activity_id:activityA,completed_at:'2026-12-29T10:00:00.000Z',schema_version:1};
+    const second = {child_id:childB,activity_id:activityB,completed_at:'2026-12-29T10:00:00.000Z',schema_version:1};
+    await service.submitChunk(uid,{migrationId,chunkId:`${migrationId}-0000`,chunkIndex:0,
+      recordType:'beyond_screen',records:[first]});
+    const result = await service.submitChunk(uid,{migrationId,chunkId:`${migrationId}-0001`,chunkIndex:1,
+      recordType:'beyond_screen',records:[second]});
+    assert.equal(result.status,'accepted');
+    const receipt = await db.doc(`parents/${uid}/migrationReceipts/${migrationId}`).get();
+    assert.equal(receipt.data().acceptedCounts.beyond_screen,2);
+  } finally {
+    await db.recursiveDelete(db.doc(`parents/${uid}`));
+    await deleteApp(app);
+  }
+});
