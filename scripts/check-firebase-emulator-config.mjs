@@ -19,7 +19,7 @@ assert.equal(firebase.emulators?.ui?.port, 4000);
 assert.equal(firebase.emulators?.singleProjectMode, true);
 assert.match(rules, /match\s*\/\{document=\*\*\}/);
 assert.match(rules, /allow\s+read\s*,\s*write\s*:\s*if\s+false\s*;/,
-  'Firestore must remain default-deny until tested ownership rules are implemented');
+  'Every unlisted Firestore path must remain denied by default');
 for (const pattern of ['.firebase/', 'firebase-debug.log', '.env', '!.env.example',
   'android/app/google-services.json', '*.jks', '*.keystore']) {
   assert.ok(ignore.split(/\r?\n/).includes(pattern),
