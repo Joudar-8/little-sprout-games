@@ -495,6 +495,7 @@ export const GAMES = [
     return {
       ...g,
       category: meta.category || 'logic',
+      ageBand: meta.ageBand,
       minLevel: meta.minLevel || 1,
       beyondId: meta.beyondId || 'beyond_colors',
       titles: {
@@ -521,3 +522,14 @@ export const GAMES = [
   }),
   ...SIGNATURE_GAMES
 ];
+
+export const AGE_BAND_LABELS = Object.freeze({
+  1: '3–4',
+  2: '4–5',
+  3: '5–6'
+});
+
+export function getGamesForAgeBand(ageBand) {
+  const band = Math.min(3, Math.max(1, Number(ageBand) || 1));
+  return GAMES.filter((game) => game.ageBand === band);
+}
