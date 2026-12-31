@@ -45,6 +45,8 @@ A concept is not a distinct game because it has a new title, setting, character 
 
 [Three-game bilingual language and voice direction](three_game_language_and_voice_direction_v0_1.md) provides stable string IDs, English and MSA Arabic child-facing wording, screen context, recording pace, sound-design guidance and review flags. It is an E0 draft; no native review or recording is claimed.
 
+[Three-game content production blueprints](three_game_content_production_blueprints_v0_1.md) defines round sequences, authored content variants, difficulty progression, accepted actions, feedback/recovery and validation criteria. It is an E0 draft; no prototype or runtime implementation is claimed.
+
 ## Current boundaries
 
 - No new concept has been added to the runtime game catalogue.
