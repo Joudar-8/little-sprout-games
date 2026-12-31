@@ -10,7 +10,7 @@
 
 ## The idea
 
-Take a few calm minutes to notice up to **three everyday sounds** with your child. You do not need to find special sounds or walk anywhere. The activity works at home, by a window, in an enclosed garden or in another safe place you choose.
+Take a few calm minutes to notice up to **three everyday sounds** with your child. You do not need to find special sounds or walk anywhere; a seated indoor activity is fully valid. The activity works at home, by a window, in an enclosed garden or in another safe place you choose.
 
 **Time:** 5–10 minutes (shorter is fine)  
 **You need:** Nothing. Paper and crayons are optional.  
