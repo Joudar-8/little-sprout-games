@@ -47,6 +47,9 @@ A concept is not a distinct game because it has a new title, setting, character 
 
 [Three-game content production blueprints](three_game_content_production_blueprints_v0_1.md) defines round sequences, authored content variants, difficulty progression, accepted actions, feedback/recovery and validation criteria. It is an E0 draft; no prototype or runtime implementation is claimed.
 
+
+[Three-game asset and scene specifications](three_game_asset_and_scene_specifications_v0_1.md) defines scene inventories, reusable asset IDs, composition, object states, animation constraints, LTR/RTL handling, fallbacks and visual acceptance checks for all three candidate games. It is an E0 production brief only; no artwork, animation, prototype or runtime implementation is claimed.
+
 ## Current boundaries
 
 - No new concept has been added to the runtime game catalogue.
