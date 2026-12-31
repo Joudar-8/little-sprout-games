@@ -41,7 +41,7 @@
 | 9 — The tummy joke | Snail: “I am trying to be quiet, but my tummy keeps making a rumbling sound.” Spike giggles: “I heard that!” | One soft, short tummy rumble after the snail's line. | Keep the effect quiet and friendly; do not exaggerate. |
 | 10 — More sounds | Narrator describes one small distant bird tweet and the bee resting beneath a broad leaf. | One distant tweet; no buzzing under dialogue. | Pause after the tweet. |
 | 11 — Spike understands | Spike: “So the sounds did not all disappear. Some were softer. Some were farther away. And some were resting.” Aunt Sara: “That’s what we noticed. What we hear can change. Listening again can help us notice more.” | No effects. | Optional prompt: “What did Spike notice when he listened again?” |
-| 12 — A quiet answer | Spike greets the quiet garden. Narrator: “The garden answered in its own way.” Then the snail's tummy rumbles and Spike laughs. | Drip, rustle, tweet, then gentle tummy rumble; each cue distinct. | Finish with a natural laugh and a moment of silence. |
+| 12 — A quiet answer | Spike: “Good morning, quiet garden.” Narrator: “The garden answered in its own way.” The four sounds follow; the snail's tummy rumbles last and Spike laughs. | Drip, rustle, tweet, then gentle tummy rumble; each cue distinct. | Finish with a natural laugh and a moment of silence. |
 
 ## 4. MSA Arabic recording cue sheet
 
@@ -60,7 +60,7 @@ This is a performance map for the existing MSA adaptation, not permission to rec
 | 9 — صوت بطن الحلزون | جملة الحلزون عن صوت بطنه، ثم ضحك سبايك. | قرقرة قصيرة ومنخفضة. | يجب أن تكون مضحكة بلطف لا مفاجئة. |
 | 10 — صوت بعيد | تغريدة عصفور صغيرة، والنحلة تستريح. | تغريدة واحدة بعيدة. | وقفة قصيرة بعد التغريدة. |
 | 11 — ما لاحظه سبايك | يقول سبايك إن بعض الأصوات خافتة أو بعيدة أو مستريحة. وتجيبه خالته: «أحسنت الملاحظة. أحياناً تتغيّر الأصوات، وعندما نستمع مرة أخرى نكتشف أشياء جديدة.» | بلا مؤثرات. | سؤال اختياري: «ماذا اكتشف سبايك عندما استمع مرة أخرى؟» |
-| 12 — نهاية هادئة | تحية الحديقة، ثم أصوات القطرة والحفيف والتغريد والقرقرة. | الأصوات الأربعة منفصلة وواضحة وبمستوى هادئ. | ضحكة طبيعية ثم لحظة صمت. |
+| 12 — نهاية هادئة | يقول سبايك: «صباح الخير أيتها الحديقة الهادئة!» ثم تأتي أصوات القطرة والحفيف والتغريد، وتأتي قرقرة بطن الحلزون أخيراً. | الأصوات الأربعة منفصلة وواضحة وبمستوى هادئ. | ضحكة طبيعية ثم لحظة صمت. |
 
 ## 5. Recording and editing checklist
 
