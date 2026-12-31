@@ -36,11 +36,11 @@
 | 4 — Ask for help | Spike: “Aunt Sara, the garden has lost its sounds!” Aunt Sara: “Has it? What did you hear?” | Quiet indoor room tone only. | Let the question land. |
 | 5 — Hear and guess | Spike explains that he heard almost nothing, then thought the sounds had gone away. Aunt Sara: “Those are two different things. Shall we listen together?” | No effects. | Optional dialogic pause: “Which part did Spike hear? Which part did he guess?” |
 | 6 — Listen together | Narrator: “They stood by the open door. Aunt Sara did not hurry. Spike did not hurry either. They listened.” | Room tone fades gently; no artificial suspense. | Leave 2 seconds of quiet before the first drip. |
-| 7 — First discovery | A soft drip is heard. Spike looks up; the narrator then describes a raindrop sliding from a leaf into a little puddle. Do not add a spoken line for Spike. | One soft drip, then two lighter drips. | Pause after the first drip so the child can notice it. |
+| 7 — First discovery | A soft drip is heard. Spike looks up. After the next two lighter drips, Spike whispers, “Water!” The narrator then describes a raindrop sliding from a leaf into a little puddle. | One soft drip, then two lighter drips. | Pause after the first drip so the child can notice it. |
 | 8 — Another clue | Narrator: “A leaf moved gently. Under it sat a snail wearing a leaf like a very large hat.” Spike: “Good morning.” | Gentle leaf rustle; no reveal sting. | Short pause to look at the snail's hat. |
 | 9 — The tummy joke | Snail: “I am trying to be quiet, but my tummy keeps making a rumbling sound.” Spike giggles: “I heard that!” | One soft, short tummy rumble after the snail's line. | Keep the effect quiet and friendly; do not exaggerate. |
 | 10 — More sounds | Narrator describes one small distant bird tweet and the bee resting beneath a broad leaf. | One distant tweet; no buzzing under dialogue. | Pause after the tweet. |
-| 11 — Spike understands | Spike: “So the sounds did not all disappear. Some were softer. Some were farther away. And some were resting.” Aunt Sara responds warmly. | No effects. | Optional prompt: “What did Spike notice when he listened again?” |
+| 11 — Spike understands | Spike: “So the sounds did not all disappear. Some were softer. Some were farther away. And some were resting.” Aunt Sara: “That’s what we noticed. What we hear can change. Listening again can help us notice more.” | No effects. | Optional prompt: “What did Spike notice when he listened again?” |
 | 12 — A quiet answer | Spike greets the quiet garden. Narrator: “The garden answered in its own way.” Then the snail's tummy rumbles and Spike laughs. | Drip, rustle, tweet, then gentle tummy rumble; each cue distinct. | Finish with a natural laugh and a moment of silence. |
 
 ## 4. MSA Arabic recording cue sheet
@@ -59,7 +59,7 @@ This is a performance map for the existing MSA adaptation, not permission to rec
 | 8 — حركة الورقة | «حفيف، حفيف!» ثم ظهور الحلزون ذي القبعة الورقية. | حفيف لطيف، بلا صوت مفاجئ. | وقفة للنظر إلى قبعة الحلزون. |
 | 9 — صوت بطن الحلزون | جملة الحلزون عن صوت بطنه، ثم ضحك سبايك. | قرقرة قصيرة ومنخفضة. | يجب أن تكون مضحكة بلطف لا مفاجئة. |
 | 10 — صوت بعيد | تغريدة عصفور صغيرة، والنحلة تستريح. | تغريدة واحدة بعيدة. | وقفة قصيرة بعد التغريدة. |
-| 11 — ما لاحظه سبايك | يذكر سبايك أن بعض الأصوات خافتة أو بعيدة أو مستريحة. | بلا مؤثرات. | سؤال اختياري: «ماذا اكتشف سبايك عندما استمع مرة أخرى؟» |
+| 11 — ما لاحظه سبايك | يقول سبايك إن بعض الأصوات خافتة أو بعيدة أو مستريحة. وتجيبه خالته: «أحسنت الملاحظة. أحياناً تتغيّر الأصوات، وعندما نستمع مرة أخرى نكتشف أشياء جديدة.» | بلا مؤثرات. | سؤال اختياري: «ماذا اكتشف سبايك عندما استمع مرة أخرى؟» |
 | 12 — نهاية هادئة | تحية الحديقة، ثم أصوات القطرة والحفيف والتغريد والقرقرة. | الأصوات الأربعة منفصلة وواضحة وبمستوى هادئ. | ضحكة طبيعية ثم لحظة صمت. |
 
 ## 5. Recording and editing checklist
