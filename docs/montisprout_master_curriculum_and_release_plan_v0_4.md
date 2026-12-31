@@ -204,6 +204,18 @@ The 15 Wave 2 games are proposed later catalogue additions; their eventual entit
 
 ---
 
+## 5.3 Family subscription and standalone level access
+
+The family access model is specified in the companion proposal: [Family Access, Subscription and Standalone Level Purchases v0.1](https://github.com/Joudar-8/little-sprout-games/blob/curriculum-master-plan-v0-4-1/docs/montisprout_family_access_subscription_and_level_purchase_proposal_v0_1.md).
+
+Product-owner direction recorded:
+- A monthly or annual subscription opens all three age levels and all subscription-designated games, stories and activities available in the active catalogue.
+- The second child's subscription is priced at 50% of the standard subscription price for the same billing period.
+- A parent may separately purchase the next higher age-level package after the child completes the currently available level and the family wants to continue.
+- Permanent purchases remain available after subscription expiry; subscription-only access does not. Progress is retained either way.
+
+These are product requirements in draft form. Annual price selection, standalone level price, third-child treatment, exact package contents and billing/legal details remain open. No billing, entitlement or runtime implementation is authorized.
+
 ## 6. Story curriculum revisions
 
 The full 21-story inventory and story-production gates from v0.3 remain, with the following required editorial overrides.
