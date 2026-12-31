@@ -26,6 +26,8 @@ Record browser and version, operating system, device class, selected language, s
 | F11 | Beat choice | Select one, two or three dots | Correct choice gives supportive feedback; an alternate choice is handled without punitive language. |
 | F12 | Finish | Complete the final prompt | Calm closing screen appears; replay and home actions work. |
 | F13 | Exit | End a prompt, then restart | Speech queue is cancelled and a new session starts cleanly. |
+| F14 | Beat-choice replay | Reach the one/two/three-dot question, then use the top replay button | The screen returns to the listening model, replays the whole word, shows the visual beat markers, and only then presents the question again. |
+| F15 | Stale beat animation | Replay or leave while visual beat markers are appearing | Old marker callbacks do not continue changing a later screen; the new round remains responsive. |
 
 ## Accessibility and device checks
 
@@ -33,7 +35,7 @@ Record browser and version, operating system, device class, selected language, s
 |---|---|---|
 | A01 | Reduced motion | Spike bounce and pulse animation are suppressed when the operating system requests reduced motion. |
 | A02 | Keyboard | Focus is visible; primary actions can be reached and activated without a pointer. |
-| A03 | Screen reader | Buttons have understandable accessible names; decorative art is not announced redundantly. |
+| A03 | Screen reader | Buttons have understandable accessible names; decorative art is not announced redundantly; the beat-marker group is announced as one labelled visual pattern. |
 | A04 | Zoom / text scaling | Controls remain visible and do not overlap at enlarged browser text settings. |
 | A05 | Small screen | Two choices remain readable and comfortably tappable in portrait orientation. |
 | A06 | Arabic RTL | Text and controls follow RTL direction without clipped punctuation or reversed word order. |
