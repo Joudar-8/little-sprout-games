@@ -45,6 +45,7 @@ This unit does **not** assess hearing, diagnose speech/language differences, or 
 - [CE-S07 story manuscript and production brief](CE-S07_the_day_the_garden_went_quiet_v0_1.md)
 - [CE-S07 illustrated storyboard](CE-S07_illustrated_storyboard_v0_1.md)
 - [CE-S07 illustration production brief and visual continuity guide](CE-S07_illustration_production_brief_v0_1.md)
+- [CE-S07 Figma visual asset register](CE-S07_figma_visual_asset_register_v0_1.md)
 - [CE-S07 bilingual read-aloud audio script and cue sheet](CE-S07_read_aloud_audio_script_v0_1.md)
 - [CE-S07 language editor review brief](CE-S07_language_editor_review_brief_v0_1.md)
 - [CE-A06 family activity specification](CE-A06_neighbourhood_sound_walk_v0_1.md)
