@@ -301,6 +301,8 @@ Only CE-U01 is nominated as the first pilot. The other rows are early mapping hy
 
 **Required pilot specification:** complete Appendix B item specifications for all three items; unit-level objective map; English and MSA content packs; audio/text/visual accessibility plan; parent guidance; risk assessment; acceptance criteria; test cases; reviewer sign-offs.
 
+**Initial content drafts:** [CE-U01 integrated pilot content pack](https://github.com/Joudar-8/little-sprout-games/tree/content-production-ce-u01-v0-1/docs/content-production/CE-U01), containing draft specifications for CE-G13, CE-S07 and CE-A06, an English story manuscript and an MSA adaptation draft. These are review drafts only; they are not yet educator-approved, child-tested or approved for implementation.
+
 ### 8.3 Unit-map completion rule
 
 Before producing the full 72-item Wave 1 catalogue, map every Wave 1 game, story and activity into:
