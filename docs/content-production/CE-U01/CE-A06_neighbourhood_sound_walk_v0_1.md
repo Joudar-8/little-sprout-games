@@ -1,7 +1,7 @@
-# CE-A06 — Neighbourhood Sound Walk
+# CE-A06 — Three Little Listening Stops
 
 **Version:** 0.1  
-**Category:** Adult-supported daily-life / outdoor-or-indoor activity  
+**Category:** Adult-supported daily-life listening activity (indoor, seated or outdoor)  
 **Wave:** Wave 1, subscription-designated in the current curriculum proposal  
 **Age:** Curious Explorer, 4–5 years  
 **Unit:** CE-U01 — Listen, Notice and Tell  
@@ -11,7 +11,7 @@
 
 **Observable objective:** With an adult nearby, the child notices up to three everyday sounds and communicates one observation by pointing, describing, imitating if comfortable, choosing a picture or drawing.
 
-The activity transfers the unit's listening intention from the screen into ordinary life. It is not a hearing test and does not require the child to identify every sound correctly.
+The activity transfers the unit's listening intention from the screen into ordinary life. Despite the earlier working title “Neighbourhood Sound Walk”, walking outdoors is not required; an indoor or seated version is equally valid. It is not a hearing test and does not require the child to identify every sound correctly.
 
 **Duration:** Approximately 5–10 minutes; shorter is fine.  
 **Materials:** None required. Optional paper and crayons for drawing one sound source.
@@ -22,7 +22,7 @@ The adult chooses the place and remains responsible for safety. Options include:
 
 - A familiar room at home with a window or open doorway.
 - A quiet, enclosed garden or courtyard.
-- A familiar pedestrian area away from traffic, water hazards and construction.
+- A familiar enclosed outdoor place chosen by the adult, away from traffic, water hazards and construction.
 - An indoor alternative if weather, noise, mobility or sensory needs make going outside unsuitable.
 
 **Do not** walk near roads, car parks, construction areas, water edges or unfamiliar places for this activity. Do not approach strangers, animals, machinery or private property. The child must remain with the supervising adult.
@@ -62,7 +62,7 @@ Avoid asking the child to close their eyes, move closer to an unknown sound or i
 ## 6. Safety, privacy and data minimisation
 
 - Adult supervision is required throughout; this is not an independent neighbourhood walk.
-- The caregiver chooses and controls the route. No route is prescribed by the app.
+- The caregiver chooses the place. No route or walk is prescribed by the app.
 - No audio recording, microphone access, voice upload, photograph, geolocation or environmental data collection is needed.
 - Do not ask the child to approach a sound source, road, stranger, animal or machine.
 - Do not identify a home address, route or location in the app.
