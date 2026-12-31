@@ -49,13 +49,15 @@ The prototype must not imply that a child has a hearing, speech or learning prob
 - **Reviewer gate:** approve familiarity, accent and image clarity before recording. If not approved, replace the pair rather than forcing it.
 
 ### Syllable clue A
-- Audio: “ap-ple” spoken naturally, with two gentle visual pulses aligned to the spoken beats.
-- Child taps two large stepping-stones or watches the two pulses; do not require precise motor timing.
-- Adult/child can select “listen again” instead of tapping.
-- Feedback describes beats, not correctness of speech.
+- Play the whole word “apple” naturally first. Then model its spoken parts “ap…ple” with two gentle stepping-stone pulses, one after the other.
+- The child watches, claps along or simply listens; no timing accuracy is measured.
+- Only after the spoken model finishes, enable the continue button. The next screen offers one-, two- and three-dot choices; no written numerals are needed.
+- Keep “listen and watch again” available beside the choices.
+- Feedback describes the word's beats, not correctness of speech.
 
 ### Syllable clue B
-- Candidate: “ba-na-na” with three natural beats.
+- Play “banana” naturally first, then model “ba…na…na” with three sequential visual pulses.
+- Only after the spoken model finishes, offer one-, two- and three-dot choices.
 - Do not artificially stretch or distort pronunciation. If the word's natural pronunciation varies by accent, use a reviewer-approved alternative.
 
 ### Optional first-sound extension
