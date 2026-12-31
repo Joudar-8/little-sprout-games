@@ -4,6 +4,7 @@
 **Age band:** Curious Explorer (4–5 years)  
 **Status:** Expanded content and prototype-production drafts; ready for structured educator, language, accessibility and safeguarding review, not approved for implementation or release.  
 **Pilot languages:** English (en) and Modern Standard Arabic (ar-MSA).  
+**Shared character naming:** Adam (آدم), a friendly hedgehog detective, and Sara (سارة), his trusted aunt. Use the same names in English and MSA Arabic; localise pronunciation naturally without inventing different character identities.
 **Items:** CE-G13, CE-S07 and CE-A06.  
 **Source curriculum:** [Master Curriculum and Release Plan v0.4](https://github.com/Joudar-8/little-sprout-games/blob/curriculum-master-plan-v0-5/docs/montisprout_master_curriculum_and_release_plan_v0_4.md), section 8.2 and Appendix B.
 
