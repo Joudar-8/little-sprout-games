@@ -51,6 +51,7 @@ This unit does **not** assess hearing, diagnose speech/language differences, or 
 - [CE-A06 family activity specification](CE-A06_neighbourhood_sound_walk_v0_1.md)
 - [CE-A06 caregiver activity card (full caregiver draft)](CE-A06_caregiver_activity_card_v0_1.md)
 - [CE-A06 concise caregiver card (v0.3 print-layout draft)](CE-A06_caregiver_activity_card_v0_3.md)
+- [CE-A06 educator, accessibility and safeguarding review brief](CE-A06_educator_accessibility_and_safeguarding_review_brief_v0_1.md)
 - [CE-A06 concise caregiver card (previous v0.2 file; retained for history)](CE-A06_caregiver_activity_card_v0_2.md)
 
 ## Review gates before implementation
