@@ -57,6 +57,8 @@ A concept is not a distinct game because it has a new title, setting, character 
 
 [First three visual mockup briefs](three_game_first_visual_mockup_briefs_v0_1.md) translates the visual system into detailed briefs for LS-S01, MG-S02 and MM-S02, with layout, hierarchy, learning-object constraints and acceptance questions. These are E0 production briefs, not rendered mockups or approved artwork.
 
+[Three-game distinctiveness and learning-progression audit](three_game_distinctiveness_and_learning_progression_audit_v0_1.md) checks learning actions, progression, story/activity overlap and the shadow-game count within the current three-game shortlist. It explicitly does not claim a verified count for the full 45-game target. This is an E0 editorial audit only.
+
 ## Current boundaries
 
 - No new concept has been added to the runtime game catalogue.
