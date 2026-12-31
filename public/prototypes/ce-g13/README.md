@@ -26,7 +26,7 @@ Then open `/prototypes/ce-g13/index.html` on the same host. The files are in Vit
 ## Important limitations
 
 - Speech uses the browser/device Web Speech synthesis engine. Voice quality, availability and pronunciation vary by device; this is not approved narration and must not be used to judge final language quality.
-- The prototype currently displays generic sound controls and uses synthesized speech. It does not contain approved studio recordings.
+- The prototype uses synthesized speech and generic sound controls. It does not contain approved studio recordings. If speech synthesis is unavailable, the listening activity is blocked with a clear explanation rather than pretending the picture-only experience is equivalent.
 - Syllable rounds use a simple visual pulse/count choice, not a fully animated beat interaction.
 - No microphone, camera, account, cloud, analytics, child profile, progress persistence or game-catalogue registration is used.
 - It is isolated from the production app. Do not copy it into the child hub or ship it as released content without review and explicit integration approval.
