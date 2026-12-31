@@ -41,6 +41,8 @@ A concept is not a distinct game because it has a new title, setting, character 
 
 [Prototype validation and observation pack](prototype_validation_and_observation_pack_v0_1.md) defines desk-verification cases, adult walkthroughs, proposed child-observation prompts, accessibility alternatives, safeguarding/privacy boundaries and evidence gates. It is a protocol draft only; no tests are claimed as completed.
 
+[Three game interaction specifications](three_game_interaction_specifications_v0_1.md) defines screen-by-screen flows, controls, feedback, state transitions, acceptance criteria and open decisions for the three candidates. It is an E0 design draft; no clickable prototype or runtime work is claimed.
+
 ## Current boundaries
 
 - No new concept has been added to the runtime game catalogue.
