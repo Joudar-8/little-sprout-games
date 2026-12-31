@@ -35,6 +35,10 @@ A concept is not a distinct game because it has a new title, setting, character 
 7. Caregiver/child formative testing with appropriate consent, safeguarding and privacy.
 8. Only after evidence review: implementation specification and catalogue consideration.
 
+## Low-fidelity prototype plans
+
+[First low-fidelity prototype blueprints](first_low_fidelity_prototype_blueprints_v0_1.md) records the first testable interaction sequence for The Gentle Shadow Garden, The Measuring Garden and Map Makers — The Helpful Route. These are paper/clickable prototype plans only; no prototype or runtime implementation is claimed.
+
 ## Current boundaries
 
 - No new concept has been added to the runtime game catalogue.
