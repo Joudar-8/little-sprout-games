@@ -50,6 +50,9 @@ A concept is not a distinct game because it has a new title, setting, character 
 
 [Three-game asset and scene specifications](three_game_asset_and_scene_specifications_v0_1.md) defines scene inventories, reusable asset IDs, composition, object states, animation constraints, LTR/RTL handling, fallbacks and visual acceptance checks for all three candidate games. It is an E0 production brief only; no artwork, animation, prototype or runtime implementation is claimed.
 
+
+[Three-game screen-by-screen wireframes](three_game_screen_by_screen_wireframes_v0_1.md) provides E0 textual low-fidelity layouts for all 19 screens across the three candidate games, including shared phone zones, action hierarchy, responsive/RTL rules and per-screen layout notes. These are not visual mockups or clickable prototypes.
+
 ## Current boundaries
 
 - No new concept has been added to the runtime game catalogue.
