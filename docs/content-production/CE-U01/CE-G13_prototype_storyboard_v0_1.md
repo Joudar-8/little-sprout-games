@@ -51,7 +51,7 @@ The prototype must not imply that a child has a hearing, speech or learning prob
 ### Syllable clue A
 - Play the whole word “apple” naturally first. Then model its spoken parts “ap…ple” with two gentle stepping-stone pulses, one after the other, each pulse triggered as its spoken beat begins.
 - The child watches, claps along or simply listens; no timing accuracy is measured.
-- Only after the spoken model finishes, enable the continue button. The next screen offers one-, two- and three-dot choices; no written numerals are needed.
+- Keep the initial heading to a listening cue, not the counting question. Only after the spoken model finishes, enable the continue button, reveal the question and offer one-, two- and three-dot choices; no written numerals are needed.
 - Keep “listen and watch again” available beside the choices.
 - Feedback describes the word's beats, not correctness of speech.
 
