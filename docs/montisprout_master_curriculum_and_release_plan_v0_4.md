@@ -206,18 +206,19 @@ The 15 Wave 2 games are proposed later catalogue additions; their eventual entit
 
 ## 5.3 Family subscription and standalone level access
 
-The family access model is specified in the companion proposal: [Family Access, Subscription and Standalone Level Purchases v0.1](https://github.com/Joudar-8/little-sprout-games/blob/curriculum-master-plan-v0-4-1/docs/montisprout_family_access_subscription_and_level_purchase_proposal_v0_1.md).
+The current commercial proposal is specified in the companion document: [Single-Child and Family Subscription Proposal v0.2](https://github.com/Joudar-8/little-sprout-games/blob/curriculum-master-plan-v0-5/docs/montisprout_family_access_subscription_and_level_purchase_proposal_v0_2.md).
 
-Product-owner direction recorded:
+Product direction recorded for the proposed initial launch:
 - A monthly or annual subscription opens all three age levels and all subscription-designated games, stories and activities available in the active catalogue.
-- The second child's subscription is priced at 50% of the standard subscription price for the same billing period.
-- A parent may separately purchase the next higher age-level package after the child completes the currently available level and the family wants to continue. This one-time purchase covers only the clearly listed, versioned content available at purchase. Later additions or updates are not added to that old purchase automatically; the family may buy a later update or content pack separately when offered, or access included updates through an active subscription.
-- The subscription covers the current included catalogue and future included updates across all three levels while active.
-- Permanent purchases remain available after subscription expiry; subscription-only access does not. Progress is retained either way.
-- For a third or subsequent child, the family may receive a special individually determined discount; no fixed percentage is approved.
+- **Single Child:** one personalized child learning profile; proposed monthly price €9.99.
+- **Family:** two independent child learning profiles; proposed monthly price €14.99.
+- Each independent profile keeps its own age level, language track, progress, checkpoints, recommendations, session timer, daily rest settings and parent learning summary.
+- A profile is designed around one child's learning history. Sharing one profile between children mixes learning and usage data and is unsupported for separate progress, personalization and parent reporting. Do not claim that the app technically prevents shared use unless implemented and tested.
+- The proposed Family plan covers two profiles. Third and subsequent profile pricing remains undecided.
+- Subscription access includes the current subscription catalogue and future updates designated as included while the subscription remains active.
+- Standalone level, individual-game, bundle and separately sold update purchases are deferred from the proposed initial launch. If introduced later, permanent purchases cover only the clearly listed, versioned content available at purchase; future updates are not added automatically to an earlier one-time purchase.
 
-These are product requirements in draft form. Both annual price alternatives (€69.99 and €79.99) remain open. The standalone level price will be evaluated against the proposed single-game, 3-game-bundle and 5-game-bundle price points, but no mapping or final price is approved. Exact package contents and billing/legal details remain open. No billing, entitlement or runtime implementation is authorized.
-
+Annual prices, third-child access, market validation, store billing and legal details remain open. This is commercial planning only; no billing, entitlement, database or runtime change is authorized.
 ## 6. Story curriculum revisions
 
 The full 21-story inventory and story-production gates from v0.3 remain, with the following required editorial overrides.
