@@ -41,6 +41,7 @@ This unit does **not** assess hearing, diagnose speech/language differences, or 
 - [CE-G13 game learning and interaction specification](CE-G13_rhyme_syllable_first_sound_detectives_v0_1.md)
 - [CE-G13 prototype storyboard and interaction blueprint](CE-G13_prototype_storyboard_v0_1.md)
 - [CE-G13 bilingual prompt content matrix](CE-G13_prompt_content_matrix_v0_1.md)
+- [CE-G13 educator and language review brief](CE-G13_educator_and_language_review_brief_v0_1.md)
 - [CE-S07 story manuscript and production brief](CE-S07_the_day_the_garden_went_quiet_v0_1.md)
 - [CE-S07 illustrated storyboard](CE-S07_illustrated_storyboard_v0_1.md)
 - [CE-S07 illustration production brief and visual continuity guide](CE-S07_illustration_production_brief_v0_1.md)
