@@ -45,7 +45,7 @@ This unit does **not** assess hearing, diagnose speech/language differences, or 
 - [CE-S07 illustrated storyboard and read-aloud production notes](CE-S07_illustrated_storyboard_v0_1.md)\n- [CE-S07 illustration production brief and visual continuity guide](CE-S07_illustration_production_brief_v0_1.md)
 - [CE-S07 bilingual read-aloud audio script and cue sheet](CE-S07_read_aloud_audio_script_v0_1.md)
 - [CE-A06 family activity specification](CE-A06_neighbourhood_sound_walk_v0_1.md)
-- [CE-A06 caregiver activity card (printable draft)](CE-A06_caregiver_activity_card_v0_1.md)
+- [CE-A06 caregiver activity card (full caregiver draft)](CE-A06_caregiver_activity_card_v0_1.md)\n- [CE-A06 concise caregiver card (one-page print-layout draft)](CE-A06_caregiver_activity_card_v0_2.md)
 
 ## Review gates before implementation
 
@@ -58,4 +58,4 @@ This unit does **not** assess hearing, diagnose speech/language differences, or 
 - [ ] Product owner approves the revised specifications.
 - [ ] Only after approval: prototype, supervised formative testing with caregiver consent, revision and technical implementation approval.
 
-**Current status:** The game now has a screen-by-screen prototype blueprint, the story has a 12-spread illustration and audio storyboard, and the family activity has a caregiver-facing card draft. These are content-production artifacts only. No app code, runtime, database, timer, subscription or production catalogue has been changed.
+**Current status:** The game now has a screen-by-screen prototype blueprint, the story has a 12-spread illustration and audio storyboard, and the family activity has both a detailed caregiver draft and a shorter one-page print-layout draft. These are content-production artifacts only. No app code, runtime, database, timer, subscription or production catalogue has been changed.
