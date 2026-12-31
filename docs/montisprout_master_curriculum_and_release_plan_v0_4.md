@@ -211,7 +211,7 @@ The family access model is specified in the companion proposal: [Family Access, 
 Product-owner direction recorded:
 - A monthly or annual subscription opens all three age levels and all subscription-designated games, stories and activities available in the active catalogue.
 - The second child's subscription is priced at 50% of the standard subscription price for the same billing period.
-- A parent may separately purchase the next higher age-level package after the child completes the currently available level and the family wants to continue. This one-time purchase covers only the clearly listed, versioned content available at purchase; future updates are included through an active subscription, not automatically added to the old purchase.
+- A parent may separately purchase the next higher age-level package after the child completes the currently available level and the family wants to continue. This one-time purchase covers only the clearly listed, versioned content available at purchase. Later additions or updates are not added to that old purchase automatically; the family may buy a later update or content pack separately when offered, or access included updates through an active subscription.
 - The subscription covers the current included catalogue and future included updates across all three levels while active.
 - Permanent purchases remain available after subscription expiry; subscription-only access does not. Progress is retained either way.
 - For a third or subsequent child, the family may receive a special individually determined discount; no fixed percentage is approved.
