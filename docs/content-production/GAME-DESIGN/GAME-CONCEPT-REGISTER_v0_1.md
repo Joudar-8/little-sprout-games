@@ -55,6 +55,8 @@ A concept is not a distinct game because it has a new title, setting, character 
 
 [Three-game visual design system](three_game_visual_design_system_v0_1.md) defines the shared visual language and distinct identities for the three candidate games, including proposed colour tokens, typography requirements, components, illustration direction, game-specific visual constraints, RTL/layout, motion/audio, asset naming and approval gates. It is an E0 proposal only; no artwork, mockup, Figma asset or runtime implementation is claimed.
 
+[First three visual mockup briefs](three_game_first_visual_mockup_briefs_v0_1.md) translates the visual system into detailed briefs for LS-S01, MG-S02 and MM-S02, with layout, hierarchy, learning-object constraints and acceptance questions. These are E0 production briefs, not rendered mockups or approved artwork.
+
 ## Current boundaries
 
 - No new concept has been added to the runtime game catalogue.
