@@ -71,3 +71,9 @@ h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.1;margin:0 0 10px;font-weigh
 .syllable-mascot .mascot.beat-bounce{animation:spike-bounce .42s ease-out}
 @keyframes spike-bounce{0%,100%{transform:translateY(0)}38%{transform:translateY(-10px) rotate(-3deg)}72%{transform:translateY(1px) rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){.syllable-mascot .mascot.beat-bounce{animation:none}}
+
+.syllable-demo,.syllable-target{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 14px;border-radius:20px;background:#f4f1e7}
+.syllable-demo-word{font-size:2.4rem;line-height:1.2}
+.syllable-demo .note,.syllable-target .note{margin:0;text-align:center}
+.syllable-target{background:#fff;border:1px dashed #d8d1bd}
+.syllable-demo .beat-track{padding:4px 8px}
