@@ -30,13 +30,13 @@
 
 | Spread | Narration / performance beat | Sound cue | Pause and interaction |
 |---|---|---|---|
-| 1 — Morning chorus | Narrator introduces Spike's love of the garden. Spike: “Good morning, garden.” | Three separate, soft cues: bird tweet, leaf rustle, distant bee. | Leave a short gap between each cue so the child can distinguish them. |
+| 1 — Morning chorus | Narrator introduces Spike's love of the garden. Spike: “Good morning, garden.” | Three separate, soft cues: bird tweet, leaf rustle, and a gentle bee buzz near the flowerpot, matching the manuscript's opening scene. | Leave a short gap between each cue so the child can distinguish them. |
 | 2 — The change | “One morning, Spike stepped outside and stopped. The garden was quiet.” | Sound bed falls to gentle near-silence; no ominous tone. | Hold 2–3 seconds of comfortable quiet. Optional: “What do you notice?” |
 | 3 — A funny guess | Spike: “Perhaps all the sounds have gone on holiday.” He asks the watering can if it heard anything. Narrator: it is very good at keeping secrets. | No effect under dialogue; optional tiny comic beat after the final line. | Brief pause for a smile; do not add a spoken quiz. |
 | 4 — Ask for help | Spike: “Aunt Sara, the garden has lost its sounds!” Aunt Sara: “Has it? What did you hear?” | Quiet indoor room tone only. | Let the question land. |
 | 5 — Hear and guess | Spike explains that he heard almost nothing, then thought the sounds had gone away. Aunt Sara: “Those are two different things. Shall we listen together?” | No effects. | Optional dialogic pause: “Which part did Spike hear? Which part did he guess?” |
 | 6 — Listen together | Narrator: “They stood by the open door. Aunt Sara did not hurry. Spike did not hurry either. They listened.” | Room tone fades gently; no artificial suspense. | Leave 2 seconds of quiet before the first drip. |
-| 7 — First discovery | Spike softly notices the water. Narrator describes a raindrop sliding from a leaf into a little puddle. | One soft drip, then two lighter drips. | Pause after the first drip so the child can notice it. |
+| 7 — First discovery | A soft drip is heard. Spike looks up; the narrator then describes a raindrop sliding from a leaf into a little puddle. Do not add a spoken line for Spike. | One soft drip, then two lighter drips. | Pause after the first drip so the child can notice it. |
 | 8 — Another clue | Narrator: “A leaf moved gently. Under it sat a snail wearing a leaf like a very large hat.” Spike: “Good morning.” | Gentle leaf rustle; no reveal sting. | Short pause to look at the snail's hat. |
 | 9 — The tummy joke | Snail: “I am trying to be quiet, but my tummy keeps making a rumbling sound.” Spike giggles: “I heard that!” | One soft, short tummy rumble after the snail's line. | Keep the effect quiet and friendly; do not exaggerate. |
 | 10 — More sounds | Narrator describes one small distant bird tweet and the bee resting beneath a broad leaf. | One distant tweet; no buzzing under dialogue. | Pause after the tweet. |
