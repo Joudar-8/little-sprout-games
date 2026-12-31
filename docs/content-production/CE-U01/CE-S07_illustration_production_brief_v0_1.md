@@ -29,7 +29,7 @@ The art director should test the look at both a full-page reading size and a sma
 
 ## 3. Character model sheets
 
-Create a model sheet for each character before final spreads. Include front, side and three-quarter views, scale reference, expression row and a small palette/material note. Character sheets are production references, not extra story pages.
+Create a model sheet for each character before final spreads. Include front, side and three-quarter views, scale reference, expression row and a small palette/material note. Character sheets are production references, not extra story pages. Use the already approved Figma character concepts as the visual source of truth; do not reinterpret or replace them without product-owner approval.
 
 ### Spike — hedgehog child character
 - Small, rounded hedgehog with a distinctive, easy-to-recognise silhouette.
@@ -41,14 +41,15 @@ Create a model sheet for each character before final spreads. Include front, sid
 
 ### Aunt Sara — trusted adult
 - Warm, calm and attentive adult human; approachable without looking like a teacher or authority figure.
-- Her design should be visually distinct from Spike and readable at child eye level.
-- Keep clothing simple and modest, with no highly specific cultural costume or national signifier. Use a consistent design across the book.
+- **Locked approved design:** woman in her early-to-mid thirties, olive skin, brown eyes, shoulder-length dark-brown wavy hair; mustard cardigan, cream shirt, muted teal trousers and brown shoes. Preserve these features and clothing colours across all spreads.
+- Her design should be visually distinct from Spike and readable at child eye level. Do not introduce a culturally specific costume, new jewellery or alternate hairstyle between scenes.
 - Required poses: at the doorway with a small towel; listening at Spike's level; inviting him to listen; sharing the final discovery.
 - Her expression should communicate genuine interest, not correction or praise for a test answer.
 
 ### Snail — gentle comic character
-- Small, friendly snail with a clear, readable shell and soft features.
-- Signature prop: one oversized leaf worn as a hat. Its shape and placement must remain consistent.
+- Small, friendly snail with a beige body, short eye stalks and a chestnut-brown spiral shell with natural bands.
+- Signature prop: one oversized green leaf worn as a hat. Its shape, colour, orientation and placement must remain consistent in every spread.
+- **Naming remains open:** do not invent or print a character name for the snail until the product owner approves one. Use “the snail” in production notes for now.
 - The snail's expression is matter-of-fact and dignified, especially during the tummy-rumble line.
 - Do not depict embarrassment, body shame, food-shaming or a distressed animal.
 - Required poses: partially sheltered under a leaf; visible beneath the leaf hat; calmly speaking; relaxed in the final group scene.
