@@ -43,6 +43,8 @@ A concept is not a distinct game because it has a new title, setting, character 
 
 [Three game interaction specifications](three_game_interaction_specifications_v0_1.md) defines screen-by-screen flows, controls, feedback, state transitions, acceptance criteria and open decisions for the three candidates. It is an E0 design draft; no clickable prototype or runtime work is claimed.
 
+[Three-game bilingual language and voice direction](three_game_language_and_voice_direction_v0_1.md) provides stable string IDs, English and MSA Arabic child-facing wording, screen context, recording pace, sound-design guidance and review flags. It is an E0 draft; no native review or recording is claimed.
+
 ## Current boundaries
 
 - No new concept has been added to the runtime game catalogue.
