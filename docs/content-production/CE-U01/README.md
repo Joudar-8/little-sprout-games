@@ -4,7 +4,7 @@
 **Age band:** Curious Explorer (4–5 years)  
 **Status:** Expanded content and prototype-production drafts; ready for structured educator, language, accessibility and safeguarding review, not approved for implementation or release.  
 **Pilot languages:** English (en) and Modern Standard Arabic (ar-MSA).  
-**Shared character naming:** Adam (آدم), a friendly hedgehog detective, and Sara (سارة), his trusted aunt. Use the same names in English and MSA Arabic; localise pronunciation naturally without inventing different character identities.
+**Shared character naming:** Spike (سبايك), a friendly hedgehog detective, and Aunt Sara (الخالة سارة), his trusted adult. Adam (آدم) is reserved for a human character, not an animal. Use Spike consistently in English and MSA Arabic, with natural pronunciation.
 **Items:** CE-G13, CE-S07 and CE-A06.  
 **Source curriculum:** [Master Curriculum and Release Plan v0.4](https://github.com/Joudar-8/little-sprout-games/blob/curriculum-master-plan-v0-5/docs/montisprout_master_curriculum_and_release_plan_v0_4.md), section 8.2 and Appendix B.
 
@@ -22,7 +22,7 @@ This unit does **not** assess hearing, diagnose speech/language differences, or 
 |---|---|---|---|
 | CE-G13 | Rhyme, Syllable and First-Sound Detectives | Short, playful listening and sound-noticing rounds | Guided practice with one or more age- and language-appropriate sound features |
 | CE-S07 | The Day the Garden Went Quiet | A warm, humorous story about noticing, wondering and listening again | Models curiosity, observation and the difference between hearing and guessing |
-| CE-A06 | Neighbourhood Sound Walk | An adult-supported listening walk at home or in a safe outdoor place | Transfers listening into the child's everyday environment |
+| CE-A06 | Three Little Listening Stops | An adult-supported listening walk at home or in a safe outdoor place | Transfers listening into the child's everyday environment |
 
 ## Production rules
 
