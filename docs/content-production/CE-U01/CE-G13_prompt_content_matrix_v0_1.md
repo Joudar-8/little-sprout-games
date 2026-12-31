@@ -60,7 +60,7 @@
 | Visual | Two large stepping-stone pulses appear in sequence, aligned to the natural spoken beats |
 | Child action | Watch, tap along, or ask to hear it again; precise timing is not assessed |
 | Expected model | Two spoken beats |
-| Feedback | “I heard ap-ple — two beats in that word.” |
+| Feedback | “I heard two beats in the word apple.” |
 | Scaffold | Spike models the two pulses while the audio plays. Child may observe without tapping. |
 | Reviewer notes | Confirm that the chosen English pronunciation yields two clear syllables. Avoid artificially separating or distorting the word. |
 
@@ -74,8 +74,8 @@
 | Visual | Three stepping-stone pulses, appearing with the natural spoken syllables |
 | Child action | Watch, tap, gesture or replay |
 | Expected model | Three spoken beats |
-| Feedback | “Ba-na-na — I heard three beats.” |
-| Scaffold | Play once with Spike modelling; replay slowly only if the language reviewer confirms the pronunciation remains natural. |
+| Feedback | “I heard three beats in the word banana.” |
+| Scaffold | Play once with Spike modelling; replay at a comfortable natural pace only if the language reviewer confirms the pronunciation remains clear. |
 | Reviewer notes | Accent and stress patterns must be checked. Do not treat different natural accent realisations as child error. |
 
 ### E-FS-01 — Moon / mouse
