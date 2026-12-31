@@ -45,6 +45,10 @@ Then open `/prototypes/ce-g13/index.html` on the same host. The files are in Vit
 **Evidence status:** E0 interaction prototype. No child testing or educator approval.
 
 
+### Manual test plan
+
+The manual test matrix is maintained at `docs/content-production/CE-U01/CE-G13_manual_test_matrix_v0_1.md`. It is a test plan, not evidence that the checks have been executed.
+
 ### Audio integrity note — prototype update
 
 The prototype speaks each complete target word naturally with device text-to-speech, then shows a separate visual beat pattern. It no longer asks text-to-speech to pronounce fragments such as “ap”, “ple”, “ba” or “na” as if they were validated syllable recordings. The visual pulses are illustrative, not phonetic evidence. Native early-literacy review and approved human-recorded audio remain required before release.
