@@ -443,11 +443,11 @@ Tara tapped a little drum.
 
 “Tap, tap, tap!”
 
-Ben shook two soft bells.
+Dani shook two soft bells.
 
 “Jingle, jingle!”
 
-Ari clapped gently.
+Sami clapped gently.
 
 “Clap, clap!”
 
@@ -461,7 +461,7 @@ Nora looked at the drum.
 
 “It is a little loud for me,” she said.
 
-“That is okay,” said Ben. “You can choose a sound that feels comfortable.”
+“That is okay,” said Dani. “You can choose a sound that feels comfortable.”
 
 Nora thought for a moment.
 
@@ -469,7 +469,7 @@ She touched the cushion with one finger.
 
 “Can I make a very soft sound?”
 
-“Let's try,” said Ari.
+“Let's try,” said Sami.
 
 Nora tapped the cushion.
 
@@ -487,7 +487,7 @@ They began again.
 
 “Jingle,” said the bells.
 
-“Clap,” said Ari.
+“Clap,” said Sami.
 
 “Puff, puff,” said Nora's cushion.
 
@@ -499,7 +499,7 @@ A little bird on the fence tilted its head.
 
 Everyone laughed.
 
-“That was a surprise sound,” said Ben.
+“That was a surprise sound,” said Dani.
 
 Nora smiled. She had joined in her own way.
 
@@ -528,11 +528,11 @@ And the parade ended with a happy little hush.
 
 «دقّ، دقّ، دقّ!»
 
-وهزّ بن جرسين ناعمين.
+وهزّ داني جرسين ناعمين.
 
 «رنّ، رنّ!»
 
-وصفّق آري برفق.
+وصفّق سامي برفق.
 
 «صفّق، صفّق!»
 
@@ -544,13 +544,13 @@ And the parade ended with a happy little hush.
 
 نظرت نورا إلى الطبل وقالت: «صوته مرتفع قليلاً بالنسبة إليّ».
 
-قال بن: «لا بأس. يمكنك اختيار صوت تشعرين معه بالراحة».
+قال داني: «لا بأس. يمكنك اختيار صوت تشعرين معه بالراحة».
 
 فكّرت نورا قليلاً، ثم لمست الوسادة بإصبعها.
 
 قالت: «هل يمكنني صنع صوت خافت جداً؟»
 
-أجاب آري: «لنجرب».
+أجاب سامي: «لنجرب».
 
 طرقت نورا الوسادة برفق.
 
@@ -568,7 +568,7 @@ And the parade ended with a happy little hush.
 
 «رنّ»، قال الجرس.
 
-«صفّق»، قال آري.
+صفّق سامي.
 
 «بُفّ، بُفّ»، قالت وسادة نورا.
 
@@ -576,11 +576,11 @@ And the parade ended with a happy little hush.
 
 أمال عصفور صغير رأسه فوق السياج.
 
-«تغريد!»
+«زقزقة!»
 
 ضحك الأصدقاء.
 
-قال بن: «كان ذلك صوتاً مفاجئاً!»
+قال داني: «كان ذلك صوتاً مفاجئاً!»
 
 ابتسمت نورا. لقد شاركت بطريقتها الخاصة.
 
