@@ -49,14 +49,14 @@ The prototype must not imply that a child has a hearing, speech or learning prob
 - **Reviewer gate:** approve familiarity, accent and image clarity before recording. If not approved, replace the pair rather than forcing it.
 
 ### Syllable clue A
-- Play the whole word “apple” naturally first. Then model its spoken parts “ap…ple” with Spike appears beside the word. Two gentle stepping-stone pulses light in sequence, and Spike makes a small bounce as each spoken beat begins.
+- Play the whole word “apple” naturally first. Then show a separate visual beat model: two gentle stepping-stone pulses light in sequence, and Spike makes a small bounce with each pulse. Do not synthesize or play written fragments such as “ap” and “ple” as a substitute for reviewed syllable audio.
 - The child watches, claps along or simply listens; no timing accuracy is measured.
 - Keep the initial heading to a listening cue, not the counting question. Only after the spoken model finishes, enable the continue button, reveal the question and offer one-, two- and three-dot choices; no written numerals are needed.
 - Keep “listen and watch again” available beside the choices.
 - Feedback describes the word's beats, not correctness of speech.
 
 ### Syllable clue B
-- Play “banana” naturally first, then model “ba…na…na” with Spike makes three small bounces, each paired with one sequential stepping-stone pulse as the spoken beat begins.
+- Play “banana” naturally first, then show three separate visual beat pulses with Spike making one small bounce per pulse. Do not synthesize written fragments such as “ba”, “na” and “na” as a substitute for reviewed syllable audio.
 - Only after the spoken model finishes, offer one-, two- and three-dot choices.
 - Do not artificially stretch or distort pronunciation. If the word's natural pronunciation varies by accent, use a reviewer-approved alternative.
 
