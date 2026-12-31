@@ -98,17 +98,19 @@ Do not charge twice for content the family already owns. Before checkout, show t
 
 | Offer | Current proposal | Status |
 |---|---:|---|
-| Individual game | €0.99 or €1.99 | Proposed; assign by value/content scope, not difficulty alone |
-| Bundle of 3 games | €3.99 | Proposed |
-| Bundle of 5 games | €5.99 | Proposed |
-| Monthly subscription | €9.99 | Proposed |
-| Annual subscription | €69.99 or €79.99 | Two alternatives; undecided |
-| Second child's monthly subscription | 50% of selected standard monthly price | Owner decision recorded; store rounding TBD |
-| Second child's annual subscription | 50% of selected standard annual price | Owner decision recorded; annual base price TBD |
-| Standalone higher-level unlock | Test price points equivalent to the proposed single-game, 3-game-bundle or 5-game-bundle tiers | Hypotheses only; exact mapping and price TBD |
+| Single Child monthly | €9.99 | Proposed initial launch price; market validation required |
+| Family (two independent child profiles) monthly | €14.99 | Proposed initial launch price; market validation required |
+| Single Child annual | €69.99 or €79.99 | Two alternatives; undecided |
+| Family annual | TBD | Do not infer a price from the monthly offer |
+| Third or subsequent child profile | TBD | Not included in the initial two-profile Family proposal |
+| Individual game | €0.99 or €1.99 | Deferred; not proposed for initial launch |
+| Bundle of 3 games | €3.99 | Deferred; not proposed for initial launch |
+| Bundle of 5 games | €5.99 | Deferred; not proposed for initial launch |
+| Standalone higher-level unlock | TBD | Deferred; no final price or package mapping |
 
-All prices may vary by market. Before launch, calculate net proceeds after VAT/tax, platform commission, refunds, currency conversion and local store price tiers. Test the value relationship between permanent purchases and subscription access so that a one-time purchase is not misleadingly presented as equivalent to an ongoing subscription.
+The proposed €14.99 Family monthly price is designed to be easy to understand and is close to €9.99 plus half the standard monthly price. It is not yet market-validated. Test both willingness to pay and whether parents understand the distinction between one personalized learning profile and two.
 
+Before launch, calculate net proceeds after VAT/tax, platform commission, refunds, currency conversion and local store price tiers. Review applicable store rules for subscription products, family access, account ownership, purchase restoration and cancellation. Do not assume the displayed consumer price equals the amount received by MontiSprout.
 ## 7. Parent-area purchase and child-safety requirements
 
 - All purchase, renewal, cancellation, restore and entitlement-management actions are parent-area actions.
