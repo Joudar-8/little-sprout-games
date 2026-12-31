@@ -52,3 +52,6 @@ The manual test matrix is maintained at `docs/content-production/CE-U01/CE-G13_m
 ### Audio integrity note — prototype update
 
 The syllable task now separates demonstration from assessment: Spike demonstrates two beats with the practice word “rabbit”, then the target word (“apple” or “banana”) is spoken without displaying its answer count. The child must count independently before choosing. Text-to-speech speaks whole words only; no fragments are presented as validated syllable recordings. The visual demonstration is illustrative, not phonetic evidence. Native early-literacy review and approved human-recorded audio remain required before release.
+
+
+**Feedback behavior:** A first non-matching choice receives calm spoken encouragement before the prompt is replayed. A second non-matching choice models the relationship and lets the child continue; there are no penalties, buzzer sounds or endless retries.
