@@ -250,13 +250,13 @@ A unit is a coherent learning thread, not a group of three items sharing a theme
 
 | Unit ID | Age band | Shared learning intention | Game | Story | Real-world activity | Status |
 |---|---|---|---|---|---|---|
-| U-CE-01 | Curious Explorer 4–5 | Listen carefully, notice sound features, describe what is heard and connect listening to words | **CE-G13** Rhyme, Syllable and First-Sound Detectives | **CE-S07** The Day the Garden Went Quiet | **CE-A06** Neighbourhood Sound Walk | **Pilot candidate — requires full specification and review** |
-| U-LS-01 | Little Sprout 3–4 | Notice familiar sounds and connect them to familiar sources | LS-G01 Sound Garden | LS-S04 The Quiet Drum Parade | LS-A04 Choose Clothes Together is not a suitable sound transfer; activity mapping remains open | Draft — do not treat as a complete unit |
-| U-LB-01 | Little Builder 5–6 | Plan, test and revise a practical design using observations | LB-G04 Design a Playground | LB-S01 The Bridge That Wasn't on the Map | LB-A07 Plan a Small Reuse Project | Draft — check alignment before approval |
+| CE-U01 | Curious Explorer 4–5 | Listen carefully, notice sound features, describe what is heard and connect listening to words | **CE-G13** Rhyme, Syllable and First-Sound Detectives | **CE-S07** The Day the Garden Went Quiet | **CE-A06** Neighbourhood Sound Walk | **Pilot candidate — requires full specification and review** |
+| LS-U01 | Little Sprout 3–4 | Notice familiar sounds and connect them to familiar sources | LS-G01 Sound Garden | LS-S04 The Quiet Drum Parade | LS-A04 Choose Clothes Together is not a suitable sound transfer; activity mapping remains open | Draft — do not treat as a complete unit |
+| LB-U01 | Little Builder 5–6 | Plan, test and revise a practical design using observations | LB-G04 Design a Playground | LB-S01 The Bridge That Wasn't on the Map | LB-A07 Plan a Small Reuse Project | Draft — check alignment before approval |
 
-Only U-CE-01 is nominated as the first pilot. The other rows are early mapping hypotheses; do not implement them until the unit coherence audit is complete.
+Only CE-U01 is nominated as the first pilot. The other rows are early mapping hypotheses; do not implement them until the unit coherence audit is complete.
 
-### 8.2 Pilot unit: U-CE-01 “Listen, Notice and Tell”
+### 8.2 Pilot unit: CE-U01 “Listen, Notice and Tell”
 
 **Age:** Curious Explorer, 4–5 years.  
 **Pilot languages:** English and Modern Standard Arabic.  
@@ -301,7 +301,7 @@ Audit duplicate learning objectives, missing strands, age progression, free/subs
 The 72-item Wave 1 target remains the proposed first commercial catalogue, but it should not be produced as one undifferentiated batch.
 
 ### Stage A — one integrated pilot
-- Build and review U-CE-01 only, in English and MSA Arabic.
+- Build and review CE-U01 only, in English and MSA Arabic.
 - Complete curriculum, educator, native-language literacy, accessibility, safeguarding, audio and design reviews.
 - Prototype and run supervised formative sessions with informed caregiver consent and privacy minimisation.
 - Revise and retest before seeking implementation approval.
@@ -427,7 +427,7 @@ Free access: 3 games + 1 story + 1 activity per age band = **15 free items**. Pr
 
 1. Confirm the revised Wave 1 / Wave 2 game selections and free samples.
 2. Confirm CE-G13's exact phonological-awareness progression with English and MSA early-literacy reviewers.
-3. Confirm U-CE-01 as the first pilot unit.
+3. Confirm CE-U01 as the first pilot unit.
 4. Approve the revised story directions for LS-S06 and LS-S07.
 5. Approve CE-A06 and CE-A07 revisions.
 6. Confirm the 11-language roadmap and the English/MSA pilot sequence.
@@ -492,7 +492,7 @@ Every game, story and activity needs a separate specification containing:
 | Language wave 2 | Slovak, Czech, Hungarian, Polish |
 | Language wave 3 | Spanish, French, Italian |
 | Arabic standard | Modern Standard Arabic only; age-appropriate simplified MSA; RTL |
-| Pilot unit | U-CE-01: CE-G13 + CE-S07 + CE-A06 |
+| Pilot unit | CE-U01: CE-G13 + CE-S07 + CE-A06 |
 | Production sequence | One pilot → 15-game core tranche → remaining Wave 1 content → Wave 2 |
 | Timer | Optional 3/5/10/custom; graceful completion; short-task grace up to 1–2 min |
 | Daily limit | Parent-configurable daily cap with persistent rest lock and parent-gated override |
