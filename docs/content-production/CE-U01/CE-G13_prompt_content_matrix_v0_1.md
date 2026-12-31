@@ -12,7 +12,7 @@
 - The target audio must finish before the response prompt is spoken. Then play each choice name aloud once, in a neutral order, while its picture is visible; the child may replay the target and choices. Do not rely on the child naming a picture independently.
 - The expected response below is a design key, not a score of the child's ability.
 - After one unsuccessful attempt, model the contrast calmly and offer one optional retry. Then allow the child to continue or finish.
-- Do not require speech, imitation, tapping accuracy or speed.
+- Do not require speech, imitation, tapping accuracy or speed. The model comes before any numerical/dot choice; never ask for a count before demonstrating the beats.
 - The English and MSA Arabic sequences are intentionally different. Do not force identical round counts or mechanics.
 - All image descriptions are production briefs, not final approved assets. Illustrators must avoid visual ambiguity and culturally unfamiliar objects.
 
@@ -57,8 +57,8 @@
 | Feature | Syllable awareness |
 | Audio target | “apple”, spoken naturally |
 | Spoken prompt | “Let's listen to the beats in ‘apple’.” |
-| Visual | Two large stepping-stone pulses appear in sequence, aligned to the natural spoken beats |
-| Child action | Watch, tap along, or ask to hear it again; precise timing is not assessed |
+| Visual | First hear “apple” naturally; then Spike models “ap…ple” with two stepping-stone pulses in sequence. |
+| Child action | Watch, clap along or listen; after the model choose among one, two or three dots. Replay the model whenever wanted. |
 | Expected model | Two spoken beats |
 | Feedback | “I heard ap-ple — two beats in that word.” |
 | Scaffold | Spike models the two pulses while the audio plays. Child may observe without tapping. |
@@ -71,8 +71,8 @@
 | Feature | Syllable awareness |
 | Audio target | “banana”, spoken naturally |
 | Spoken prompt | “Listen to ‘banana’. How many beats can you hear?” |
-| Visual | Three stepping-stone pulses, appearing with the natural spoken syllables |
-| Child action | Watch, tap, gesture or replay |
+| Visual | Hear “banana” naturally; then Spike models “ba…na…na” with three sequential pulses. |
+| Child action | Watch, clap, gesture or listen; after the model choose among one, two or three dots. Replay is always available. |
 | Expected model | Three spoken beats |
 | Feedback | “Ba-na-na — I heard three beats.” |
 | Scaffold | Play once with Spike modelling; replay slowly only if the language reviewer confirms the pronunciation remains natural. |
