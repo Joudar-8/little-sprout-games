@@ -9,7 +9,7 @@
 
 - The child hears a word; the task is about spoken sound, not reading or naming letters.
 - Show two clear, familiar illustrations at first. Do not put written word labels on child-facing cards.
-- The target audio must finish before the response prompt is spoken. The child may replay it.
+- The target audio must finish before the response prompt is spoken. Then play each choice name aloud once, in a neutral order, while its picture is visible; the child may replay the target and choices. Do not rely on the child naming a picture independently.
 - The expected response below is a design key, not a score of the child's ability.
 - After one unsuccessful attempt, model the contrast calmly and offer one optional retry. Then allow the child to continue or finish.
 - Do not require speech, imitation, tapping accuracy or speed.
@@ -27,6 +27,7 @@
 | Spoken prompt | “Listen to ‘cat’. Which word sounds like ‘cat’ at the end?” |
 | Choice A | Hat — one simple, familiar sun hat, isolated on a plain warm background |
 | Choice B | Sun — a clear sun in a simple sky, no face required |
+| Choice audio | After the target, play the option names once in a neutral order: “hat… sun”. The child may replay the target and options together. |
 | Expected response | Hat |
 | Correct model | “Cat, hat. They sound alike at the end.” |
 | If the other picture is chosen | “Let's listen again: cat… hat. Cat and hat sound alike at the end.” |
@@ -42,6 +43,7 @@
 | Spoken prompt | “Which word sounds like ‘bee’ at the end?” |
 | Choice A | Tree — a single recognisable leafy tree |
 | Choice B | Cup — a simple everyday drinking cup |
+| Choice audio | After the target, play: “tree… cup”. The child may replay the target and options together. |
 | Expected response | Tree |
 | Correct model | “Bee, tree. They sound alike at the end.” |
 | If the other picture is chosen | Replay “bee” then “tree”; state the shared ending naturally without referring to letters. |
@@ -84,6 +86,7 @@
 | Audio target | “moon” |
 | Spoken prompt | “Which picture starts with the same first sound as ‘moon’?” |
 | Choice A | Mouse — friendly, recognisable mouse, neutral pose |
+| Choice audio | After the target, play: “mouse… sun”. The child may replay the target and options together. |
 | Choice B | Sun — simple sun |
 | Expected response | Mouse |
 | Correct model | “Moon, mouse. They start with the same sound.” |
@@ -104,6 +107,7 @@ The first MSA prototype uses initial-sound noticing only. Rhyme and syllable pro
 | Spoken prompt | «استمع إلى كلمة "باب". أيُّ صورة تبدأ بالصوت نفسه؟» |
 | Choice A | «بَطَّة» — clear illustration of one duck |
 | Choice B | «شمس» — clear illustration of the sun |
+| Choice audio | بعد الكلمة المستهدفة، تُسمَع الكلمتان بوضوح: «بَطَّة… شمس». ويمكن إعادة سماع الكلمة والاختيارين. |
 | Expected response | بَطَّة |
 | Correct model | «باب، بَطَّة. نسمع الصوت نفسه في البداية.» |
 | If the other picture is chosen | «لنستمع مرة أخرى: باب… بَطَّة. هل تسمع الصوت نفسه في البداية؟» |
@@ -119,6 +123,7 @@ The first MSA prototype uses initial-sound noticing only. Rhyme and syllable pro
 | Spoken prompt | «أيُّ صورة تبدأ بالصوت نفسه الذي نسمعه في كلمة "شمس"؟» |
 | Choice A | «شَجَرة» — one recognisable tree |
 | Choice B | «قمر» — a clear moon |
+| Choice audio | بعد الكلمة المستهدفة، تُسمَع الكلمتان بوضوح: «شَجَرة… قمر». ويمكن إعادة سماع الكلمة والاختيارين. |
 | Expected response | شَجَرة |
 | Correct model | «شمس، شَجَرة. نسمع الصوت نفسه في البداية.» |
 | If the other picture is chosen | «استمع: شمس… شَجَرة. الصوت في بداية الكلمتين متشابه.» |
