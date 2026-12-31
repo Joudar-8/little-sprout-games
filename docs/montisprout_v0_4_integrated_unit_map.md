@@ -1,7 +1,7 @@
 # MontiSprout v0.4 — Integrated Unit Map (Companion Review Appendix)
 
 **Status:** Curriculum mapping draft for product-owner and early-childhood educator review. Not approved for implementation.  
-**Parent document:** [Master Curriculum, Language Strategy & Phased Release Plan v0.4](https://github.com/Joudar-8/little-sprout-games/blob/curriculum-master-plan-v0-4/docs/montisprout_master_curriculum_and_release_plan_v0_4.md)
+**Parent document:** [Master Curriculum, Language Strategy & Phased Release Plan v0.4](https://github.com/Joudar-8/little-sprout-games/blob/curriculum-master-plan-v0-4-1/docs/montisprout_master_curriculum_and_release_plan_v0_4.md)
 
 ## 1. How to read this map
 
