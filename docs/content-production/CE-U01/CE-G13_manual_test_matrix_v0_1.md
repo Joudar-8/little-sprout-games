@@ -32,6 +32,7 @@ Record browser and version, operating system, device class, selected language, s
 | F17 | Second incorrect picture | Choose the non-matching picture twice | The correct picture is gently identified, the relationship is spoken as a model, and the child can continue without penalty language. |
 | F18 | First incorrect beat count | Choose a non-matching beat count once | Supportive feedback completes, then the target word is replayed; the question remains available. |
 | F19 | Second incorrect beat count | Choose a non-matching beat count twice | The correct beat choice is visually identified and the model is spoken without a buzzer, score loss or punitive wording. |
+| F20 | Arabic practice model | Switch to Arabic and run the syllable practice model when available in the test build | The practice word and explanatory sentence are spoken in Arabic, not English with an Arabic voice; native review confirms the word segmentation and phrasing. |
 
 ## Accessibility and device checks
 
