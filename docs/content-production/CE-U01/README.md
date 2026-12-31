@@ -2,7 +2,7 @@
 
 **Unit:** CE-U01 — Listen, Notice and Tell  
 **Age band:** Curious Explorer (4–5 years)  
-**Status:** Content-production draft; ready for educator and language review, not approved for implementation or release.  
+**Status:** Expanded content and prototype-production drafts; ready for structured educator, language, accessibility and safeguarding review, not approved for implementation or release.  
 **Pilot languages:** English (en) and Modern Standard Arabic (ar-MSA).  
 **Items:** CE-G13, CE-S07 and CE-A06.  
 **Source curriculum:** [Master Curriculum and Release Plan v0.4](https://github.com/Joudar-8/little-sprout-games/blob/curriculum-master-plan-v0-5/docs/montisprout_master_curriculum_and_release_plan_v0_4.md), section 8.2 and Appendix B.
@@ -37,9 +37,12 @@ This unit does **not** assess hearing, diagnose speech/language differences, or 
 
 ## Files in this pack
 
-- [CE-G13 game specification](CE-G13_rhyme_syllable_first_sound_detectives_v0_1.md)
+- [CE-G13 game learning and interaction specification](CE-G13_rhyme_syllable_first_sound_detectives_v0_1.md)
+- [CE-G13 prototype storyboard and interaction blueprint](CE-G13_prototype_storyboard_v0_1.md)
 - [CE-S07 story manuscript and production brief](CE-S07_the_day_the_garden_went_quiet_v0_1.md)
+- [CE-S07 illustrated storyboard and read-aloud production notes](CE-S07_illustrated_storyboard_v0_1.md)
 - [CE-A06 family activity specification](CE-A06_neighbourhood_sound_walk_v0_1.md)
+- [CE-A06 caregiver activity card (printable draft)](CE-A06_caregiver_activity_card_v0_1.md)
 
 ## Review gates before implementation
 
@@ -52,4 +55,4 @@ This unit does **not** assess hearing, diagnose speech/language differences, or 
 - [ ] Product owner approves the revised specifications.
 - [ ] Only after approval: prototype, supervised formative testing with caregiver consent, revision and technical implementation approval.
 
-**Current status:** Drafted in content specifications only. No app code, runtime, database, timer, subscription or production catalogue has been changed.
+**Current status:** The game now has a screen-by-screen prototype blueprint, the story has a 12-spread illustration and audio storyboard, and the family activity has a caregiver-facing card draft. These are content-production artifacts only. No app code, runtime, database, timer, subscription or production catalogue has been changed.
