@@ -41,7 +41,7 @@ Only the rounds approved for the selected language are shown. Do not force a lan
 
 1. **Welcome and model (30–45 seconds):** Spike says, “Detectives listen carefully. You can tap a picture or tell me what you notice.” Demonstrate one example without asking the child to answer.
 2. **Rhyme round (2 prompts):** Hear “cat”; choose which of two pictures has a word that rhymes: hat or sun. Repeat with a reviewer-approved familiar pair such as bee/tree. Avoid written words.
-3. **Syllable round (2 prompts):** Hear a familiar word and tap along to its spoken beats. Candidate words: apple (2), banana (3). Audio and pacing must be reviewed for dialect and pronunciation.
+3. **Syllable round (2 prompts):** Hear a familiar word and tap along to its spoken beats. Candidate words: apple (2), banana (3). Play each complete word naturally using a reviewer-approved voice. Then show a separate, evenly paced visual beat model; do not ask text-to-speech to pronounce written fragments as if they were reliable syllable recordings.
 4. **Optional first-sound extension (1–2 prompts):** Hear “moon”; choose mouse or sun. Use only if the English reviewer confirms that the contrast is clear and the child has had sufficient modelling.
 5. **Close:** Spike reflects, “You listened closely. What sound did you notice?” The child may answer, point to a picture or simply finish.
 
@@ -94,7 +94,7 @@ Never say the child “failed,” “is behind,” or “is bad at listening.”
 - Calm, warm garden-detective setting; one clear focal action at a time.
 - Large, recognisable illustrations with uncluttered backgrounds.
 - Two choices initially; three only when the child is comfortable.
-- Audio word precedes or accompanies the picture prompt; avoid background music under target words. For syllable tasks, show the model before asking the child to count or choose.
+- Audio word precedes or accompanies the picture prompt; avoid background music under target words. For syllable tasks, play the complete word naturally first, then present a separate visual beat model before asking the child to count or choose. The prototype's evenly spaced visual pulses are illustrative only; native-language review must approve the actual syllable analysis.
 - Replay control is visible and accessible.
 - Captions or visual equivalents communicate instructions, but written letters are not used as clues in the first pilot.
 - Avoid relying on colour alone to distinguish choices.
