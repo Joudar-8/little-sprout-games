@@ -20,7 +20,7 @@ Then open `/prototypes/ce-g13/index.html` on the same host. The files are in Vit
 - English sequence: rhyme (cat/hat, bee/tree), syllable listening (apple, banana), initial-sound noticing (moon/mouse).
 - MSA Arabic sequence: two independently authored initial-sound rounds (باب/بَطَّة and شمس/شَجَرة).
 - Spike the hedgehog visual, illustrated choice cards, spoken target and choice labels, replay, gentle feedback, optional retry and a calm finish.
-- Syllable model-first interaction: whole word, a Spike bounce paired with each sequential visual beat marker after the whole word is spoken, then one/two/three-dot choices and replay.
+- Syllable model-first interaction: a separate practice word (“rabbit”) demonstrates two beats with Spike; the assessed word is then spoken without showing its answer count, followed by one/two/three-dot choices and replay.
 - Responsive layout, RTL support, keyboard focus visibility and reduced-motion support.
 
 ## Important limitations
@@ -51,4 +51,4 @@ The manual test matrix is maintained at `docs/content-production/CE-U01/CE-G13_m
 
 ### Audio integrity note — prototype update
 
-The prototype speaks each complete target word with device text-to-speech, then shows a separate visual beat pattern. Spike hops with each visual marker; the markers are not synchronized to syllable fragments in the speech. It no longer asks text-to-speech to pronounce fragments such as “ap”, “ple”, “ba” or “na” as if they were validated syllable recordings. The visual pulses are illustrative, not phonetic evidence. Native early-literacy review and approved human-recorded audio remain required before release.
+The syllable task now separates demonstration from assessment: Spike demonstrates two beats with the practice word “rabbit”, then the target word (“apple” or “banana”) is spoken without displaying its answer count. The child must count independently before choosing. Text-to-speech speaks whole words only; no fragments are presented as validated syllable recordings. The visual demonstration is illustrative, not phonetic evidence. Native early-literacy review and approved human-recorded audio remain required before release.
