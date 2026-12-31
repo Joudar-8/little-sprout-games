@@ -53,6 +53,8 @@ A concept is not a distinct game because it has a new title, setting, character 
 
 [Three-game screen-by-screen wireframes](three_game_screen_by_screen_wireframes_v0_1.md) provides E0 textual low-fidelity layouts for all 19 screens across the three candidate games, including shared phone zones, action hierarchy, responsive/RTL rules and per-screen layout notes. These are not visual mockups or clickable prototypes.
 
+[Three-game visual design system](three_game_visual_design_system_v0_1.md) defines the shared visual language and distinct identities for the three candidate games, including proposed colour tokens, typography requirements, components, illustration direction, game-specific visual constraints, RTL/layout, motion/audio, asset naming and approval gates. It is an E0 proposal only; no artwork, mockup, Figma asset or runtime implementation is claimed.
+
 ## Current boundaries
 
 - No new concept has been added to the runtime game catalogue.
