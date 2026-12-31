@@ -31,6 +31,7 @@ After watching a clear demonstration, can a child notice and predict one simple 
 - One familiar object moves between two stable positions.
 - Only shadow length changes in the first prototype.
 - The shadow stays attached to the object's position and remains on the same surface.
+- Use a fixed, simplified point-like light source and a fixed screen/ground plane. With the object between the light and screen, moving the object closer to the light makes the projected shadow larger; moving it toward the screen makes the shadow smaller.
 - Do not teach direction and size simultaneously in this first test.
 
 ## Screen sequence
@@ -43,20 +44,20 @@ After watching a clear demonstration, can a child notice and predict one simple 
 
 ### Screen 2 — Demonstrate
 - Animate the watering can moving one step closer to the lantern.
-- Show its shadow becoming shorter in a physically consistent way for the chosen simplified scene.
+- Show its shadow becoming larger/longer in a physically consistent way for the chosen simplified scene.
 - Pause, then replay once.
 - Do not ask the child to predict before the relationship has been shown.
 
 ### Screen 3 — Predict
 - Return to the starting position.
 - Ask: “What might happen to the shadow when the can moves closer to the light?”
-- Offer two large visual outcomes: shorter shadow / longer shadow.
+- Offer two large visual outcomes: larger/longer shadow / smaller/shorter shadow.
 - Use shape and length, not colour alone.
 - Allow the child to replay the demonstration before choosing.
 
 ### Screen 4 — Reveal and notice
 - Move the object.
-- Animate the actual shadow change.
+- Animate the actual shadow change: closer to the light produces a larger/longer projected shadow in this fixed simplified setup.
 - If the answer was different, show the demonstration again without negative sound or loss.
 - Ask: “What changed?” The child may point or respond verbally.
 
