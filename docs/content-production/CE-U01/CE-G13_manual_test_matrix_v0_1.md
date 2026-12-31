@@ -28,6 +28,10 @@ Record browser and version, operating system, device class, selected language, s
 | F13 | Exit | End a prompt, then restart | Speech queue is cancelled and a new session starts cleanly. |
 | F14 | Beat-choice replay | Reach the one/two/three-dot question, then use the top replay button | The screen returns to the listening model, repeats the separate practice demonstration, replays the target word without revealing its answer count, and only then presents the question again. |
 | F15 | Stale beat animation | Replay or leave while visual beat markers are appearing | Old marker callbacks do not continue changing a later screen; the new round remains responsive. |
+| F16 | First incorrect picture | Choose the non-matching picture once | Supportive feedback is spoken to completion before the target/prompt/options are replayed; feedback is not cut off by the replay. |
+| F17 | Second incorrect picture | Choose the non-matching picture twice | The correct picture is gently identified, the relationship is spoken as a model, and the child can continue without penalty language. |
+| F18 | First incorrect beat count | Choose a non-matching beat count once | Supportive feedback completes, then the target word is replayed; the question remains available. |
+| F19 | Second incorrect beat count | Choose a non-matching beat count twice | The correct beat choice is visually identified and the model is spoken without a buzzer, score loss or punitive wording. |
 
 ## Accessibility and device checks
 
