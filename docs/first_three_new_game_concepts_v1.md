@@ -1,5 +1,7 @@
 # MontiSprout — First Three New Game Concepts v1
 
+> **Supersession note (31 Dec 2026):** This file is retained as the historical record of the first concept exploration. Concept A (The Gentle Shadow Garden) remains a prototype candidate with the scope reduction recorded in the editorial review. Original Concept B (The Wind's Workshop) and Concept C (The Bridge Test Lab) are withdrawn from the new-game shortlist because of overlap with existing stories. Their replacement candidates are documented in [replacement_game_concepts_b_c_v0_1.md](content-production/GAME-DESIGN/replacement_game_concepts_b_c_v0_1.md). No runtime catalogue or implementation has changed.
+
 **Status:** Early concept briefs for design-process validation; not approved game specifications, age assignments, final art or implementation tickets.  
 **Purpose:** Test the new-first workflow with three meaningfully different interaction types across the three intended age bands.
 
