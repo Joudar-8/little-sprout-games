@@ -35,7 +35,7 @@ This map assigns every proposed Wave 1 game, story and daily-life activity to a 
 | CE-U02 | **Count, compare and measure** — use one-to-one counting and informal units | CE-G03 Measure With Footprints; CE-G04 Number Trail to Ten | CE-S03 The Picnic With One Missing Bowl | CE-A01 Set a Place at the Table | None | Draft; check that the story supports quantity and missing-item reasoning |
 | CE-U03 | **Sort and notice patterns** — classify by a stated property and identify repeating structure | CE-G01 The Sorting Studio; CE-G02 Pattern Makers' Meadow | CE-S02 The Cloud That Changed Its Shape | CE-A02 Sort the Laundry Together | None | Draft; avoid colour-only classification and verify the story connection |
 | CE-U04 | **Build, draw and revise** — make a plan, test a simple design and express an idea visually | CE-G08 Build a Balanced Bridge | CE-S05 The Bridge Over Puddle Street | CE-A07 Plan, Draw and Tell | None | Draft; ensure drawing is expressive planning, not a handwriting test |
-| CE-U05 | **Observe nature and change** — notice evidence and describe what is known versus guessed | CE-G05 Shadow Scientists | CE-S04 The Seed Collector's Surprise | CE-A05 Prepare a No-Cook Snack (not a strong thematic match; replace or remap during educator review) | CE-G06 Weather Watchers; CE-G10 Living Things Need…; CE-G13's former colour-mixing concept is retired from this ID | Draft; activity mismatch is intentionally flagged |
+| CE-U05 | **Observe nature and change** — notice evidence and describe what is known versus guessed | CE-G05 Shadow Scientists | CE-S04 The Seed Collector's Surprise | CE-A05 Prepare a No-Cook Snack (not a strong thematic match; replace or remap during educator review) | CE-G06 Weather Watchers; CE-G10 Living Things Need…; (No Wave 2 extension is assigned to this ID; the former colour-mixing concept is retired.) | Draft; activity mismatch is intentionally flagged |
 | CE-U06 | **Feelings, helpful choices and routines** — consider respectful responses and sequence a familiar task | CE-G11 Feelings and Helpful Choices; CE-G12 The Everyday Sequence Lab | CE-S01 The Lantern in the Lily Pond (safety/observation secondary link; review whether another story is more coherent) | CE-A04 Make a Tidy-Up Plan | CE-G15 The Caring Animal Clinic | Draft; safeguarding review required |
 | CE-U07 | **Clues, routes and explanations** — use clues and landmarks to explain a plausible choice | CE-G07 Story Clue Detectives | CE-S06 The Map With Two Paths | CE-A03 Pack a Small Day Bag | CE-G14 Map the Neighbourhood | Draft; check that story and game have distinct objectives |
 
@@ -55,14 +55,14 @@ This map assigns every proposed Wave 1 game, story and daily-life activity to a 
 
 **Wave 1 coverage check:** LB-G02–07, LB-G09–10, LB-G12 and LB-G15 are assigned exactly once. LB-G01, LB-G08, LB-G11, LB-G13 and LB-G14 are Wave 2. All seven LB stories and all seven LB activities are assigned once. Weak links are flagged for educator review.
 
-## 5. Pilot specification map — U-CE-01
+## 5. Pilot specification map — CE-U01
 
 | Layer | Exact ID | Required work before prototype |
 |---|---|---|
 | Game | CE-G13 | Define English and MSA-specific progression for rhyme/syllable/initial-sound awareness; specify prompts, examples, acceptable responses, scaffolds and accessibility alternatives |
 | Story | CE-S07 | Revise manuscript to add gentle humour, clear listening observations, safe adult support and dialogic pause points |
 | Activity | CE-A06 | Define a short safe sound walk with no recording, uploading, tracking or collection of child voice/location |
-| Unit | U-CE-01 | Map shared and language-specific objectives, sequence the three formats, define what each contributes and what is not measured |
+| Unit | CE-U01 | Map shared and language-specific objectives, sequence the three formats, define what each contributes and what is not measured |
 
 **Pilot exclusions:** no speech diagnosis, hearing test, mastery claim, forced spoken response, child voice recording, geolocation, or unsupervised outdoor route.
 
