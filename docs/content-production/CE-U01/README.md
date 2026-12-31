@@ -22,7 +22,7 @@ This unit does **not** assess hearing, diagnose speech/language differences, or 
 |---|---|---|---|
 | CE-G13 | Rhyme, Syllable and First-Sound Detectives | Short, playful listening and sound-noticing rounds | Guided practice with one or more age- and language-appropriate sound features |
 | CE-S07 | The Day the Garden Went Quiet | A warm, humorous story about noticing, wondering and listening again | Models curiosity, observation and the difference between hearing and guessing |
-| CE-A06 | Three Little Listening Stops | An adult-supported listening walk at home or in a safe outdoor place | Transfers listening into the child's everyday environment |
+| CE-A06 | Three Little Listening Stops | An adult-supported listening activity that works indoors, seated or in a safe outdoor place | Transfers listening into the child's everyday environment |
 
 ## Production rules
 
@@ -33,7 +33,7 @@ This unit does **not** assess hearing, diagnose speech/language differences, or 
 5. **No voice recording or upload.** All spoken content is pre-recorded or synthesized only after language/voice review; the child's voice is not collected.
 6. **No speed pressure.** No countdown, streak, public score, failure sound or reward for extending screen time.
 7. **Short and complete.** The game is designed for approximately 5–7 minutes; the story for approximately 4–6 minutes with pauses; the activity for approximately 5–10 minutes, with permission to stop earlier.
-8. **Adult-supported safety.** The real-world activity is not a solo walk. The caregiver chooses and supervises the route.
+8. **Adult-supported safety.** The real-world activity is not a solo walk. The caregiver chooses a safe place and supervises throughout; no walk or route is required.
 9. **No false learning claims.** Completion records participation and progress through the experience, not a diagnosis or proof of mastery.
 
 ## Files in this pack
@@ -42,7 +42,7 @@ This unit does **not** assess hearing, diagnose speech/language differences, or 
 - [CE-G13 prototype storyboard and interaction blueprint](CE-G13_prototype_storyboard_v0_1.md)
 - [CE-G13 bilingual prompt content matrix](CE-G13_prompt_content_matrix_v0_1.md)
 - [CE-S07 story manuscript and production brief](CE-S07_the_day_the_garden_went_quiet_v0_1.md)
-- [CE-S07 illustrated storyboard and read-aloud production notes](CE-S07_illustrated_storyboard_v0_1.md)
+- [CE-S07 illustrated storyboard and read-aloud production notes](CE-S07_illustrated_storyboard_v0_1.md)\n- [CE-S07 illustration production brief and visual continuity guide](CE-S07_illustration_production_brief_v0_1.md)
 - [CE-S07 bilingual read-aloud audio script and cue sheet](CE-S07_read_aloud_audio_script_v0_1.md)
 - [CE-A06 family activity specification](CE-A06_neighbourhood_sound_walk_v0_1.md)
 - [CE-A06 caregiver activity card (printable draft)](CE-A06_caregiver_activity_card_v0_1.md)
