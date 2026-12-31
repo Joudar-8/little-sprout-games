@@ -61,6 +61,8 @@ A concept is not a distinct game because it has a new title, setting, character 
 
 [Full 45-game shadow content audit](full_45_game_shadow_content_audit_v0_1.md) checks all proposed game slots. Current curriculum-draft count: two shadow-led games (LS-G15 Shadow Peekaboo and CE-G05 Shadow Scientists). It recommends treating Gentle Shadow Garden as the detailed design direction for CE-G05 rather than a third separate shadow game, pending owner approval. E0 desk audit only.
 
+[Full 45-game distinctiveness and overlap audit](full_45_game_distinctiveness_and_overlap_audit_v0_1.md) reviews all 45 proposed slots by objective, cognitive operation, child decision and interaction loop, and checks the highest-risk overlaps across ages, stories and daily-life activities. It flags CE-G08, CE-G14, LB-G07 and LB-G15 for redesign/owner decisions; E0 desk audit only, with no catalogue or runtime changes.
+
 ## Current boundaries
 
 - No new concept has been added to the runtime game catalogue.
