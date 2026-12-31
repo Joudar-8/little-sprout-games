@@ -61,7 +61,7 @@
 | Child action | Watch, tap along, or ask to hear it again; precise timing is not assessed |
 | Expected model | Two spoken beats |
 | Feedback | “I heard ap-ple — two beats in that word.” |
-| Scaffold | Adam models the two pulses while the audio plays. Child may observe without tapping. |
+| Scaffold | Spike models the two pulses while the audio plays. Child may observe without tapping. |
 | Reviewer notes | Confirm that the chosen English pronunciation yields two clear syllables. Avoid artificially separating or distorting the word. |
 
 ### E-SY-02 — Banana
@@ -75,7 +75,7 @@
 | Child action | Watch, tap, gesture or replay |
 | Expected model | Three spoken beats |
 | Feedback | “Ba-na-na — I heard three beats.” |
-| Scaffold | Play once with Adam modelling; replay slowly only if the language reviewer confirms the pronunciation remains natural. |
+| Scaffold | Play once with Spike modelling; replay slowly only if the language reviewer confirms the pronunciation remains natural. |
 | Reviewer notes | Accent and stress patterns must be checked. Do not treat different natural accent realisations as child error. |
 
 ### E-FS-01 — Moon / mouse
@@ -91,7 +91,7 @@
 | Expected response | Mouse |
 | Correct model | “Moon, mouse. They start with the same sound.” |
 | If the other picture is chosen | “Listen: moon… mouse. Hear that same sound at the beginning?” |
-| Scaffold | Show Adam's listening cue, replay the target and model both words. Offer one retry. |
+| Scaffold | Show Spike's listening cue, replay the target and model both words. Offer one retry. |
 | Reviewer notes | Optional extension only. Include only if the English early-literacy reviewer confirms that the contrast is clear and appropriate after the earlier modelling. |
 
 ## 3. MSA Arabic track — independent initial-sound pilot
@@ -111,7 +111,7 @@ The first MSA prototype uses initial-sound noticing only. Rhyme and syllable pro
 | Expected response | بَطَّة |
 | Correct model | «باب، بَطَّة. نسمع الصوت نفسه في البداية.» |
 | If the other picture is chosen | «لنستمع مرة أخرى: باب… بَطَّة. هل تسمع الصوت نفسه في البداية؟» |
-| Scaffold | Adam models listening to both words. Replay once, then offer one optional retry. |
+| Scaffold | Spike models listening to both words. Replay once, then offer one optional retry. |
 | Reviewer notes | Native reviewer to confirm vocabulary familiarity, natural MSA pronunciation and whether the target phoneme is clearly perceived without showing the letter ب. Confirm the duck image is culturally and visually unambiguous. |
 
 ### A-FS-02 — شمس / شَجَرة
