@@ -1,0 +1,46 @@
+# MontiSprout — New Game Concept Register (v0.1)
+
+**Branch:** `content-production-ce-u01-v0-1`  
+**Status:** Editorial register for owner review. No concept is approved for implementation or release.
+
+## Current concept shortlist
+
+| ID | Age-band hypothesis | Concept | Current status | Next step |
+|---|---|---|---|---|
+| LS-C01 | Little Sprout (3–4) | The Gentle Shadow Garden | Candidate only; strongest first prototype candidate | Reduce first interaction to one familiar object, one surface and one shadow feature; demonstrate before prediction |
+| CE-C01 | Curious Explorer (4–5) | The Measuring Garden | Replacement concept draft | Owner review, then paper interaction prototype |
+| LB-C01 | Little Builder (5–6) | Map Makers — The Helpful Route | Replacement concept draft | Owner review, then paper interaction prototype |
+
+## Superseded concepts
+
+| Earlier concept | Decision | Reason |
+|---|---|---|
+| The Wind's Workshop (CE) | Withdrawn from new-game shortlist | Repeats the central sail/wind experiment in LB-S05 |
+| The Bridge Test Lab (LB) | Withdrawn from new-game shortlist | Repeats bridge construction and testing in LB-S01 and CE-S05 |
+
+The historical brief remains in [first_three_new_game_concepts_v1.md](../../first_three_new_game_concepts_v1.md), with a supersession notice. The rationale is in [first_three_game_concepts_editorial_review_v0_1.md](first_three_game_concepts_editorial_review_v0_1.md). Replacement concepts are in [replacement_game_concepts_b_c_v0_1.md](replacement_game_concepts_b_c_v0_1.md).
+
+## Cross-catalogue rule
+
+A concept is not a distinct game because it has a new title, setting, character or art style. It must give the child a meaningfully different primary learning action, feedback strategy or progression. A shared engine may be reused only when the learning objective and child action remain distinct and explicit.
+
+## Review and approval gates
+
+1. Owner review of concept and age-band hypothesis.
+2. Curriculum distinctiveness check against games, stories and real-life activities.
+3. Early-childhood educator review of objective, prerequisites and progression.
+4. Accessibility, safety and cultural review.
+5. Native English and MSA review of all child-facing prompts and audio scripts.
+6. Paper/clickable prototype review before production implementation.
+7. Caregiver/child formative testing with appropriate consent, safeguarding and privacy.
+8. Only after evidence review: implementation specification and catalogue consideration.
+
+## Current boundaries
+
+- No new concept has been added to the runtime game catalogue.
+- No existing game or story has been deleted, disabled, renamed or modified.
+- No age-band assignment is confirmed by this register; all age labels are hypotheses.
+- No educator approval, native-language approval, child testing or release readiness is claimed.
+- The 15-games-per-age-band target does not justify retaining duplicate or weak concepts.
+
+**Evidence status:** E0 concept drafts and internal desk review.
