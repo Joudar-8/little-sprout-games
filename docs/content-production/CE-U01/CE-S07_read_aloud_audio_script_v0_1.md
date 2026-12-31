@@ -9,7 +9,7 @@
 
 - **Narration:** warm, conversational, curious; never theatrical in a way that creates fear.
 - **Pace:** unhurried. Let the quiet moments breathe; do not rush to fill every pause.
-- **Adam:** bright and curious, not anxious. His “holiday” guess is playful.
+- **Spike:** bright and curious, not anxious. His “holiday” guess is playful.
 - **Aunt Sara:** calm, attentive and genuinely curious. Avoid a teacherly or corrective tone.
 - **Snail:** matter-of-fact and gentle; the humour comes from taking the tummy rumble seriously.
 - **MSA Arabic:** record as its own performance. Do not time-match the English track or force identical pauses.
@@ -30,18 +30,18 @@
 
 | Spread | Narration / performance beat | Sound cue | Pause and interaction |
 |---|---|---|---|
-| 1 — Morning chorus | Narrator introduces Adam's love of the garden. Adam: “Good morning, garden.” | Three separate, soft cues: bird tweet, leaf rustle, distant bee. | Leave a short gap between each cue so the child can distinguish them. |
-| 2 — The change | “One morning, Adam stepped outside and stopped. The garden was quiet.” | Sound bed falls to gentle near-silence; no ominous tone. | Hold 2–3 seconds of comfortable quiet. Optional: “What do you notice?” |
-| 3 — A funny guess | Adam: “Perhaps all the sounds have gone on holiday.” He asks the watering can if it heard anything. Narrator: it is very good at keeping secrets. | No effect under dialogue; optional tiny comic beat after the final line. | Brief pause for a smile; do not add a spoken quiz. |
-| 4 — Ask for help | Adam: “Aunt Sara, the garden has lost its sounds!” Aunt Sara: “Has it? What did you hear?” | Quiet indoor room tone only. | Let the question land. |
-| 5 — Hear and guess | Adam explains that he heard almost nothing, then thought the sounds had gone away. Aunt Sara: “Those are two different things. Shall we listen together?” | No effects. | Optional dialogic pause: “Which part did Adam hear? Which part did he guess?” |
-| 6 — Listen together | Narrator: “They stood by the open door. Aunt Sara did not hurry. Adam did not hurry either. They listened.” | Room tone fades gently; no artificial suspense. | Leave 2 seconds of quiet before the first drip. |
-| 7 — First discovery | Adam softly notices the water. Narrator describes a raindrop sliding from a leaf into a little puddle. | One soft drip, then two lighter drips. | Pause after the first drip so the child can notice it. |
-| 8 — Another clue | Narrator: “A leaf moved gently. Under it sat a snail wearing a leaf like a very large hat.” Adam: “Good morning.” | Gentle leaf rustle; no reveal sting. | Short pause to look at the snail's hat. |
-| 9 — The tummy joke | Snail: “I am trying to be quiet, but my tummy keeps making a rumbling sound.” Adam giggles: “I heard that!” | One soft, short tummy rumble after the snail's line. | Keep the effect quiet and friendly; do not exaggerate. |
+| 1 — Morning chorus | Narrator introduces Spike's love of the garden. Spike: “Good morning, garden.” | Three separate, soft cues: bird tweet, leaf rustle, distant bee. | Leave a short gap between each cue so the child can distinguish them. |
+| 2 — The change | “One morning, Spike stepped outside and stopped. The garden was quiet.” | Sound bed falls to gentle near-silence; no ominous tone. | Hold 2–3 seconds of comfortable quiet. Optional: “What do you notice?” |
+| 3 — A funny guess | Spike: “Perhaps all the sounds have gone on holiday.” He asks the watering can if it heard anything. Narrator: it is very good at keeping secrets. | No effect under dialogue; optional tiny comic beat after the final line. | Brief pause for a smile; do not add a spoken quiz. |
+| 4 — Ask for help | Spike: “Aunt Sara, the garden has lost its sounds!” Aunt Sara: “Has it? What did you hear?” | Quiet indoor room tone only. | Let the question land. |
+| 5 — Hear and guess | Spike explains that he heard almost nothing, then thought the sounds had gone away. Aunt Sara: “Those are two different things. Shall we listen together?” | No effects. | Optional dialogic pause: “Which part did Spike hear? Which part did he guess?” |
+| 6 — Listen together | Narrator: “They stood by the open door. Aunt Sara did not hurry. Spike did not hurry either. They listened.” | Room tone fades gently; no artificial suspense. | Leave 2 seconds of quiet before the first drip. |
+| 7 — First discovery | Spike softly notices the water. Narrator describes a raindrop sliding from a leaf into a little puddle. | One soft drip, then two lighter drips. | Pause after the first drip so the child can notice it. |
+| 8 — Another clue | Narrator: “A leaf moved gently. Under it sat a snail wearing a leaf like a very large hat.” Spike: “Good morning.” | Gentle leaf rustle; no reveal sting. | Short pause to look at the snail's hat. |
+| 9 — The tummy joke | Snail: “I am trying to be quiet, but my tummy keeps making a rumbling sound.” Spike giggles: “I heard that!” | One soft, short tummy rumble after the snail's line. | Keep the effect quiet and friendly; do not exaggerate. |
 | 10 — More sounds | Narrator describes one small distant bird tweet and the bee resting beneath a broad leaf. | One distant tweet; no buzzing under dialogue. | Pause after the tweet. |
-| 11 — Adam understands | Adam: “So the sounds did not all disappear. Some were softer. Some were farther away. And some were resting.” Aunt Sara responds warmly. | No effects. | Optional prompt: “What did Adam notice when he listened again?” |
-| 12 — A quiet answer | Adam greets the quiet garden. Narrator: “The garden answered in its own way.” Then the snail's tummy rumbles and Adam laughs. | Drip, rustle, tweet, then gentle tummy rumble; each cue distinct. | Finish with a natural laugh and a moment of silence. |
+| 11 — Spike understands | Spike: “So the sounds did not all disappear. Some were softer. Some were farther away. And some were resting.” Aunt Sara responds warmly. | No effects. | Optional prompt: “What did Spike notice when he listened again?” |
+| 12 — A quiet answer | Spike greets the quiet garden. Narrator: “The garden answered in its own way.” Then the snail's tummy rumbles and Spike laughs. | Drip, rustle, tweet, then gentle tummy rumble; each cue distinct. | Finish with a natural laugh and a moment of silence. |
 
 ## 4. MSA Arabic recording cue sheet
 
@@ -49,17 +49,17 @@ This is a performance map for the existing MSA adaptation, not permission to rec
 
 | Spread | Narration / performance beat | Sound cue | Pause and interaction |
 |---|---|---|---|
-| 1 — أصوات الصباح | تقديم آدم وحبه لأصوات الحديقة، ثم: «صباح الخير أيتها الحديقة!» | تغريد خفيف، ثم حفيف أوراق، ثم طنين بعيد وهادئ للنحلة. | فاصل قصير بين كل صوت. |
-| 2 — الهدوء | «وفي صباح يومٍ آخر، خرج آدم ثم توقّف. كانت الحديقة هادئة.» | تخفت الأصوات إلى هدوء طبيعي، بلا موسيقى مخيفة. | صمت مريح لمدة ثانيتين تقريباً. |
-| 3 — تخمين آدم | «ربما ذهبت الأصوات في إجازة!» ثم يسأل إبريق الماء. | لا مؤثر أثناء الكلام؛ يمكن ترك وقفة فكاهية صغيرة. | وقفة قصيرة للنظر إلى إبريق الماء. |
-| 4 — طلب المساعدة | آدم: «خالتي سارة، أظن أن الحديقة فقدت أصواتها!» ثم سؤال الخالة. | خلفية منزلية هادئة جداً. | اترك السؤال واضحاً دون استعجال. |
-| 5 — ما سمعه وما ظنه | يشرح آدم أنه سمع القليل ثم ظن أن الأصوات اختفت. | بلا مؤثرات. | وقفة اختيارية: «ما الذي سمعه آدم؟ وما الذي ظنّه؟» |
-| 6 — الاستماع معاً | يقف آدم وخالته قرب الباب ويستمعان بهدوء. | هدوء طبيعي، بلا تصاعد تشويقي. | وقفة هادئة قبل صوت القطرة. |
+| 1 — أصوات الصباح | تقديم سبايك وحبه لأصوات الحديقة، ثم: «صباح الخير أيتها الحديقة!» | تغريد خفيف، ثم حفيف أوراق، ثم طنين بعيد وهادئ للنحلة. | فاصل قصير بين كل صوت. |
+| 2 — الهدوء | «وفي صباح يومٍ آخر، خرج سبايك ثم توقّف. كانت الحديقة هادئة.» | تخفت الأصوات إلى هدوء طبيعي، بلا موسيقى مخيفة. | صمت مريح لمدة ثانيتين تقريباً. |
+| 3 — تخمين سبايك | «ربما ذهبت الأصوات في إجازة!» ثم يسأل إبريق الماء. | لا مؤثر أثناء الكلام؛ يمكن ترك وقفة فكاهية صغيرة. | وقفة قصيرة للنظر إلى إبريق الماء. |
+| 4 — طلب المساعدة | سبايك: «خالتي سارة، أظن أن الحديقة فقدت أصواتها!» ثم سؤال الخالة. | خلفية منزلية هادئة جداً. | اترك السؤال واضحاً دون استعجال. |
+| 5 — ما سمعه وما ظنه | يشرح سبايك أنه سمع القليل ثم ظن أن الأصوات اختفت. | بلا مؤثرات. | وقفة اختيارية: «ما الذي سمعه سبايك؟ وما الذي ظنّه؟» |
+| 6 — الاستماع معاً | يقف سبايك وخالته قرب الباب ويستمعان بهدوء. | هدوء طبيعي، بلا تصاعد تشويقي. | وقفة هادئة قبل صوت القطرة. |
 | 7 — قطرة الماء | «قطرة!» ثم «قطرة، قطرتان!» | قطرة ماء خفيفة، ثم قطرتان أخف. | اترك فاصلاً بعد القطرة الأولى. |
 | 8 — حركة الورقة | «حفيف، حفيف!» ثم ظهور الحلزون ذي القبعة الورقية. | حفيف لطيف، بلا صوت مفاجئ. | وقفة للنظر إلى قبعة الحلزون. |
-| 9 — صوت بطن الحلزون | جملة الحلزون عن صوت بطنه، ثم ضحك آدم. | قرقرة قصيرة ومنخفضة. | يجب أن تكون مضحكة بلطف لا مفاجئة. |
+| 9 — صوت بطن الحلزون | جملة الحلزون عن صوت بطنه، ثم ضحك سبايك. | قرقرة قصيرة ومنخفضة. | يجب أن تكون مضحكة بلطف لا مفاجئة. |
 | 10 — صوت بعيد | تغريدة عصفور صغيرة، والنحلة تستريح. | تغريدة واحدة بعيدة. | وقفة قصيرة بعد التغريدة. |
-| 11 — ما لاحظه آدم | يذكر آدم أن بعض الأصوات خافتة أو بعيدة أو مستريحة. | بلا مؤثرات. | سؤال اختياري: «ماذا اكتشف آدم عندما استمع مرة أخرى؟» |
+| 11 — ما لاحظه سبايك | يذكر سبايك أن بعض الأصوات خافتة أو بعيدة أو مستريحة. | بلا مؤثرات. | سؤال اختياري: «ماذا اكتشف سبايك عندما استمع مرة أخرى؟» |
 | 12 — نهاية هادئة | تحية الحديقة، ثم أصوات القطرة والحفيف والتغريد والقرقرة. | الأصوات الأربعة منفصلة وواضحة وبمستوى هادئ. | ضحكة طبيعية ثم لحظة صمت. |
 
 ## 5. Recording and editing checklist
