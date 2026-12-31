@@ -1,0 +1,37 @@
+name: CE-G13 Isolated Prototype Check
+
+on:
+  push:
+    branches: ['prototype-ce-g13-*']
+    paths:
+      - 'public/prototypes/ce-g13/**'
+      - '.github/workflows/ce-g13-prototype.yml'
+  pull_request:
+    branches: [master, main]
+    paths:
+      - 'public/prototypes/ce-g13/**'
+      - '.github/workflows/ce-g13-prototype.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prototype:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check prototype JavaScript syntax
+        run: node --check public/prototypes/ce-g13/app.js
+      - name: Build application and copy isolated prototype
+        run: npm run build
+      - name: Verify prototype assets are present in build output
+        run: |
+          test -s dist/prototypes/ce-g13/index.html
+          test -s dist/prototypes/ce-g13/app.js
+          test -s dist/prototypes/ce-g13/style.css
