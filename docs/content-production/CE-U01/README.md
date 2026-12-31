@@ -50,7 +50,7 @@ This unit does **not** assess hearing, diagnose speech/language differences, or 
 - [CE-S07 language editor review brief](CE-S07_language_editor_review_brief_v0_1.md)
 - [CE-A06 family activity specification](CE-A06_neighbourhood_sound_walk_v0_1.md)
 - [CE-A06 caregiver activity card (full caregiver draft)](CE-A06_caregiver_activity_card_v0_1.md)
-- [CE-A06 concise caregiver card (one-page print-layout draft)](CE-A06_caregiver_activity_card_v0_2.md)
+- [CE-A06 concise caregiver card (revised v0.3 print-layout draft)](CE-A06_caregiver_activity_card_v0_2.md)
 
 ## Review gates before implementation
 
@@ -64,4 +64,4 @@ This unit does **not** assess hearing, diagnose speech/language differences, or 
 - [ ] Product owner approves the revised specifications.
 - [ ] Only after approval: prototype, supervised formative testing with caregiver consent, revision and technical implementation approval.
 
-**Current status:** The game has a screen-by-screen prototype blueprint, the story has a 12-spread illustration and audio storyboard plus a language-editor handoff brief, and the family activity has both a detailed caregiver draft and a shorter one-page print-layout draft. These are content-production artifacts only. No app code, runtime, database, timer, subscription or production catalogue has been changed.
+**Current status:** The game has a screen-by-screen prototype blueprint, the story has a 12-spread illustration and audio storyboard plus a language-editor handoff brief, and the family activity has both a detailed caregiver draft and a shorter revised one-page print-layout draft. These are content-production artifacts only. No app code, runtime, database, timer, subscription or production catalogue has been changed.
