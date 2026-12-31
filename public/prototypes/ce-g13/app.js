@@ -47,8 +47,53 @@ function renderSyllable(r){return `<div class="syllable-stage"><div class="sylla
 function renderSyllableChoices(r){app.querySelector('.prompt-row h1').textContent=t('syllableQ');const host=app.querySelector('.syllable-stage');host.innerHTML=`<div class="syllable-picture" aria-hidden="true">${r.target==='apple'?'🍎':'🍌'}</div><p class="syllable-instruction">${state.lang==='en'?'How many beats did you hear?':'كم مقطعاً سمعت؟'}</p><div class="choice-grid beat-choices">${[1,2,3].map(n=>`<button class="choice-card" data-beat="${n}" aria-label="${n} beats"><div class="beat-choice-dots">${'● '.repeat(n)}</div><span class="card-sound">${n} ${state.lang==='en'?'beats':'مقاطع'}</span></button>`).join('')}</div><button class="quiet" id="hear-beats-again">${state.lang==='en'?'Listen and watch again':'استمع وشاهد مرة أخرى'}</button>`;app.querySelectorAll('[data-beat]').forEach(b=>b.onclick=()=>chooseBeat(Number(b.dataset.beat),b));app.querySelector('#hear-beats-again').onclick=()=>{state.syllablePhase='model';renderRound();};}
 function animateBeatModel(count,runId,index=0,onDone=null){if(runId!==state.audioRun)return;app.querySelectorAll('.beat-stone').forEach(stone=>stone.classList.remove('active'));if(index>=count){onDone?.();return}app.querySelectorAll('.beat-stone')[index]?.classList.add('active');const spike=app.querySelector('.syllable-mascot .mascot');if(spike&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){spike.classList.remove('beat-bounce');void spike.offsetWidth;spike.classList.add('beat-bounce')}setTimeout(()=>animateBeatModel(count,runId,index+1,onDone),520)}
 function playRoundAudio(cancelFirst=true){const r=current(),d=DATA[state.lang];state.audioRun=(state.audioRun||0)+1;const runId=state.audioRun;if(r.type==='syllable'){app.querySelectorAll('.beat-stone').forEach(stone=>stone.classList.remove('active'));const reveal=app.querySelector('#show-beat-choices');if(reveal)reveal.disabled=true;speak('rabbit',cancelFirst,()=>{speak('Rabbit has two beats. Watch Spike hop twice.',false,()=>animateBeatModel(2,runId,0,()=>{speak(r.target,false,()=>{if(runId===state.audioRun){const next=app.querySelector('#show-beat-choices');if(next)next.disabled=false}})}) )});return}const lead=state.lang==='en'?(r.type==='rhyme'?'Which word sounds like '+r.target+' at the end?':'Which picture starts with the same first sound as '+r.target+'?'):(r.type==='first'?'أي صورة تبدأ بالصوت نفسه الذي نسمعه في كلمة '+r.target+'؟':'');speak(r.target,cancelFirst);if(lead)speak(lead,false);r.options.forEach(key=>speak((state.lang==='ar'?optionNamesForArabic(key):LABELS[state.lang][key])||key,false))}
-function optionNamesForArabic(key){return ({'شمس':'شمس','بَطَّة':'بطة','قمر':'قمر','شَجَرة':'شجرة'})[key]||key}function choose(key,button){const r=current(),ok=key===r.answer;if(ok){button.classList.add('correct');app.querySelectorAll('.choice-card').forEach(b=>b.disabled=true);const fb=app.querySelector('#feedback');fb.className='feedback';fb.textContent=r.feedback;speak(r.feedback);app.querySelector('#next').hidden=false;return}state.attempts++;const fb=app.querySelector('#feedback');fb.className='feedback try';fb.textContent=state.attempts===1?DATA[state.lang].try:r.feedback;speak(state.attempts===1?DATA[state.lang].try:r.feedback);if(state.attempts>=2){app.querySelectorAll('.choice-card').forEach(b=>b.disabled=true);app.querySelector(`[data-choice="${r.answer}"]`)?.classList.add('correct');app.querySelector('#next').hidden=false}else{playRoundAudio()}}
-function chooseBeat(n,button){const r=current();if(n===r.beats){button.classList.add('correct');app.querySelectorAll('[data-beat]').forEach(b=>b.disabled=true);app.querySelector('#feedback').textContent=r.feedback;speak(r.feedback);app.querySelector('#next').hidden=false}else{state.attempts++;const fb=app.querySelector('#feedback');fb.className='feedback try';fb.textContent=state.attempts===1?DATA[state.lang].try:r.feedback;speak(state.attempts===1?DATA[state.lang].try:r.feedback);if(state.attempts>=2){app.querySelectorAll('[data-beat]').forEach(b=>b.disabled=true);app.querySelector(`[data-beat="${r.beats}"]`)?.classList.add('correct');app.querySelector('#next').hidden=false}}}
+function optionNamesForArabic(key){return ({'شمس':'شمس','بَطَّة':'بطة','قمر':'قمر','شَجَرة':'شجرة'})[key]||key}
+function choose(key,button){
+ const r=current();
+ if(key===r.answer){
+  button.classList.add('correct');
+  app.querySelectorAll('.choice-card').forEach(b=>b.disabled=true);
+  const fb=app.querySelector('#feedback');fb.className='feedback';fb.textContent=r.feedback;
+  speak(r.feedback,true);
+  app.querySelector('#next').hidden=false;
+  return;
+ }
+ state.attempts++;
+ const fb=app.querySelector('#feedback');fb.className='feedback try';
+ if(state.attempts===1){
+  fb.textContent=DATA[state.lang].try;
+  speak(DATA[state.lang].try,true,()=>playRoundAudio(false));
+  return;
+ }
+ fb.textContent=r.feedback;
+ app.querySelectorAll('.choice-card').forEach(b=>b.disabled=true);
+ app.querySelector(`[data-choice="${r.answer}"]`)?.classList.add('correct');
+ app.querySelector('#next').hidden=false;
+ speak(r.feedback,true,()=>speak(r.target,false,()=>speak(r.answer,false)));
+}
+function chooseBeat(n,button){
+ const r=current();
+ if(n===r.beats){
+  button.classList.add('correct');
+  app.querySelectorAll('[data-beat]').forEach(b=>b.disabled=true);
+  const fb=app.querySelector('#feedback');fb.className='feedback';fb.textContent=r.feedback;
+  speak(r.feedback,true);
+  app.querySelector('#next').hidden=false;
+  return;
+ }
+ state.attempts++;
+ const fb=app.querySelector('#feedback');fb.className='feedback try';
+ if(state.attempts===1){
+  fb.textContent=DATA[state.lang].try;
+  speak(DATA[state.lang].try,true,()=>speak(r.target,false));
+  return;
+ }
+ fb.textContent=r.feedback;
+ app.querySelectorAll('[data-beat]').forEach(b=>b.disabled=true);
+ app.querySelector(`[data-beat="${r.beats}"]`)?.classList.add('correct');
+ app.querySelector('#next').hidden=false;
+ speak(r.feedback,true,()=>speak(r.target,false));
+}
 function advance(){if(state.round<DATA[state.lang].rounds.length-1){state.round++;renderRound()}else{renderFinish()}}
 function renderFinish(){const d=DATA[state.lang];app.innerHTML=`<section class="panel"><div class="brand-row"><span class="brand">${d.brand}</span></div><div class="finish-mark" aria-hidden="true">🌿</div><h1>${d.finish}</h1><p class="subtitle">${d.finishText}</p><div class="end-summary">${d.audioNote}<br><br>${state.lang==='en'?'You can play again or finish here.':'يمكنك اللعب مرة أخرى أو إنهاء النشاط هنا.'}</div><div class="actions"><button class="primary" id="again">${d.again}</button><button class="secondary" id="home">${d.home}</button></div></section>`;app.querySelector('#again').onclick=()=>{state.round=0;renderRound()};app.querySelector('#home').onclick=renderWelcome;}
 renderWelcome();
