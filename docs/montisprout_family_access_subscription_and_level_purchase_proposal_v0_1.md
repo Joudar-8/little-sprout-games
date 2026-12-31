@@ -53,7 +53,7 @@ Requirements:
 2. The parent can review what the level includes, its age range, price, language availability and whether the purchase is permanent.
 3. A completed lower level remains completed. Buying the next level must not reset, overwrite or hide previous progress.
 4. The purchased level is permanently available to that family account if sold as a one-time purchase. This permanence must be stated before confirmation.
-5. The one-time purchase unlocks only the level content package explicitly listed and available at the time of purchase (a clearly versioned snapshot). Future additions or updates to that level are not automatically included; they are available through an active subscription or a separately disclosed purchase.
+5. The one-time purchase unlocks only the level content package explicitly listed and available at the time of purchase (a clearly versioned snapshot). Future additions or updates to that level are not automatically included in the old purchase. If offered, the family may buy a later update or content pack separately as an additional one-time purchase, or access updates included in the subscription catalogue while an active subscription is maintained.
 6. If some content in that level is unavailable in the selected language or has not passed release review, it must be clearly excluded from the offer.
 7. Completion of a level is a possible parent-facing recommendation point, not an automatic instruction to advance. Age suitability and the child's readiness take priority over completion badges or scores.
 
@@ -63,7 +63,7 @@ Requirements:
 
 The product must explain the difference clearly:
 - **Subscription:** access while active to the current subscription catalogue and future included updates across all three age levels.
-- **Permanent level purchase:** lasting access to the versioned level package listed at the time of purchase; later additions are not included automatically.
+- **Permanent level purchase:** lasting access to the versioned level package listed at the time of purchase; later additions are excluded, but may be purchased separately when offered.
 - **Permanent individual game or bundle purchase:** lasting access only to the specifically purchased game(s), unless the offer explicitly states otherwise.
 
 If a family already owns a level permanently and later subscribes, the subscription may provide access to the remaining included content. When the subscription ends, the permanent level entitlement remains.
@@ -102,13 +102,13 @@ The parent gate is a friction barrier for accidental child access, not strong id
 - A subscription opens all three age levels.
 - The second child's subscription costs 50% of the standard subscription price.
 - A parent may buy the next higher age level as a standalone option after the child completes the currently available level and the family wants to continue.
-- A one-time level purchase covers only the current, explicitly listed content package at purchase; future updates are included through an active subscription, not automatically added to the old one-time purchase.
+- A one-time level purchase covers only the current, explicitly listed content package at purchase; future updates are not added to the old one-time purchase automatically; separately offered update/content packs may be purchased, while subscription-included updates are accessible during an active subscription.
 
 **Still open before implementation:**
 - Final annual price: €69.99 or €79.99.
 - Exact price and price mapping for a standalone age-level package; evaluate the single-game, 3-game-bundle and 5-game-bundle price points, without assuming any is appropriate.
 - A special individually determined discount for a third or subsequent child; no automatic percentage has been approved.
-- Future content updates are subscription access while active; one-time level purchases cover only the clearly listed content version available at purchase.
+- Future updates are accessible through an active subscription while it is active, or may be sold separately as additional one-time update/content packs; they are never added automatically to an earlier one-time purchase.
 - Whether game bundles and standalone level packages coexist at launch.
 - Market-specific price tiers, tax display, refunds, cancellation, restore purchases and store billing details.
 - Exact family-account and entitlement data model.
