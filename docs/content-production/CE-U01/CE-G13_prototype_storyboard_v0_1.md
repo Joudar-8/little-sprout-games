@@ -7,7 +7,7 @@
 
 ## 1. Prototype decision
 
-Build a calm, picture-led listening experience with one interaction per screen. Adam, a friendly hedgehog detective, is a guide, not a scorekeeper. The prototype should demonstrate the English path first while keeping the content model language-neutral. The MSA path is a separate content sequence, not a translated copy.
+Build a calm, picture-led listening experience with one interaction per screen. Spike, a friendly hedgehog detective, is a guide, not a scorekeeper. The prototype should demonstrate the English path first while keeping the content model language-neutral. The MSA path is a separate content sequence, not a translated copy.
 
 **Core loop:** listen → notice → choose or tap → receive a model → decide whether to try another clue or finish.
 
@@ -17,21 +17,21 @@ The prototype must not imply that a child has a hearing, speech or learning prob
 
 | Screen | Purpose | Child sees | Child can do | Exit / saved state |
 |---|---|---|---|---|
-| 0. Arrival | Establish safety and agency | Adam beside a quiet garden listening post; one large Start card | Start, hear instructions, leave | No progress required |
-| 1. How to listen | Model the action | Adam listens to a short word; one large picture appears, then Adam demonstrates a match | Replay model; continue | Tutorial viewed |
+| 0. Arrival | Establish safety and agency | Spike beside a quiet garden listening post; one large Start card | Start, hear instructions, leave | No progress required |
+| 1. How to listen | Model the action | Spike listens to a short word; one large picture appears, then Spike demonstrates a match | Replay model; continue | Tutorial viewed |
 | 2. Clue card | Signal the round type without text dependence | A simple ear / rhythm / matching visual symbol; spoken invitation | Continue or finish | Round not yet started |
 | 3. Listen | Present target word or spoken example | One focal picture; subtle audio-play indicator | Replay; pause; continue when ready | Target prompt ID and replay count |
 | 4. Choose | Make the response accessible | Two large picture cards with generous spacing | Tap either picture; optional adult-supported pointing alternative | Selected choice; no time limit |
-| 5. Feedback | Explain and model | Adam reacts warmly; selected and model picture remain visible | Listen again, try once more, or continue | Prompt outcome and whether model was shown |
+| 5. Feedback | Explain and model | Spike reacts warmly; selected and model picture remain visible | Listen again, try once more, or continue | Prompt outcome and whether model was shown |
 | 6. Round pause | Offer control | Two clear choices: another clue / finish for now | Continue or finish | Completed round checkpoint |
-| 7. Gentle close | Reflect without scoring | Adam places one listening clue in a small notebook | Finish; optionally replay a favourite example | Session end reason and completed prompts |
+| 7. Gentle close | Reflect without scoring | Spike places one listening clue in a small notebook | Finish; optionally replay a favourite example | Session end reason and completed prompts |
 
 **Do not place a persistent score, timer, streak, progress percentage or locked-content teaser on child screens.** A small sequence of clue pictures may show what has been explored, but it must not imply ranking or failure.
 
 ## 3. English pilot storyboard
 
 ### Welcome and model
-- Adam: “Hello, listening detective. We can listen, look and notice. You can tap a picture. You do not need to say anything.”
+- Spike: “Hello, listening detective. We can listen, look and notice. You can tap a picture. You do not need to say anything.”
 - Show one demonstration with no response demanded.
 - Model a target such as “cat” and pair it with “hat”; visibly emphasise the shared ending through a gentle sound-wave animation, not written letters.
 - Keep the model under 40 seconds and allow skip after the first demonstration.
@@ -65,7 +65,7 @@ The prototype must not imply that a child has a hearing, speech or learning prob
 - This extension is only included after reviewer approval and only if the child has completed the model and earlier clues comfortably. It is not required for completion.
 
 ### Close
-- Adam: “You noticed some sounds today. Would you like to finish, or listen to one clue again?”
+- Spike: “You noticed some sounds today. Would you like to finish, or listen to one clue again?”
 - No star rating, reward chest, celebratory explosion or comparison with other children.
 
 ## 4. MSA Arabic content path — separate storyboard
@@ -99,7 +99,7 @@ The first Arabic prototype should use initial-sound noticing only unless a nativ
 **Art direction:** tactile paper-cut / soft painted garden world; warm natural materials; rounded silhouettes; expressive but restrained faces. Use a small palette with strong luminance contrast. Avoid neon saturation, busy textures, excessive motion and visual clutter. This is a direction for an illustrator to explore, not a locked brand palette.
 
 **Required assets**
-1. Adam character: neutral, listening, curious, encouraging poses.
+1. Spike character: neutral, listening, curious, encouraging poses.
 2. Garden listening-post background with quiet negative space.
 3. Picture cards for every approved word, each isolated on a calm background.
 4. Clue symbols: rhyme / rhythm / first-sound; distinguish by shape and icon, not colour alone.
