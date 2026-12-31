@@ -33,10 +33,10 @@ Create a model sheet for each character before final spreads. Include front, sid
 
 ### Spike — hedgehog child character
 - Small, rounded hedgehog with a distinctive, easy-to-recognise silhouette.
-- Soft brown / warm neutral face and body; short, rounded spines with a controlled silhouette. Spines must not look sharp or dangerous.
+- Cream muzzle and belly; medium-brown, soft rounded spines with a controlled silhouette. Spines must not look sharp or dangerous.
 - Large, attentive eyes and small nose; expressive ears are important because he listens by tilting one ear and then the other.
+- **Locked approved concept accessory:** forest-green scarf with a small leaf emblem. Preserve its colour, shape and placement consistently across all spreads; do not omit or redesign it.
 - No human first name is assigned to an animal; the approved name is **Spike / سبايك** in both language tracks.
-- No outfit is required. If the illustrator proposes one, keep it simple and identical across all spreads; do not add accessories that obscure his body language.
 - Required poses: greeting the garden; one-ear tilt; two-ear listening; detective-like playful thought; asking Aunt Sara; quiet listening; noticing a droplet; smiling at the snail; laughing; relaxed closing pose.
 
 ### Aunt Sara — trusted adult
