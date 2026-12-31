@@ -83,7 +83,7 @@ The existing MSA draft is an age-adapted version, not a literal translation. The
 - **Sound distinction:** choose consistent child-friendly onomatopoeia for water, leaves, bird and snail; avoid inconsistent sound spellings.
 - **Dialogue:** test whether Aunt Sara's explanation distinguishes hearing from guessing without sounding abstract or preachy.
 - **Regional comprehension:** MSA is the written/audio track, but the editor should consider how children from different Arabic-speaking homes encounter the vocabulary.
-- **Character relationship:** verify that «خالتي ريما» is natural for the intended family-neutral story context; change if needed.
+- **Character relationship:** verify that «خالتي سارة» is natural for the intended family-neutral story context; change if needed.
 - **Snail humour:** ensure the tummy joke is understandable and kind, without shame or confusing bodily imagery.
 - **Length:** time the Arabic read-aloud independently; do not force it to match the English recording duration.
 
