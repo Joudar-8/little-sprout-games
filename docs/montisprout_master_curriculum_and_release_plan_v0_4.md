@@ -1,7 +1,7 @@
 # MontiSprout — Master Curriculum, Language Strategy & Phased Release Plan (v0.4)
 
 **Version:** 0.4 — consolidated review revision  
-**Branch:** `curriculum-master-plan-v0-4`  
+**Branch:** `curriculum-master-plan-v0-4-1`  
 **Status:** Product-owner study draft. Not educator-approved, child-tested, clinically validated, production-ready, or a guaranteed delivery schedule.  
 **Baseline:** Builds on the full 45-game / 21-story / 21-activity curriculum in [v0.3](https://github.com/Joudar-8/little-sprout-games/blob/curriculum-master-plan-v0-3/docs/montisprout_master_curriculum_and_release_plan_v0_3.md). This document is the controlling v0.4 revision: its explicit changes supersede conflicting v0.3 entries; unchanged catalogue entries retain their v0.3 specifications.  
 **Decision boundary:** Documentation and planning only. No game, story, activity, language pack, entitlement, timer, database, progress schema, or runtime change is authorized by this document.
