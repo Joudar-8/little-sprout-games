@@ -20,7 +20,7 @@ Then open `/prototypes/ce-g13/index.html` on the same host. The files are in Vit
 - English sequence: rhyme (cat/hat, bee/tree), syllable listening (apple, banana), initial-sound noticing (moon/mouse).
 - MSA Arabic sequence: two independently authored initial-sound rounds (باب/بَطَّة and شمس/شَجَرة).
 - Spike the hedgehog visual, illustrated choice cards, spoken target and choice labels, replay, gentle feedback, optional retry and a calm finish.
-- Syllable model-first interaction: whole word, Spike's spoken beat model with sequential visual pulses, then one/two/three-dot choices and replay.
+- Syllable model-first interaction: whole word, a Spike bounce paired with each sequential spoken-beat pulse, then one/two/three-dot choices and replay.
 - Responsive layout, RTL support, keyboard focus visibility and reduced-motion support.
 
 ## Important limitations
