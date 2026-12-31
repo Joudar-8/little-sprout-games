@@ -94,7 +94,7 @@ Never say the child “failed,” “is behind,” or “is bad at listening.”
 - Calm, warm garden-detective setting; one clear focal action at a time.
 - Large, recognisable illustrations with uncluttered backgrounds.
 - Two choices initially; three only when the child is comfortable.
-- Audio word precedes or accompanies the picture prompt; avoid background music under target words.
+- Audio word precedes or accompanies the picture prompt; avoid background music under target words. For syllable tasks, show the model before asking the child to count or choose.
 - Replay control is visible and accessible.
 - Captions or visual equivalents communicate instructions, but written letters are not used as clues in the first pilot.
 - Avoid relying on colour alone to distinguish choices.
