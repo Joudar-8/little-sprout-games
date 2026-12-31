@@ -21,12 +21,12 @@ Record browser and version, operating system, device class, selected language, s
 | F06 | Correct answer | Select the intended picture | Supportive feedback appears and next action becomes available. |
 | F07 | First non-matching choice | Select the other picture once | Calm support appears; no buzzer, penalty or score loss. |
 | F08 | Repeated non-matching choice | Select the other picture again | The model is shown and the child can continue; no endless retry loop. |
-| F09 | Syllable model | Start apple / banana prompt | Whole target word is spoken naturally first; visual beat pulses follow; no synthetic fragments such as “ap” / “ple” or “ba” / “na” are spoken. |
-| F10 | Beat replay | Use “Listen and watch again” | Whole word is replayed, then visual pulses repeat; the answer question is not shown before the model completes. |
+| F09 | Syllable model | Start apple / banana prompt | A separate practice word (“rabbit”) is demonstrated with two visual hops; the target word is then spoken without displaying its answer count; no synthetic fragments such as “ap” / “ple” or “ba” / “na” are spoken. |
+| F10 | Beat replay | Use “Listen and watch again” | The practice-word demonstration repeats, then the whole target word is replayed without revealing its beat count; the answer question is not shown before the audio/model sequence completes. |
 | F11 | Beat choice | Select one, two or three dots | Correct choice gives supportive feedback; an alternate choice is handled without punitive language. |
 | F12 | Finish | Complete the final prompt | Calm closing screen appears; replay and home actions work. |
 | F13 | Exit | End a prompt, then restart | Speech queue is cancelled and a new session starts cleanly. |
-| F14 | Beat-choice replay | Reach the one/two/three-dot question, then use the top replay button | The screen returns to the listening model, replays the whole word, shows the visual beat markers, and only then presents the question again. |
+| F14 | Beat-choice replay | Reach the one/two/three-dot question, then use the top replay button | The screen returns to the listening model, repeats the separate practice demonstration, replays the target word without revealing its answer count, and only then presents the question again. |
 | F15 | Stale beat animation | Replay or leave while visual beat markers are appearing | Old marker callbacks do not continue changing a later screen; the new round remains responsive. |
 
 ## Accessibility and device checks
