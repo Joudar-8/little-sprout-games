@@ -25,7 +25,7 @@ At 4–5, children can enjoy noticing similarities in spoken words when examples
 
 ## 3. Experience concept
 
-The child joins Adam, a friendly hedgehog detective, who has three “listening clues.” The character asks the child to listen and notice; there is no mystery about a missing person or frightening event.
+The child joins Spike, a friendly hedgehog detective, who has three “listening clues.” The character asks the child to listen and notice; there is no mystery about a missing person or frightening event.
 
 The game uses three possible round families:
 
@@ -39,11 +39,11 @@ Only the rounds approved for the selected language are shown. Do not force a lan
 
 ### English track — draft for reviewer approval
 
-1. **Welcome and model (30–45 seconds):** Adam says, “Detectives listen carefully. You can tap a picture or tell me what you notice.” Demonstrate one example without asking the child to answer.
+1. **Welcome and model (30–45 seconds):** Spike says, “Detectives listen carefully. You can tap a picture or tell me what you notice.” Demonstrate one example without asking the child to answer.
 2. **Rhyme round (2 prompts):** Hear “cat”; choose which of two pictures has a word that rhymes: hat or sun. Repeat with a reviewer-approved familiar pair such as bee/tree. Avoid written words.
 3. **Syllable round (2 prompts):** Hear a familiar word and tap along to its spoken beats. Candidate words: apple (2), banana (3). Audio and pacing must be reviewed for dialect and pronunciation.
 4. **Optional first-sound extension (1–2 prompts):** Hear “moon”; choose mouse or sun. Use only if the English reviewer confirms that the contrast is clear and the child has had sufficient modelling.
-5. **Close:** Adam reflects, “You listened closely. What sound did you notice?” The child may answer, point to a picture or simply finish.
+5. **Close:** Spike reflects, “You listened closely. What sound did you notice?” The child may answer, point to a picture or simply finish.
 
 The first-sound extension is optional in this pilot. Do not lengthen the session merely to include all three families.
 
@@ -73,7 +73,7 @@ No Arabic letters are displayed as the answer. The task is listening to spoken s
 
 ## 6. Modelling, progression and scaffolding
 
-- **Level 0 — Notice:** Play the target word and show one picture; Adam models what to listen for.
+- **Level 0 — Notice:** Play the target word and show one picture; Spike models what to listen for.
 - **Level 1 — Guided choice:** Two picture choices; replay the word once on request.
 - **Level 2 — Independent choice:** Two or three choices after the child has seen a model.
 - **Level 3 — Explain or show (optional):** Ask what the child noticed; accept gesture, pointing, speech or no response.
