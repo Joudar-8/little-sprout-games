@@ -24,7 +24,7 @@ A paid monthly or annual subscription unlocks **all three age levels**. It inclu
 - Access to subscription content lasts while the subscription is active, subject to the store's billing, renewal and cancellation rules.
 - When a subscription expires or is cancelled, subscription-only access ends; progress records must not be deleted.
 - Content purchased separately on a permanent basis remains available after subscription expiry.
-- The exact treatment of future content waves must be disclosed before purchase and must not be implied to be included if it is not.
+- While active, the subscription covers the current included catalogue and future content updates added to the subscription catalogue across all three levels. The exact inclusion and availability of each update must be disclosed in the offer. After the subscription ends, subscription-only access to that content ends, but progress remains.
 
 ## 3. Family second-child discount
 
@@ -37,7 +37,7 @@ The discount is intended to apply to the same subscription period selected for t
 Illustrative euro calculations (final store price tiers may round):
 - Standard monthly proposal: €9.99.
 - Second-child monthly calculation: €4.995 before store price-tier rounding.
-- Standard annual proposal: €69.99 or €79.99; the final standard annual price remains undecided.
+- Standard annual proposal: €69.99 or €79.99; keep both alternatives open for later decision.
 - The second-child annual price is 50% of whichever annual price is ultimately selected.
 
 **Scope still requiring owner confirmation:** this decision defines the second child. It does not yet define pricing for a third or subsequent child, whether the discount can be transferred between profiles, or how eligibility is verified when a family changes its child profiles. Do not silently extend the 50% rule to all additional children.
@@ -53,17 +53,17 @@ Requirements:
 2. The parent can review what the level includes, its age range, price, language availability and whether the purchase is permanent.
 3. A completed lower level remains completed. Buying the next level must not reset, overwrite or hide previous progress.
 4. The purchased level is permanently available to that family account if sold as a one-time purchase. This permanence must be stated before confirmation.
-5. The purchase unlocks the defined content package for that level, not merely a vague promise of future content.
+5. The one-time purchase unlocks only the level content package explicitly listed and available at the time of purchase (a clearly versioned snapshot). Future additions or updates to that level are not automatically included; they are available through an active subscription or a separately disclosed purchase.
 6. If some content in that level is unavailable in the selected language or has not passed release review, it must be clearly excluded from the offer.
 7. Completion of a level is a possible parent-facing recommendation point, not an automatic instruction to advance. Age suitability and the child's readiness take priority over completion badges or scores.
 
-**Price:** not set. Do not infer the level price from the individual-game or bundle proposals. It needs a separate value and market review.
+**Price:** not finalized. The owner wants to evaluate level-package price points benchmarked against the existing single-game, 3-game-bundle or 5-game-bundle price options. These are pricing hypotheses only, not a confirmed price mapping. A level contains substantially more than one game, so equating its price to a small game bundle may undervalue the package; compare perceived value, content volume, production cost and subscription cannibalisation before deciding.
 
 ## 5. Relationship between subscriptions and permanent purchases
 
 The product must explain the difference clearly:
-- **Subscription:** temporary access while active to all included subscription content across all three age levels.
-- **Permanent level purchase:** lasting access to the purchased level package.
+- **Subscription:** access while active to the current subscription catalogue and future included updates across all three age levels.
+- **Permanent level purchase:** lasting access to the versioned level package listed at the time of purchase; later additions are not included automatically.
 - **Permanent individual game or bundle purchase:** lasting access only to the specifically purchased game(s), unless the offer explicitly states otherwise.
 
 If a family already owns a level permanently and later subscribes, the subscription may provide access to the remaining included content. When the subscription ends, the permanent level entitlement remains.
@@ -81,7 +81,7 @@ Do not charge twice for content the family already owns. Before checkout, show t
 | Annual subscription | €69.99 or €79.99 | Two alternatives; undecided |
 | Second child's monthly subscription | 50% of selected standard monthly price | Owner decision recorded; store rounding TBD |
 | Second child's annual subscription | 50% of selected standard annual price | Owner decision recorded; annual base price TBD |
-| Standalone higher-level unlock | TBD | Requires separate pricing study |
+| Standalone higher-level unlock | Test price points equivalent to the proposed single-game, 3-game-bundle or 5-game-bundle tiers | Hypotheses only; exact mapping and price TBD |
 
 All prices may vary by market. Before launch, calculate net proceeds after VAT/tax, platform commission, refunds, currency conversion and local store price tiers. Test the value relationship between permanent purchases and subscription access so that a one-time purchase is not misleadingly presented as equivalent to an ongoing subscription.
 
@@ -102,12 +102,13 @@ The parent gate is a friction barrier for accidental child access, not strong id
 - A subscription opens all three age levels.
 - The second child's subscription costs 50% of the standard subscription price.
 - A parent may buy the next higher age level as a standalone option after the child completes the currently available level and the family wants to continue.
+- A one-time level purchase covers only the current, explicitly listed content package at purchase; future updates are included through an active subscription, not automatically added to the old one-time purchase.
 
 **Still open before implementation:**
 - Final annual price: €69.99 or €79.99.
-- Price of a standalone age-level package.
-- Whether a third or subsequent child receives a discount.
-- Whether permanent level packages include all current and future content in that age band, or a clearly versioned content list.
+- Exact price and price mapping for a standalone age-level package; evaluate the single-game, 3-game-bundle and 5-game-bundle price points, without assuming any is appropriate.
+- A special individually determined discount for a third or subsequent child; no automatic percentage has been approved.
+- Future content updates are subscription access while active; one-time level purchases cover only the clearly listed content version available at purchase.
 - Whether game bundles and standalone level packages coexist at launch.
 - Market-specific price tiers, tax display, refunds, cancellation, restore purchases and store billing details.
 - Exact family-account and entitlement data model.
