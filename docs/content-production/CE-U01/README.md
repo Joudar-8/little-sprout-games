@@ -43,6 +43,7 @@ This unit does **not** assess hearing, diagnose speech/language differences, or 
 - [CE-G13 bilingual prompt content matrix](CE-G13_prompt_content_matrix_v0_1.md)
 - [CE-S07 story manuscript and production brief](CE-S07_the_day_the_garden_went_quiet_v0_1.md)
 - [CE-S07 illustrated storyboard and read-aloud production notes](CE-S07_illustrated_storyboard_v0_1.md)
+- [CE-S07 bilingual read-aloud audio script and cue sheet](CE-S07_read_aloud_audio_script_v0_1.md)
 - [CE-A06 family activity specification](CE-A06_neighbourhood_sound_walk_v0_1.md)
 - [CE-A06 caregiver activity card (printable draft)](CE-A06_caregiver_activity_card_v0_1.md)
 
