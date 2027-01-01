@@ -1,29 +1,41 @@
-# CE-S07 — Story illustration uploads
+# CE-S07 — Approved Story Illustration Set
 
-Story: **The Day the Garden Went Quiet**  
-Arabic: **اليوم الذي هدأت فيه أصوات الحديقة**  
-Level: Curious Explorer (ages 4–5)
+**Story:** The Day the Garden Went Quiet  
+**Arabic:** اليوم الذي هدأت فيه أصوات الحديقة  
+**Level:** Curious Explorer (ages 4–5)  
+**Runtime story ID:** `story_ce_s07_garden_quiet`
 
-## Upload instructions
-Upload the twelve final illustration files directly into this folder. Keep the filenames exactly as listed:
+## Production files
 
-1. `ce-s07-01-good-morning-garden.png`
-2. `ce-s07-02-something-has-changed.png`
-3. `ce-s07-03-did-you-hear-anything.png`
-4. `ce-s07-04-aunt-sara-listens.png`
-5. `ce-s07-05-heard-and-guessed.png`
-6. `ce-s07-06-listen-together.png`
-7. `ce-s07-07-drip-drip-into-the-puddle.png`
-8. `ce-s07-08-the-snail-is-revealed.png`
-9. `ce-s07-09-a-snail-tummy-rumble.png`
-10. `ce-s07-10-the-bird-and-resting-bee.png`
-11. `ce-s07-11-spike-understands.png`
-12. `ce-s07-12-good-morning-quiet-garden.png`
+The twelve individually uploaded PNG illustrations are the production sequence. Their numeric filenames intentionally match the twelve storyboard spreads and the runtime page order.
 
-## Important
-- Upload one separate PNG per story spread; do not upload a contact sheet.
-- Keep the approved Style B character designs consistent: Spike wears his forest-green scarf; Aunt Sara is a human adult woman; the snail remains much smaller than Spike.
-- The snail must not appear before scene 8.
-- In scene 10, the bee is resting under a broad leaf with still wings; it is not buzzing. Do not replace it with a ladybug.
-- Keep the same garden geography, lighting, palette, and watercolor picture-book style throughout.
-- These are source assets awaiting visual review and runtime integration. Do not modify application code as part of the upload.
+| Spread | File | Scene |
+|---:|---|---|
+| 1 | `1.png` | Morning chorus |
+| 2 | `2.png` | The change — quiet garden |
+| 3 | `3.png` | Spike's funny guess and the watering can |
+| 4 | `4.png` | Spike asks Aunt Sara for help |
+| 5 | `5.png` | What Spike heard and what he guessed |
+| 6 | `6.png` | Listening together |
+| 7 | `7.png` | First discovery — raindrop into puddle |
+| 8 | `8.png` | The snail is revealed |
+| 9 | `9.png` | The snail's tummy joke |
+| 10 | `10.png` | Distant bird and resting bee |
+| 11 | `11.png` | Spike understands |
+| 12 | `12.png` | A quiet answer — closing garden |
+
+## Visual review
+
+The owner reviewed the twelve images against the storyboard and confirmed the scene-to-image matches in exact numerical order. The set is accepted for story-scene matching. Two optional high-resolution polish observations remain: the snail's leaf hat appears to rest on its shell in image 12, and the resting bee's wing detail looks slightly merged in image 11. Neither changes the approved scene mapping.
+
+The earlier twenty JPGs in `docs/design-source/CE-S07/` are retained as historical source/reference material. They are not the production page sequence and must not be deleted or substituted for these twelve PNGs.
+
+## Runtime and remaining gates
+
+- The bilingual CE-S07 story is connected to these twelve files in `src/stories.js` as a separate story entry.
+- Each spread has English and Arabic text and localized image alt text.
+- The existing reader presents one illustration per spread and uses the existing user-initiated read-aloud control.
+- No studio narration has been recorded or attached. Browser/device text-to-speech is a fallback, not a finished voice recording.
+- Native English/MSA editorial review, educator review, accessibility/safeguarding review, actual browser/mobile QA, and release approval remain separate gates.
+
+Do not rename, reorder, replace, or delete these files without an explicit asset review.
