@@ -121,6 +121,6 @@ This records the owner's confirmation that specialist reviews took place. It doe
 
 ## 8. Next authorised planning step
 
-The first screen-state and asset-list specifications are now prepared for CE-G05, CE-G03 and LB-G04. Review and reconcile these documents, then classify all 30 launch games by interaction family to identify any additional representative mechanics before beginning clickable prototypes. Prototype and test one representative game at a time; do not build all 30 in parallel.
+The first screen-state and asset-list specifications are prepared for CE-G05, CE-G03 and LB-G04. The 30-game interaction-family inventory is now complete: it identifies 22 families and recommends a staged portfolio of up to 15 representative game slices (including the first three), rather than assuming three prototypes cover all mechanics. Review the three specifications and the inventory, then approve or adjust the proposed prototype coverage and order before clickable prototyping. Prototype one representative interaction at a time; do not build all 30 in parallel.
 
 Clickable prototypes, artwork/audio production, runtime changes and implementation remain gated by the relevant subsequent reviews and approvals.
