@@ -2,7 +2,7 @@
 
 **Branch:** `content-production-ce-u01-v0-1`  
 **Status:** E0 test protocol draft. This is a proposed validation method, not evidence that any prototype has been built or tested.  
-**Applies to:** LS-C01 The Gentle Shadow Garden; CE-C01 The Measuring Garden; LB-C01 Map Makers — The Helpful Route.  
+**Applies to:** Gentle Shadow Garden mapped to CE-G05 (legacy draft label LS-C01); The Measuring Garden mapped to CE-G03 (legacy draft label CE-C01). Map Makers (LB-C01) is retained as a reserve/future concept only and is excluded from current prototype validation until separately approved.  
 **Purpose:** Give the design team, educator reviewer and caregiver a consistent way to inspect whether each prototype tests its intended learning action without confusing interface difficulty with learning.
 
 ---
@@ -101,7 +101,7 @@ A stopped session is not a failed child attempt. Record the design or safeguardi
 
 ---
 
-# 4. LS-C01 — The Gentle Shadow Garden
+# 4. Gentle Shadow Garden — CE-G05 Shadow Scientists (legacy draft label: LS-C01)
 
 ## Intended learning action
 
@@ -168,7 +168,7 @@ Do not treat one correct tap as proof of understanding. Look for attention to th
 
 ---
 
-# 5. CE-C01 — The Measuring Garden
+# 5. The Measuring Garden — CE-G03 Measure With Footprints (legacy draft label: CE-C01)
 
 ## Intended learning action
 
@@ -242,7 +242,7 @@ The child iterates identical informal units from a clear start to a clear finish
 
 ---
 
-# 6. LB-C01 — Map Makers: The Helpful Route
+# 6. Map Makers — The Helpful Route (reserve/future; validation deferred pending separate scope approval)
 
 ## Intended learning action
 
