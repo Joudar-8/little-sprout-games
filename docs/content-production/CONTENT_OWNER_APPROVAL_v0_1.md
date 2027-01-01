@@ -35,3 +35,10 @@ Age bands:
 Prepare the production handoff for the 30 launch games before implementation. The handoff should define, for every game, its primary learning objective, age-appropriate interaction flow, screen states, assets and audio requirements, feedback and accessibility behaviour, edge cases, and measurable acceptance criteria. Preserve the approved bilingual content and the three-level learning progression.
 
 **Recorded from the project owner's explicit confirmation in the project conversation on 1 January 2027.**
+
+
+## Owner clarification — specialist review status (1 January 2027)
+
+The product owner subsequently confirmed that **all subject areas in the MontiSprout content files have been reviewed by specialists**, including Arabic language, science and geometry/spatial topics. This clarification updates the review-status context above; it does not retroactively claim that this owner-approval record is an independent external sign-off, identify individual reviewers, or assert that every possible reviewer observation has been closed.
+
+Final voice recording and in-device pronunciation/playback checks, child/caregiver formative testing, accessibility/device validation, implementation and release approval remain separate activities. The launch scope remains 30 games, 21 bilingual stories and 21 bilingual daily-life activities.
