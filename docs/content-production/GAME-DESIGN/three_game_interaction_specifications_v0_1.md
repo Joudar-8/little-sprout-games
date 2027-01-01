@@ -136,6 +136,7 @@ For a prototype, progress may be held locally in temporary session state. If the
 - Two large visual answer cards:
   - shadow becomes larger;
   - shadow becomes smaller.
+- An optional neutral “Not sure” text control may appear separately; it is not a third scored answer and proceeds to the observation.
 - Both choices use clear silhouette examples, not colour alone.
 
 **Prompt:** “What might happen to the shadow when the can moves closer to the light?”
@@ -146,7 +147,7 @@ For a prototype, progress may be held locally in temporary session state. If the
 - Prompt replay.
 
 **Behaviour:**
-- First tap records a prediction and moves to reveal.
+- A tap on either visual answer records a prediction and moves to reveal. If “Not sure” is enabled, it proceeds to reveal without recording a scored prediction.
 - No penalty for either choice.
 - Do not display a red cross, sad face or negative sound.
 - Do not disable replay after a choice.
