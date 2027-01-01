@@ -71,7 +71,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 
 - English LTR and Arabic RTL must preserve logical order and clear visual hierarchy. Do not mirror diagrams, letters, routes or object artwork automatically.
 - Arabic must shape correctly and be tested with punctuation, diacritics and mixed numerals. Avoid splitting connected Arabic words across lines.
-- EN and MSA strings in the manuscripts are draft copy. Native child-language review is required for grammar, vocabulary, naturalness and pronunciation.
+- EN and MSA manuscript content has received specialist review per owner confirmation. Final recordings and phone QA verify grammar in full context, naturalness and pronunciation; any new wording requires review.
 - Arabic literacy is a separate authored track: letter forms, short vowels, hamza, shadda, long vowels, syllable structure and word examples require Arabic early-literacy specialist decisions.
 - English phonics examples require review for the chosen English variety; do not imply a one-letter-one-sound rule.
 - Audio controls must be reachable and labelled. Muted play must remain possible.
@@ -108,7 +108,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 - For Arabic, introduce only the forms and vowel marks that are explicitly in the approved sequence; do not display confusing partial forms.
 
 ### Content and asset inventory
-- English candidate correspondences: /m/ in moon, /s/ in sun, /t/ in tap, subject to native literacy review and chosen variety.
+- Use only the controlled, specialist-reviewed English correspondences for the selected variety (for example, /m/ in moon, /s/ in sun, /t/ in tap if retained); verify final recorded pronunciation during phone QA.
 - Arabic content: separately authored letter/sound sequence with reviewed familiar words, correct letter forms and explicit short-vowel policy.
 - Assets: grapheme cards, picture cards, mouth/sound cue if approved, selected state, replay audio control and optional model strip.
 - No decorative letters that may be mistaken for taught content.
@@ -167,7 +167,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 
 ### Audio/localization
 - EN/MSA wording must make “whole”, “part” and “total” understandable in child-directed context.
-- Arabic number agreement and dual/plural forms need native review.
+- Preserve the specialist-reviewed Arabic number agreement and dual/plural forms; verify full-prompt use and recorded pronunciation during phone QA.
 - Numeral glyph style must follow locale configuration consistently.
 - Spoken explanation is optional; the visual counters show the relationship.
 
@@ -325,8 +325,8 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 - All partitions need programmatic geometry checks, not only visual judgement.
 
 ### Audio/localization
-- EN/MSA wording for “whole”, “equal parts”, “same size” and “halves” requires specialist language review.
-- Arabic dual forms and fraction-related vocabulary need native review; do not introduce formal terminology prematurely.
+- Preserve the specialist-reviewed EN/MSA wording for “whole”, “equal parts”, “same size” and “halves”; verify the full prompts and recorded pronunciation during phone QA.
+- Preserve the specialist-reviewed Arabic dual forms and fraction-related vocabulary; do not introduce formal terminology prematurely, and verify recorded pronunciation during phone QA.
 - Provide a visual demonstration and optional audio.
 
 ### Edge cases
@@ -377,7 +377,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 
 ### Audio/localization
 - EN/MSA wording must clearly distinguish “I can see” from “I think/might”.
-- Species and plant vocabulary requires subject and native-language review.
+- Use the specialist-reviewed species and plant vocabulary; verify local naming clarity and final recorded pronunciation during phone QA.
 - Audio is optional; clues must be visually inspectable.
 
 ### Edge cases
@@ -585,7 +585,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 - Exclude hazardous waste categories from child-facing handling scenarios.
 
 ### Audio/localization
-- EN/MSA material names and property descriptions require native review.
+- Preserve the specialist-reviewed EN/MSA material names and property descriptions; verify full-prompt naturalness and recorded pronunciation during phone QA.
 - Recycling vocabulary must be locally natural and technically accurate.
 - Audio is optional; property labels and texture illustrations carry the task.
 
@@ -642,7 +642,7 @@ Before artwork or audio is commissioned, each game needs:
 - Contrast, colour-redundancy and reduced-motion notes.
 - RTL/LTR layout specification and text-expansion checks.
 - Fallback artwork/audio for recoverable load failures.
-- Specialist review record for literacy, arithmetic, spatial geometry, science, safety and local recycling claims as relevant.
+- Preserve the completed specialist-review record and corrections for literacy, arithmetic, spatial geometry, science, safety and local recycling claims as relevant; new or changed claims require review.
 - A content ambiguity review confirming whether more than one answer can be valid.
 - Explicit prerequisites for every literacy word and every multi-step science trial.
 
