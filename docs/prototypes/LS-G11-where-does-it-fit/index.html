@@ -2,6 +2,26 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f7f0"><title>LS-G11 — Shape Turn & Fit</title>
 <style>
 :root{font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:#26382d;background:#f3f7ef}*{box-sizing:border-box}body{margin:0;padding:12px;min-height:100vh}main{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:8px 4px}.brand{font-size:12px;font-weight:850;letter-spacing:.08em;color:#52765a}.sound{border:1px solid #d6e2d2;background:white;border-radius:999px;min-height:46px;min-width:50px;font-size:22px}.panel{background:#fff;border:1px solid #dce5da;border-radius:25px;padding:clamp(14px,4vw,25px);margin-top:12px;box-shadow:0 7px 25px #263b2910}.progress{display:flex;justify-content:center;gap:8px;margin:2px 0 16px}.dot{width:10px;height:10px;border-radius:50%;background:#dce5d8}.dot.on{background:#548967}.stage{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}.zone{min-height:clamp(170px,35vw,245px);border:2px dashed #bfd0c0;border-radius:22px;background:#f8faf6;display:grid;place-items:center;position:relative;padding:12px}.zone.target{background:#f1f7ed;border-color:#a9c5aa}.shape{width:min(34vw,150px);height:min(34vw,150px);max-width:150px;max-height:150px;display:block;transition:transform .35s ease}.piece{filter:drop-shadow(0 6px 4px #1f382522)}.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}.control{border:0;border-radius:20px;min-width:100px;min-height:76px;padding:12px 20px;background:#e6efe4;color:#244a33;font-size:32px;font-weight:800;box-shadow:0 3px 0 #c6d6c5}.control.primary{background:#477b59;color:#fff;box-shadow:0 3px 0 #315b40}.control:disabled{opacity:.45}.control:focus-visible,.sound:focus-visible{outline:3px solid #b47732;outline-offset:3px}.status{min-height:22px;text-align:center;padding:8px;color:#52705a}.hidden{display:none!important}.rtl .stage{direction:rtl}.rtl .top{direction:rtl}@media(max-width:440px){body{padding:8px}.zone{min-height:160px;border-radius:17px}.control{min-width:90px;min-height:70px}.panel{padding:12px}}@media(prefers-reduced-motion:reduce){.shape{transition:none}}
+
+/* MontiSprout visual polish — presentation only; game logic unchanged */
+:root{--ms-ink:#263b32;--ms-green:#477b59;--ms-line:#dce8dc;--ms-shadow:0 12px 30px rgba(42,73,53,.10)}
+body{color:var(--ms-ink);background-image:radial-gradient(circle at 8% 8%,rgba(255,255,255,.92) 0 5%,transparent 25%),radial-gradient(circle at 94% 18%,rgba(255,224,151,.22),transparent 25%),linear-gradient(145deg,#f8f8ed 0%,#edf6ef 54%,#eef6fa 100%)}
+button{transition:transform .16s ease,box-shadow .16s ease,filter .16s ease,border-color .16s ease}
+button:hover:not(:disabled){filter:brightness(1.025);transform:translateY(-2px)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{cursor:default}
+.panel,.hero,.scene,.scene-wrap,.garden,.zone,.rail-wrap,.model,.row-card,.choices .choice,.choice-grid .choice{box-shadow:var(--ms-shadow)}
+.panel{border-color:rgba(207,222,207,.9)}
+.brand{letter-spacing:.035em}
+.progress .dot,.dots .dot{transition:background .2s ease,transform .2s ease}
+.progress .dot.on,.progress .dot.active,.dots .dot.on{transform:scale(1.12)}
+.choice,.token,.slot,.cell,.zone,.spot,.control,.move,.round,.tool,.tool,.sound{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background-color .16s ease}
+.choice:hover:not(:disabled),.token:hover:not(:disabled),.cell:hover:not(:disabled),.slot:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 7px 16px rgba(45,76,53,.10)}
+.choice:focus-visible,.token:focus-visible,.cell:focus-visible,.slot:focus-visible,.control:focus-visible,.move:focus-visible,.round:focus-visible,.tool:focus-visible,.sound:focus-visible{outline:3px solid #e4ad4e;outline-offset:3px}
+h1,h2{letter-spacing:-.025em}
+@media(max-width:600px){body{background-attachment:scroll}.panel{box-shadow:0 8px 22px rgba(42,73,53,.09)}}
+@media(prefers-reduced-motion:reduce){button,.choice,.token,.slot,.cell,.zone,.spot,.control,.move,.round,.tool,.sound{transition:none!important}}
+
 </style></head>
 <body><main id="app"><header class="top"><div class="brand">MONTISPROUT · LS-G11</div><button class="sound" id="sound" type="button" aria-label="Mute or enable voice">🔊</button></header>
 <section class="panel"><div class="progress" id="progress"></div><div class="stage"><div class="zone"><div id="pieceHost"></div></div><div class="zone target"><div id="targetHost"></div></div></div><div class="controls" id="controls"></div><div class="status" id="status" aria-live="polite"></div></section></main>
