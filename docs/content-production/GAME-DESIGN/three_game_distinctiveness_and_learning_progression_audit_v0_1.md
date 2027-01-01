@@ -1,8 +1,8 @@
 # MontiSprout — Three-Game Distinctiveness and Learning-Progression Audit (v0.1)
 
 **Branch:** `content-production-ce-u01-v0-1`  
-**Status:** E0 editorial audit for owner review. Not educator-approved, native-reviewed, child-tested or implementation-approved.  
-**Scope:** LS-C01 The Gentle Shadow Garden; CE-C01 The Measuring Garden; LB-C01 Map Makers — The Helpful Route.  
+**Status:** Historical desk audit of three concepts. Specialist review of the subject areas is owner-confirmed as completed; this document remains a design audit, not child testing, accessibility validation or implementation approval.  
+**Scope and traceability:** Gentle Shadow Garden (legacy LS-C01) maps to CE-G05; The Measuring Garden (CE-C01) maps to CE-G03; Map Makers (LB-C01) is a reserve/future concept outside the 30-game launch scope.  
 **Purpose:** Check that the three candidate games teach meaningfully different things, use different child actions, progress for a reason, and do not duplicate the central learning work of stories or daily-life activities.
 
 ---
@@ -44,7 +44,7 @@ Changing only the theme or asset set fails this test.
 
 ### 3.1 LS-C01 — The Gentle Shadow Garden
 
-**Intended age band:** Little Sprout, 3–4 (hypothesis only).
+**Approved age band:** Curious Explorer, 4–5 (CE-G05).
 
 **Core learning outcome:** Notice a relationship between an object's position and the apparent size of its projected shadow when the light source and projection surface remain fixed.
 
