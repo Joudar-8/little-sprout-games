@@ -19,8 +19,8 @@ These 15 slices cover 14 of the 22 interaction families because the pattern prog
 
 | # | Game | Interaction family | What the slice must validate | Why it is distinct |
 |---:|---|---|---|---|
-| 1 | CE-G05 — Shadow Scientists | F10 Controlled prediction / visual change | Fixed light and surface; predict, observe and compare one controlled change; neutral “Not sure” path | Cause-and-effect prediction with one controlled variable |
-| 2 | CE-G03 — Measure With Footprints | F11 Repeated-unit measurement | Identical units placed end-to-end without gaps/overlaps; compare 3 vs 5, then 4 vs 4 | Measurement by iteration, not slot filling or numeral guessing |
+| 1 | CE-G05 — Shadow Scientists | F11 Controlled prediction / observation | Fixed light and surface; predict, observe and compare one controlled change; neutral “Not sure” path | Cause-and-effect prediction with one controlled variable |
+| 2 | CE-G03 — Measure With Footprints | F10 Repeated-unit measurement | Identical units placed end-to-end without gaps/overlaps; compare 3 vs 5, then 4 vs 4 | Measurement by iteration, not slot filling or numeral guessing |
 | 3 | LB-G04 — Design a Playground | F18 Constraint-based spatial design | Build more than one valid layout; edge-connected path; quiet bench wholly in Quiet Area | Multi-constraint planning and revision |
 | 4 | LS-G01 — Sound Garden | F01 Audio-first matching | Listen, replay, choose; mute/visual equivalent and ordinary-speaker clarity | Audio-first interaction and accessible replay |
 | 5 | LS-G11 — Where Does It Fit? | F07 Spatial fit/orientation | Rotate/orient or place an item to fit; clear fit feedback and tap alternatives | Spatial fit is not the same as shape naming |
