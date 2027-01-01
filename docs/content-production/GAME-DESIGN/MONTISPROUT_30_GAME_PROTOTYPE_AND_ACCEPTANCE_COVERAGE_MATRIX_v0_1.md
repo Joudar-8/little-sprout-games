@@ -24,7 +24,7 @@ This is a proposed test plan, not evidence that any prototype, child test, devic
 | LS-G02 — Shape Basket | Focused acceptance | AC-F02-A | Shape identity across size/colour changes; visual match must not rely on colour |
 | LS-G03 — Little Counting Picnic | Focused acceptance | AC-F03-A | One-to-one correspondence, count 1–5 and cardinality |
 | LS-G04 — Big and Small Friends | Focused acceptance | AC-F04-A | Compare same-category objects by relative size; clear larger/smaller distinction |
-| LS-G05 — Colour Around Us | Focused acceptance | AC-F02-B | Colour matching with redundant shape/pattern/position/audio cues |
+| LS-G05 — Colour Around Us | Focused acceptance | AC-F02-B | Colour remains the learning target; prompts/navigation must not rely on colour alone, and secondary cues must not reveal the answer. |
 | LS-G07 — Pattern Train | Representative prototype slice | PT-06 / F05 | Copy and continue AB; test retrieval with changed item positions |
 | LS-G09 — Feelings Faces and Bodies | Focused acceptance | AC-F06-A | Interpret a possible feeling from contextual face/body clues without diagnosing or moralising |
 | LS-G11 — Where Does It Fit? | Representative prototype slice | PT-05 / F07 | Orient and place a familiar shape; fit feedback; tap alternative to drag |
