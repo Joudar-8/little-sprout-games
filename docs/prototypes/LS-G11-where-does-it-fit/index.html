@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LS-G11 — Where Does It Fit? | PT-05</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#24342d;background:#f4f7f0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:14px}
+main{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:clamp(1.35rem,4vw,2rem);margin:.35rem 0}.sub{color:#53665b;font-size:.95rem}
+button{font:inherit;border:0;border-radius:16px;padding:13px 18px;min-height:50px;background:#dce9df;color:#20382c;font-weight:650;cursor:pointer}
+button:focus-visible{outline:3px solid #264f3a;outline-offset:3px}button.primary{background:#35694b;color:white}
+button:disabled{opacity:.45;cursor:default}.panel{background:#fff;border:1px solid #dce5da;border-radius:24px;padding:clamp(14px,4vw,24px);margin-top:14px;box-shadow:0 6px 24px #263b2910}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.progress{display:flex;gap:7px;margin:12px 0}.dot{width:11px;height:11px;border-radius:50%;background:#d6ded5}.dot.on{background:#548967}
+.prompt{font-size:clamp(1.1rem,3vw,1.35rem);font-weight:700;text-align:center;margin:10px 0}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;margin:16px 0}
+.zone{min-height:210px;border:2px dashed #b7c8b9;border-radius:22px;background:#f8faf6;display:grid;place-items:center;position:relative;padding:10px}
+.zone small{position:absolute;top:8px;color:#66786b;font-weight:600}
+.shape{width:min(42vw,145px);height:min(42vw,145px);max-width:145px;max-height:145px;display:block;transition:transform .25s ease}
+.target{opacity:.25}.piece{filter:drop-shadow(0 5px 3px #1f382522)}
+.status{min-height:48px;text-align:center;color:#47624f;font-weight:600;padding:8px}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.note{font-size:.84rem;color:#6b786e;text-align:center;margin-top:12px}
+[dir=rtl] .top{flex-direction:row-reverse}[dir=rtl] .stage{direction:ltr}
+@media(max-width:480px){body{padding:9px}.zone{min-height:165px}.shape{width:min(34vw,118px);height:min(34vw,118px)}button{padding:11px 14px}}
+@media(prefers-reduced-motion:reduce){.shape{transition:none}}
+</style></head>
+<body><main>
+<div class="top"><div><div class="sub">MontiSprout · PT-05</div><h1 id="heading">Where Does It Fit?</h1></div>
+<div class="row"><button id="lang" aria-label="Switch language">العربية</button></div></div>
+<section class="panel" id="app">
+<div class="progress" id="progress"></div>
+<div class="prompt" id="prompt">Can you help the shape fit?</div>
+<div class="stage">
+<div class="zone"><small id="pieceLabel">Shape</small><div id="pieceHost"></div></div>
+<div class="zone"><small id="openingLabel">Opening</small><div id="targetHost"></div></div>
+</div>
+<div class="status" id="status" aria-live="polite">Look at the shape and the opening.</div>
+<div class="controls" id="controls"><button class="primary" id="start">Let's play</button></div>
+<div class="note" id="note">A small prototype for exploring shape fit and orientation.</div>
+</section>
+</main>
+<script>
+(()=>{
+const rounds=[
+ {shape:'circle',rotation:0,turns:0},
+ {shape:'square',rotation:0,turns:0},
+ {shape:'triangle',rotation:180,turns:1},
+ {shape:'rect',rotation:90,turns:1}
+];
+const copy={
+ en:{title:'Where Does It Fit?',prompt:'Can you help the shape fit?',start:"Let's play",demo:'Watch. The shape fits when its edges line up.',piece:'Shape',opening:'Opening',turn:'Turn',place:'Place shape',hint:'Look at the edges. Try one gentle turn.',placed:'It fits! The edges line up.',notYet:'Not quite. Look at the opening and try again.',ready:'Look at the shape and the opening.',next:'Next shape',finish:'You helped every shape find its place.',optional:'You can finish here, or try one more shape.',finishBtn:'Finish',replay:'Play again',step:'Shape',lang:'العربية',intro:'First, look at the shape and its opening.'},
+ ar:{title:'أين يناسب الشكل؟',prompt:'هل تساعد الشكل ليدخل في مكانه؟',start:'لنلعب',demo:'انظر. يناسب الشكل مكانه عندما تتطابق الحواف.',piece:'الشكل',opening:'الفتحة',turn:'أدر الشكل',place:'ضع الشكل',hint:'انظر إلى الحواف. جرّب تدويرة واحدة.',placed:'أحسنت المحاولة! تطابقت الحواف.',notYet:'ليس بعد. انظر إلى الفتحة وحاول مرة أخرى.',ready:'انظر إلى الشكل والفتحة.',next:'الشكل التالي',finish:'ساعدتَ كل شكل ليجد مكانه.',optional:'يمكنك الانتهاء الآن أو تجربة شكل آخر.',finishBtn:'إنهاء',replay:'العب مرة أخرى',step:'الشكل',lang:'English',intro:'أولاً، انظر إلى الشكل وفتحته.'}
+};
+let lang='en',index=-1,turns=0,phase='welcome';
+const $=id=>document.getElementById(id);
+function t(k){return copy[lang][k]}
+function shapeSVG(type,cls,rotation){
+ let d='';
+ if(type==='circle')d='<circle cx="60" cy="60" r="43"/>';
+ if(type==='square')d='<rect x="18" y="18" width="84" height="84" rx="3"/>';
+ if(type==='triangle')d='<path d="M60 13 L108 101 H12 Z"/>';
+ if(type==='rect')d='<rect x="25" y="10" width="70" height="100" rx="3"/>';
+ return '<svg class="shape '+cls+'" viewBox="0 0 120 120" role="img" aria-label="'+type+'"><g transform="rotate('+rotation+' 60 60)" fill="none" stroke="#3c7855" stroke-width="7" stroke-linejoin="round">'+d+'</g></svg>';
+}
+function render(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ $('heading').textContent=t('title');$('lang').textContent=t('lang');
+ $('prompt').textContent=phase==='welcome'?t('prompt'):phase==='finish'?t('finish'):t('intro');
+ $('pieceLabel').textContent=t('piece');$('openingLabel').textContent=t('opening');
+ $('progress').innerHTML=rounds.map((_,i)=>'<span class="dot '+(i<=index?'on':'')+'"></span>').join('');
+ $('pieceHost').innerHTML='';$('targetHost').innerHTML='';
+ if(index>=0&&index<rounds.length){
+  const r=rounds[index];$('pieceHost').innerHTML=shapeSVG(r.shape,'piece',turns*90);
+  $('targetHost').innerHTML=shapeSVG(r.shape,'target',r.rotation);
+ }
+ $('status').textContent=phase==='welcome'?t('ready'):phase==='finish'?t('finish'):phase==='demo'?t('demo'):phase==='optional'?t('optional'):t('ready');
+ const c=$('controls');c.innerHTML='';
+ const add=(label,fn,primary=false)=>{const b=document.createElement('button');b.textContent=label;if(primary)b.className='primary';b.onclick=fn;c.appendChild(b)};
+ if(phase==='welcome')add(t('start'),()=>{index=0;turns=0;phase='demo';render()},true);
+ else if(phase==='demo'){add(t('next'),()=>{phase='play';render()},true)}
+ else if(phase==='play'){
+  if(rounds[index].turns>0)add(t('turn'),()=>{turns=(turns+1)%4;render()},false);
+  add(t('place'),place,true);
+  add(t('hint'),()=>{$('status').textContent=t('hint')},false);
+ }else if(phase==='optional'){
+  add(t('finishBtn'),()=>{phase='finish';render()},false);
+  add(t('next'),()=>{index=3;turns=0;phase='demo';render()},true);
+ }else if(phase==='finish'){add(t('replay'),()=>{index=-1;turns=0;phase='welcome';render()},true)}
+}
+function place(){
+ const r=rounds[index];
+ if(turns===r.turns){
+  $('status').textContent=t('placed');
+  phase='placed';$('controls').innerHTML='';
+  const b=document.createElement('button');b.className='primary';b.textContent=index===2?t('next'):t('next');b.onclick=advance;$('controls').appendChild(b);
+ }else $('status').textContent=t('notYet');
+}
+function advance(){
+ if(index===2){phase='optional'}else if(index===3){phase='finish'}else{index++;turns=0;phase='demo'}
+ render();
+}
+$('lang').onclick=()=>{lang=lang==='en'?'ar':'en';render()};
+render();
+})();
+</script></body></html>
