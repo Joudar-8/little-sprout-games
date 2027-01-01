@@ -90,7 +90,7 @@ Recommended minimum representative set before committing to broad implementation
 11. **LB-G06 — Nature Evidence Quest (F20):** multiple-evidence synthesis.
 12. **LB-G08 — The Fair Test Lab (F21):** controlled-variable comparison.
 
-The existing CE-G05, CE-G03 and LB-G04 specifications remain part of the coverage set. Together, these are **15 representative game slices**: the 12 additional representatives above plus the three prepared screen specifications. This is not a commitment to build 15 complete games; some mechanics can be validated through focused interaction slices rather than full-game prototypes.
+The existing CE-G05, CE-G03 and LB-G04 specifications remain part of the coverage set. Together, these are **15 representative game slices**: the 12 additional representatives above plus the three prepared screen specifications. The 15 slices cover 14 of the 22 interaction families because F05 deliberately has two progression representatives. The remaining eight families (F02, F03, F04, F06, F08, F09, F12 and F17) must receive explicit game-specific acceptance cases; they are not considered validated merely because a neighbouring family has been prototyped. In particular, LB-G03 rule inference must be tested separately from CE-G02 pattern construction. This is not a commitment to build 15 complete games; some mechanics can be validated through focused interaction slices rather than full-game prototypes.
 
 ## 5. Staged validation strategy
 
@@ -102,7 +102,19 @@ The existing CE-G05, CE-G03 and LB-G04 specifications remain part of the coverag
 
 **Stage D — Science and mathematical reasoning:** CE-G13, LB-G02, LB-G05, LB-G06 and LB-G08.
 
-A representative prototype does not replace content validation for the other games. Each launch game still needs its own acceptance tests, correct assets, content checks and device coverage.
+A representative prototype does not replace content validation for the other games. Each launch game still needs its own acceptance tests, correct assets, content checks and device coverage. The eight families outside the 15-slice portfolio require the focused acceptance coverage listed in Stage E below.
+
+**Stage E — Focused acceptance checks for families not given a dedicated prototype slice:**
+- **F02 — Visual recognition/matching:** LS-G02, LS-G05 and LS-G15; check shape, colour and silhouette separately, including non-colour cues.
+- **F03 — Concrete quantity/counting:** LS-G03 and CE-G04; verify one-to-one counting, cardinality and the 1–5 to 1–10 progression.
+- **F04 — Comparative judgement:** LS-G04; test a clear larger/smaller comparison with same-category objects.
+- **F06 — Social-emotional interpretation:** LS-G09 and CE-G11; distinguish noticing a possible feeling from choosing a respectful action and respecting boundaries.
+- **F08 — Clue-based matching/inference:** LS-G12 and CE-G07; test one-clue matching separately from combining two story clues.
+- **F09 — Explicit-rule sorting/reclassification:** CE-G01 and LB-G12; test sorting by one stated rule and reorganising under a different stated rule.
+- **F12 — Contextual decisions:** CE-G06 and LB-G11; test weather preparation and community-helper choices in their own contexts, allowing reasonable alternatives.
+- **F17 — Rule inference/testing:** LB-G03; test inferring, applying and revising a rule. Do not treat CE-G02 pattern construction as a substitute.
+
+These are required focused acceptance checks, not an assertion that eight additional full-game prototypes must be built. If a paper walkthrough or desk test reveals meaningful input/state complexity or child-comprehension risk, promote that family to a dedicated interaction slice before implementation.
 
 ## 6. Decisions and boundaries
 
