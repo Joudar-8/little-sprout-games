@@ -230,7 +230,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 - Preserve the specialist-reviewed Arabic dual/plural forms and counting sequence; verify the full prompts and recorded pronunciation during phone QA.
 
 ### Edge cases
-- If a footprint overlaps or is placed outside the path, snap to a valid next location or offer a simple undo.
+- If a footprint overlaps or is placed outside the path, do not silently snap it to another position. Show the specific gap/overlap/out-of-path relationship and let the child choose again or undo.
 - If the path length changes on resize, preserve unit count and relative proportions.
 - If a child places too many units, allow removal without a negative response.
 - Do not present an inaccurate count due to rounding or visual scaling.
