@@ -454,10 +454,10 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 
 ---
 
-## CE-G09 — Rhyme, Syllable & Sound Detectives (redesign proposal)
+## CE-G09 — Rhyme, Syllable & Sound Detectives (approved staged scope)
 
 **Age:** 4–5  
-**Primary objective:** Notice and play with rhyme and syllable patterns in familiar spoken words, with initial-sound noticing only as an optional language-appropriate extension.  
+**Primary objective:** Notice rhyme in familiar spoken words as the initial core task. Syllable awareness is a separate supported stage; initial-sound noticing is only an optional language-specific extension.  
 **Secondary opportunity:** Listening attention and word awareness.  
 **Prerequisites:** Familiar spoken vocabulary and a clear demonstration; no reading prerequisite.  
 **Progression:** Prepares for later language-specific literacy learning. It must not be presented as a universal phoneme-segmentation gate or as equivalent to LB-G01 grapheme mapping.
@@ -479,12 +479,11 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 - Use pictures as semantic support, not as a substitute for listening.
 - No spelling-only rhyme task: the sound, not the letter pattern, is the target.
 - Accept tapping, token selection or pointing; no forced verbal repetition.
-- Initial-sound extension is disabled by default until the content scope is approved for the language and child-readiness assumptions are reviewed.
+- Keep initial-sound noticing outside the core path. It may appear only as an optional extension when the language-specific reviewed bank supports it and the child is ready; it is never required for completion.
 
 ### Content and asset inventory
-- English candidate rhyme pairs: cat/hat; sun/fun; fish/dish. Native editor must validate familiarity, accent suitability and rhyme.
-- English syllable candidates: apple, rabbit, banana; spoken syllable segmentation must be validated for the target English variety.
-- Arabic: create an independent MSA word bank with native children's-language/phonological specialists. Do not translate the English pairs. Candidate words and syllable examples must be checked for natural rhyme, familiarity, diacritics, pronunciation and syllabification before inclusion.
+- English: retain the reviewed rhyme pairs and syllable examples in the controlled content bank. Do not substitute new examples without review; confirm final recorded pronunciation and rhyme clarity for the selected English variety during audio/device testing.
+- Arabic: use the independently authored MSA word bank reviewed by Arabic-language specialists. Do not translate English pairs. Preserve specialist corrections and reviewed diacritics; confirm final recorded pronunciation and RTL presentation during audio/device testing.
 - Assets: picture cards, audio clips, rhyme-match panel, syllable tokens/beat markers, optional initial-sound cards, replay and mute controls.
 - No final Arabic examples should be hard-coded from unreviewed candidate suggestions.
 
@@ -502,8 +501,8 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 
 ### Acceptance tests
 - **RS-01:** Rhyme and syllable tasks are separate and clearly modelled.
-- **RS-02:** Every EN word pair is validated by a native editor for pronunciation and rhyme in the selected English variety.
-- **RS-03:** Every Arabic word pair is independently authored and validated by an Arabic phonological/early-literacy specialist.
+- **RS-02:** Every EN word pair comes from the controlled reviewed bank; final recorded pronunciation and rhyme clarity are checked for the selected English variety.
+- **RS-03:** Every Arabic word pair comes from the independent specialist-reviewed MSA bank; final recorded pronunciation and diacritics are checked in audio/device testing.
 - **RS-04:** No word is included if familiarity or syllabification is ambiguous.
 - **RS-05:** Child can respond without speaking or reading.
 - **RS-06:** Initial-sound extension remains optional and language-specific.
