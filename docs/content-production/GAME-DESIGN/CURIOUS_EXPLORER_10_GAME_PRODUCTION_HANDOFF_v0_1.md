@@ -225,7 +225,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 - Use neutral path illustrations; avoid suggesting a real child should measure a road or unsafe location.
 
 ### Audio/localization
-- “Measure”, “same unit”, “without gaps” and “more footprints” require natural EN/MSA child-directed wording.
+- Use the specialist-reviewed EN/MSA wording for “measure”, “same unit”, “without gaps” and “more footprints”; final audio and phone QA confirm naturalness and pronunciation.
 - Spoken counting is optional; visible footprints and count markers carry the information.
 - Preserve the specialist-reviewed Arabic dual/plural forms and counting sequence; verify the full prompts and recorded pronunciation during phone QA.
 
@@ -331,7 +331,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 - The visual simulation must be checked against actual geometry, not improvised by animation.
 
 ### Audio/localization
-- “Closer to the light”, “larger shadow” and “what did you notice?” need natural EN/MSA child-directed phrasing.
+- Use the specialist-reviewed EN/MSA wording for “closer to the light”, “larger shadow” and “what did you notice?”; final audio and phone QA confirm naturalness and pronunciation.
 - Audio is optional; directional arrows and before/after comparison must communicate the change.
 - Avoid alarming sound or dark-room imagery.
 
@@ -348,7 +348,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 - **SS-04:** “Not sure” is an accepted response.
 - **SS-05:** Reduced-motion mode shows a clear static before/after comparison.
 - **SS-06:** No unsafe real-world experiment instruction appears.
-- **Pass condition:** Subject reviewer verifies the scene geometry and all displayed cause/effect statements.
+- **Pass condition:** Scene geometry and cause/effect statements match the specialist-reviewed science content; final visual QA verifies physical coherence in all states.
 
 ---
 
