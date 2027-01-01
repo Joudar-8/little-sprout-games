@@ -1,9 +1,9 @@
 # MontiSprout — Three-Game Language and Voice Direction (v0.1)
 
 **Branch:** `content-production-ce-u01-v0-1`  
-**Status:** E0 bilingual content draft for owner review. Not native-reviewed, educator-approved, recorded or child-tested.  
+**Status:** Bilingual content/voice direction; specialist review of subject areas is owner-confirmed as completed. Final voice recordings and child testing have not been completed.  
 **Languages:** English (child-directed) and Modern Standard Arabic (MSA, child-directed).  
-**Scope:** LS-C01 The Gentle Shadow Garden; CE-C01 The Measuring Garden; LB-C01 Map Makers — The Helpful Route.  
+**Scope and traceability:** Gentle Shadow Garden (legacy LS-C01) maps to CE-G05; The Measuring Garden (CE-C01) maps to CE-G03; Map Makers (LB-C01) is a reserve/future concept outside the 30-game launch scope.  
 **Companion specification:** [Three Game Interaction Specifications](three_game_interaction_specifications_v0_1.md).
 
 ## 1. Editorial and performance rules
@@ -50,7 +50,7 @@
 
 ---
 
-# 2. LS-C01 — The Gentle Shadow Garden (Little Sprout, age hypothesis 3–4)
+# 2. Gentle Shadow Garden — CE-G05 Shadow Scientists (legacy draft label: LS-C01; Curious Explorer, 4–5)
 
 **Language goal:** Help the child attend to one visible change and connect an object's position with the size of its shadow. Keep the vocabulary concrete: light, can, ball, shadow, bigger, smaller, closer.
 
@@ -150,7 +150,7 @@
 
 ---
 
-# 4. LB-C01 — Map Makers: The Helpful Route (Little Builder, age hypothesis 5–6)
+# 4. Map Makers — The Helpful Route (reserve/future concept; outside launch scope; legacy draft label: LB-C01)
 
 **Language goal:** Use map landmarks and connected paths to plan a route, then revise it when a segment is blocked. Do not imply that the fictional map teaches real-world road-crossing or independent navigation.
 
