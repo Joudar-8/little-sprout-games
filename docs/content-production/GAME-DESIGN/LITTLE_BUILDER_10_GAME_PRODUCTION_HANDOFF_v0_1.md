@@ -243,32 +243,34 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 ## LB-G04 — Design a Playground
 
 **Age:** 5–6  
-**Primary objective:** Plan a simple layout under two or three meaningful constraints and revise it when a requirement is not met.  
+**Primary objective:** Plan a simple layout under two initial meaningful constraints and revise it when a requirement is not met. An optional third constraint may be introduced in a later extension.  
 **Secondary opportunity:** Spatial language and iterative design.  
 **Prerequisites:** Basic shape/position awareness and simple route understanding.  
 **Progression:** Applies spatial reasoning in a design context. Keep it distinct from any future Map Makers route-planning game and from bridge-building story content.
 
 ### Child journey and loop
-1. Introduce a small empty playground plan.
-2. Present two clear constraints, such as a path connecting the entrance to the play area and a quiet place away from noisy play.
-3. Model one placement.
-4. Child places three or four playground elements.
-5. Review the plan against each requirement.
-6. Highlight which requirement is met and which still needs attention.
-7. Child revises the layout and optionally selects a reason.
+1. Introduce a small empty top-down playground plan with an entrance, a Noisy Play Area and a separate Quiet Area.
+2. Present two clear constraints: a continuous path connects the entrance to the play-zone boundary; the quiet bench fits wholly inside the Quiet Area and does not overlap the Noisy Play Area.
+3. Model one edge-to-edge path connection and one valid bench placement without completing the whole plan.
+4. The child places three or four playground elements.
+5. Review each constraint independently and point to the exact board relationship that is or is not satisfied.
+6. The child revises the layout without losing unaffected placements.
+7. Finish with a short recap. The optional open-play-area constraint is a later extension, not part of the first prototype.
 
 ### Screen and interaction details
-- Show a simple top-down plan, not a perspective scene that confuses distance.
-- Constraints are visible as icons/short phrases and can be replayed.
-- More than one layout may be valid.
+- Show a simple top-down plan with authored board regions, not a perspective scene that confuses spatial relationships.
+- Path segments connect only through shared cell edges (up/down/left/right); diagonal corner contact does not count. A valid path is a continuous chain from the entrance connector to an edge of the Noisy Play Area. The route may turn and is not scored for length.
+- “Away from noisy play” is represented by two distinct, non-overlapping authored regions: the bench footprint must fit entirely inside Quiet Area and must not overlap Noisy Play Area. Do not invent a numeric distance threshold.
+- Constraints are visible as icons/short phrases and can be replayed; region labels use patterns/outlines as well as colour.
+- More than one layout may be valid; the evaluator must accept every arrangement satisfying the two authored rules.
 - Use tap-select then tap-place, with optional drag.
 - Include undo and reset-current-layout; do not erase all progress on one change.
 - No aesthetic score, shortest route score or real-world safety certification.
 
 ### Content and asset inventory
-- Elements: entrance, path, slide/play zone, quiet bench, tree/shade area, open play area.
-- Assets: top-down grid/plan, placement tiles, path connection cue, quiet/noisy zone cue, requirement checklist and undo.
-- Illustrations should be culturally broad and accessible; include mobility-aware route representation only after accessibility review.
+- Elements: entrance, path, slide/play zone, quiet bench, tree/shade area and optional open play area (deferred from first prototype).
+- Assets: top-down board with authored Quiet Area and Noisy Play Area regions, placement tiles, edge-connection cue, zone-boundary cue, requirement checklist and undo.
+- Illustrations should be culturally broad and accessible; do not score mobility-aware route representation or imply accessibility certification without a separately reviewed rule.
 
 ### Audio/localization
 - EN/MSA spatial terms (near, away, connect, quiet, path) require natural child-directed review.
