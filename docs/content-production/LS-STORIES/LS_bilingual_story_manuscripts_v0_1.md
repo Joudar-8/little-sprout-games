@@ -161,84 +161,86 @@ And everyone had a bright, quiet goodnight.
 
 ---
 
-# LS-S02 — The Little Seed That Needed a Turn
+# LS-S02 — The Little Seed That Found a Spot
 **Access proposal:** Subscription proposal  
-**Primary thread:** Notice turn-taking and make room in a shared space.  
-**Emotional thread:** Patience and asking politely.  
+**Primary thread:** Notice what plants need and find a suitable place to grow.  
+**Emotional thread:** Cooperation, thoughtful problem-solving and making room without pushing anyone aside.  
 **Read-aloud target:** 3–4 minutes.
 
 ## English manuscript
 
 In a sunny garden, a little seed had a small green shoot.
 
-“I would like a place in the garden,” it whispered.
+“I would like a place to grow,” it whispered.
 
 But the garden looked busy.
 
-A tall sunflower stood in the sunny spot.
+A tall sunflower stood in the sunshine.
 
 A wide pumpkin leaf spread across the soft soil.
 
 And a little bean plant was reaching up beside the fence.
 
-“Is there room for me?” asked the seed.
+“Is there a spot for me?” asked the seed.
 
 The sunflower turned its bright face.
 
-“I need sunshine too,” it said.
+“I need sunshine,” it said.
 
 The pumpkin leaf rustled.
 
-“I need a little space to stretch.”
+“I need room for my big leaves.”
 
 The seed felt small. It did not want to push anyone.
 
-A gardener came by with a little watering can.
+A gardener came by with a little blue watering can.
 
-“What are you wondering about?” she asked.
+“What's the matter, little seed?” she asked.
 
-“I want to grow, but everyone is already here,” said the seed.
+“I want a place to grow,” said the seed.
 
-The gardener looked carefully.
+The gardener looked around.
 
 “Let's see what each plant needs.”
 
-The sunflower needed the open sunshine. The pumpkin needed room for its wide leaves. The bean plant was climbing near the fence.
+The sunflower needed sunshine. The pumpkin needed room for its wide leaves. The bean plant was climbing beside the fence.
 
-The gardener gently moved a loose garden marker and showed a small patch of warm soil beside the path.
+The gardener moved a little wooden stick and showed the seed a sunny spot beside the path.
 
-“Would this place work?” she asked.
+“Would this place be good for you?” she asked.
 
-The seed looked around.
+The seed looked at the warm soil.
 
-“Can I have a turn here?”
+“Yes, please!” it said.
 
-“Of course,” said the gardener. “There is room when we notice what everyone needs.”
+The gardener poured a little water.
 
-A tiny green shoot lifted its head.
+“Drip, drop! Drip, drop!”
 
-The sunflower kept its sunshine. The pumpkin stretched its leaves. The bean plant climbed the fence.
+The seed lifted its little green shoot.
 
-And the little seed began to grow in its own sunny place.
+The sunflower kept its sunny spot. The pumpkin stretched its leaves. The bean plant climbed beside the fence.
+
+And the little seed had a lovely place of its own.
 
 The garden was not bigger.
 
-It was simply making room.
+It just had room for one more.
 
 ### Optional caregiver pause
 - “What did each plant need?”
 - “How did the gardener help the little seed?”
-- Avoid suggesting that children must always give up their own space; the story is about noticing needs and finding a fair arrangement.
+- Keep the conversation gentle and concrete. The story is about finding a suitable arrangement, not asking someone to give up a place they need.
 
-## Arabic manuscript — البذرة الصغيرة التي انتظرت دورها
+## Arabic manuscript — البذرة الصغيرة التي وجدت مكانها
 
-في حديقة دافئة تحت الشمس، كانت هناك بذرة صغيرة بدأت تُخرج ساقاً خضراء.
+في حديقة مشمسة، كانت هناك بذرة صغيرة لها برعم أخضر.
 
-همست البذرة: «أريد مكاناً في الحديقة».
+همست البذرة: «أريد مكاناً أنمو فيه».
 
-لكن الحديقة كانت مزدحمة.
+لكن الحديقة بدت مزدحمة.
 
-كانت زهرة دوّار الشمس تقف في المكان المشمس.
+كانت زهرة دوّار الشمس تقف تحت أشعة الشمس.
 
 وكانت ورقة يقطين كبيرة تمتد فوق التراب.
 
@@ -246,44 +248,46 @@ It was simply making room.
 
 سألت البذرة: «هل يوجد مكان لي؟»
 
-أدارت زهرة دوّار الشمس وجهها المشرق وقالت: «أنا أحتاج إلى ضوء الشمس أيضاً».
+أدارت زهرة دوّار الشمس وجهها المشرق وقالت: «أنا أحتاج إلى الشمس».
 
-وتحرّكت ورقة اليقطين وقالت: «وأنا أحتاج إلى مساحة لأمدّ أوراقي».
+وتحرّكت ورقة اليقطين وقالت: «وأنا أحتاج إلى مساحة لأوراقي الكبيرة».
 
-شعرت البذرة بأنها صغيرة جداً. لم ترد أن تدفع أحداً أو تأخذ مكانه.
+شعرت البذرة بأنها صغيرة. ولم ترد أن تدفع أحداً.
 
-مرّت بستانيّة تحمل إبريق ماء صغيراً.
+مرّت بستانيّة تحمل إبريق ماء أزرق صغيراً.
 
-سألت: «بماذا تفكّرين أيتها البذرة؟»
+سألتها: «ماذا بكِ يا بذرة صغيرة؟»
 
-قالت البذرة: «أريد أن أنمو، لكن يبدو أن الجميع قد وجدوا أماكنهم».
+قالت البذرة: «أريد مكاناً أنمو فيه».
 
-نظرت البستانيّة إلى النباتات وقالت: «لنتعرّف إلى ما يحتاج إليه كل واحد».
+نظرت البستانيّة حولها وقالت: «هيا نرى ماذا تحتاج كل نبتة».
 
-كانت زهرة دوّار الشمس تحتاج إلى مكان مفتوح يصل إليه الضوء. وكان اليقطين يحتاج إلى مساحة لأوراقه العريضة. أما الفاصولياء فكانت تتسلّق قرب السياج.
+كانت زهرة دوّار الشمس تحتاج إلى الشمس. وكان اليقطين يحتاج إلى مساحة لأوراقه الكبيرة. أما الفاصولياء فكانت تتسلّق قرب السياج.
 
-أزاحت البستانيّة علامة صغيرة في الحديقة، وأشارت إلى بقعة دافئة من التراب قرب الممر.
+أبعدت البستانيّة عوداً خشبياً صغيراً، وأرت البذرة بقعة مشمسة قرب الممر.
 
-سألت البذرة: «هل يناسبك هذا المكان؟»
+سألتها: «هل يناسبك هذا المكان؟»
 
-نظرت البذرة حولها وقالت: «هل يمكنني أن أحصل على دوري هنا؟»
+نظرت البذرة إلى التراب الدافئ وقالت: «نعم، من فضلك!»
 
-أجابت البستانيّة: «بالتأكيد. عندما نلاحظ ما يحتاج إليه الجميع، نستطيع أن نجد مكاناً مناسباً».
+وسكبت البستانيّة قليلاً من الماء.
 
-رفعت البذرة ساقها الخضراء الصغيرة.
+«قطرة، قطرة! قطرة، قطرة!»
+
+رفعت البذرة برعمها الأخضر الصغير.
 
 وبقيت زهرة دوّار الشمس في مكانها المشمس، ومدّ اليقطين أوراقه، وتسلّقت الفاصولياء قرب السياج.
 
-أما البذرة الصغيرة، فبدأت تنمو في مكانها الجديد.
+وأصبح للبذرة الصغيرة مكان جميل تنمو فيه.
 
 لم تصبح الحديقة أكبر.
 
-لكنها وجدت طريقة لتتّسع للجميع.
+لكن فيها مكاناً لبذرة صغيرة أخرى.
 
 ### وقفات اختيارية مع وليّ الأمر
-- «إلى ماذا احتاجت كل نبتة؟»
+- «ماذا احتاجت كل نبتة؟»
 - «كيف ساعدت البستانيّة البذرة؟»
-- لا تُقدَّم القصة على أنها دعوة دائمة للتنازل عن المساحة الشخصية؛ المقصود ملاحظة الاحتياجات وإيجاد ترتيب مناسب.
+- اجعل الحديث بسيطاً وقريباً من الصور. تتحدث القصة عن إيجاد مكان مناسب، لا عن مطالبة أحد بالتخلّي عن مكان يحتاج إليه.
 
 ---
 
