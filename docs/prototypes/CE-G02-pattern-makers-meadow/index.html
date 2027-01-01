@@ -100,8 +100,8 @@ function renderBuild(titleKey,subKey,pattern,mode){
  };
 }
 function reset(){stage=0;slots=Array(6).fill(null);unit=null;chosen=null;selected=null;undoStack=[];render()}
-$("lang").onclick=()=>{lang=lang==="en"?"ar":"en";render()};
-$("replay").onclick=()=>{if(stage===2)renderBuild("aabTitle","aabSub",["leaf","leaf","flower"],"guided");else if(stage===3&&chosen)renderBuild("buildTitle","buildSub",unit,"transfer");else if(stage===1)render();};
+
+$("replay").onclick=()=>speak(stage===0?t("intro"):stage===1?t("abSub"):stage===2?t("aabSub"):stage===3?t("buildSub"):stage===4?t("unitSub"):t("finishSub"));
 render();
 })();
 </script>
