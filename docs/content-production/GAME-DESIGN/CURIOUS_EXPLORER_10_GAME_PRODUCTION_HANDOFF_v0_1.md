@@ -4,7 +4,7 @@
 **Scope:** Curious Explorer (ages 4–5), 10 launch games  
 **Source:** `MONTISPROUT_30_GAME_BILINGUAL_MASTER_REVIEW_PACKAGE_v0_2.md` and the internal editorial audit  
 **Owner review:** The 30-game launch catalogue and bilingual manuscript package received product-owner review. This document turns the Curious Explorer concepts into production-design requirements; it does not authorise implementation.  
-**Evidence status:** E1 — structured production-design handoff and desk-test criteria. External educator, science/subject, native-language/audio, accessibility and child/caregiver formative reviews remain pending.
+**Evidence status:** E1 — structured production-design handoff and desk-test criteria. The product owner confirms that subject-area content, including language, science and geometry/spatial topics, has been reviewed by specialists. This handoff does not itself constitute an implementation or release approval. Native-speaker audio recording/phonetic validation, accessibility and device validation, and child/caregiver formative testing are separate evidence activities and are not claimed as complete here.
 
 ---
 
@@ -199,24 +199,29 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 ### Child journey and loop
 1. Show a short path and one equal-sized footprint unit.
 2. Demonstrate placing footprints edge-to-edge from a clear start point.
-3. Child measures a path by placing the same footprint repeatedly.
-4. Show the total count after placement.
-5. Compare two paths using the same unit.
-6. Ask which path used more footprints; optionally show equal paths using equal counts.
-7. Transfer to a table/bridge illustration with the same unit.
+3. **Round A:** the child measures a 3-unit path and then a 5-unit path using the same footprint unit.
+4. Compare the aligned rows and identify which path used more footprints (5 rather than 3).
+5. **Round B:** the child measures two distinct 4-unit paths using the same footprint unit.
+6. Compare the aligned rows and notice that both paths use the same number of footprints.
+7. Finish with a brief visual recap. The table/bridge transfer illustration is not part of the first prototype.
 
 ### Screen and interaction details
 - Start and end points must be visually marked.
-- Unit size stays fixed within the round and across the two paths being compared.
-- Provide tap-to-place sequentially; do not require precise drag alignment.
-- Snap footprints to the next valid position and show a subtle guide for no gaps/overlaps.
+- The first-prototype sequence is 3 vs 5, followed by 4 vs 4, matching the bilingual master package.
+- Unit size stays fixed across all four path instances and within each comparison.
+- Provide tap-to-place sequentially: the child selects a footprint and taps the intended next position.
+- A valid adjacent placement may align to the path edge. Never silently relocate a tile when the chosen position would create a gap, overlap or out-of-path placement; show the issue and allow another choice or undo.
+- Use five identical reusable footprint tiles, enough for the longest first-prototype path. Return tiles to the tray before the next path while keeping completed reference rows visible where needed.
+- Do not use pre-drawn empty slots, automatic stretching or mandatory dragging.
 - Do not allow the child to compare counts made with different unit sizes.
 - Do not introduce centimetres, rulers, decimals or formal units.
+- A deliberately flawed repair round and table/bridge transfer are deferred from the first prototype; ordinary gap/overlap feedback remains part of placement.
 
 ### Content and asset inventory
-- Paths measuring 3, 4, 5 and 6 equal footprint units.
-- Comparison pairs: 3 versus 5; 4 versus 4.
-- Assets: path strips, footprint unit, start/end markers, placement guide, count display and compare panel.
+- Wider content bank: paths measuring 3, 4, 5 and 6 equal footprint units.
+- First-prototype comparison pairs: 3 versus 5; 4 versus 4 (two distinct 4-unit path instances).
+- The 6-unit path remains in the wider content bank and is not substituted into the first-prototype sequence.
+- Assets: four first-prototype path instances, footprint tiles, start/end markers, placement feedback, count reveal and comparison panels.
 - Use neutral path illustrations; avoid suggesting a real child should measure a road or unsafe location.
 
 ### Audio/localization
