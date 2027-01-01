@@ -53,29 +53,29 @@
 
 ---
 
-## 2. Decisions that need specialist review (not owner approval alone)
+## 2. Specialist-review status and separate validation (not owner approval alone)
 
 | ID | Topic | What is needed | Current state |
 |---|---|---|---|
-| SP-01 | Arabic early literacy | Arabic early-literacy/phonology specialist approves the sequence, word banks, letter forms, diacritics and sound scripts | Pathway proposal prepared; specialist review not done |
-| SP-02 | Geometry/spatial bridge | Early-childhood mathematics educator reviews the CE spatial-language gap and LB-G04 prerequisites | Map prepared; educator review not done |
-| SP-03 | Colour coverage | Early-childhood educator and science reviewer validate LS-G05 and CE-G13 learning claims/model limits | Map prepared; review not done |
-| SP-04 | Science simulations | Relevant reviewer approves CE-G05 shadow state table, CE-G13 pigment model and LB-G08 fair-test variables | Written acceptance criteria exist; complete sign-off evidence not assembled |
-| SP-05 | Native language/audio | Native children's-language reviewers approve EN/AR copy, word banks, pronunciation scripts and recordings | Pending |
-| SP-06 | Accessibility/device | Accessibility review and actual Android tests for RTL/LTR, colour alternatives, reduced motion, audio and interruptions | Pending |
+| SP-01 | Arabic early literacy | Arabic early-literacy/phonology specialist review of sequence, word banks, letter forms, diacritics and sound scripts | **Specialist review completed — owner-confirmed 2027-01-01.** Preserve any specific reviewer corrections in the relevant content files. |
+| SP-02 | Geometry/spatial bridge | Specialist review of CE spatial-language progression and LB-G04 prerequisites | **Specialist review completed — owner-confirmed 2027-01-01.** Curriculum bridge observations remain documented; do not treat them as an unreviewed subject. |
+| SP-03 | Colour coverage | Specialist review of LS-G05 and CE-G13 learning claims/model limits | **Specialist review completed — owner-confirmed 2027-01-01.** Coverage limits remain; do not imply the launch set teaches complete colour theory. |
+| SP-04 | Science simulations | Specialist review of CE-G05 shadow model, CE-G13 pigment model and LB-G08 fair-test variables | **Specialist review completed — owner-confirmed 2027-01-01.** Device/child validation and any specific corrections remain separate. |
+| SP-05 | Language/audio validation | Native-language review of child-facing copy and pronunciation; final recording and playback checks | **Language-content review completed — owner-confirmed.** Final audio recording, pronunciation playback and device checks are separate and not claimed complete. |
+| SP-06 | Accessibility/device | Accessibility review and actual Android tests for RTL/LTR, colour alternatives, reduced motion, audio and interruptions | **Open** — validation on actual screens/devices remains necessary. |
 
-Owner approval cannot substitute for these specialist reviews.
+Owner approval is not being used as a substitute: the owner confirms the subject-area specialist reviews above have taken place. The remaining items are evidence capture and separate validation activities, not a claim that those subject areas were never reviewed.
 
 ---
 
 ## 3. What is ready to proceed after the owner decisions
 
-Once PO-01 to PO-05 are resolved:
-1. Reconcile the conflicting DR-05 wording in the cross-level review and prototype documents.
-2. Update only the affected planning documents, preserving history and traceability.
-3. Produce screen-state and asset-list specifications for one representative game per interaction family.
-4. Review the screen specifications before creating clickable prototypes.
-5. Prototype and test one representative game at a time; do not build all 30 in parallel.
+PO-01 to PO-05 are recorded as approved. The next planning sequence is:
+1. Keep the 30-game launch scope and existing specialist-reviewed content intact.
+2. Complete final consistency checks on the reconciled CE-G03 specification and resolve LB-G04's deterministic spatial rules.
+3. Confirm representative prototype coverage using the 30-game interaction-family inventory; do not assume three prototypes cover every mechanic.
+4. Obtain separate product-owner authorisation before clickable prototyping.
+5. Prototype and test one representative interaction at a time; do not build all 30 in parallel.
 
 The reusable test execution record is available at:
 `GAME_ACCEPTANCE_TEST_EXECUTION_RECORD_TEMPLATE_v0_1.md`.
@@ -121,6 +121,6 @@ This records the owner's confirmation that specialist reviews took place. It doe
 
 ## 8. Next authorised planning step
 
-The first screen-state and asset-list specifications are prepared for CE-G05, CE-G03 and LB-G04. The 30-game interaction-family inventory is now complete: it identifies 22 families and recommends a staged portfolio of up to 14 representative game slices (including the first three), rather than assuming three prototypes cover all mechanics. Review the three specifications and the inventory, then approve or adjust the proposed prototype coverage and order before clickable prototyping. Prototype one representative interaction at a time; do not build all 30 in parallel.
+The first screen-state and asset-list specifications are prepared for CE-G05, CE-G03 and LB-G04. CE-G05's main screen clarifications are recorded; CE-G03's dataset and interaction details have been reconciled to the approved 3-vs-5 then 4-vs-4 sequence; LB-G04 still needs deterministic spatial rules. The 30-game interaction-family inventory identifies 22 families and recommends a staged portfolio of up to 14 representative game slices. Complete the remaining desk checks, then confirm representative coverage and obtain separate authorisation before clickable prototyping. Prototype one representative interaction at a time; do not build all 30 in parallel.
 
 Clickable prototypes, artwork/audio production, runtime changes and implementation remain gated by the relevant subsequent reviews and approvals.
