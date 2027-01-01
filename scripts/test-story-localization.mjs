@@ -39,6 +39,29 @@ for (const [index, page] of lsS02.pages.entries()) {
   assert.ok(imageInfo.size > 0, `LS-S02 image must be non-empty: ${page.image}`);
 }
 
+
+const ceS07 = STORIES.find((story) => story.id === 'story_ce_s07_garden_quiet');
+assert.ok(ceS07, 'The distinct CE-S07 story entry must exist');
+assert.equal(ceS07.ageLevel, 2, 'CE-S07 must belong to Curious Explorer');
+assert.equal(ceS07.pages.length, 12, 'CE-S07 must contain twelve illustrated spreads');
+assert.equal(getStoryTitle(ceS07, 'en-US'), 'The Day the Garden Went Quiet');
+assert.equal(getStoryTitle(ceS07, 'ar'), 'اليوم الذي هدأت فيه أصوات الحديقة');
+assert.equal(isStoryAvailable(ceS07, 'en-US'), true, 'CE-S07 must be available in US English');
+assert.equal(isStoryAvailable(ceS07, 'ar'), true, 'CE-S07 must be available in MSA Arabic');
+for (const language of LANGUAGES.filter((item) => !['en-US', 'ar'].includes(item.code))) {
+  assert.equal(isStoryAvailable(ceS07, language.code), false, `CE-S07 must not appear before translation: ${language.code}`);
+}
+for (const [index, page] of ceS07.pages.entries()) {
+  assert.equal(page.image, `/assets/stories/CE-S07/${index + 1}.png`, `CE-S07 spread ${index + 1} must use its matching numbered PNG`);
+  assert.ok(getStoryPageImageAlt(page, 'en-US'), `CE-S07 spread ${index + 1} needs English image alt text`);
+  assert.ok(getStoryPageImageAlt(page, 'ar'), `CE-S07 spread ${index + 1} needs Arabic image alt text`);
+  const imagePath = new URL(`../public${page.image}`, import.meta.url);
+  const imageInfo = await stat(imagePath);
+  assert.ok(imageInfo.size > 0, `CE-S07 illustration must be non-empty: ${page.image}`);
+}
+assert.ok(getStoryEndMatter(ceS07, 'en-US')?.caregiverQuestion, 'CE-S07 needs English caregiver end matter');
+assert.ok(getStoryEndMatter(ceS07, 'ar')?.caregiverQuestion, 'CE-S07 needs Arabic caregiver end matter');
+
 const incompleteStory = {
   id: 'test-incomplete',
   titles: { 'en-US': 'English only' },
@@ -68,4 +91,4 @@ assert.doesNotMatch(mainSource, /setTimeout\(\(\)\s*=>\s*sound\.speak/, 'Opening
 assert.match(mainSource, /btn-story-bedtime/, 'Bedtime mode control must be present');
 assert.match(mainSource, /sound\.stopSpeech\(\);\s*state\.storyMode = 'bedtime'/, 'Switching to bedtime must stop narration');
 assert.match(mainSource, /btn-story-anytime/, 'Anytime mode control must be present');
-console.log(`Story locale tests passed: ${STORIES.length} stories; translated locales, LS-S02 bilingual coverage, eight illustration assets, end matter, and no-autoplay guards verified.`);
+console.log(`Story locale tests passed: ${STORIES.length} stories; translated locales, LS-S02 and CE-S07 bilingual coverage, twenty illustration assets, end matter, and no-autoplay guards verified.`);
