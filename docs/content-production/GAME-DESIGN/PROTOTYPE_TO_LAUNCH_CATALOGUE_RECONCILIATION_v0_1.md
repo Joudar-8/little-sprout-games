@@ -60,9 +60,9 @@ They are related spatial domains but have different primary actions:
 
 | Item | Working classification | Owner decision |
 |---|---|---|
-| LS-G15 Shadow Peekaboo | Existing launch game; simple observation/recognition | Preserve as written; science/age-fit review still required |
-| CE-G05 Shadow Scientists | Existing launch game; prediction/comparison | Gentle Shadow Garden may provide its detailed prototype direction |
-| CE-G03 Measure With Footprints | Existing launch game; informal measurement | The Measuring Garden prototype may inform this game |
+| LS-G15 Shadow Peekaboo | Existing launch game; simple observation/recognition | Preserve as written; specialist subject review is owner-confirmed as completed |
+| CE-G05 Shadow Scientists | Existing launch game; prediction/comparison | Owner-approved detailed design direction: Gentle Shadow Garden |
+| CE-G03 Measure With Footprints | Existing launch game; informal measurement | Owner-approved working prototype direction: The Measuring Garden |
 | LB-G04 Design a Playground | Existing launch game; layout under constraints | Keep separate from map/route planning |
 | Map Makers — The Helpful Route | Reserve/future concept, not launch | No prototype or implementation until separately approved |
 | Shadow Safari #18 | Legacy source candidate for rebuild only | No unchanged carry-over and no extra game count |
