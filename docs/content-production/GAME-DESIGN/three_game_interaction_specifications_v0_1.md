@@ -136,7 +136,7 @@ For a prototype, progress may be held locally in temporary session state. If the
 - Two large visual answer cards:
   - shadow becomes larger;
   - shadow becomes smaller.
-- An optional neutral “Not sure” text control may appear separately; it is not a third scored answer and proceeds to the observation.
+- A neutral “Not sure” text control is part of the baseline interaction. It appears separately from the two scored visual choices; it is not a third scored answer and proceeds to the observation.
 - Both choices use clear silhouette examples, not colour alone.
 
 **Prompt:** “What might happen to the shadow when the can moves closer to the light?”
@@ -147,7 +147,7 @@ For a prototype, progress may be held locally in temporary session state. If the
 - Prompt replay.
 
 **Behaviour:**
-- A tap on either visual answer records a prediction and moves to reveal. If “Not sure” is enabled, it proceeds to reveal without recording a scored prediction.
+- A tap on either visual answer records a temporary prediction and moves to reveal. “Not sure” proceeds to reveal without recording a scored prediction; it is always available in the baseline interaction.
 - No penalty for either choice.
 - Do not display a red cross, sad face or negative sound.
 - Do not disable replay after a choice.
