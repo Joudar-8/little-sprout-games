@@ -33,6 +33,7 @@
 - Valid placement requires the tap to be near the next contiguous edge; a gap or overlap is not silently snapped into place.
 - Invalid placement remains visible as a temporary marker at the attempted position and does not consume a tile.
 - Undo removes only the most recent valid placement from the active path.
+- Completed measurement states advance through the intended sequence: A measurement → A review → B measurement → 3/5 comparison → C measurement → C review → D measurement → 4/4 comparison → finish.
 - Comparison rows use the same SVG unit size and align at the same start coordinate.
 - Both comparison reveals explain the visible result without scoring the child's selection.
 - No external assets, network calls, storage, analytics, timers, score, streak or child profile data are present.
