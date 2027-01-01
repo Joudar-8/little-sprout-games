@@ -78,7 +78,7 @@ function applause(){
 function progress(){ $("progress").innerHTML=Array.from({length:3},(_,i)=>'<span class="dot '+(i<=round&&phase!=="welcome"?'on':'')+'"></span>').join("");}
 function render(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";$("app").classList.toggle("rtl",lang==="ar");
- $("title").textContent=t("title");$("intro").textContent=t("intro");$("language").textContent=lang==="en"?"العربية":"English";progress();
+ $("title").textContent=t("title");$("intro").textContent=t("intro");progress();
  if(phase==="welcome"){
   $("game").innerHTML='<div class="prompt">'+t("guide")+'</div><div class="actions"><button class="primary" id="start">'+t("start")+'</button></div>';
   $("start").onclick=()=>{phase="play";render();speak(t("roundVoice")+" "+t("guide"))};return;
