@@ -54,18 +54,18 @@ This is a design-specification review only. It does not imply implementation app
 
 ### B. CE-G03 — Measure With Footprints
 
-**Assessment:** The learning model is clear, but a more important content-to-screen discrepancy has been found: the screen specification uses 4/6/5 while the bilingual master package and Curious Explorer handoff use a 3/5 comparison followed by 4/4. The prototype dataset must be reconciled before interaction details are finalised. This is a traceability issue; it does not reopen specialist subject review.
+**Assessment:** The dataset mismatch and the main interaction ambiguities have been corrected in the screen-state specification and Curious Explorer handoff. The first-prototype sequence now matches the bilingual master package: 3 vs 5, followed by 4 vs 4. Placement preserves the child's choice, the tile tray is defined, and the deliberately flawed repair round and transfer illustration are deferred. The remaining work is a final consistency check, not a content-owner decision.
 
 | Priority | Finding | Why it matters | Required clarification |
 |---|---|---|---|
-| P0 | The screen specification uses Path A = 4, Path B = 6 and deferred Path C = 5, while the master content package and handoff specify 3 vs 5 followed by 4 vs 4. | The prototype would test a different content sequence and its comparison choices would not match the reviewed content. | Reconcile the screen dataset to the controlled content source, or obtain explicit owner confirmation that the content source is intentionally being revised. See the reconciliation note. |
-| P1 | The tile tray does not specify whether tiles are replenished automatically, supplied in a finite set or returned after placement. | The child may run out of units or the interface may accidentally imply counting pre-filled slots. | Define tray behaviour and the maximum visible/available units for the 4-unit and 6-unit paths. |
-| P1 | “Next valid placement region” and “snap assistance” are not defined. | Automatic placement could conceal gaps/overlaps and remove the child's measurement decision. | Define a placement rule that preserves child agency: the child chooses the next position; snapping may align an accepted tile but must not silently correct a wrong interval. |
-| P1 | MG-S06 repair is included in the prototype core but its trigger is conditional on sequence testing. | The first prototype scope is contradictory. | Decide whether repair is part of the first prototype or a later optional round. If included, state how the intentionally imperfect row is introduced without implying the child caused an error. |
-| P2 | Path A is 4 units and Path B is 6 units, but no visual scaling/layout rule is specified. | A small phone may not fit both full rows at readable size. | Specify responsive presentation (e.g. sequential measurement with a compact reference row) while preserving exact tile scale and visible alignment. |
-| P2 | The comparison prompt permits “more/fewer/same”, but the authored first dataset only has unequal lengths. | “Same” may appear as a meaningless or impossible answer. | Use only the appropriate comparison choices for this dataset, or author a separate equal dataset if “same” is intentionally taught. |
+| RESOLVED | The screen dataset used 4/6/5 while the master package and handoff specified 3 vs 5 followed by 4 vs 4. | The prototype could test a different sequence. | Screen-state specification and handoff now use the approved 3/5 and 4/4 pairs; the 6-unit path remains in the wider bank. |
+| RESOLVED | Tile-tray supply and reuse were undefined. | The child could run out of units or the interface could imply fixed-slot counting. | Five identical reusable tiles are defined; they return to the tray between path instances. |
+| RESOLVED | Placement and snapping behaviour were underspecified. | Silent correction could remove the child's measurement decision. | Child selects and taps the intended position; only valid adjacent placements align. Invalid placement is not silently relocated. |
+| RESOLVED | Repair-round inclusion was contradictory. | Prototype scope could vary. | The deliberate repair round is deferred; ordinary gap/overlap feedback remains in normal placement. |
+| RESOLVED | Responsive comparison layout was undefined. | Phone layouts could distort the measured units. | Active path remains visible; compact reference rows retain the same tile scale and aligned start points. |
+| RESOLVED | Comparison choices did not match the first dataset. | “Same” could be offered in an unequal-only round. | The 3/5 round asks which used more; the 4/4 round supports “same”. |
 
-**Recommendation:** Do not use fixed empty slots or auto-stretching. Preserve equal units and actual end-to-end iteration as the core of the task.
+**Recommendation:** Preserve equal units and actual end-to-end iteration. The reconciled CE-G03 specification is ready for a final desk consistency pass; clickable prototype work still requires the separate product-owner authorisation.
 
 ### C. LB-G04 — Design a Playground
 
@@ -86,7 +86,7 @@ This is a design-specification review only. It does not imply implementation app
 | Game | Design-specification status | Can proceed to clickable prototype now? |
 |---|---|---|
 | CE-G05 | P1 and prompt-traceability clarifications recorded | Prototype candidate; separate owner go-ahead still required |
-| CE-G03 | Content dataset mismatch plus interaction details unresolved | No; reconcile against the approved content source first |
+| CE-G03 | Dataset and core interaction clarifications recorded; final desk consistency check remains | Prototype candidate after final consistency check and separate owner go-ahead |
 | LB-G04 | Core spatial constraint rules not fully operational | No; resolve P0/P1 rule definitions first |
 
 No game should be treated as implementation-ready on the basis of this review.
@@ -94,7 +94,7 @@ No game should be treated as implementation-ready on the basis of this review.
 ## 5. Suggested sequence
 
 1. CE-G05 prediction and transfer states have now been clarified. It is the first prototype candidate, but prototype work should begin only after the product owner explicitly authorises it.
-2. Resolve CE-G03's content dataset mismatch first, then tile supply, placement/snap behaviour and repair-round inclusion; only then prepare its prototype.
+2. CE-G03's dataset and main interaction details have been reconciled. Run a final cross-document consistency check before considering prototype authorisation.
 3. Resolve LB-G04's deterministic spatial rules using the already reviewed content; then prepare its prototype.
 4. Re-run the same review checklist on each revised specification before starting broader prototype coverage.
 
@@ -109,4 +109,4 @@ No game should be treated as implementation-ready on the basis of this review.
 
 ## 7. Conclusion
 
-The three screen specifications are a good foundation, but a professional prototype should test a defined learning interaction, not expose gaps that the prototype designer has to fill by guesswork. Resolve the specific points above first. CE-G05's P1 screen-state clarifications are now recorded, making it the natural first prototype candidate. CE-G03 and LB-G04 still need more definition before their prototypes can produce reliable evidence. Prototype creation remains a separate owner-authorisation step.
+The three screen specifications are a good foundation, but a professional prototype should test a defined learning interaction, not expose gaps that the prototype designer has to fill by guesswork. Resolve the specific points above first. CE-G05's P1 screen-state clarifications are now recorded, making it the natural first prototype candidate. CE-G03's principal screen-specification issues have been resolved; LB-G04 still needs deterministic spatial rules before its prototype can produce reliable evidence. Prototype creation remains a separate owner-authorisation step.
