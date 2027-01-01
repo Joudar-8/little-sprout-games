@@ -1,4 +1,4 @@
-# MontiSprout — Story Illustration Asset Map (v0.1)
+# MontiSprout — Story Illustration Asset Map (v0.2)
 
 **Branch:** `content-production-ce-u01-v0-1`  
 **Status:** Working map only. Source assets preserved. No production app integration or final art approval is implied.
@@ -93,3 +93,36 @@ The eight generated scene frames are in story order:
 7. This document is a working production map, not a sign-off. No runtime source, app catalogue, audio, or release configuration has been changed.
 
 **Next visual work:** finish CE-S07 spreads 1–12 using the existing Style B references and valid candidates, then export both story sets and connect them to their manuscripts in the runtime only after review.
+
+
+## D. CE-S07 manuscript-to-audio consistency check (v0.2)
+
+This section was checked against the CE-S07 English and MSA manuscript and the 12-spread storyboard. It does not certify the visual contents of the JPGs; the image inventory above remains a provisional mapping based on the earlier audit and must receive a fresh visual check before approval.
+
+| Story moment | Required visual/audio treatment | Production guardrail |
+|---|---|---|
+| Spread 1 — Morning chorus | Bird, leaf movement and bee visiting flowers; the bee may have a soft buzz here. | Keep the three cues distinct and brief; do not layer them over narration. |
+| Spread 2 — The change | Peaceful garden; Spike notices that the familiar sounds are absent or very quiet. | Silence must feel calm and curious, never ominous or threatening. |
+| Spread 3 — Holiday guess | Spike addresses the ordinary watering can. | Keep the humour visual and gentle; do not anthropomorphise the can as a character. |
+| Spread 4–6 — Ask and listen | Aunt Sara listens with Spike; the story distinguishes what he heard from what he guessed. | Adult supports observation; no teacher-like lecture or written labels embedded in the art. |
+| Spread 7 — Drip | A drop falls from a leaf into a small puddle. | No snail reveal yet. Use a single soft drip cue, then a quieter repeat. |
+| Spread 8–9 — Snail and tummy joke | Snail is revealed beneath the leaf; Spike responds warmly to the tummy rumble. | No jump-scare reveal, body-shaming, or exaggerated/st startling rumble. |
+| Spread 10 — More sounds | Bird is distant; bee is resting beneath a broad leaf. | **Do not play a bee buzz here.** The bee is resting; only the distant bird cue is heard. No ladybug substitution. |
+| Spread 11 — Understanding | Spike recognises that sounds may be softer, farther away or resting. | Show the sound sources clearly without adding text labels or implying that silence means danger. |
+| Spread 12 — Closing | Drip, rustle, distant tweet and snail tummy rumble form the closing sequence. | Do not add a bee buzz to the closing four-cue sequence; keep each cue separated and restrained. |
+
+### Cross-language and runtime notes
+
+- Preserve the same 12-scene order in English and MSA Arabic.
+- The Arabic adaptation uses sound words such as «حفيف»، «تغريد» and «قرقرة»; these should be checked in a native children's read-aloud review before recording.
+- Do not force Arabic recording duration to match English. Keep scene boundaries aligned, but allow natural Arabic pacing.
+- Captions/transcripts and optional visual sound-source cues should be available; audio remains muteable and must not be required to advance.
+- This is a manuscript/storyboard consistency check, not an audio script approval or a claim of child testing.
+
+### Verification still required
+
+1. Re-open all 20 JPGs from the GitHub source folder and visually verify each filename against the inventory.
+2. Select no more than one final image per spread; do not assign 12 and 13 to two spreads unless each has a distinct, approved crop/scene.
+3. Reject or replace 14, 15, 17 and 18 unless corrected versions are supplied; treat 16 and 19 as incomplete until the missing story beat is visible.
+4. Confirm image 20 contains the required closing characters and visual cues before using it.
+5. Obtain art-direction approval for one coherent Style B sequence before export to `public/assets/stories/CE-S07/`.
