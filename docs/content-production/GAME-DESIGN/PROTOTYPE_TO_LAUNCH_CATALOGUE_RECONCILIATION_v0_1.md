@@ -38,13 +38,13 @@ The earlier low-fidelity prototype blueprint listed Gentle Shadow Garden as an L
 
 That central prediction mechanic aligns more closely with CE-G05. The later shadow audit explicitly recommends treating Gentle Shadow Garden as CE-G05's detailed design direction, not a separate LS-C01 catalogue game.
 
-**Reconciliation recommendation:** use Gentle Shadow Garden as a working prototype/design name for CE-G05, while keeping LS-G15 simpler and distinct. However, because this changes the earlier age-band hypothesis, the product owner must explicitly confirm before any prototype mapping, screen design, asset production or implementation proceeds.
+**Owner decision (2027-01-01): APPROVED.** Use Gentle Shadow Garden as a working prototype/design name for CE-G05, while keeping LS-G15 simpler and distinct. Reconcile planning references accordingly. This approval settles the catalogue mapping; screen design, clickable prototyping, asset production and implementation remain separate gated steps.
 
 ### 3.2 The Measuring Garden: CE-G03 measurement, not a new game
 
 The prototype uses repeated equal informal units placed end-to-end to measure path lengths. That is consistent with CE-G03's primary objective: measure a length by iterating equal informal units without gaps or overlaps.
 
-**Reconciliation recommendation:** treat “The Measuring Garden” as an earlier working name/prototype for CE-G03. Keep the approved launch title and ID CE-G03. Do not count it as an additional game, and do not use it to claim that Curious Explorer has completed its geometry/spatial progression.
+**Owner decision (2027-01-01): APPROVED.** Treat “The Measuring Garden” as an earlier working name/prototype for CE-G03. Keep the approved launch title and ID CE-G03. Do not count it as an additional game, and do not use it to claim that Curious Explorer has completed its geometry/spatial progression.
 
 ### 3.3 Map Makers: reserve/future scope, distinct from LB-G04
 
@@ -54,7 +54,7 @@ They are related spatial domains but have different primary actions:
 - Map Makers: map representation and route planning.
 - LB-G04: layout design under constraints.
 
-**Reconciliation recommendation:** keep Map Makers outside the 30-game launch catalogue and reserve it as a possible future candidate. Do not silently fold it into LB-G04; doing so would change LB-G04's primary objective and acceptance tests.
+**Owner decision (2027-01-01): APPROVED.** Keep Map Makers outside the 30-game launch catalogue and reserve it as a possible future candidate. Do not fold it into LB-G04; doing so would change LB-G04's primary objective and acceptance tests.
 
 ## 4. Corrected planning register
 
@@ -69,24 +69,24 @@ They are related spatial domains but have different primary actions:
 
 ## 5. Required document correction after owner confirmation
 
-If the product owner confirms the recommended mapping:
+Following the product owner's approval (2027-01-01):
 1. Update DR-05 in the cross-level review so it no longer states Gentle Shadow Garden → LS-G15.
 2. Update the early prototype index/blueprint label from LS-C01 to a CE-G05-linked prototype identifier, retaining traceability to the original draft.
 3. Keep CE-C01 as a CE-G03-linked prototype label and LB-C01 as a reserve/future candidate, not a launch-game ID.
 4. Ensure the CE-G05 handoff and any future prototype brief agree on one primary learning action and age-appropriate acceptance criteria.
 5. Record any approved change in the owner decision register; do not modify runtime IDs, age assignments, catalogue data or release configuration as part of this documentary step.
 
-Until then, this reconciliation is a recommended source-of-truth proposal, not a closed decision.
+The five owner decisions are recorded as approved. This document corrects planning references only; it does not authorise runtime catalogue changes, code implementation or release.
 
 ## 6. Open decisions and gates
 
 | ID | Decision / gate | Status |
 |---|---|---|
-| PRO-01 | Product owner confirms Gentle Shadow Garden as the detailed prototype direction for CE-G05, not LS-G15 | Open |
-| PRO-02 | Product owner confirms The Measuring Garden is a working prototype name for CE-G03 | Proposed mapping; owner confirmation recommended |
-| PRO-03 | Confirm Map Makers remains outside the 30-game launch catalogue | Recommended reserve status; owner decision required before future work |
-| PRO-04 | Decide whether and how legacy Shadow Safari assets/mechanics may be reused | Open; no unchanged carry-over |
-| PRO-05 | Reconcile the cross-level DR-05 wording after owner decisions | Pending |
+| PRO-01 | Product owner confirms Gentle Shadow Garden as the detailed prototype direction for CE-G05, not LS-G15 | **Closed — owner approved 2027-01-01** |
+| PRO-02 | Product owner confirms The Measuring Garden is a working prototype name for CE-G03 | **Closed — owner approved 2027-01-01** |
+| PRO-03 | Confirm Map Makers remains outside the 30-game launch catalogue | **Closed — owner approved 2027-01-01; future work requires separate scope approval** |
+| PRO-04 | Decide whether and how legacy Shadow Safari assets/mechanics may be reused | **Partially resolved — owner approved no unchanged mechanic carry-over; asset reuse still requires content, rights and technical review** |
+| PRO-05 | Reconcile the cross-level DR-05 wording after owner decisions | **In progress — cross-level DR-05 updated; remaining index/blueprint references must be reconciled** |
 
 ## 7. Non-authorisation
 
