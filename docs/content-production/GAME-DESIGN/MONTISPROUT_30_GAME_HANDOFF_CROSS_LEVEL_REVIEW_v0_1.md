@@ -81,24 +81,24 @@ The intended progression is not simply “more objects” or “higher numbers�
 
 | Strand | Little Sprout foundation | Curious Explorer development | Little Builder application | Review status |
 |---|---|---|---|---|
-| Listening and early language | Familiar sound-source matching; vocabulary | Rhyme and syllable play, story clues | Sound-symbol links and meaningful word construction | **Language specialist review required**, especially Arabic |
-| Shape and spatial reasoning | Shape identity; simple fit/orientation | Informal measurement; sorting by explicit attributes | Layout under constraints | **Bridge still needs curriculum-level review**; measurement is not a substitute for geometry |
-| Number | One-to-one counting/cardinality 1–5 | Extend to 10; quantity-to-numeral | Part-whole composition/decomposition | Coherent first-pass progression; math review pending |
+| Listening and early language | Familiar sound-source matching; vocabulary | Rhyme and syllable play, story clues | Sound-symbol links and meaningful word construction | Specialist review completed (owner-confirmed); child/device validation remains separate |
+| Shape and spatial reasoning | Shape identity; simple fit/orientation | Informal measurement; sorting by explicit attributes | Layout under constraints | Specialist review completed (owner-confirmed); retain the geometry bridge findings in the progression map; measurement is not a substitute for geometry |
+| Number | One-to-one counting/cardinality 1–5 | Extend to 10; quantity-to-numeral | Part-whole composition/decomposition | Specialist review completed (owner-confirmed); usability and child-learning evidence remain separate |
 | Comparison/measurement | Relative big/small | Equal informal units | Spatial constraints in a design | Ensure comparison, measurement and geometry are not conflated |
 | Pattern and logic | Copy/continue AB | Construct repeating unit; apply explicit sorting rules | Infer/test/revise a rule | Strong distinction if content examples remain non-overlapping |
-| Colour | Match familiar colours | Observe a simplified pigment model | No dedicated colour-theory game in LB | **Coverage decision required**; do not claim CE-G13 completes colour learning |
-| Light and shadow | Match object to shadow | Predict/observe a controlled change | Evidence reasoning in science contexts | Subject review required for physical plausibility |
-| Science and evidence | One-clue animal/home match | Two-clue inference; controlled observation | Multiple evidence and fair comparison | Coherent progression at concept level; specialist validation pending |
+| Colour | Match familiar colours | Observe a simplified pigment model | No dedicated colour-theory game in LB | Specialist review completed (owner-confirmed); coverage limits remain as documented; do not claim CE-G13 completes colour learning |
+| Light and shadow | Match object to shadow | Predict/observe a controlled change | Evidence reasoning in science contexts | Science specialist review completed (owner-confirmed); device/child validation remains separate |
+| Science and evidence | One-clue animal/home match | Two-clue inference; controlled observation | Multiple evidence and fair comparison | Specialist review completed (owner-confirmed); preserve the model limits and test evidence in the handoffs |
 | SEL | Notice possible feelings | Perspective, boundaries and helpful choices | Community support and help-seeking | Review for consent, non-stereotyping and safety |
-| Practical life/environment | Supported familiar routines | Contextual decisions | Material properties/local recycling | Market-specific safety and localization review required |
+| Practical life/environment | Supported familiar routines | Contextual decisions | Material properties/local recycling | Specialist content review completed (owner-confirmed); market-specific safety and localization checks remain as applicable |
 
 ### Key finding
 
 The 30-game set has a coherent first-pass progression in several strands, but it should not yet be described as a complete curriculum. Three areas need explicit attention before the programme can claim full coverage:
 
-1. **Geometry and spatial vocabulary:** The current set progresses from shape recognition and fit to informal measurement and playground layout, but the intermediate geometry vocabulary and concepts need a separate curriculum map. CE-G03 is measurement, not a geometry game.
-2. **Colour progression:** LS-G05 matching and CE-G13 pigment observation cover different concepts. Define the intended concepts and identify any genuine gap; do not add a game simply to increase the count.
-3. **Arabic literacy:** A separate Arabic sound/letter/reading sequence is required. English phonics, rhyme and word examples cannot be translated mechanically.
+1. **Geometry and spatial vocabulary:** The geometry/spatial topic has been reviewed by specialists (owner-confirmed). The progression map records the remaining bridge observations; CE-G03 remains measurement, not a geometry game.
+2. **Colour progression:** The colour topic has been reviewed by specialists (owner-confirmed). LS-G05 matching and CE-G13 pigment observation still cover different concepts; preserve that distinction and do not add a game simply to increase the count.
+3. **Arabic literacy:** Arabic language and early-literacy content has been reviewed by specialists (owner-confirmed). Keep its independent sound/letter/reading sequence; English phonics, rhyme and word examples must not be translated mechanically.
 
 These are curriculum-review items, not permission to add launch games.
 
@@ -166,13 +166,13 @@ The current production handoffs specify EN and MSA. Any later German, Dutch, Slo
 
 | ID | Decision/review item | Why it matters | Required owner/reviewer action | Status |
 |---|---|---|---|---|
-| DR-01 | CE-G09 redesign scope | Master package labels redesign proposed and says owner decision required | Product owner explicitly confirms revised primary scope | **Open** |
-| DR-02 | Arabic early-literacy pathway | Cannot mirror English phonics sequence | Arabic early-literacy/phonology specialist authors and approves scope | **Open** |
-| DR-03 | Geometry bridge | Current games do not yet define the full concept sequence | Educator maps LS→CE→LB geometry/spatial vocabulary; no game added by default | **Open** |
-| DR-04 | Colour coverage | Matching and pigment mixing are different learning outcomes | Educator/science review defines launch coverage and genuine gaps | **Open** |
-| DR-05 | Prototype-to-catalogue mapping | Existing prototypes may overlap or have legacy IDs | Reconcile Gentle Shadow Garden→LS-G15, Measuring Garden→CE-G03, Map Makers→future/reserve scope | **Open** |
-| DR-06 | Science subject review | Shadows, animal homes, pigment models, fair tests and materials require factual accuracy | Relevant science reviewers approve content and simulations | **Open** |
-| DR-07 | English/Arabic language review | Manuscripts are drafts until reviewed for naturalness and pronunciation | Native children's-language reviewers approve copy/audio scripts | **Open** |
+| DR-01 | CE-G09 redesign scope | Master package labels redesign proposed and says owner decision required | Product owner explicitly confirms revised primary scope | **Closed — owner approved 2027-01-01** |
+| DR-02 | Arabic early-literacy pathway | Cannot mirror English phonics sequence | Arabic early-literacy/phonology specialist review | **Specialist review completed — owner-confirmed 2027-01-01** |
+| DR-03 | Geometry bridge | Current games do not yet define the full concept sequence | Specialist review of LS→CE→LB geometry/spatial vocabulary; retain map findings and no game added by default | **Specialist review completed — owner-confirmed 2027-01-01; map findings retained** |
+| DR-04 | Colour coverage | Matching and pigment mixing are different learning outcomes | Specialist review defines launch coverage and genuine gaps | **Specialist review completed — owner-confirmed 2027-01-01; coverage limits retained** |
+| DR-05 | Prototype-to-catalogue mapping | Existing prototypes may overlap or have legacy IDs | Record owner-approved mapping: Gentle Shadow Garden→CE-G05; Measuring Garden→CE-G03; Map Makers→future/reserve; Shadow Safari unchanged mechanic not reused | **Closed — owner approved 2027-01-01** |
+| DR-06 | Science subject review | Shadows, animal homes, pigment models, fair tests and materials require factual accuracy | Science specialist review | **Specialist review completed — owner-confirmed 2027-01-01** |
+| DR-07 | English/Arabic language review | Child-facing language, word banks and pronunciation scripts require language review | English/Arabic language specialist review | **Specialist review completed — owner-confirmed 2027-01-01; device/audio playback checks remain separate** |
 | DR-08 | Accessibility and RTL/LTR | Requirements are documented but not yet validated in implemented screens | Accessibility review and device checks | **Open** |
 | DR-09 | Child/caregiver formative review | Desk review cannot establish usability or engagement | Consent-based, privacy-preserving formative testing | **Not conducted** |
 | DR-10 | Technical implementation readiness | Production handoffs do not verify runtime feasibility | Engineering review after owner approval | **Not started** |
@@ -186,8 +186,8 @@ Do not close a review item merely because a document mentions it. Close it only 
 ## 8. Required next sequence
 
 1. Product owner reviews the three level handoffs and this cross-level synthesis.
-2. Resolve DR-01 (CE-G09 scope) and agree whether geometry/colour coverage requires any curriculum adjustment.
-3. Arrange educator, subject and native-language reviews for the highest-risk content.
+2. Record the owner's approval of CE-G09's staged scope; preserve the specialist-reviewed geometry and colour findings without automatically adding games.
+3. Retain the completed specialist-review status; pursue any targeted follow-up only where the reviewers' notes identify a specific unresolved issue.
 4. Reconcile prototype references and stable game IDs.
 5. Produce screen-by-screen wireframes and asset manifests for one game at a time.
 6. Review and approve those design artifacts.
