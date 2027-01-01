@@ -5,7 +5,7 @@
 **Age band:** Little Sprout (3–4)  
 **Languages:** en-US and Modern Standard Arabic  
 **Narration format:** One narrator; eight short page-level clips or one continuous read with page markers.  
-**Status:** Production direction and script prepared. Voice casting, pronunciation review, final audio mastering and child-listening QA remain open.
+**Status:** Production direction and script prepared. Full-length generated narration could not be created because the connected voiceover service requires a paid plan for text longer than 500 characters. Voice casting, pronunciation review, final audio mastering and child-listening QA remain open.
 
 ## Performance direction
 
