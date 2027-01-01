@@ -7,7 +7,7 @@
 - `CURIOUS_EXPLORER_10_GAME_PRODUCTION_HANDOFF_v0_1.md`
 - `LITTLE_BUILDER_10_GAME_PRODUCTION_HANDOFF_v0_1.md`
 
-**Status:** E1 — internal desk-review synthesis for product-owner review. This is not external educator approval, native-language approval, child-tested evidence, implementation approval or release approval.
+**Status:** E1 — internal desk-review synthesis of the owner-reviewed content baseline. Subject-area specialist reviews are owner-confirmed as completed. This is not child-tested evidence, implementation approval or release approval; final voice and device validation remain separate.
 
 ---
 
