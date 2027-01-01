@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Prototype order
+## 1. Candidate blueprint inventory and current authorisation
 
 | Order | Candidate | Why this order | Prototype scope |
 |---:|---|---|---|
@@ -14,7 +14,7 @@
 | 2 | The Measuring Garden — CE-G03 Measure With Footprints (4–5) | Owner confirmed this as the working prototype direction for CE-G03 on 2027-01-01 | One path, then fair comparison of two paths; not a geometry game |
 | 3 | Map Makers — The Helpful Route (reserve/future; not launch scope) | Owner confirmed reserve status on 2027-01-01; no prototype work is authorised by that decision | Preserve concept notes only; any future prototype requires separate scope approval |
 
-Do not prototype all stages at once. The first prototype should test the core learning action, not the full game catalogue.
+Only the CE-G05 and CE-G03 directions are approved for progression to screen-design review. Map Makers is retained as a reserve concept and is not authorised for prototype work. Do not prototype all stages at once. The first clickable prototype should test one core learning action, not the full game catalogue.
 
 ---
 
