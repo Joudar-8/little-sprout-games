@@ -68,7 +68,7 @@ Appropriate experiences:
 Approved staged sequence within CE-G09 under PO-01 (2027-01-01):
 1. **Rhyme listening:** identify two familiar spoken words that share a clear ending sound pattern, using audio and picture support. Avoid examples whose rhyme depends on spelling alone.
 2. **Syllable awareness:** notice and play with the beats/parts of familiar spoken words, using carefully validated Arabic syllabification and a consistent audio model.
-3. **Initial-sound noticing (optional extension):** compare the first sound in selected familiar words only after the specialist confirms that the examples are phonetically clear and suitable for the age group.
+3. **Initial-sound noticing (optional extension):** compare the first sound only in familiar examples included in the specialist-reviewed language bank and suitable for the age group; this remains optional and is never a completion requirement.
 
 Important boundaries:
 - Keep rhyme, syllable and initial-sound tasks as distinct steps, not simultaneous demands.
