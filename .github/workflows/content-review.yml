@@ -1,0 +1,34 @@
+name: Story Content Review
+
+on:
+  push:
+    branches: [content-production-ce-u01-v0-1]
+    paths:
+      - 'src/stories.js'
+      - 'src/main.js'
+      - 'src/style.css'
+      - 'public/assets/stories/LS-S02/**'
+      - 'scripts/test-story-localization.mjs'
+      - 'docs/content-production/LS-STORIES/**'
+      - '.github/workflows/content-review.yml'
+      - 'package.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  story-content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Verify story locales, images and reader guards
+        run: npm run test:story-localization
+      - name: Verify production bundle
+        run: npm run build
