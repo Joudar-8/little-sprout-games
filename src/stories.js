@@ -312,6 +312,178 @@ export const STORIES = [
     }
   },
 
+
+  {
+    id: 'story_ce_s07_garden_quiet',
+    ageLevel: 2,
+    icon: '🦔',
+    bg: '#E8F3E2',
+    pages: [
+      {
+        emoji: '🐦',
+        image: '/assets/stories/CE-S07/1.png',
+        imageAlt: {
+          'en-US': 'Spike the hedgehog greets the morning garden, with a bird on a branch and bees visiting the flowers.',
+          ar: 'يحيّي سبايك القنفذ الحديقة في الصباح، ويظهر عصفور على غصن ونحلتان قرب الأزهار.'
+        },
+        text: {
+          'en-US': 'Spike the little hedgehog loved the garden. In the morning, he listened to the birds: “Tweet-tweet!” He heard leaves whisper: “Shhh-shhh!” And near the flowerpot, a bee went “Bzzzz” as it visited the flowers. “Good morning, garden,” Spike said.',
+          ar: 'كان سبايك القنفذ الصغير يحب الحديقة. في الصباح، كان يسمع العصافير وهي تغرّد: «تغريد، تغريد!». وكان يسمع أوراق الشجر تهمس: «خش خش». وبالقرب من الأصيص، كانت نحلة تطير بين الأزهار وتصدر طنيناً خفيفاً. قال سبايك: «صباح الخير أيتها الحديقة!»'
+        }
+      },
+      {
+        emoji: '🤫',
+        image: '/assets/stories/CE-S07/2.png',
+        imageAlt: {
+          'en-US': 'Spike pauses in the peaceful garden and tilts one ear because the familiar sounds are quiet.',
+          ar: 'يتوقف سبايك في الحديقة الهادئة ويميل بإحدى أذنيه لأن الأصوات المعتادة خافتة.'
+        },
+        text: {
+          'en-US': 'One morning, Spike stepped outside and stopped. The garden was quiet. No bird song. No leaf whisper. No bee buzz. Spike tilted one ear. Then the other.',
+          ar: 'وفي صباح يومٍ آخر، خرج سبايك ثم توقّف. كانت الحديقة هادئة. لم يسمع تغريد العصافير، ولا حفيف الأوراق، ولا طنين النحلة. حرّك أذنه اليمنى، ثم اليسرى.'
+        }
+      },
+      {
+        emoji: '🚿',
+        image: '/assets/stories/CE-S07/3.png',
+        imageAlt: {
+          'en-US': 'Spike looks closely at an ordinary watering can as if asking whether it heard anything.',
+          ar: 'ينظر سبايك عن قرب إلى إبريق ماء عادي، وكأنه يسأله إن كان قد سمع شيئاً.'
+        },
+        text: {
+          'en-US': '“Perhaps all the sounds have gone on holiday,” he said. He looked at the watering can. “Did you hear anything?” The watering can said nothing. It was very good at keeping secrets.',
+          ar: 'قال: «ربما ذهبت الأصوات في إجازة!» ثم نظر إلى إبريق الماء وسأله: «هل سمعت شيئاً؟» لكن إبريق الماء لم يُجب. كان بارعاً جداً في الصمت!'
+        }
+      },
+      {
+        emoji: '👩‍🦰',
+        image: '/assets/stories/CE-S07/4.png',
+        imageAlt: {
+          'en-US': 'Spike asks Aunt Sara for help beside the open doorway while she sets down a small folded towel.',
+          ar: 'يطلب سبايك المساعدة من خالته سارة قرب الباب المفتوح، بينما تضع منشفة صغيرة مطوية.'
+        },
+        text: {
+          'en-US': 'Spike hurried to Aunt Sara, who was putting a small towel beside the door. “Aunt Sara, the garden has lost its sounds!” “Has it?” she asked. “What did you hear?”',
+          ar: 'ذهب سبايك مسرعاً إلى خالته سارة، وكانت تضع منشفة صغيرة قرب الباب. قال: «خالتي سارة، أظن أن الحديقة فقدت أصواتها!» سألته بلطف: «حقاً؟ ماذا سمعت يا سبايك؟»'
+        }
+      },
+      {
+        emoji: '💭',
+        image: '/assets/stories/CE-S07/5.png',
+        imageAlt: {
+          'en-US': 'Aunt Sara crouches at Spike’s eye level and listens carefully as he explains what he heard and guessed.',
+          ar: 'تجلس الخالة سارة في مستوى نظر سبايك وتصغي إليه وهو يشرح ما سمعه وما ظنّه.'
+        },
+        text: {
+          'en-US': '“First, I heard almost nothing,” said Spike. “Then I thought the sounds had gone away.” Aunt Sara smiled. “Those are two different things. Shall we listen together?”',
+          ar: 'قال سبايك: «في البداية، لم أسمع إلا القليل، ثم ظننت أن الأصوات اختفت». ابتسمت خالته وقالت: «ما سمعته شيء، وما ظننته شيء آخر. هل نستمع معاً؟»'
+        }
+      },
+      {
+        emoji: '👂',
+        image: '/assets/stories/CE-S07/6.png',
+        imageAlt: {
+          'en-US': 'Spike and Aunt Sara stand quietly together by the open door and listen to the garden.',
+          ar: 'يقف سبايك وخالته سارة بهدوء قرب الباب المفتوح ويستمعان إلى الحديقة.'
+        },
+        text: {
+          'en-US': 'They stood by the open door. Aunt Sara did not hurry. Spike did not hurry either. They listened.',
+          ar: 'وقفا قرب الباب المفتوح. لم تتعجّل خالته، ولم يتعجّل سبايك أيضاً. استمعا بهدوء.'
+        }
+      },
+      {
+        emoji: '💧',
+        image: '/assets/stories/CE-S07/7.png',
+        imageAlt: {
+          'en-US': 'Spike watches a single raindrop fall from a leaf into a small puddle; the snail has not appeared yet.',
+          ar: 'يراقب سبايك قطرة ماء تسقط من ورقة إلى بركة صغيرة، ولم يظهر الحلزون بعد.'
+        },
+        text: {
+          'en-US': '“Drip.” Spike looked up. “Drip, drip.” “Water!” he whispered. A raindrop slid from a leaf and landed in a little puddle.',
+          ar: '«قطرة!» رفع سبايك رأسه. «قطرة، قطرتان!» همس: «إنه الماء!» انزلقت قطرة من ورقة شجر وسقطت في بركة صغيرة.'
+        }
+      },
+      {
+        emoji: '🐌',
+        image: '/assets/stories/CE-S07/8.png',
+        imageAlt: {
+          'en-US': 'A leaf rustles and reveals a small friendly snail beneath it, wearing a large leaf as a hat.',
+          ar: 'تتحرك ورقة بحفيف خفيف، ويظهر تحتها حلزون صغير لطيف يضع ورقة كبيرة مثل القبعة.'
+        },
+        text: {
+          'en-US': '“Did you hear anything else?” Aunt Sara asked. Spike listened again. “Rustle, rustle.” A leaf moved gently. Under it sat a snail wearing a leaf like a very large hat. “Good morning,” said Spike.',
+          ar: 'سألته خالته: «هل سمعت صوتاً آخر؟» استمع سبايك من جديد. «حفيف، حفيف!» تحرّكت ورقة برفق، وظهر تحتها حلزون صغير يضع ورقة كبيرة مثل القبعة. قال سبايك: «صباح الخير!»'
+        }
+      },
+      {
+        emoji: '😄',
+        image: '/assets/stories/CE-S07/9.png',
+        imageAlt: {
+          'en-US': 'Spike giggles beside the smiling snail after hearing the snail’s gentle tummy rumble.',
+          ar: 'يضحك سبايك بجانب الحلزون المبتسم بعدما سمع قرقرة بطنه الخفيفة.'
+        },
+        text: {
+          'en-US': 'The snail blinked slowly. “I am trying to be quiet,” it said. “But my tummy keeps making a rumbling sound.” Spike giggled. “I heard that!”',
+          ar: 'رمش الحلزون ببطء وقال: «أحاول أن أكون هادئاً، لكن بطني يصدر صوتاً غريباً!» ضحك سبايك وقال: «لقد سمعت ذلك!»'
+        }
+      },
+      {
+        emoji: '🐝',
+        image: '/assets/stories/CE-S07/10.png',
+        imageAlt: {
+          'en-US': 'A small bird tweets from a distant fence while a bee rests quietly beneath a broad leaf.',
+          ar: 'يزقزق عصفور صغير من فوق سياج بعيد، بينما تستريح نحلة بهدوء تحت ورقة عريضة.'
+        },
+        text: {
+          'en-US': 'They listened again. Farther away, a bird gave one small “Tweet!” The bee was not buzzing near the flowerpot; it was resting under a broad leaf.',
+          ar: 'استمعا مرة أخرى. ومن بعيد، غرّد عصفور تغريدة صغيرة. أما النحلة فلم تكن تطنّ قرب الأصيص؛ بل كانت تستريح تحت ورقة عريضة.'
+        }
+      },
+      {
+        emoji: '🌿',
+        image: '/assets/stories/CE-S07/11.png',
+        imageAlt: {
+          'en-US': 'Spike gestures toward the distant bird, the resting bee and the dripping water as Aunt Sara shares his discovery.',
+          ar: 'يشير سبايك إلى العصفور البعيد والنحلة المستريحة وقطرات الماء، وتشاركه خالته سارة لحظة الاكتشاف.'
+        },
+        text: {
+          'en-US': '“So the sounds did not all disappear,” Spike said. “Some were softer. Some were farther away. And some were resting.” “That’s what we noticed,” said Aunt Sara. “What we hear can change. Listening again can help us notice more.”',
+          ar: 'قال سبايك: «إذن لم تختفِ الأصوات كلها. بعضها أصبح خافتاً، وبعضها كان بعيداً، وبعضها كان يستريح». قالت خالته: «هذا ما لاحظناه. أحياناً تتغيّر الأصوات، وعندما نستمع مرة أخرى نكتشف أشياء جديدة».'
+        }
+      },
+      {
+        emoji: '🌤️',
+        image: '/assets/stories/CE-S07/12.png',
+        imageAlt: {
+          'en-US': 'In a warm closing garden scene, Spike waves beside Aunt Sara and the little snail.',
+          ar: 'في مشهد ختامي دافئ في الحديقة، يلوّح سبايك بجانب خالته سارة والحلزون الصغير.'
+        },
+        text: {
+          'en-US': 'Spike looked around the garden. He heard a drip, a rustle, a tiny bird song and one very loud snail tummy. “Good morning, quiet garden,” he said. The garden answered in its own way: “Drip. Rustle. Tweet.” And the snail’s tummy went: “Grrrrr.” Spike laughed. “That is the loudest quiet sound I know!”',
+          ar: 'نظر سبايك حوله. سمع قطرة ماء، وحفيف ورقة، وتغريدة عصفور صغيرة، وقرقرة بطن الحلزون العالية جداً. قال: «صباح الخير أيتها الحديقة الهادئة!» وكأن الحديقة أجابته: «قطرة... حفيف... تغريد...» أما بطن الحلزون فقال: «قرقرة!» ضحك سبايك: «هذا أعلى صوت هادئ سمعته في حياتي!»'
+        }
+      }
+    ],
+    titles: {
+      'en-US': 'The Day the Garden Went Quiet',
+      ar: 'اليوم الذي هدأت فيه أصوات الحديقة'
+    },
+    endMatter: {
+      learningObjective: {
+        'en-US': 'Notice that sounds can be quiet, far away, or resting.',
+        ar: 'ملاحظة أن الأصوات قد تكون خافتة أو بعيدة أو متوقفة مؤقتاً.'
+      },
+      takeaway: {
+        'en-US': 'Listening again can help us notice things we missed the first time.',
+        ar: 'قد يساعدنا الإصغاء مرة أخرى على ملاحظة أشياء لم ننتبه إليها في المرة الأولى.'
+      },
+      caregiverQuestion: {
+        'en-US': 'What sounds did Spike notice when he listened again?',
+        ar: 'ما الأصوات التي لاحظها سبايك عندما استمع مرة أخرى؟'
+      }
+    }
+  },
+
 ];
 
 export function getStoryTitle(story, lang) {
