@@ -80,7 +80,7 @@ Each game below contains:
 - English and MSA Arabic child-facing language draft.
 - Quality and validation requirements.
 
-The bilingual lines are first authored drafts. They require native children's-language editing, audio-script review and cultural review. Arabic and English examples are not word-for-word translations where natural phrasing differs.
+The bilingual manuscript content has received subject-language specialist review as confirmed by the product owner. Final audio-script adaptation, voice recording and in-device pronunciation/playback checks remain separate production and QA activities. Arabic and English examples are not word-for-word translations where natural phrasing differs.
 
 ### Common feedback language
 
@@ -139,7 +139,7 @@ Use child-friendly natural alternatives in each game. Do not copy one generic li
 - Feedback: «لقد وجدتَ الجرس» (review gender-neutral alternative for UI/audio).
 - Finish: «لقد استمعنا بانتباه. انتهينا الآن».
 
-**Validation:** Audio must be distinguishable on ordinary phone speakers; source image must be unambiguous; no reading required; replay and visual support available; volume consistent; child is never required to speak. Native audio/language review and caregiver/child formative review remain pending.
+**Validation:** Audio must be distinguishable on ordinary phone speakers; source image must be unambiguous; no reading required; replay and visual support available; volume consistent; child is never required to speak. Subject-language content review is owner-confirmed complete; final audio recording/pronunciation QA and caregiver/child formative review remain separate.
 
 ## LS-G02 — Shape Basket
 
@@ -644,13 +644,13 @@ Use child-friendly natural alternatives in each game. Do not copy one generic li
 6. Finish with shared reading/word noticing, not a test score.
 
 **English bank:** Carefully selected common correspondences such as /m/ in moon, /s/ in sun, /t/ in tap; avoid digraphs/irregular cases in the first sequence unless specifically taught.  
-**Arabic bank:** Select letters and examples according to Arabic phonology, letter forms and short-vowel policy; show isolated/initial/medial/final forms only when the design teaches them. Do not use English word choices translated into Arabic if they fail the target sound. Diacritics and sound scripts need Arabic literacy specialist review.
+**Arabic bank:** Use the specialist-reviewed Arabic literacy scope for letter selection, examples, letter forms and short-vowel policy; show isolated/initial/medial/final forms only when the design teaches them. Do not translate English word choices into Arabic if they fail the target sound. Preserve reviewed diacritics and sound-script corrections; final audio and device presentation are checked separately.
 
 **English strings:** “Listen to the first sound.” / “Here is the letter.” / “Which word starts with this sound?” / “Let's find it in another word.” / “Sounds and letters work together in words.”
 
 **MSA strings:** «استمع إلى الصوت الأول». / «هذا هو الحرف». / «أيّ كلمة تبدأ بهذا الصوت؟» / «هيا نبحث عنه في كلمة أخرى». / «تعمل الأصوات والحروف معًا في الكلمات».
 
-**Validation:** Separate EN and AR scope maps; specialist review of phoneme/grapheme accuracy; no assumption that all children enter with identical literacy exposure; multiple response modes; no phoneme task is a universal progression gate.
+**Validation:** Maintain separate EN and AR scope maps and preserve specialist-reviewed phoneme/grapheme decisions; do not assume all children enter with identical literacy exposure; provide multiple response modes; no phoneme task is a universal progression gate. Final audio, RTL and device checks remain separate.
 
 ## LB-G02 — Number Garden: Parts and Wholes
 
@@ -769,7 +769,7 @@ Use child-friendly natural alternatives in each game. Do not copy one generic li
 5. Child selects the explanation better supported by both clues.
 6. Explain what additional evidence could help.
 
-**Content bank:** leaf shape + seed pod; bird beak illustration + food type (specialist review); tracks + habitat; plant leaf condition + light/water context. Avoid diagnosing plant health from one clue.
+**Content bank:** leaf shape + seed pod; bird beak illustration + food type (retain the reviewed evidence pairing); tracks + habitat; plant leaf condition + light/water context. Avoid diagnosing plant health from one clue.
 
 **English strings:** “What can you see?” / “Here is another clue.” / “Which idea fits both clues?” / “What do we know, and what are we guessing?” / “We can look for more evidence.”
 
@@ -1024,16 +1024,17 @@ Do not label any item E2/E3/E4 without evidence.
 
 ---
 
-## 9. Decisions for product-owner review
+## 9. Decisions and current status
 
-The following are deliberately surfaced rather than silently assumed:
+The following reflects the product-owner decisions and review-status clarification recorded on 1 January 2027:
 
-1. **CE-G09 redesign:** approve the change from rhythm-led play to Rhyme, Syllable & Sound Detectives as the primary learning action.
-2. **30-game baseline:** accept the proposed 10-per-level launch list as the working set, subject to educator and language review.
-3. **Geometry:** decide after educator review whether current cross-game geometry exposure is sufficient or whether a dedicated reserve game should be prioritised for the first update.
-4. **Colour:** decide whether current colour exposure is sufficient or whether a later colour-relationships/light-and-pigment game is justified.
-5. **Arabic literacy scope:** approve a specialist-led Arabic letter/sound sequence rather than a translation of the English sequence.
-6. **Prototype mapping:** reconcile Gentle Shadow Garden with LS-G15, Measuring Garden with CE-G03, and Map Makers with the reserved LB-G07 concept before asset work. These are related design references, not automatic changes to the launch catalogue.
+1. **CE-G09 staged scope — approved (PO-01):** rhyme is the initial core task; syllable awareness is a separate supported stage; initial-sound noticing is an optional language-specific extension.
+2. **30-game launch baseline — owner-approved:** retain exactly 10 games per level. The 15 reserve concepts remain outside launch scope.
+3. **Geometry and colour — specialist review completed per owner confirmation:** do not describe these subject areas as awaiting specialist review. Any proposed curriculum change or reserve-game prioritisation still requires a separate product-owner decision.
+4. **Arabic literacy — specialist review completed per owner confirmation:** preserve the independent MSA pathway and reviewer corrections. Do not assume English sound-letter rules or word banks transfer to Arabic. Final audio and device QA remain separate.
+5. **Prototype mappings — approved (PO-02/PO-03/PO-04):** Gentle Shadow Garden maps to CE-G05; The Measuring Garden is the working direction for CE-G03; Map Makers remains outside the 30-game launch catalogue.
+6. **Shadow Safari legacy interaction — approved boundary (PO-05):** do not reuse the old silhouette-matching interaction unchanged.
+7. **Representative prototype coverage — proposed, not approved:** the 15-slice coverage plan requires separate owner review and authorisation before clickable prototyping.
 
 ---
 
@@ -1043,4 +1044,4 @@ The launch programme remains **30 distinctive games: 10 per level**. The first u
 
 The success measure is not how many games MontiSprout contains. It is whether children enjoy returning to meaningful play, families trust the experience, and the learning journey is coherent, inclusive, linguistically sound and professionally produced.
 
-**Package status:** Complete first-pass bilingual design package for owner review. Final release approval remains pending the review gates above.
+**Package status:** Owner-reviewed bilingual launch content package with subject-area specialist review owner-confirmed as completed. Final voice recording, device/accessibility validation, child/caregiver formative review, engineering verification and release approval remain pending their separate gates.
