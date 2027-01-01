@@ -88,7 +88,7 @@ Recommended minimum representative set before committing to broad implementation
 9. **LB-G06 — Nature Evidence Quest (F20):** multiple-evidence synthesis.
 10. **LB-G08 — The Fair Test Lab (F21):** controlled-variable comparison.
 
-The existing CE-G05, CE-G03 and LB-G04 specifications remain part of the coverage set. This creates a staged portfolio of up to 15 game representatives, not 13 full production builds. Some may be validated through focused interaction slices rather than complete games.
+The existing CE-G05, CE-G03 and LB-G04 specifications remain part of the coverage set. This creates a staged portfolio of up to 14 game representatives, not 13 full production builds. Some may be validated through focused interaction slices rather than complete games.
 
 ## 5. Staged validation strategy
 
