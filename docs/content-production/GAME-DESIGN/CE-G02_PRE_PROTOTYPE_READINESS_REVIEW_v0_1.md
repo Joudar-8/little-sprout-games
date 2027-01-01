@@ -60,7 +60,7 @@ For this low-fidelity prototype, simple emoji/pictogram tokens are placeholders 
 - The child can inspect the complete unit model before acting.
 - The prototype accepts the explicitly modelled repeating unit. It must not silently move a token or silently fill a slot.
 - When all six positions are filled, the app checks whether the selected unit repeats consistently. If not, it identifies the sequence for another look without punitive language and allows editing.
-- The child may identify the first three positions as the repeating unit by tapping them; no spoken explanation is required.
+- The child may identify either three-position group as the repeating unit by tapping it; no spoken explanation is required.
 
 ## 5. Bilingual and directionality decisions
 
