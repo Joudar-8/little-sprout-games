@@ -24,6 +24,10 @@ These three are a first pilot set covering three distinct reasoning/interaction 
 
 [Open the three-specification design review](MONTISPROUT_THREE_SCREEN_SPECIFICATIONS_DESIGN_REVIEW_v0_1.md). CE-G05 needs minor P1 clarifications before prototyping; CE-G03 needs placement, tile-supply and repair-scope decisions; LB-G04 needs deterministic spatial constraint rules. This is a desk review, not prototype or child-testing evidence.
 
+## 2.2 CE-G03 content-to-screen reconciliation
+
+[Open the CE-G03 reconciliation note](CE-G03_CONTENT_TO_SCREEN_RECONCILIATION_NOTE_v0_1.md). The screen-state specification currently uses a 4/6/5 dataset, while the bilingual master package and Curious Explorer handoff specify comparison pairs 3 vs 5 and 4 vs 4. Reconcile this source mismatch before CE-G03 prototyping.
+
 ## 2. Scope controls
 
 - Gentle Shadow Garden is mapped to CE-G05, not LS-G15. Historical LS-C01 / LS_SH_* labels are retained only for traceability.
