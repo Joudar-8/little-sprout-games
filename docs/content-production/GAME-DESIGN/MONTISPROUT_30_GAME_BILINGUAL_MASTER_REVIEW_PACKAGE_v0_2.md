@@ -1,12 +1,12 @@
 # MontiSprout — 30-Game Bilingual Master Review Package (v0.2)
 
 **Branch:** \`content-production-ce-u01-v0-1\`  
-**Status:** Consolidated E0 editorial package prepared for product-owner review.  
+**Status:** Owner-reviewed launch content package; the 30-game launch scope and bilingual manuscripts have received product-owner review, and subject-area specialist reviews are owner-confirmed as completed.  
 **Languages in this package:** English and Modern Standard Arabic (MSA).  
 **Launch scope:** 30 games — 10 per level.  
 **Companion content:** 21 stories and 21 daily-life activities (7 per level), maintained in their own manuscript files and coordinated by the curriculum map.  
 **Future content:** 15 reserve concepts are not part of launch and are not an automatic update commitment.  
-**Approval boundary:** This package is a complete first-pass design and bilingual content draft for owner review. It is not yet educator-approved, subject-specialist-approved, native-language-approved, child-tested, illustrated, recorded, implemented or release-approved. It authorises no runtime, catalogue, database, Firebase, entitlement or production-data changes.
+**Approval boundary:** The product owner has reviewed and approved the launch content direction and bilingual manuscripts. The product owner confirms that subject areas in the content files, including Arabic language, science and geometry/spatial topics, have been reviewed by specialists. This package is not child-tested, illustrated, finally recorded, implemented or release-approved. Final voice recording and in-device pronunciation/playback checks, child/caregiver formative review, accessibility/device validation and engineering readiness remain separate activities. No runtime, catalogue, database, Firebase, entitlement or production-data changes are authorised.
 
 ---
 
@@ -53,7 +53,7 @@ These are design targets, not hard cut-offs. The child may stop earlier or conti
 | Strand | Little Sprout foundation | Curious Explorer bridge | Little Builder application |
 |---|---|---|---|
 | Listening/oral language | LS-G01 familiar sound recognition; story vocabulary and short turns | CE-G07 clue discussion; CE-G09 language-sound play | LB-G01/LB-G09 sound, print and meaningful word work; story explanation |
-| Phonological awareness | Enjoy sound play and notice similarities/differences without formal phoneme drills | CE-G09 rhyme, syllable and initial-sound noticing, language-specific | LB-G01/LB-G09 locale-specific sound-symbol and word construction, readiness-based |
+| Phonological awareness | Enjoy sound play and notice similarities/differences without formal phoneme drills | CE-G09: rhyme as the initial core task; syllable awareness as a separate supported stage; initial-sound noticing only as an optional language-specific extension | LB-G01/LB-G09 locale-specific sound-symbol and word construction, readiness-based |
 | Print and shared reading | Shared stories, picture/print awareness, repeated phrases | Story retell, print directionality and selected meaningful letter noticing | Locale-appropriate grapheme/sound links and simple meaningful word exploration |
 | Number | LS-G03 concrete 1–5 count, one-to-one correspondence and cardinality | CE-G04 quantities to 10 and numeral links | LB-G02 compose/decompose quantities to 10 and explain part-whole relations |
 | Shape/space/geometry | LS-G02 shape recognition; LS-G11 fit/orientation | CE-G01 sorting/classification; CE-G03 equal informal units; geometry revisited through scene content | LB-G04 spatial layout constraints; LB-G05 equal partitioning |
@@ -64,7 +64,7 @@ These are design targets, not hard cut-offs. The child may stop earlier or conti
 | Executive function | Attend, imitate, choose and return with support | Hold/switch a short rule; sequence and predict | Plan, monitor, revise and explain without speed pressure |
 | Practical life | LS activities: one-step routines and familiar choices | CE activities: short sequences and checking | LB activities: checklists, planning and adapting with adult support |
 
-**Literacy bridge decision:** The previous CE-G09 “Sound Pattern Orchestra” concept is not sufficient as the primary bridge to later literacy. This package proposes **CE-G09 — Rhyme, Syllable & Sound Detectives** as the launch design. Music and rhythm remain valuable in stories, activities and creative moments, but rhythm imitation is not phonological awareness. This change is explicitly submitted for owner review; it is not silently treated as an approved catalogue change.
+**Literacy bridge decision (PO-01 approved 2027-01-01):** The previous CE-G09 “Sound Pattern Orchestra” concept is not sufficient as the primary bridge to later literacy. The approved launch design is **CE-G09 — Rhyme, Syllable & Sound Detectives**. Rhyme is the initial core task; syllable awareness is a separate supported stage; initial-sound noticing remains an optional language-specific extension. Music and rhythm remain valuable in stories, activities and creative moments, but rhythm imitation is not phonological awareness.
 
 **Geometry/colour finding:** The 30-game set gives foundations and applications, but the middle-level geometry pathway and later colour relationships are thinner than ideal. CE-G03 is measurement, not a geometry curriculum. The current package uses geometry and colour in carefully selected secondary contexts, while reserving the option of a dedicated future game if educator review identifies a genuine gap. No extra launch slot is added to solve this.
 
@@ -545,31 +545,32 @@ Use child-friendly natural alternatives in each game. Do not copy one generic li
 
 **Validation:** Clues sufficient and non-ambiguous; no reliance on cultural knowledge; reward reasoning path not speed; accept oral, pointing or selection.
 
-## CE-G09 — Rhyme, Syllable & Sound Detectives (proposed redesign)
+## CE-G09 — Rhyme, Syllable & Sound Detectives (approved staged scope)
 
 **Distinctive promise:** A playful language-sound workshop where children notice sound patterns in familiar words without turning the experience into a phonics worksheet.
 
-**Primary objective:** Notice and play with rhyme and syllable patterns, with initial-sound noticing introduced only where appropriate to the language and child readiness.  
-**Evidence:** Child groups familiar spoken words by rhyme or taps/selects syllable beats with modelling.  
+**Primary objective:** Notice rhyme in familiar spoken words as the initial core task. Syllable awareness is a separate supported stage; initial-sound noticing is only an optional language-specific extension.  
+**Evidence:** In the rhyme stage, the child identifies familiar spoken words that rhyme; in the separate syllable stage, the child taps or selects the parts of a spoken word with modelling. Do not combine these into one scored task.  
 **Method:** Play-based phonological awareness, dialogic language play and multisensory movement.  
 **Non-goals:** Treating rhythm imitation as phonological awareness; formal phoneme segmentation as a universal age-4–5 gate; English examples translated mechanically into Arabic.
 
 **Play flow**
-1. Hear two familiar words with strong rhyme contrast.
-2. Model the ending sound pattern through listening and picture pairing.
-3. Child selects the two words that sound alike.
-4. Tap or move tokens for syllable beats in familiar words.
-5. Optional initial-sound noticing for carefully selected examples and readiness.
-6. End with a short rhyme/syllable recap, never a score.
+1. **Rhyme stage:** Hear two familiar spoken words and model whether their endings sound alike.
+2. Use picture pairing as semantic support, then invite the child to select a rhyming pair.
+3. Finish the rhyme task with calm descriptive feedback; do not introduce syllable counting in the same instruction.
+4. **Separate syllable stage:** after a clear transition and fresh demonstration, model tapping or selecting one token for each spoken word part.
+5. Invite the child to explore familiar examples with support; this stage is not scored as a rhyme task.
+6. **Optional extension:** initial-sound noticing may appear only in a language-specific reviewed bank and must not be required for completion.
+7. End at a natural stopping point; no score or forced verbal response.
 
-**English content bank:** cat/hat; sun/fun; fish/dish (native editor to validate familiarity); syllable tokens for apple, rabbit, banana (spoken syllable treatment to be checked by dialect/variety).  
-**MSA content bank:** Use Arabic word pairs selected by native children's-language specialists for clear natural rhyme and familiar vocabulary; candidate pairs must be authored and reviewed in Arabic, not translated from English. Syllable examples such as «قَمَر» and «مَدْرَسَة» require phonological/editorial validation and suitable diacritics in the audio script. Do not publish unreviewed Arabic rhyme examples as final.
+**English content bank:** Retain the reviewed English rhyme pairs and syllable examples in the controlled content bank. Do not substitute new words without review. Final recorded pronunciation and rhyme clarity must be checked for the selected English variety during audio/device testing.  
+**MSA content bank:** Use the independently authored MSA word bank reviewed by Arabic-language specialists; do not translate English rhyme pairs. Preserve specialist corrections and reviewed diacritics. Final recorded pronunciation and RTL presentation must be checked during audio/device testing.
 
 **English strings:** “Listen to the two words.” / “Do they sound alike at the end?” / “Tap the word parts with me.” / “Which words rhyme?” / “Let's listen again.”
 
 **MSA strings:** «استمع إلى الكلمتين». / «هل يتشابهان في نهاية الصوت؟» / «هيا نُنقَر مقاطع الكلمة معًا». / «أيّ الكلمات تتشابه في القافية؟» / «هيا نستمع مرة أخرى».
 
-**Validation:** Independent EN and MSA word banks; native phonological review; no reliance on spelling alone; no requirement to speak; accept tapping/selection; avoid misleading cross-language equivalence. Owner decision required before this redesign is treated as approved.
+**Validation:** Keep EN and MSA word banks independent and aligned with their specialist-reviewed sound pathways; do not rely on spelling alone; no requirement to speak; accept tapping/selection; avoid misleading cross-language equivalence. The staged content scope is owner-approved. Final audio pronunciation, replay, mute and in-device behaviour remain to be checked.
 
 ## CE-G11 — Feelings and Helpful Choices
 
@@ -993,7 +994,7 @@ Required production artifacts for each game:
 9. Content bank with correct and acceptable alternatives.
 10. Desk validation cases and acceptance criteria.
 
-No final artwork, audio or Figma mockups are claimed by this package. The three earlier detailed prototypes (Gentle Shadow Garden, Measuring Garden and Map Makers) are reference design work; their mapping to this selected 30-game list must be reconciled before any production asset is commissioned.
+No final artwork, audio or Figma mockups are claimed by this package. The approved planning mappings are: Gentle Shadow Garden to CE-G05; The Measuring Garden to CE-G03; Map Makers remains outside the 30-game launch catalogue as a reserve/future candidate. These are planning references, not approval to commission assets or build prototypes.
 
 ---
 
@@ -1001,21 +1002,21 @@ No final artwork, audio or Figma mockups are claimed by this package. The three 
 
 | Gate | Required evidence | Status in this package |
 |---|---|---|
-| Curriculum coherence | Every game has primary objective, prerequisites, bridge and transfer | First-pass mapping included; educator review pending |
-| Distinctiveness | Different primary child action; no reskin/major overlap | Editorially reviewed at concept level; full prototype comparison pending |
-| Developmental fit | Early-childhood educator review | Pending |
-| Subject accuracy | Science/math/literacy specialist review where relevant | Pending |
-| English quality | Native children's-language editor review | Draft only |
-| Arabic quality | Native MSA children's-language editor review | Draft only |
-| Accessibility/safety | Documented review and alternatives | Design requirements included; specialist review pending |
-| Interaction design | Wireframe and clickable/paper prototype review | Not complete for all 30 |
+| Curriculum coherence | Every game has primary objective, prerequisites, bridge and transfer | Owner-reviewed 30-game scope and desk-reviewed progression; child-learning validation remains separate |
+| Distinctiveness | Different primary child action; no reskin/major overlap | Editorially reviewed at concept level; representative interaction prototypes remain proposed |
+| Developmental fit | Early-childhood subject review and age-appropriate interaction | Subject-area specialist review owner-confirmed completed; child/caregiver formative validation not conducted |
+| Subject accuracy | Science/math/literacy specialist review where relevant | Subject-area specialist review owner-confirmed completed, including Arabic, science and geometry/spatial topics |
+| English quality | Reviewed manuscript language and appropriate sound examples | Content review owner-confirmed; final voice recording and in-device pronunciation checks remain separate |
+| Arabic quality | Reviewed MSA content and independent language-specific sound pathway | Arabic language content specialist review owner-confirmed; final voice recording, pronunciation and RTL/device checks remain separate |
+| Accessibility/safety | Documented review and alternatives | Design requirements included; accessibility/device validation remains open |
+| Interaction design | Wireframe and clickable/paper prototype review | Three screen-state specifications prepared; representative clickable prototypes not yet authorised |
 | Caregiver/child formative review | Consent-based observation and documented findings | Not conducted |
 | Implementation approval | Product-owner approval and separate technical review | Not granted |
 
 ### Required evidence labels
 - **E0:** authored proposal/draft.
 - **E1:** desk-reviewed against stated criteria.
-- **E2:** specialist/native-language review recorded.
+- **E2:** subject-area specialist review completed and confirmed by the product owner; retain reviewer corrections/notes in controlled content records where available.
 - **E3:** prototype/caregiver formative findings recorded.
 - **E4:** implementation verification and release checks completed.
 
