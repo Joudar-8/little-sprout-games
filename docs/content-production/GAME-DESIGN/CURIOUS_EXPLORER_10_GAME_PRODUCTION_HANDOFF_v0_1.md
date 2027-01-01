@@ -73,7 +73,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 - Arabic must shape correctly and be tested with punctuation, diacritics and mixed numerals. Avoid splitting connected Arabic words across lines.
 - Text must expand without clipping. Instructions should be short, spoken optionally and visible.
 - EN and MSA manuscript content has received specialist review per owner confirmation. Final recordings and phone QA must verify the spoken prompts, pronunciation, naturalness and replay behaviour; any new wording requires review.
-- For CE-G09, English and Arabic phonological content must be independently designed and reviewed; translated rhyme pairs are not acceptable.
+- For CE-G09, English and Arabic phonological content must remain independently authored; preserve the specialist-reviewed word banks and never translate rhyme pairs mechanically.
 - Audio controls must be reachable and labelled. Muted play must remain possible.
 - Reduced-motion mode must preserve all learning information.
 - Use uncluttered backgrounds, adequate contrast and redundant cues.
