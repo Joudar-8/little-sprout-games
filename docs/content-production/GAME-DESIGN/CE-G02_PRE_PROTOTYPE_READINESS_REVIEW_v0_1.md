@@ -79,7 +79,7 @@ For this low-fidelity prototype, simple emoji/pictogram tokens are placeholders 
 | PM-02 | Guided AAB construction | The child builds two repetitions of leaf-leaf-flower after a visible model. |
 | PM-03 | ABB construction | The child can select the modelled circle-triangle-triangle unit and build two repetitions. |
 | PM-04 | AAB construction | The child can select the modelled AAB alternative and build two repetitions. |
-| PM-05 | Unit identification | Selecting the first three positions identifies the repeating unit; speech is optional. |
+| PM-05 | Unit identification | Selecting either three-element group identifies the repeating unit; speech is optional. |
 | PM-06 | Editing and undo | A placed item can be replaced; Undo removes only the last placement. |
 | PM-07 | Duplicate taps | Repeated taps do not duplicate tokens or submit multiple placements. |
 | PM-08 | Position/colour cue | The sequence is not solvable by a fixed left/right answer or colour alone. |
