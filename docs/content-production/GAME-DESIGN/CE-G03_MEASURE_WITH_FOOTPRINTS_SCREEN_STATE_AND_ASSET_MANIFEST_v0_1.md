@@ -1,6 +1,6 @@
 # CE-G03 Measure With Footprints — Screen-State and Asset Manifest (v0.2)
 
-**Branch:** `content-production-ce-u01-v0_1`  
+**Branch:** `content-production-ce-u01-v0-1`  
 **Status:** E1 screen-design specification, reconciled to the bilingual master content package and Curious Explorer handoff. Not a clickable prototype, artwork approval, implementation ticket or release asset package.  
 **Launch identity:** CE-G03 Measure With Footprints (Curious Explorer, ages 4–5).  
 **Working design name:** The Measuring Garden.  
