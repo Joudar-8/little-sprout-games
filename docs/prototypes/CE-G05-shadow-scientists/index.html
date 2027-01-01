@@ -3,203 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f1e8">
-<title>MontiSprout · Shadow Scientists · Prototype 0.1</title>
+<meta name="theme-color" content="#fff7df">
+<title>MontiSprout · Shadow Scientists · Prototype 0.2</title>
 <style>
-:root{--ink:#24352f;--muted:#63736c;--paper:#f5f1e8;--card:#fffdf8;--leaf:#537d65;--leaf-dark:#365d48;--sun:#f0c66c;--line:#dce3d8;--lav:#e9e5f4;--blue:#dceaf0;--shadow:#6d7280}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#fff9e9,transparent 34%),var(--paper);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;min-height:100vh}
-button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:4px solid #d59c37;outline-offset:3px}
-.top{max-width:980px;margin:auto;padding:18px 22px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:850;letter-spacing:.02em;color:var(--leaf-dark)}.brand small{display:block;color:var(--muted);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
-.tools{display:flex;gap:8px}.tool{background:#fffdf8;border:1px solid var(--line);border-radius:999px;padding:9px 13px;color:var(--ink);font-weight:700;font-size:.86rem}
-main{width:min(920px,calc(100% - 28px));margin:22px auto 42px}.panel{background:rgba(255,253,248,.94);border:1px solid #e6e5dc;border-radius:28px;box-shadow:0 16px 42px #304b3b12;padding:clamp(18px,4vw,34px);min-height:620px;display:flex;flex-direction:column}
-.kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.14em;color:var(--leaf);font-weight:850;margin:0 0 8px}
-h1{font-size:clamp(1.7rem,4vw,2.45rem);line-height:1.08;margin:0;color:var(--ink)}.prompt{font-size:clamp(1rem,2.3vw,1.22rem);line-height:1.5;color:#465b51;margin:12px 0 16px;min-height:1.6em}
-.scene-wrap{background:linear-gradient(180deg,#edf4ef,#f7f5ed);border:1px solid #dce8df;border-radius:22px;padding:12px;overflow:hidden}
-.scene{display:block;width:100%;height:auto;max-height:350px}.compare{display:flex;gap:12px;justify-content:center;padding:12px 8px 4px}.compare-card{flex:1;max-width:260px;background:#fffdf8;border:1px solid #dce3d8;border-radius:14px;padding:12px;text-align:center;color:#596c60;font-size:.82rem;font-weight:750}.compare-object{height:28px;width:28px;border-radius:50%;background:#719b85;margin:0 auto 10px;position:relative}.compare-shadow{height:13px;width:36px;border-radius:50%;background:#6d7280;opacity:.72;margin:0 auto 8px}.compare-shadow.large{width:72px;height:20px}.scene-caption{font-size:.82rem;color:var(--muted);text-align:center;margin:8px 0 0}
-.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px}
-.primary,.secondary,.choice{border-radius:16px;padding:14px 22px;font-weight:800;min-height:52px}
-.primary{background:var(--leaf);color:white;box-shadow:0 4px 0 var(--leaf-dark)}.primary:active{transform:translateY(2px);box-shadow:0 2px 0 var(--leaf-dark)}
-.secondary{background:#f0f2ec;color:var(--leaf-dark);border:1px solid #d9e1d7}
-.choice{background:#fff;border:2px solid #dce4dc;color:var(--ink);min-width:min(220px,100%);display:flex;align-items:center;justify-content:center;gap:12px}
-.choice[aria-pressed=true]{border-color:var(--leaf);background:#eff6ef;box-shadow:0 0 0 3px #537d6520}
-.choice-shape{width:42px;height:42px;border-radius:50%;background:#c9d8c8;display:inline-block;position:relative;flex:none}
-.choice-shape.big:after{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:#7c8f80;inset:4px}
-.choice-shape.small:after{content:"";position:absolute;width:19px;height:19px;border-radius:50%;background:#7c8f80;inset:11.5px}
-.neutral{display:block;background:transparent;color:#53675d;text-decoration:underline;text-underline-offset:4px;padding:12px 18px;font-weight:700}
-.note{font-size:.82rem;color:var(--muted);text-align:center;margin-top:12px}
-.stage{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
-.stage-label{font-size:.78rem;color:var(--muted);font-weight:750}.stage-dots{display:flex;gap:6px}.dot{width:8px;height:8px;border-radius:50%;background:#d9dfd8}.dot.active{background:var(--leaf);width:22px;border-radius:9px}
-.footer{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:center;color:#839087;font-size:.75rem;gap:12px}
-.hidden{display:none!important}.rtl{direction:rtl;text-align:right}.rtl .stage,.rtl .footer,.rtl .top{direction:rtl}.rtl .actions{direction:rtl}
-@media(max-width:560px){.top{padding:14px 14px 0}.brand{font-size:.92rem}.tools{gap:5px}.tool{padding:8px 10px;font-size:.78rem}main{width:calc(100% - 18px);margin-top:14px}.panel{border-radius:22px;min-height:calc(100vh - 92px);padding:17px 14px}.scene-wrap{padding:6px}.scene{max-height:270px}.actions{gap:9px}.choice{width:100%;min-width:0}.primary,.secondary{flex:1}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+:root{color-scheme:light;--ink:#24334a;--muted:#66758b;--sky:#dff4ff;--cream:#fff8e8;--coral:#ff896f;--yellow:#ffd45e;--mint:#83d6b1;--violet:#a99af5;--blue:#69b9e8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 8%,#fff 0 8%,transparent 35%),linear-gradient(145deg,#fff3d4,#e8f7ff 58%,#e8f8e9);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink)}
+button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:5px solid #5546b8;outline-offset:4px}
+header{width:min(1040px,calc(100% - 28px));margin:auto;padding:18px 4px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:1000;letter-spacing:.01em;font-size:1.15rem;color:#35566e}.brand-mark{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:7px;border-radius:12px;background:#ffe17d;color:#755326;transform:rotate(-7deg)}
+.tools{display:flex;gap:9px}.round{width:48px;height:48px;border-radius:17px;background:#fff;box-shadow:0 4px 0 #d9e3e7;color:#40546c;font-size:1.35rem}
+main{width:min(980px,calc(100% - 24px));margin:6px auto 34px}.panel{min-height:650px;padding:clamp(16px,3vw,30px);border:4px solid #fff;border-radius:34px;background:#ffffffd9;box-shadow:0 18px 45px #4c70851c;display:flex;flex-direction:column;overflow:hidden}
+.progress{display:flex;justify-content:center;gap:9px;padding:2px 0 18px}.dot{width:11px;height:11px;border-radius:50%;background:#dce7ed}.dot.active{width:34px;border-radius:10px;background:var(--coral)}
+h1,.prompt,.caption,.note,.stage-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.scene-wrap{position:relative;flex:1;display:grid;place-items:center;min-height:390px;border-radius:28px;background:linear-gradient(180deg,#c8efff 0%,#e9f9ff 66%,#d7f4df 66%,#c6ebd0 100%);border:3px solid #fff;overflow:hidden}
+.scene{display:block;width:100%;height:auto;max-height:450px}
+.sun-rays{transform-origin:105px 155px;animation:pulse 3s ease-in-out infinite}@keyframes pulse{50%{opacity:.55;transform:scale(1.05)}}
+.controls{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;padding:24px 8px 8px}
+.move{width:min(220px,42vw);min-height:86px;border-radius:25px;background:#fff;box-shadow:0 7px 0 #dce5eb;display:flex;align-items:center;justify-content:center;gap:13px;color:#334a60;font-weight:900;font-size:2rem;transition:transform .12s,box-shadow .12s}
+.move:active{transform:translateY(4px);box-shadow:0 3px 0 #dce5eb}.move small{font-size:.78rem;display:block;font-weight:800;letter-spacing:.02em}
+.move.near{background:#fff0df;box-shadow:0 7px 0 #f4cba9}.move.far{background:#e8f6ff;box-shadow:0 7px 0 #c4e0f0}
+.primary{min-width:170px;min-height:62px;padding:12px 24px;border-radius:22px;background:var(--coral);color:white;font-size:1.5rem;font-weight:1000;box-shadow:0 6px 0 #d96855}
+.primary:active{transform:translateY(3px);box-shadow:0 3px 0 #d96855}
+.controls.single{min-height:110px}.hint-icons{display:flex;justify-content:center;gap:12px;margin:0 auto 2px;color:#597086}.hint-icons span{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:#fff;font-size:1.15rem}
+footer{display:flex;justify-content:space-between;align-items:center;padding:10px 4px 0;color:#7a8a9b;font-size:.8rem}
+@media(max-width:600px){header{padding:12px 2px}.panel{min-height:calc(100dvh - 92px);border-radius:26px;padding:12px}.scene-wrap{min-height:330px}.scene{max-height:360px}.move{min-height:76px;border-radius:20px}.controls{gap:12px;padding-top:18px}.round{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="top">
- <div class="brand">✿ MontiSprout <small>Curious Explorer · Ages 4–5</small></div>
- <div class="tools"><button class="tool" id="langBtn" type="button">العربية</button><button class="tool" id="motionBtn" type="button">Reduce motion: off</button></div>
+<header>
+ <div class="brand"><span class="brand-mark">☀</span>MontiSprout</div>
+ <div class="tools"><button class="round" id="soundBtn" type="button" aria-label="Mute voice guidance">🔊</button></div>
 </header>
 <main id="app">
-<section class="panel" aria-live="polite">
- <div class="stage"><span class="stage-label" id="stageLabel">Explore · 1 of 6</span><div class="stage-dots" id="dots"><i class="dot active"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div></div>
- <p class="kicker" id="kicker">A little science discovery</p>
- <h1 id="title">Welcome to the Shadow Garden</h1>
- <p class="prompt" id="prompt">Look at the lantern, the watering can and its shadow.</p>
- <div class="scene-wrap" id="sceneWrap">
- <svg class="scene" id="scene" viewBox="0 0 900 390" role="img" aria-label="A lantern shines toward a watering can and a shadow on a fixed screen">
-  <defs>
-   <linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#f8d77f" stop-opacity=".48"/><stop offset="1" stop-color="#f8d77f" stop-opacity=".08"/></linearGradient>
-   <linearGradient id="ground" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#dfe9df"/><stop offset="1" stop-color="#cdddcf"/></linearGradient>
-   <filter id="soft"><feGaussianBlur stdDeviation="1.5"/></filter>
-  </defs>
-  <rect x="18" y="18" width="864" height="354" rx="22" fill="#f8faf5"/>
-  <path d="M140 112 L880 90 L880 290 L140 278 Z" fill="url(#beam)"/>
-  <path d="M40 315 Q450 300 860 315 L860 365 L40 365Z" fill="url(#ground)"/>
-  <line x1="785" y1="70" x2="785" y2="315" stroke="#71877a" stroke-width="12" stroke-linecap="round"/>
-  <rect x="695" y="80" width="180" height="220" rx="14" fill="#d8e2d9"/>
-  <text x="785" y="48" text-anchor="middle" fill="#62766a" font-size="17" font-weight="700" id="screenLabel">SCREEN</text>
-  <g id="lantern" transform="translate(95 168)">
-   <path d="M-23 -52 Q0 -78 23 -52" fill="none" stroke="#62766a" stroke-width="7" stroke-linecap="round"/>
-   <rect x="-32" y="-48" width="64" height="102" rx="18" fill="#d8a94e" stroke="#9c783c" stroke-width="5"/>
-   <rect x="-22" y="-35" width="44" height="72" rx="12" fill="#ffe5a0"/>
-   <path d="M-17 0 Q0 -22 17 0 Q0 25 -17 0" fill="#f4bd55"/>
-   <rect x="-42" y="52" width="84" height="10" rx="5" fill="#7b8c7c"/>
-  </g>
-  <text x="95" y="260" text-anchor="middle" fill="#62766a" font-size="17" font-weight="700" id="lightLabel">LIGHT</text>
-  <g id="shadow" transform="translate(785 235) scale(1)" fill="#6d7280" opacity=".66" filter="url(#soft)">
-   <path d="M-24 -12 Q-24 -25 -11 -25 L14 -25 Q27 -25 27 -12 L23 24 Q1 38 -21 24Z M-24 -10 L-43 -22 L-49 -14 L-24 5 M-12 -25 Q-10 -48 8 -44 Q25 -40 24 -23" fill-rule="evenodd"/>
-  </g>
-  <g id="can" transform="translate(420 235)">
-   <path d="M-38 -18 Q-38 -38 -18 -38 L22 -38 Q40 -38 40 -18 L35 35 Q0 52 -35 35Z" fill="#719b85" stroke="#456b58" stroke-width="6"/>
-   <path d="M-38 -14 L-66 -28 L-73 -18 L-38 2" fill="#719b85" stroke="#456b58" stroke-width="6" stroke-linejoin="round"/>
-   <path d="M-17 -39 Q-14 -73 15 -66 Q40 -58 36 -35" fill="none" stroke="#456b58" stroke-width="7"/>
-   <path d="M-22 0 Q0 16 22 0" fill="none" stroke="#d7e8d9" stroke-width="5" opacity=".8"/>
-  </g>
-  <text x="420" y="320" text-anchor="middle" fill="#62766a" font-size="17" font-weight="700" id="objectLabel">OBJECT</text>
-  <line x1="150" y1="300" x2="760" y2="300" stroke="#a9b9aa" stroke-width="3" stroke-dasharray="8 10"/>
-  <circle cx="420" cy="300" r="7" fill="#91a994"/><circle cx="300" cy="300" r="7" fill="#91a994"/>
-  <text x="450" y="350" text-anchor="middle" fill="#6b7d70" font-size="14" id="laneLabel">The light and screen stay still</text>
- </svg>
- <div id="staticCompare" class="compare hidden" aria-label="Static before and after comparison"><div class="compare-card"><div class="compare-object"></div><div class="compare-shadow"></div><span id="beforeLabel">Before</span></div><div class="compare-card"><div class="compare-object"></div><div class="compare-shadow large"></div><span id="afterLabel">After</span></div></div><p class="scene-caption" id="sceneCaption">The lantern and screen stay in the same place.</p>
+<section class="panel" aria-live="off">
+ <div class="progress" id="progress" aria-hidden="true"><i class="dot active"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+ <h1 id="title">Shadow Scientists</h1><p class="prompt" id="prompt"></p>
+ <div class="scene-wrap">
+  <svg class="scene" viewBox="0 0 900 440" role="img" aria-label="A light, a ball and its shadow">
+   <defs>
+    <linearGradient id="beam" x1="0" x2="1"><stop stop-color="#ffe17b" stop-opacity=".58"/><stop offset="1" stop-color="#ffe17b" stop-opacity=".06"/></linearGradient>
+    <linearGradient id="ground" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b9e5c4"/><stop offset="1" stop-color="#8dd1a6"/></linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="3"/></filter>
+   </defs>
+   <path d="M115 145 L790 85 L790 300 L115 285Z" fill="url(#beam)"/>
+   <path d="M0 315 Q450 290 900 315 L900 440 L0 440Z" fill="url(#ground)"/>
+   <g class="sun-rays" stroke="#f4b83f" stroke-width="8" stroke-linecap="round">
+    <path d="M105 75V48 M105 260v-25 M25 155H0 M210 155h-25 M48 98 29 79 M181 232l-18-18 M48 212l-19 19 M181 78l-18 18"/>
+   </g>
+   <g transform="translate(105 155)">
+    <circle r="62" fill="#ffcf54" stroke="#f2a83c" stroke-width="8"/>
+    <circle r="39" fill="#fff1a8"/><path d="M-19 4q19-35 38 0q-19 32-38 0" fill="#f3b63e"/>
+   </g>
+   <rect x="775" y="95" width="70" height="230" rx="22" fill="#fff" stroke="#82b6ce" stroke-width="8"/>
+   <rect x="790" y="112" width="40" height="195" rx="14" fill="#d9f1fb"/>
+   <g id="shadow" transform="translate(810 275) scale(1)" fill="#53617b" opacity=".55" filter="url(#blur)">
+    <ellipse cx="0" cy="0" rx="28" ry="15"/>
+   </g>
+   <g id="ball" transform="translate(430 278)">
+    <circle r="39" fill="#ff8b72" stroke="#d96559" stroke-width="7"/>
+    <path d="M-27 -20Q0 0 27 20M-27 20Q0 0 27 -20" fill="none" stroke="#ffd4b9" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="-12" cy="-13" r="6" fill="#fff" opacity=".75"/>
+   </g>
+   <path d="M160 345H760" stroke="#83b999" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 15"/>
+   <g fill="#fff" opacity=".7"><circle cx="280" cy="80" r="18"/><circle cx="306" cy="72" r="24"/><circle cx="335" cy="82" r="17/><circle cx="580" cy="105" r="16"/><circle cx="604" cy="96" r="22"/><circle cx="631" cy="107" r="16"/></g>
+  </svg>
  </div>
- <div class="actions" id="actions"><button class="primary" id="mainBtn" type="button">Let's look</button></div>
- <p class="note" id="note">You can replay the demonstration. There is no timer.</p>
- <div class="footer"><span id="footerLeft">A calm discovery, at your pace</span><button class="neutral" id="replayBtn" type="button">↻ Replay</button></div>
+ <div class="controls single" id="controls"><button class="primary" id="startBtn" type="button" aria-label="Start">▶</button></div>
+ <div class="hint-icons" aria-hidden="true"><span>☀</span><span>●</span><span>◒</span></div>
+ <div class="caption" id="caption"></div><div class="note" id="note"></div>
+ <footer><span aria-hidden="true">✦ ✦ ✦</span><span id="stageLabel">1 / 4</span><span aria-hidden="true">✦</span></footer>
 </section>
 </main>
 <script>
-(()=>{
-const $=id=>document.getElementById(id);
-const canMarkup=$("can").innerHTML;
-const ballMarkup='<circle cx="0" cy="0" r="35" fill="#d58a68" stroke="#965a46" stroke-width="6"/><path d="M-25 -22 Q0 0 25 22 M-25 22 Q0 0 25 -22" fill="none" stroke="#f5d2bd" stroke-width="5"/>';
-let lang="en",stage=0,choice=null,reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,animTimer=null;
-const copy={
-en:{
-stages:["Explore","Watch","Think","Observe","Watch the ball","Think again","Observe","Finish"],
-titles:["Welcome to the Shadow Garden","Watch what happens","What might happen to the shadow?","Look at the change","Now watch the ball","What might happen to the ball's shadow?","Look at the ball's shadow","A little discovery"],
-prompts:["Look at the shadow.","Let's watch.","What might happen if the object moves closer to the light?","The shadow became larger.","Let's watch.","What might happen if the object moves closer to the light?","The shadow became larger.","The shadow became larger."],
-captions:["The lantern and screen stay in the same place.","Only the watering can moves. The shadow grows.","Choose what you think, or choose “Not sure”.","The light and screen stayed still. The shadow became larger.","The ball is a new object. The light and screen do not move.","Choose what you think, or choose “Not sure”.","The same change happened with the ball: its shadow became larger.","You can explore again whenever you like."],
-main:["Let's look","Continue","Observe","Continue","Continue","Observe","Continue","Finish for now"],
-notes:["You can replay the demonstration. There is no timer.","Watch carefully. You can replay it.","Both choices are okay. “Not sure” is always available.","We describe what happened, not whether an answer was right or wrong.","This is a new example, not a test.","Both choices are okay. “Not sure” is always available.","We describe what happened, not whether an answer was right or wrong.","No stars, scores or rush. Take your time."],
-larger:"Larger shadow",smaller:"Smaller shadow",unsure:"Not sure",replay:"↻ Replay",explore:"Explore again",selected:["You predicted a larger shadow. Let's observe.","You predicted a smaller shadow. Let's observe.","You chose not sure. Let's observe together."],
-kickers:["A little science discovery","Watch and notice","Your idea","Let's observe","A new example","Your idea","Let's observe","Well explored"],
-labels:["LIGHT","SCREEN","OBJECT"],lane:"The light and screen stay still",reduced:"Reduce motion: ",on:"on",off:"off",finish:"Finish for now"
-},
-ar:{
-stages:["اكتشف","شاهد","فكّر","لاحظ","شاهد الكرة","فكّر مجدداً","لاحظ","النهاية"],
-titles:["مرحباً بك في حديقة الظلال","شاهد ما يحدث","ماذا قد يحدث للظل؟","لاحظ التغيّر","شاهد الكرة الآن","ماذا قد يحدث لظل الكرة؟","لاحظ ظل الكرة","اكتشاف صغير"],
-prompts:["انظر إلى الظلّ.","هيا نراقب.","ماذا قد يحدث إذا اقترب الجسم من الضوء؟","أصبح الظلّ أكبر.","هيا نراقب.","ماذا قد يحدث إذا اقترب الجسم من الضوء؟","أصبح الظلّ أكبر.","أصبح الظلّ أكبر."],
-captions:["يبقى المصباح والسطح في المكان نفسه.","يتحرك إبريق السقي وحده، ويكبر الظل.","اختر ما تتوقعه، أو اختر «لست متأكداً».","بقي الضوء والسطح ثابتين، وأصبح الظل أكبر.","هذا جسم جديد. لا يتحرك المصباح ولا السطح.","اختر ما تتوقعه، أو اختر «لست متأكداً».","حدث التغيّر نفسه مع الكرة: أصبح ظلّها أكبر.","يمكنك الاستكشاف مرة أخرى متى شئت."],
-main:["هيا نلاحظ","متابعة","لنشاهد","متابعة","متابعة","لنشاهد","متابعة","انتهِ الآن"],
-notes:["يمكنك إعادة العرض. لا يوجد مؤقّت.","لاحظ جيداً، ويمكنك إعادة العرض.","كلا الخيارين مقبول. خيار «لست متأكداً» متاح دائماً.","نصف ما حدث، ولا نحكم على إجابتك بالصواب أو الخطأ.","هذا مثال جديد وليس اختباراً.","كلا الخيارين مقبول. خيار «لست متأكداً» متاح دائماً.","نصف ما حدث، ولا نحكم على إجابتك بالصواب أو الخطأ.","لا توجد نقاط أو درجات أو استعجال. خذ وقتك."],
-larger:"ظل أكبر",smaller:"ظل أصغر",unsure:"لست متأكداً",replay:"↻ إعادة العرض",explore:"استكشف مرة أخرى",selected:["توقعت أن يصبح الظل أكبر. لِنلاحظ ما يحدث.","توقعت أن يصبح الظل أصغر. لِنلاحظ ما يحدث.","اخترت «لست متأكداً». لِنلاحظ معاً."],
-kickers:["اكتشاف علمي صغير","شاهد ولاحظ","ما رأيك؟","هيا نلاحظ","مثال جديد","ما رأيك؟","هيا نلاحظ","أحسنت الاستكشاف"],
-labels:["الضوء","السطح","الجسم"],lane:"يبقى الضوء والسطح ثابتين",reduced:"تقليل الحركة: ",on:"مفعّل",off:"متوقف",finish:"انتهِ الآن"
-}};
-const t=()=>copy[lang];
-function setScene(mode="start",object="can"){
- const can=$("can"),sh=$("shadow");can.innerHTML=object==="ball"?ballMarkup:canMarkup;
- can.setAttribute("transform",mode==="near"?"translate(300 235)":"translate(420 235)");
- sh.innerHTML=object==="ball"?'<circle cx="0" cy="0" r="28"/>':'<path d="M-24 -12 Q-24 -25 -11 -25 L14 -25 Q27 -25 27 -12 L23 24 Q1 38 -21 24Z M-24 -10 L-43 -22 L-49 -14 L-24 5 M-12 -25 Q-10 -48 8 -44 Q25 -40 24 -23" fill-rule="evenodd"/>';
- sh.setAttribute("transform",mode==="near"?"translate(785 235) scale(1.55)":"translate(785 235) scale(1)");
- $("objectLabel").textContent=object==="ball"?(lang==="ar"?"الكرة":"BALL"):t().labels[2];
- $("lightLabel").textContent=t().labels[0];$("screenLabel").textContent=t().labels[1];$("laneLabel").textContent=t().lane;
-}
-function setDots(){
- $("stageLabel").textContent=t().stages[stage]+" · "+(lang==="en"?(stage+1)+" of 8":(stage+1)+" من ٨");
- [...$("dots").children].forEach((d,i)=>d.classList.toggle("active",i===stage));
-}
-function setLang(){
- document.documentElement.lang=lang;$("app").classList.toggle("rtl",lang==="ar");
- $("langBtn").textContent=lang==="en"?"العربية":"English";
- $("scene").setAttribute("aria-label",lang==="en"?"A lantern shines toward an object and its shadow on a fixed screen":"مصباح يضيء جسماً وظلّه على سطح ثابت");
- $("motionBtn").textContent=t().reduced+(reduced?t().on:t().off);
- $("replayBtn").textContent=t().replay;
- $("footerLeft").textContent=lang==="en"?"A calm discovery, at your pace":"اكتشاف هادئ، وفق وتيرتك";
-}
-function render(){
- clearTimeout(animTimer);$("staticCompare").classList.add("hidden");const c=t();setLang();setDots();
- $("title").textContent=c.titles[stage];$("prompt").textContent=c.prompts[stage];
- $("sceneCaption").textContent=c.captions[stage];$("kicker").textContent=c.kickers[stage];
- $("note").textContent=c.notes[stage];
- $("actions").innerHTML="";
- if(stage===2||stage===5){
-  const a=document.createElement("button");a.className="choice";
-  a.innerHTML='<span class="choice-shape big"></span><span>'+c.larger+'</span>';a.onclick=()=>pick("larger");$("actions").append(a);
-  const b=document.createElement("button");b.className="choice";
-  b.innerHTML='<span class="choice-shape small"></span><span>'+c.smaller+'</span>';b.onclick=()=>pick("smaller");$("actions").append(b);
-  const u=document.createElement("button");u.className="neutral";u.textContent=c.unsure;u.onclick=()=>pick("unsure");$("actions").append(u);
- }else{
-  const primary=document.createElement("button");primary.className="primary";
-  primary.textContent=c.main[stage];primary.onclick=next;$("actions").append(primary);
-  if(stage===7){const again=document.createElement("button");again.className="secondary";again.textContent=c.explore;again.onclick=()=>{stage=0;choice=null;render()};$("actions").append(again)}
+(()=> {
+ const params=new URLSearchParams(location.search);
+ // The parent profile supplies the locale. The child game has no language switch.
+ const lang=params.get("lang")==="ar"?"ar":"en";
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ const $=id=>document.getElementById(id);
+ const copy={
+  en:{
+   intro:"Hello, little scientist! Look at the light, the ball and the shadow. Let's discover how shadows change.",
+   demo:"Watch closely. The ball is moving closer to the light. Look! Its shadow is getting bigger.",
+   explore:"Now you are the scientist. Move the ball closer to the light, then move it away. Watch the shadow each time.",
+   close:"You moved the ball closer to the light. The shadow became bigger!",
+   away:"You moved the ball away from the light. The shadow became smaller!",
+   finish:"Wonderful exploring! You discovered that moving the ball closer to the light makes a bigger shadow, and moving it away makes a smaller shadow. You are a shadow scientist!",
+   closer:"Move closer",farther:"Move away",again:"Explore again",next:"Continue",start:"Start",done:"Finish",
+   closeAria:"Move the ball closer to the light",farAria:"Move the ball away from the light",soundOn:"Mute voice guidance",soundOff:"Turn on voice guidance",
+   stage:["Discover","Watch","Try it","Finished"]
+  },
+  ar:{
+   intro:"مرحباً أيها العالم الصغير! انظر إلى الضوء والكرة والظل. هيا نكتشف كيف تتغير الظلال.",
+   demo:"راقب جيداً. تقترب الكرة من الضوء. انظر! أصبح ظلها أكبر.",
+   explore:"أنت العالم الآن! قرّب الكرة من الضوء، ثم أبعدها. راقب الظل في كل مرة.",
+   close:"قرّبت الكرة من الضوء، فأصبح ظلها أكبر!",
+   away:"أبعدت الكرة عن الضوء، فأصبح ظلها أصغر!",
+   finish:"أحسنت الاستكشاف! اكتشفت أن اقتراب الكرة من الضوء يجعل ظلها أكبر، وابتعادها عنه يجعل ظلها أصغر. أنت عالم الظلال!",
+   closer:"قرّب الكرة",farther:"أبعد الكرة",again:"استكشف مجدداً",next:"تابع",start:"ابدأ",done:"انتهِ",
+   closeAria:"قرّب الكرة من الضوء",farAria:"أبعد الكرة عن الضوء",soundOn:"أوقف الإرشاد الصوتي",soundOff:"شغّل الإرشاد الصوتي",
+   stage:["اكتشف","شاهد","جرّب","انتهيت"]
+  }
+ }[lang];
+ let stage=0,muted=false,x=430,voiceAvailable=!!window.speechSynthesis;
+ function speak(text){
+  if(muted||!voiceAvailable)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang==="ar"?"ar-SA":"en-US";u.rate=.88;u.pitch=1.08;
+  const voices=speechSynthesis.getVoices();
+  const v=voices.find(z=>lang==="ar"?z.lang.toLowerCase().startsWith("ar"):z.lang.toLowerCase().startsWith("en-us"))||voices.find(z=>z.lang.toLowerCase().startsWith(lang));
+  if(v)u.voice=v;
+  speechSynthesis.speak(u);
  }
- $("replayBtn").classList.toggle("hidden",![1,2,3,4,5,6].includes(stage));
- setScene("start",stage>=4?"ball":"can");
- if(stage===3||stage===6){
-  const ix=choice==="larger"?0:choice==="smaller"?1:2;
-  $("note").textContent=c.selected[ix];
+ function moveBall(position,announce=true){
+  x=position;
+  const close=position<350;
+  $("ball").style.transition="transform 900ms cubic-bezier(.2,.8,.2,1)";
+  $("shadow").style.transition="transform 900ms cubic-bezier(.2,.8,.2,1)";
+  $("ball").setAttribute("transform","translate("+position+" 278)");
+  // Near the light = larger shadow. Near the screen = smaller shadow.
+  $("shadow").setAttribute("transform","translate(810 275) scale("+(close?"1.65":position>570?".58":".95")+")");
+  if(announce)speak(close?copy.close:copy.away);
  }
-}
-function animate(object="can",resetAfter=false){
- setScene("start",object);
- if(reduced){
-  if(resetAfter){setScene("start",object)}else{setScene("near",object)}
-  $("staticCompare").classList.remove("hidden");
-  $("beforeLabel").textContent=lang==="en"?"Before":"قبل";$("afterLabel").textContent=lang==="en"?"After":"بعد";
-  $("sceneCaption").textContent=lang==="en"?"Static comparison: the object moves closer to the light, and its shadow becomes larger.":"مقارنة ثابتة: يقترب الجسم من الضوء، فيصبح ظلّه أكبر.";
-  return;
+ function dots(){
+  [...$("progress").children].forEach((d,i)=>d.classList.toggle("active",i===stage));
+  $("stageLabel").textContent=(stage+1)+" / 4";
  }
- $("staticCompare").classList.add("hidden");
- const el=$("can"),sh=$("shadow");
- el.style.transition="transform 1500ms ease-in-out";
- sh.style.transition="transform 1500ms ease-in-out";
- requestAnimationFrame(()=>{el.setAttribute("transform","translate(300 235)");sh.setAttribute("transform","translate(785 235) scale(1.55)")});
- animTimer=setTimeout(()=>{
-  el.style.transition="";sh.style.transition="";
-  if(resetAfter)setScene("start",object);
- },1650);
-}
-function pick(v){choice=v;stage=stage===2?3:6;render();animate(stage===3?"can":"ball")}
-function next(){
- if(stage===0){stage=1;render();animate("can");return}
- if(stage===1){stage=2;choice=null;render();return}
- if(stage===3){stage=4;choice=null;render();animate("ball");return}
- if(stage===4){stage=5;render();return}
- if(stage===6){stage=7;render();return}
- if(stage===7){const done=document.createElement("p");done.className="note";done.textContent=lang==="en"?"Finished for now. You can close this page.":"انتهيت الآن. يمكنك إغلاق هذه الصفحة."; $("actions").innerHTML=""; $("actions").append(done)}
-}
-$("replayBtn").onclick=()=>{
- if(stage===1||stage===3)animate("can");
- else if(stage===2)animate("can",true);
- else if(stage===4||stage===6)animate("ball");
- else if(stage===5)animate("ball",true);
-};
-$("langBtn").onclick=()=>{lang=lang==="en"?"ar":"en";render()};
-$("motionBtn").onclick=()=>{reduced=!reduced;render()};
-render();
+ function button(symbol,label,fn,cls="primary"){
+  const b=document.createElement("button");b.className=cls;b.type="button";b.textContent=symbol;b.setAttribute("aria-label",label);b.onclick=fn;return b;
+ }
+ function render(){
+  dots();$("controls").innerHTML="";
+  if(stage===0){
+   $("controls").append(button("▶",copy.start,()=>{stage=1;render();speak(copy.demo);moveBall(280,false)}));
+   speak(copy.intro);
+  }else if(stage===1){
+   $("controls").append(button("▶",copy.next,()=>{stage=2;render();speak(copy.explore)}));
+   moveBall(280,false);
+  }else if(stage===2){
+   const near=button("←",copy.closeAria,()=>moveBall(Math.max(220,x-95)), "move near");
+   near.innerHTML='<span aria-hidden="true">☀ ←</span><small>'+copy.closer+'</small>';
+   const far=button("→",copy.farAria,()=>moveBall(Math.min(680,x+95)), "move far");
+   far.innerHTML='<span aria-hidden="true">→ ●</span><small>'+copy.farther+'</small>';
+   $("controls").append(near,far);
+   moveBall(430,false);speak(copy.explore);
+   const done=button("✓",copy.done,()=>{stage=3;render();speak(copy.finish)});done.style.margin="8px auto 0";done.style.minWidth="90px";$("controls").append(done);
+  }else{
+   $("controls").append(button("↻",copy.again,()=>{stage=0;moveBall(430,false);render()}, "primary"));
+   speak(copy.finish);
+  }
+ }
+ $("soundBtn").onclick=()=>{muted=!muted;$("soundBtn").textContent=muted?"🔇":"🔊";$("soundBtn").setAttribute("aria-label",muted?copy.soundOff:copy.soundOn);if(muted&&voiceAvailable)speechSynthesis.cancel();else speak(stage===0?copy.intro:stage===1?copy.demo:stage===2?copy.explore:copy.finish)};
+ $("soundBtn").setAttribute("aria-label",copy.soundOn);
+ if(voiceAvailable)speechSynthesis.onvoiceschanged=()=>{};
+ render();
 })();
 </script>
 </body>
