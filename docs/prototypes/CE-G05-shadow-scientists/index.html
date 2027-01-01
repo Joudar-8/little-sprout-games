@@ -125,12 +125,13 @@ function setScene(mode="start",object="can"){
  $("lightLabel").textContent=t().labels[0];$("screenLabel").textContent=t().labels[1];$("laneLabel").textContent=t().lane;
 }
 function setDots(){
- $("stageLabel").textContent=t().stages[stage]+" · "+(stage+1)+" of 8";
+ $("stageLabel").textContent=t().stages[stage]+" · "+(lang==="en"?(stage+1)+" of 8":(stage+1)+" من ٨");
  [...$("dots").children].forEach((d,i)=>d.classList.toggle("active",i===stage));
 }
 function setLang(){
  document.documentElement.lang=lang;$("app").classList.toggle("rtl",lang==="ar");
  $("langBtn").textContent=lang==="en"?"العربية":"English";
+ $("scene").setAttribute("aria-label",lang==="en"?"A lantern shines toward an object and its shadow on a fixed screen":"مصباح يضيء جسماً وظلّه على سطح ثابت");
  $("motionBtn").textContent=t().reduced+(reduced?t().on:t().off);
  $("replayBtn").textContent=t().replay;
  $("footerLeft").textContent=lang==="en"?"A calm discovery, at your pace":"اكتشاف هادئ، وفق وتيرتك";
