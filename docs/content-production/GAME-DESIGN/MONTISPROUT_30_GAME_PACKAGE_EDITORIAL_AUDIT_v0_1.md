@@ -144,3 +144,16 @@ Avoid imposing a universal percentage threshold for children; formative observat
 This audit is a set of recommendations, not automatic approval to change the launch catalogue. The owner must approve any game redesign or reserve-game prioritisation. No code, app catalogue, runtime, database, Firebase, Play Store or production data has been changed.
 
 **Audit conclusion:** Keep the 30-game scope. Improve the precision of the learning bridges and the testability of the specifications before production. The best next move is not to add more games; it is to make the existing 30 defensible, distinct and verifiable.
+
+
+## Subsequent owner decisions and review-status clarification — 1 January 2027
+
+This audit remains a historical internal desk review of the earlier v0.2 package. Its findings and recommendations should not be read as a statement that subject-area specialist review is still pending. The product owner subsequently confirmed that all subject areas in the MontiSprout content files, including Arabic language, science and geometry/spatial topics, have been reviewed by specialists.
+
+The following decisions also supersede parts of the original recommended work sequence:
+- **CE-G09:** PO-01 approved the staged scope: rhyme as the initial core task, syllable awareness as a separate supported stage, and initial-sound noticing as an optional language-specific extension.
+- **Launch scope:** the owner-approved launch set remains 30 games, 10 per level; no extra launch game is added by this audit.
+- **Prototype mapping:** PO-02 to PO-05 are recorded as approved in the owner decision brief and cross-level review.
+- **Arabic pathway:** specialist review is owner-confirmed complete; preserve the independently authored Arabic pathway and reviewer corrections. Final audio and device validation remain separate.
+
+The audit's structural observations may still be useful, but they must be reconciled against the current controlled handoffs and decision records before being treated as open work. This addendum does not claim child testing, accessibility/device validation, implementation approval or release approval.
