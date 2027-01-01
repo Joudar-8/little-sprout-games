@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f2e9">
+<title>MontiSprout · Measure With Footprints · Prototype 0.1</title>
+<style>
+:root{--ink:#24372f;--muted:#607268;--paper:#f5f2e9;--card:#fffdf8;--leaf:#537d65;--leaf-dark:#365d48;--line:#dce4da;--soft:#edf3ed;--warn:#a85c49}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 0%,#fff9e9,transparent 35%),var(--paper);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:4px solid #d59c37;outline-offset:3px}
+header{max-width:980px;margin:auto;padding:16px 20px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;color:var(--leaf-dark)}.brand small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}.tools{display:flex;gap:8px}.tool{border:1px solid var(--line);border-radius:999px;background:var(--card);padding:8px 12px;color:var(--ink);font-weight:700;font-size:.84rem}
+main{width:min(920px,calc(100% - 24px));margin:18px auto 36px}.panel{background:rgba(255,253,248,.96);border:1px solid #e4e6dc;border-radius:26px;padding:clamp(16px,3.5vw,30px);min-height:620px;display:flex;flex-direction:column;box-shadow:0 16px 42px #304b3b10}
+.stage{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.stage-label{font-size:.78rem;color:var(--muted);font-weight:750}.dots{display:flex;gap:5px}.dot{width:7px;height:7px;border-radius:50%;background:#dce2da}.dot.active{width:20px;border-radius:8px;background:var(--leaf)}
+.kicker{margin:0 0 7px;color:var(--leaf);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:850}h1{font-size:clamp(1.6rem,4vw,2.25rem);line-height:1.12;margin:0;color:var(--ink)}.prompt{font-size:clamp(1rem,2.2vw,1.18rem);line-height:1.5;color:#465b51;margin:10px 0 16px}
+.scene{border:1px solid #dce7dc;background:linear-gradient(180deg,#eff5ef,#f8f6ee);border-radius:20px;padding:10px;overflow:hidden}.track-svg{display:block;width:100%;height:auto;touch-action:manipulation}.track-svg .pathline{stroke:#c6d8c8;stroke-width:7;stroke-linecap:round}.track-svg .marker{stroke:#607b69;stroke-width:4}.track-svg .unit{fill:#fffdf8;stroke:#71917b;stroke-width:2}.track-svg .foot{fill:#71917b}.track-svg .invalid{fill:#d79a87;stroke:var(--warn);stroke-width:2;stroke-dasharray:4 3;opacity:.85}
+.scene-caption{text-align:center;color:var(--muted);font-size:.8rem;margin:8px 0 0;line-height:1.4}.rows{display:grid;gap:12px;margin-top:10px}.row-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px}.row-label{font-size:.76rem;color:var(--muted);font-weight:800;margin:0 0 2px}.mini-svg{display:block;width:100%;height:auto}.measure-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}.tray{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.tray-label{font-size:.78rem;color:var(--muted);font-weight:750;margin-inline-end:4px}.tile-btn{width:48px;height:48px;border:2px solid #d7e3d8;background:#fff;border-radius:13px;color:var(--leaf-dark);font-size:1.5rem}.tile-btn.selected{border-color:var(--leaf);background:#eff6ef;box-shadow:0 0 0 3px #537d6520}.tile-btn:disabled{opacity:.25;cursor:default}.tool-actions{display:flex;gap:8px}.small-btn,.primary,.secondary,.choice{border:0;border-radius:14px;padding:12px 18px;font-weight:800;min-height:48px}.small-btn{background:#f0f3ed;color:var(--leaf-dark);border:1px solid var(--line)}.primary{background:var(--leaf);color:white;box-shadow:0 4px 0 var(--leaf-dark)}.secondary{background:#eef1eb;color:var(--leaf-dark);border:1px solid #d8e1d7}.choice{background:white;border:2px solid var(--line);color:var(--ink);min-width:145px;display:flex;align-items:center;justify-content:center;gap:9px}.choice[aria-pressed=true]{border-color:var(--leaf);background:#eff6ef}.choice .sample{font-size:1.35rem}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}.feedback{min-height:28px;margin:12px 0 0;text-align:center;color:var(--muted);font-size:.88rem;font-weight:700}.feedback.bad{color:var(--warn)}.note{font-size:.8rem;color:var(--muted);text-align:center;margin:10px 0}.footer{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#829087;font-size:.75rem}.hidden{display:none!important}.rtl{direction:rtl;text-align:right}.rtl .stage,.rtl .footer,.rtl header{direction:rtl}.rtl .actions,.rtl .measure-tools{direction:rtl}
+@media(max-width:560px){header{padding:12px 12px 0}.brand{font-size:.9rem}.brand small{font-size:.62rem}.tool{font-size:.74rem;padding:8px 9px}.tools{gap:5px}main{width:calc(100% - 14px);margin-top:12px}.panel{padding:15px 12px;border-radius:20px;min-height:calc(100vh - 82px)}.scene{padding:5px}.tile-btn{width:43px;height:43px}.measure-tools{align-items:flex-start}.tool-actions{width:100%}.tool-actions button{flex:1}.choice{flex:1;min-width:0;padding:10px}.primary,.secondary{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="brand">✿ MontiSprout <small>Curious Explorer · Ages 4–5</small></div><div class="tools"><button class="tool" id="langBtn" type="button">العربية</button><button class="tool" id="motionBtn" type="button">Reduce motion: off</button></div></header>
+<main id="app"><section class="panel" aria-live="polite">
+<div class="stage"><span class="stage-label" id="stageLabel">Explore · 1 of 10</span><div class="dots" id="dots"></div></div>
+<p class="kicker" id="kicker">The Measuring Garden</p><h1 id="title">Let's measure a garden path</h1><p class="prompt" id="prompt">We can use the same footprint again and again.</p>
+<div id="visual"></div><p class="feedback" id="feedback" aria-live="polite"></p><div class="actions" id="actions"></div><p class="note" id="note">No timer. You can take your time.</p>
+<div class="footer"><span id="footerText">A little measuring adventure</span><span id="footerRight">Tap, place and notice</span></div>
+</section></main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const unit=84,start=110,viewW=760,viewH=220;
+const paths=[{id:"A",n:3,name:["Garden path A","طريق الحديقة أ"]},{id:"B",n:5,name:["Garden path B","طريق الحديقة ب"]},{id:"C",n:4,name:["Garden path C","طريق الحديقة ج"]},{id:"D",n:4,name:["Garden path D","طريق الحديقة د"]}];
+const copy={
+en:{steps:["Explore","Measure A","See A","Measure B","Compare","Measure C","See C","Measure D","Compare","Finish"],kickers:["The Measuring Garden","Your first path","Look at your row","A longer path","Compare the paths","A new path","Look at your row","One more path","Compare the paths","A little discovery"],titles:["Let's measure a garden path","Place the footprints along the path","You measured path A","Now measure another path","Which path used more footprints?","Let's measure a different path","You measured path C","Measure the last path","Did one path use more footprints?","You measured four paths"],prompts:["We can use the same footprint again and again. Watch how one footprint is placed at the start.","Choose one footprint, then tap where its front edge should begin. Place each one next to the last, with no gaps or overlaps.","Look at the equal footprints. They reach the end of this path.","Use the same footprint size. Path A stays here so you can compare it with Path B.","Look at both rows. Which path needed more footprints?","This is a new path. Use the same footprint unit again.","Path C used four footprints. Keep this row in mind.","This path is a different shape, but the measuring unit stays the same.","Look at both rows. Did one need more, or did both need the same number?","You used the same footprint to measure each path. More equal footprints mean a longer path."],captions:["The start and finish are marked. The footprint does not change size.","Tap the path where the next footprint should start. The next one must touch the last one.","Three equal footprints, placed end-to-end.","Path A is shown above at the same scale.","The rows begin at the same point and use the same-sized unit.","Four equal units will measure this path.","Four equal footprints reach the end.","The same unit is used again.","Both rows use four equal footprints.","Path B needed more than Path A. Paths C and D used the same number."],main:["Start measuring","Continue","Measure path B","Continue","Continue","Continue","Measure path D","Continue","Continue","Finish for now"],tile:"Footprints",undo:"Undo last",clear:"Clear mark",next:"Continue",larger:"Path B",smaller:"Path A",same:"Same number",pathC:"Path C",pathD:"Path D",feedbackGap:"There is a gap. Try placing the footprint closer to the last one.",feedbackOverlap:"These footprints overlap. Try a little farther along.",feedbackStart:"Start at the marked beginning of the path.",feedbackOutside:"That place is outside the path. Try on the path.",feedbackSelect:"Choose a footprint first.",feedbackValid:"That footprint fits next to the last one.",complete:"The path is measured. You can continue when ready.",neutral:"Let's look at the rows together.",right35:"Path B used more footprints than Path A.",right44:"Both paths used the same number of footprints.",finish:"That's enough measuring for now.",notyet:"Place all the footprints to reach the finish marker.",note:"No timer, score or rush. You can take your time.",footer:"A little measuring adventure",footerRight:"Tap, place and notice",motion:"Reduce motion: ",on:"on",off:"off",start:"START",end:"FINISH",ref:"Reference row",active:"Measure this path",row:"Path",introDemo:"One footprint is placed at the start. Each new footprint touches the one before it."},
+ar:{steps:["اكتشف","قِس أ","لاحظ أ","قِس ب","قارن","قِس ج","لاحظ ج","قِس د","قارن","النهاية"],kickers:["حديقة القياس","طريقك الأول","لاحظ صفّك","طريق أطول","قارن الطريقين","طريق جديد","لاحظ صفّك","طريق آخر","قارن الطريقين","اكتشاف صغير"],titles:["هيا نقيس طريق الحديقة","ضع آثار الأقدام على الطريق","لقد قست الطريق أ","هيا نقيس طريقاً آخر","أيّ طريق احتاج إلى آثار أقدام أكثر؟","هيا نقيس طريقاً مختلفاً","لقد قست الطريق ج","قِس الطريق الأخير","هل احتاج أحد الطريقين إلى آثار أكثر؟","لقد قست أربعة طرق"],prompts:["يمكننا استخدام أثر القدم نفسه مرات عديدة. شاهد كيف نضع الأثر الأول عند البداية.","اختر أثراً واحداً، ثم المس المكان الذي تريد أن تبدأ منه حافته الأمامية. ضع كل أثر بجانب السابق دون فراغات أو تداخل.","انظر إلى الآثار المتساوية. لقد وصلت إلى نهاية الطريق.","استخدم أثر القدم بالحجم نفسه. سيبقى الطريق أ أمامك لتقارنه بالطريق ب.","انظر إلى الصفّين. أيّ طريق احتاج إلى آثار أقدام أكثر؟","هذا طريق جديد. استخدم وحدة أثر القدم نفسها مرة أخرى.","احتاج الطريق ج إلى أربعة آثار أقدام. تذكّر هذا الصف.","شكل هذا الطريق مختلف، لكن وحدة القياس تبقى نفسها.","انظر إلى الصفّين. هل احتاج أحدهما إلى آثار أكثر، أم احتاج كلاهما إلى العدد نفسه؟","استخدمت أثر القدم نفسه لقياس كل طريق. تعني الآثار المتساوية الأكثر أن الطريق أطول."],captions:["حدّدنا بداية الطريق ونهايته. لا يتغيّر حجم أثر القدم.","المس الطريق عند المكان الذي تريد أن يبدأ منه الأثر التالي. يجب أن يلامس الأثر الجديد الأثر السابق.","ثلاثة آثار متساوية، وُضعت متتابعة.","يظهر الطريق أ أعلاه بالحجم نفسه.","يبدأ الصفّان من النقطة نفسها ويستخدمان وحدة متساوية الحجم.","أربع وحدات متساوية لقياس هذا الطريق.","تصل أربعة آثار أقدام متساوية إلى النهاية.","نستخدم وحدة القياس نفسها مرة أخرى.","يحتوي الصفّان على أربعة آثار أقدام متساوية.","احتاج الطريق ب إلى آثار أكثر من الطريق أ. واحتاج الطريقان ج ود إلى العدد نفسه."],main:["ابدأ القياس","متابعة","قِس الطريق ب","متابعة","متابعة","متابعة","قِس الطريق د","متابعة","متابعة","انتهِ الآن"],tile:"آثار الأقدام",undo:"تراجع عن الأخير",clear:"امسح العلامة",next:"متابعة",larger:"الطريق ب",smaller:"الطريق أ",same:"العدد نفسه",pathC:"الطريق ج",pathD:"الطريق د",feedbackGap:"هناك فراغ. حاول وضع الأثر أقرب إلى الأثر السابق.",feedbackOverlap:"تتداخل الآثار. جرّب وضع الأثر أبعد قليلاً.",feedbackStart:"ابدأ من علامة بداية الطريق.",feedbackOutside:"هذا المكان خارج الطريق. حاول وضع الأثر على الطريق.",feedbackSelect:"اختر أثراً أولاً.",feedbackValid:"هذا الأثر متصل بالأثر السابق.",complete:"اكتمل قياس الطريق. يمكنك المتابعة عندما تكون مستعداً.",neutral:"هيا ننظر إلى الصفّين معاً.",right35:"احتاج الطريق ب إلى آثار أكثر من الطريق أ.",right44:"احتاج الطريقان إلى العدد نفسه من آثار الأقدام.",finish:"يكفي هذا القياس الآن.",notyet:"ضع جميع الآثار حتى تصل إلى علامة النهاية.",note:"لا يوجد مؤقّت أو نقاط أو استعجال. خذ وقتك.",footer:"مغامرة قياس صغيرة",footerRight:"المس، وضع، ولاحظ",motion:"تقليل الحركة: ",on:"مفعّل",off:"متوقف",start:"البداية",end:"النهاية",ref:"صفّ للمقارنة",active:"قِس هذا الطريق",row:"الطريق",introDemo:"وُضع أثر قدم عند البداية. يلامس كل أثر جديد الأثر الذي يسبقه."}
+};
+let lang="en",step=0,selected=false,rows=[[],[],[],[]],invalid=null,comparison=null,reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const t=()=>copy[lang],isAr=()=>lang==="ar";
+function svgFoot(x,y,cls="unit"){return '<g transform="translate('+x+' '+y+')"><rect class="'+cls+'" x="0" y="0" width="'+unit+'" height="48" rx="12"/><path class="foot" d="M37 34 C29 31 25 25 27 18 C29 12 35 9 40 12 C46 15 46 22 44 27 C43 31 41 34 37 34Z M30 12 C27 9 28 5 31 4 C34 3 36 7 35 10Z M38 9 C36 5 39 2 42 4 C45 6 44 10 41 12Z M46 13 C45 9 48 7 51 9 C54 11 52 15 49 16Z"/></g>'}
+function rowSvg(n,arr,label,interactive=false){
+ let width=Math.max(620,start+n*unit+55),y=78,svg='<svg class="track-svg" viewBox="0 0 '+width+' 150" role="img" aria-label="'+label+'">';
+ svg+='<line class="pathline" x1="'+start+'" y1="'+(y+24)+'" x2="'+(start+n*unit)+'" y2="'+(y+24)+'"/>';
+ svg+='<line class="marker" x1="'+start+'" y1="'+(y-17)+'" x2="'+start+'" y2="'+(y+66)+'"/><line class="marker" x1="'+(start+n*unit)+'" y1="'+(y-17)+'" x2="'+(start+n*unit)+'" y2="'+(y+66)+'"/>';
+ svg+='<text x="'+start+'" y="25" text-anchor="middle" fill="#607268" font-size="15" font-weight="700">'+t().start+'</text><text x="'+(start+n*unit)+'" y="25" text-anchor="middle" fill="#607268" font-size="15" font-weight="700">'+t().end+'</text>';
+ arr.forEach((_,i)=>svg+=svgFoot(start+i*unit,y));
+ if(invalid){svg+=svgFoot(invalid.x,y,"invalid")}
+ if(interactive)svg+='<rect id="tapZone" x="'+(start-12)+'" y="42" width="'+(n*unit+24)+'" height="100" fill="transparent" style="cursor:crosshair"/>';
+ svg+='</svg>';return svg;
+}
+function rowCard(index,label){return '<div class="row-card"><p class="row-label">'+label+'</p>'+rowSvg(paths[index].n,rows[index],label,false)+'</div>'}
+function visual(){
+ const v=$("visual");
+ if(step===0){v.innerHTML='<div class="scene"><svg class="track-svg" viewBox="0 0 760 190" role="img" aria-label="A footprint unit placed at the start of a garden path"><line class="pathline" x1="110" y1="110" x2="446" y2="110"/><line class="marker" x1="110" y1="55" x2="110" y2="155"/><line class="marker" x1="446" y1="55" x2="446" y2="155"/><text x="110" y="35" text-anchor="middle" fill="#607268" font-size="15" font-weight="700">'+t().start+'</text><text x="446" y="35" text-anchor="middle" fill="#607268" font-size="15" font-weight="700">'+t().end+'</text>'+svgFoot(110,86)+'</svg><p class="scene-caption">'+t().introDemo+'</p></div>';return}
+ if(step===1||step===3||step===5||step===7){
+  const idx=({1:0,3:1,5:2,7:3})[step],p=paths[idx];
+  let out='<div class="scene"><div class="scene-caption">'+t().active+'</div>'+rowSvg(p.n,rows[idx],p.name[isAr()?1:0],true);
+  out+='<p class="scene-caption">'+t().captions[1]+'</p></div>';
+  if(idx===1)out+='<div class="rows">'+rowCard(0,t().ref+' · '+t().row+' A')+'</div>';
+  if(idx===3)out+='<div class="rows">'+rowCard(2,t().ref+' · '+t().row+' C')+'</div>';
+  out+='<div class="measure-tools"><div class="tray"><span class="tray-label">'+t().tile+'</span>';
+  for(let i=0;i<5;i++){const used=rows[idx].length;out+='<button class="tile-btn '+(selected&&i===0?'selected':'')+'" data-tile="'+i+'" '+(i<used?'disabled':'')+' aria-label="'+t().tile+' '+(i+1)+'">👣</button>'}
+  out+='</div><div class="tool-actions"><button class="small-btn" id="undoBtn" '+(!rows[idx].length?'disabled':'')+'>'+t().undo+'</button><button class="small-btn" id="clearBtn" '+(!invalid?'disabled':'')+'>'+t().clear+'</button></div></div>';
+  v.innerHTML=out;
+  v.querySelectorAll("[data-tile]").forEach(b=>b.onclick=()=>{selected=true;invalid=null;feedback("");visual()});
+  const zone=v.querySelector("#tapZone");if(zone)zone.addEventListener("click",place);
+  $("undoBtn").onclick=()=>{rows[idx].pop();selected=false;invalid=null;feedback("");render()};
+  $("clearBtn").onclick=()=>{invalid=null;feedback("");visual()};
+  return;
+ }
+ if(step===2){v.innerHTML='<div class="scene">'+rowCard(0,t().row+' A')+'<p class="scene-caption">'+t().captions[2]+'</p></div>';return}
+ if(step===4){v.innerHTML='<div class="scene">'+rowCard(0,t().row+' A')+rowCard(1,t().row+' B')+'</div>';return}
+ if(step===6){v.innerHTML='<div class="scene">'+rowCard(2,t().row+' C')+'<p class="scene-caption">'+t().captions[6]+'</p></div>';return}
+ if(step===8){v.innerHTML='<div class="scene">'+rowCard(2,t().row+' C')+rowCard(3,t().row+' D')+'</div>';return}
+ if(step===9){v.innerHTML='<div class="scene">'+rowCard(0,t().row+' A')+rowCard(1,t().row+' B')+rowCard(2,t().row+' C')+rowCard(3,t().row+' D')+'</div>';return}
+}
+function feedback(msg,bad=false){$("feedback").textContent=msg;$("feedback").classList.toggle("bad",bad)}
+function place(e){
+ const idx=({1:0,3:1,5:2,7:3})[step];if(!selected){feedback(t().feedbackSelect,true);return}
+ const svg=e.currentTarget.ownerSVGElement,rect=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;
+ const x=(e.clientX-rect.left)/rect.width*vb.width;
+ const next=start+rows[idx].length*unit,finish=start+paths[idx].n*unit,tol=19;
+ if(x<start-12||x>finish+12){invalid={x:Math.max(start-4,Math.min(finish-20,x))};feedback(t().feedbackOutside,true);visual();return}
+ if(rows[idx].length===0&&Math.abs(x-start)>tol){invalid={x};feedback(t().feedbackStart,true);visual();return}
+ if(x<next-tol){invalid={x};feedback(t().feedbackOverlap,true);visual();return}
+ if(x>next+tol){invalid={x};feedback(t().feedbackGap,true);visual();return}
+ rows[idx].push(true);selected=false;invalid=null;feedback(rows[idx].length===paths[idx].n?t().complete:t().feedbackValid);render();
+}
+function advance(){if(step===0)step=1;else if(step===2)step=3;else if(step===4)step=5;else if(step===6)step=7;else if(step===8)step=9;else if(step===9){feedback(t().finish);$("actions").innerHTML='<p class="note">'+t().finish+'</p>';return}render()}
+function choose(v){
+ comparison=v;
+ if(step===4){feedback(v==="B"?t().right35:t().neutral);if(v==="B")$("actions").innerHTML='<button class="primary" id="continueBtn">'+t().next+'</button>';else $("actions").innerHTML='<button class="secondary" id="revealBtn">'+t().next+'</button>';bindActionButtons();return}
+ if(step===8){feedback(v==="same"?t().right44:t().neutral);$("actions").innerHTML='<button class="primary" id="continueBtn">'+t().next+'</button>';bindActionButtons()}
+}
+function bindActionButtons(){const a=$("continueBtn")||$("revealBtn");if(a)a.onclick=()=>{if(step===4)step=5;else if(step===8)step=9;render()}}
+function render(){
+ const c=t();document.documentElement.lang=lang;$("app").classList.toggle("rtl",isAr());
+ $("langBtn").textContent=lang==="en"?"العربية":"English";$("motionBtn").textContent=c.motion+(reduced?c.on:c.off);
+ $("stageLabel").textContent=c.steps[step]+" · "+(step+1)+" / 10";
+ $("dots").innerHTML=Array.from({length:10},(_,i)=>'<i class="dot '+(i===step?'active':'')+'"></i>').join("");
+ $("kicker").textContent=c.kickers[step];$("title").textContent=c.titles[step];$("prompt").textContent=c.prompts[step];
+ $("note").textContent=c.note;$("footerText").textContent=c.footer;$("footerRight").textContent=c.footerRight;
+ $("feedback").textContent="";$("feedback").classList.remove("bad");selected=false;invalid=null;visual();
+ let actions="";
+ if(step===0)actions='<button class="primary" id="mainAction">'+c.main[0]+'</button>';
+ else if([1,3,5,7].includes(step)){const idx=({1:0,3:1,5:2,7:3})[step];if(rows[idx].length===paths[idx].n)actions='<button class="primary" id="mainAction">'+c.next+'</button>'}
+ else if(step===2)actions='<button class="primary" id="mainAction">'+c.main[2]+'</button>';
+ else if(step===4)actions='<button class="choice" data-answer="A">'+c.smaller+'</button><button class="choice" data-answer="B">'+c.larger+'</button>';
+ else if(step===6)actions='<button class="primary" id="mainAction">'+c.main[6]+'</button>';
+ else if(step===8)actions='<button class="choice" data-answer="C">'+c.pathC+'</button><button class="choice" data-answer="D">'+c.pathD+'</button><button class="choice" data-answer="same">'+c.same+'</button>';
+ else if(step===9)actions='<button class="primary" id="mainAction">'+c.main[9]+'</button>';
+ $("actions").innerHTML=actions;
+ const main=$("mainAction");if(main)main.onclick=advance;
+ $("actions").querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>choose(b.dataset.answer));
+}
+$("langBtn").onclick=()=>{lang=lang==="en"?"ar":"en";render()};
+$("motionBtn").onclick=()=>{reduced=!reduced;render()};
+render();
+})();
+</script>
+</body></html>
