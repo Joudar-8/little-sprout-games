@@ -3,7 +3,7 @@
 **Branch:** `content-production-ce-u01-v0-1`  
 **Status:** Proposed coverage plan for product-owner review. Not approved prototype scope, prototype build instructions, implementation authorisation or child-testing evidence.  
 **Launch boundary:** Exactly 30 launch games remain in scope, 10 per age level. The 15 reserve games remain outside launch.  
-**Basis:** The 30-game interaction-family inventory, the bilingual master content package, the three prepared screen-state specifications and the cross-level progression review.
+**Basis:** The 30-game interaction-family inventory, the [30-game prototype and acceptance coverage matrix](MONTISPROUT_30_GAME_PROTOTYPE_AND_ACCEPTANCE_COVERAGE_MATRIX_v0_1.md), the bilingual master content package, the three prepared screen-state specifications and the cross-level progression review.
 
 ## 1. Purpose
 
