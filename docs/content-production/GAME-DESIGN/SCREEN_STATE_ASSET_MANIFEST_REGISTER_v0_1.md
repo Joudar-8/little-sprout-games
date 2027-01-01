@@ -18,7 +18,7 @@ These three are a first pilot set covering three distinct reasoning/interaction 
 
 ## 2. Full-catalogue interaction inventory
 
-[Open the 30-game interaction-family inventory](MONTISPROUT_30_GAME_INTERACTION_FAMILY_INVENTORY_v0_1.md). It classifies all 30 launch games into 22 interaction families and identifies additional representative interaction slices beyond the first three screen specifications. The inventory is a desk classification, not prototype validation or child-testing evidence.
+[Open the 30-game interaction-family inventory](MONTISPROUT_30_GAME_INTERACTION_FAMILY_INVENTORY_v0_1.md). It classifies all 30 launch games into 22 interaction families. The [proposed 15-representative coverage plan](MONTISPROUT_15_REPRESENTATIVE_PROTOTYPE_COVERAGE_PLAN_v0_1.md) separates 15 representative game slices from full-game builds; it remains subject to product-owner review. Neither document is prototype validation or child-testing evidence.
 
 ## 2.1 Design review of the first three specifications
 
