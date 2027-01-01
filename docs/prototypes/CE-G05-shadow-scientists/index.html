@@ -124,7 +124,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:10p
   $("shadow").style.transition="transform 900ms cubic-bezier(.2,.8,.2,1)";
   $("ball").setAttribute("transform","translate("+position+" 278)");
   // Near the light = larger shadow. Near the screen = smaller shadow.
-  $("shadow").setAttribute("transform","translate(810 275) scale("+(close?"1.65":position>570?".58":".95")+")");
+  $("shadow").setAttribute("transform","translate(810 275) scale("+(close?"1.65":position>500?".58":".95")+")");
   if(announce)speak(close?copy.close:copy.away);
  }
  function dots(){
@@ -138,7 +138,6 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:10p
   dots();$("controls").innerHTML="";
   if(stage===0){
    $("controls").append(button("▶",copy.start,()=>{stage=1;render();speak(copy.demo);moveBall(280,false)}));
-   speak(copy.intro);
   }else if(stage===1){
    $("controls").append(button("▶",copy.next,()=>{stage=2;render();speak(copy.explore)}));
    moveBall(280,false);
