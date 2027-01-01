@@ -28,13 +28,15 @@ This remains a design-specification review. It does not imply child testing, dev
 4. The design documents explicitly preserve LTR/RTL meaning rather than blindly mirroring physical or spatial logic.
 5. Recovery, replay and natural stopping points are considered rather than treating the happy path as the whole design.
 
-### Common improvements required before prototypes
+### Prototype validation checklist
 
-- Give every child action one unambiguous state transition and define when the next action becomes available.
-- Distinguish a child-facing prompt from a system state; “continue when ready” needs a visible control and a defined enable condition.
-- Define what happens when the child taps an invalid area, selects the same item twice, or attempts to place an item while another is selected.
-- Ensure every visual correctness cue has an equivalent non-colour cue and a meaningful muted-mode equivalent.
-- Define one minimum viewport/device reference for the first prototype so layouts can be assessed consistently.
+These are validation checks for the prototype brief and subsequent device testing, not unresolved specialist-content or learning-design decisions:
+
+- Verify every child action has one unambiguous state transition and that the next action is enabled only at the intended point.
+- Verify child-facing prompts are distinct from system states; “continue when ready” must have a visible control and a defined enable condition.
+- Test invalid taps, repeated selection, placement while another item is selected, undo and reset behaviour.
+- Confirm every visual correctness cue has a non-colour equivalent and remains understandable in muted/reduced-motion modes.
+- Set and record a minimum viewport/device reference before visual prototype review so layouts are assessed consistently.
 - Keep caregiver exit and child interaction controls separate, with a clear parent-gate handoff boundary.
 
 ## 3. Game-specific review
