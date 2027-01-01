@@ -24,7 +24,17 @@ The eight JPG files below were individually opened and visually matched to the L
 
 - Current assets are JPGs named `1.jpg` through `8.jpg`; earlier planned descriptive PNG names are not present.
 - The owner approved the revised story direction and the bilingual manuscript was updated. The scene mapping below reflects “finding a suitable place to grow,” not waiting for a turn.
-- The images are provisionally accepted visually; final editorial/native-language and art-direction sign-off remains separate.
+- The owner explicitly confirmed that all eight pictures match their corresponding story scenes on 1 January 2027. This closes scene matching, not final art-direction sign-off or native-language editorial review.
 - Do not attach these images to the existing `story_little_seed` entry in `src/stories.js`; that is a different three-page story.
-- Runtime integration requires a distinct LS-S02 story entry and explicit approval. This README records the verified mapping only; it does not enable the story in the app.
+- A distinct LS-S02 story entry is now integrated on this content-production branch as `story_ls_s02_seed_found_spot`; it does not overwrite the legacy `story_little_seed` entry.
 - The seed has a small green shoot from the opening; the closing scene should show it lifting or growing slightly taller, not germinating from zero.
+
+
+## Runtime status
+
+- Eight illustrated pages are connected to the distinct LS-S02 entry in story order.
+- English (en-US) and Modern Standard Arabic (ar) are available. Other locales remain hidden for this story until translated and reviewed.
+- Localized image descriptions are provided separately from the visible story text.
+- The story reader uses the existing user-initiated Listen control; narration is not autoplayed.
+- The bilingual read-aloud script and recording direction are in `docs/content-production/LS-STORIES/LS-S02_read_aloud_audio_script_v0_1.md`.
+- Native-speaker review, final audio recording/listening review, automated test execution and real-device visual QA remain before release approval.
