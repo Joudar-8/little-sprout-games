@@ -1,0 +1,101 @@
+# MontiSprout — Pre-Prototype Owner Decision Brief (v0.1)
+
+**Branch:** `content-production-ce-u01-v0-1`  
+**Status:** E1 — decision brief prepared for product-owner review.  
+**Purpose:** Identify the small set of decisions that must be resolved before screen design, clickable prototypes or implementation.  
+**Scope lock:** The launch remains 30 games (10 per age level). This brief does not add or replace games.
+
+---
+
+## 1. Decisions requiring product-owner confirmation
+
+### PO-01 — CE-G09 redesign scope
+
+**Current game:** CE-G09 Rhyme, Syllable & Sound Detectives.
+
+**Recommended direction:** Keep one primary learning goal: playful awareness of spoken-word sound patterns, with rhyme as the initial core task. Introduce syllable awareness as a separate supported stage. Keep initial-sound noticing optional and language-specific, only if specialist review confirms suitability.
+
+**Why:** The existing title combines several phonological skills. Without a staged sequence, the game risks measuring multiple different skills at once. The existing handoff already keeps implementation blocked pending owner approval.
+
+**Owner decision required:** Approve this staged scope, request a different single primary objective, or defer the game from implementation until revised.
+
+### PO-02 — Gentle Shadow Garden mapping
+
+**Recommended direction:** Treat Gentle Shadow Garden as the detailed prototype/design direction for CE-G05 Shadow Scientists, not LS-G15 Shadow Peekaboo.
+
+**Why:** Its fixed light, fixed surface, object movement and shadow-size prediction are more demanding than LS-G15's simple shadow observation/matching. The later shadow audit supports CE-G05, while an older cross-level register contains a conflicting LS-G15 mapping.
+
+**Owner decision required:** Confirm the recommended CE-G05 mapping or retain the earlier LS-G15 hypothesis. No document mapping or prototype ID should be changed until confirmed.
+
+### PO-03 — The Measuring Garden mapping
+
+**Recommended direction:** Treat The Measuring Garden as a working prototype name for existing CE-G03 Measure With Footprints.
+
+**Why:** Both focus on measuring length by iterating equal informal units. The concept does not create another game and does not fill the geometry bridge gap.
+
+**Owner decision required:** Confirm this working-name relationship. CE-G03 remains classified as measurement.
+
+### PO-04 — Map Makers reserve status
+
+**Recommended direction:** Keep Map Makers — The Helpful Route outside the 30-game launch catalogue as a reserve/future candidate.
+
+**Why:** It teaches map representation and route planning, while LB-G04 Design a Playground teaches layout under constraints. Combining them would change LB-G04's primary objective and acceptance tests.
+
+**Owner decision required:** Confirm it remains outside launch scope. No prototype or implementation is planned unless separately approved.
+
+### PO-05 — Legacy Shadow Safari
+
+**Recommended direction:** Do not carry forward the old silhouette-matching interaction unchanged. Treat legacy assets/mechanics only as possible source material for a reviewed rebuild of an existing shadow game.
+
+**Why:** A static silhouette match does not, by itself, teach the changing relationship between an object, light and shadow.
+
+**Owner decision required:** Confirm that the old interaction is not reused unchanged. Any asset reuse still needs content, rights and technical review.
+
+---
+
+## 2. Decisions that need specialist review (not owner approval alone)
+
+| ID | Topic | What is needed | Current state |
+|---|---|---|---|
+| SP-01 | Arabic early literacy | Arabic early-literacy/phonology specialist approves the sequence, word banks, letter forms, diacritics and sound scripts | Pathway proposal prepared; specialist review not done |
+| SP-02 | Geometry/spatial bridge | Early-childhood mathematics educator reviews the CE spatial-language gap and LB-G04 prerequisites | Map prepared; educator review not done |
+| SP-03 | Colour coverage | Early-childhood educator and science reviewer validate LS-G05 and CE-G13 learning claims/model limits | Map prepared; review not done |
+| SP-04 | Science simulations | Relevant reviewer approves CE-G05 shadow state table, CE-G13 pigment model and LB-G08 fair-test variables | Written acceptance criteria exist; complete sign-off evidence not assembled |
+| SP-05 | Native language/audio | Native children's-language reviewers approve EN/AR copy, word banks, pronunciation scripts and recordings | Pending |
+| SP-06 | Accessibility/device | Accessibility review and actual Android tests for RTL/LTR, colour alternatives, reduced motion, audio and interruptions | Pending |
+
+Owner approval cannot substitute for these specialist reviews.
+
+---
+
+## 3. What is ready to proceed after the owner decisions
+
+Once PO-01 to PO-05 are resolved:
+1. Reconcile the conflicting DR-05 wording in the cross-level review and prototype documents.
+2. Update only the affected planning documents, preserving history and traceability.
+3. Produce screen-state and asset-list specifications for one representative game per interaction family.
+4. Review the screen specifications before creating clickable prototypes.
+5. Prototype and test one representative game at a time; do not build all 30 in parallel.
+
+The reusable test execution record is available at:
+`GAME_ACCEPTANCE_TEST_EXECUTION_RECORD_TEMPLATE_v0_1.md`.
+
+## 4. Work that remains prohibited until the appropriate approval
+
+- No changes to the runtime catalogue, game IDs, age assignments or database.
+- No implementation or integration of any prototype.
+- No artwork, final audio production or asset commissioning.
+- No Firebase, account, subscription or Play Store changes.
+- No merge to `master`.
+- No addition of a 31st launch game.
+
+## 5. Owner response record
+
+Record each decision with:
+- decision ID;
+- approved option or requested alternative;
+- date;
+- any conditions;
+- documents updated afterward.
+
+**This brief is not an approval record. No decision is assumed from silence or from a general request to continue work.**
