@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f7ed">
+<title>Pattern Makers' Meadow — PT-07</title>
+<style>
+:root{color-scheme:light;--ink:#24352e;--muted:#60746a;--paper:#fbfcf7;--green:#477b5d;--green2:#e6f0df;--line:#d7e2d2;--gold:#e5b85e;--rose:#f2e3dc;--blue:#e4edf1}
+*{box-sizing:border-box}body{margin:0;background:#f1f5ec;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #c17a36;outline-offset:3px}
+.app{width:min(920px,100%);margin:0 auto;padding:16px 16px 28px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.brand{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--green)}.tools{display:flex;gap:8px}.tool{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700}
+.hero{background:linear-gradient(135deg,#e9f1df,#f9f6e8);border:1px solid #dce7d1;border-radius:24px;padding:clamp(18px,4vw,34px);min-height:170px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#fff8;right:-55px;top:-75px}.hero h1{font-size:clamp(25px,5vw,39px);line-height:1.08;margin:5px 0 10px;max-width:620px;position:relative;z-index:1}.hero p{margin:0;color:#52675a;max-width:600px;line-height:1.5;position:relative;z-index:1}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,26px);margin-top:14px;box-shadow:0 5px 20px #334d3510}
+.progress{display:flex;gap:6px;margin:15px 2px 0}.dot{height:6px;flex:1;background:#dce5d8;border-radius:9px}.dot.done{background:var(--green)}
+h2{font-size:clamp(20px,4vw,27px);margin:0 0 7px}.sub{color:var(--muted);margin:0 0 18px;line-height:1.45}
+.rail-wrap{background:#f1f5ec;border:1px solid var(--line);border-radius:18px;padding:14px;margin:16px 0}
+.rail-label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted);font-weight:800;margin-bottom:10px}
+.rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;direction:ltr}
+.cell{min-width:0;aspect-ratio:1/1;border:2px solid #d8e2d2;background:#fff;border-radius:15px;display:grid;place-items:center;position:relative;font-size:clamp(24px,5vw,42px);padding:3px;transition:background .15s,border-color .15s}
+.cell.filled{border-color:#b6cba9;background:#fff}.cell.active{border-color:var(--gold);background:#fff7e6}.cell.unit{border-color:var(--green);background:#e8f2e3}.cell:disabled{cursor:default;opacity:1}
+.cell .small{position:absolute;bottom:2px;right:5px;font-size:9px;color:#7a8a7e;font-weight:800}
+.tray{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px 0}
+.token{min-width:105px;border:2px solid var(--line);background:#fff;border-radius:18px;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:25px;box-shadow:0 3px 0 #e7ece3}
+.token span{font-size:13px;font-weight:800}.token.selected{border-color:var(--gold);background:#fff6e3;box-shadow:0 3px 0 #ecd6a9}
+.model{border:1px dashed #b8c9b0;background:#f8faf4;border-radius:16px;padding:12px;margin:14px 0}
+.model-title{font-size:12px;color:var(--muted);font-weight:800;margin-bottom:8px}.model-row{display:flex;gap:6px;justify-content:center;direction:ltr}.model-item{width:clamp(38px,8vw,56px);aspect-ratio:1;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:clamp(22px,4vw,30px)}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}.primary,.secondary{border:0;border-radius:999px;padding:12px 22px;font-weight:800}.primary{background:var(--green);color:white;box-shadow:0 3px 0 #315b42}.secondary{background:#edf2e9;border:1px solid var(--line)}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.choice{background:white;border:2px solid var(--line);border-radius:18px;padding:15px 10px;min-height:125px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.choice strong{font-size:14px}.choice.selected{border-color:var(--green);background:#edf5e8}
+.pattern-preview{display:flex;gap:4px;direction:ltr}.pattern-preview i{width:31px;height:31px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;background:#f7faf4;font-size:19px}
+.feedback{min-height:28px;text-align:center;color:var(--muted);font-weight:700;font-size:14px;margin-top:12px}.feedback.good{color:#35694a}.note{font-size:12px;color:var(--muted);text-align:center;line-height:1.45;margin:10px 0 0}
+.hidden{display:none!important}.rtl{direction:rtl;text-align:right}.rtl .top,.rtl .tools,.rtl .actions,.rtl .rail-label{direction:rtl}.rtl .hero:after{right:auto;left:-55px}.rtl .cell .small{right:auto;left:5px}
+@media(max-width:480px){.app{padding:10px 10px 22px}.top{margin-bottom:8px}.panel{border-radius:18px}.hero{border-radius:19px;min-height:145px}.rail-wrap{padding:9px}.rail{gap:4px}.cell{border-radius:11px}.token{min-width:94px;padding:9px 10px}.choice{min-height:112px}.tool{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<header class="top"><div class="brand">MONTISPROUT · PT-07</div><div class="tools"><button class="tool" id="lang" type="button">العربية</button><button class="tool" id="replay" type="button">↻ Replay model</button></div></header>
+<div class="hero"><div class="kicker" id="kicker">Curious Explorer · Ages 4–5</div><h1 id="heroTitle">Pattern Makers' Meadow</h1><p id="heroText">Build a little pattern, then find the part that repeats.</p></div>
+<div class="progress" id="progress"><span class="dot done"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<main id="main"></main>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let lang="en",stage=0,selected=null,slots=Array(6).fill(null),unit=null,undoStack=[],chosen=null,feedback="";
+const words={
+en:{kicker:"Curious Explorer · Ages 4–5",hero:"Pattern Makers' Meadow",intro:"Build a little pattern, then find the part that repeats.",start:"Let's explore",abTitle:"First, remember AB",abSub:"You already know how to continue a pattern. What comes next?",whatNext:"What comes next?",leaf:"Leaf",flower:"Flower",circle:"Circle",triangle:"Triangle",model:"Look at the pattern",choose:"Choose the missing part",continue:"Continue",aabTitle:"Build the repeating part",aabSub:"Look closely: leaf, leaf, flower. This same part comes again.",tray:"Choose a leaf or a flower, then choose an empty place.",undo:"Undo",check:"Check my pattern",choiceTitle:"Choose a pattern to make",choiceSub:"Look at both models. Choose one, then build it twice.",aab:"Two leaves, then a flower",abb:"One circle, then two triangles",buildTitle:"Now make it yourself",buildSub:"Use the model to make the same part two times.",unitQuestion:"Which part repeats?",unitSub:"Tap the first group of three. You can point instead of saying it.",showUnit:"Show the repeating part",again:"Look at the model again",finishTitle:"You made a repeating pattern!",finishSub:"The same little part came back again. That is a repeating pattern.",done:"Finish",restart:"Explore again",wrong:"Look at the model. Does the same part come back each time?",right:"You built the same part two times.",selectHint:"Choose a token first, then an empty place.",filled:"That place already has a token. Choose it to replace it.",unitRight:"Yes — this is the part that repeats.",unitWrong:"Look at the first group. Try choosing those three places.",chooseHint:"Choose one of the two patterns.",round:"Pattern",of:"of",rail:"Build the pattern",modelUnit:"The part that repeats",neutral:"Take your time. You can change a place.",a:"A",b:"B",notYet:"Complete all six places first."},
+ar:{kicker:"المستكشف الصغير · ٤–٥ سنوات",hero:"صنّاع الأنماط في المرج",intro:"اصنع نمطًا صغيرًا، ثم اكتشف الجزء الذي يتكرّر.",start:"هيا نستكشف",abTitle:"أولًا، لنتذكّر نمطًا بسيطًا",abSub:"لقد تعلّمت كيف تتابع نمطًا. ماذا يأتي بعد ذلك؟",whatNext:"ماذا يأتي بعد ذلك؟",leaf:"ورقة",flower:"زهرة",circle:"دائرة",triangle:"مثلث",model:"انظر إلى النمط",choose:"اختر الجزء الناقص",continue:"تابع",aabTitle:"ابنِ الجزء المتكرّر",aabSub:"انظر جيدًا: ورقة، ورقة، زهرة. ثم يتكرّر الجزء نفسه.",tray:"اختر ورقة أو زهرة، ثم اختر مكانًا فارغًا.",undo:"تراجع",check:"تحقّق من النمط",choiceTitle:"اختر نمطًا لتصنعه",choiceSub:"انظر إلى النموذجين. اختر أحدهما، ثم اصنعه مرتين.",aab:"ورقتان، ثم زهرة",abb:"دائرة واحدة، ثم مثلثان",buildTitle:"والآن اصنعه بنفسك",buildSub:"استخدم النموذج لصنع الجزء نفسه مرتين.",unitQuestion:"أيّ جزء يتكرّر؟",unitSub:"المس المجموعة الأولى المكوّنة من ثلاثة عناصر. يمكنك الإشارة بدلًا من الكلام.",showUnit:"أظهر الجزء المتكرّر",again:"انظر إلى النموذج مرة أخرى",finishTitle:"لقد صنعت نمطًا متكرّرًا!",finishSub:"عاد الجزء الصغير نفسه مرة أخرى. هذا هو النمط المتكرّر.",done:"إنهاء",restart:"لنستكشف من جديد",wrong:"انظر إلى النموذج. هل عاد الجزء نفسه في كل مرة؟",right:"لقد صنعت الجزء نفسه مرتين.",selectHint:"اختر عنصرًا أولًا، ثم اختر مكانًا فارغًا.",filled:"هذا المكان يحتوي على عنصر. المسه لتغييره.",unitRight:"نعم، هذا هو الجزء الذي يتكرّر.",unitWrong:"انظر إلى المجموعة الأولى. حاول اختيار هذه العناصر الثلاثة.",chooseHint:"اختر أحد النمطين.",round:"النمط",of:"من",rail:"ابنِ النمط",modelUnit:"الجزء الذي يتكرّر",neutral:"خذ وقتك. يمكنك تغيير أيّ مكان.",a:"أ",b:"ب",notYet:"أكمل الأماكن الستة أولًا."}
+};
+const t=k=>words[lang][k]||words.en[k]||k;
+const tokenData={leaf:{emoji:"🍃",name:"leaf"},flower:{emoji:"🌼",name:"flower"},circle:{emoji:"🔵",name:"circle"},triangle:{emoji:"🔺",name:"triangle"}};
+function itemName(id){return t(tokenData[id].name)}
+function item(id){return tokenData[id].emoji}
+function setFeedback(msg,good=false){feedback=msg;const el=$("feedback");if(el){el.textContent=msg;el.className="feedback"+(good?" good":"")}}
+function header(title,sub){return '<section class="panel"><h2>'+title+'</h2><p class="sub">'+sub+'</p>'}
+function progress(n){$("progress").innerHTML=Array.from({length:4},(_,i)=>'<span class="dot '+(i<n?'done':'')+'"></span>').join("")}
+function render(){
+ document.documentElement.lang=lang==="ar"?"ar":"en";$("app").classList.toggle("rtl",lang==="ar");
+ $("kicker").textContent=t("kicker");$("heroTitle").textContent=t("hero");$("heroText").textContent=t("intro");
+ $("lang").textContent=lang==="en"?"العربية":"English";$("replay").textContent="↻ "+(lang==="en"?"Replay model":"إعادة عرض النموذج");
+ progress(stage===0?0:stage===1?1:stage===2?2:stage===3?3:4);
+ if(stage===0){$("main").innerHTML=header(t("hero"),t("intro"))+'<div class="model"><div class="model-title">'+t("modelUnit")+'</div><div class="model-row">'+["leaf","leaf","flower","leaf","leaf","flower"].map(x=>'<div class="model-item">'+item(x)+'</div>').join("")+'</div></div><p class="note">'+(lang==="en"?"First you will remember AB, then build AAB or ABB with a model.":"ستتذكّر أولًا نمط أ–ب، ثم تصنع نمط أ–أ–ب أو أ–ب–ب بمساعدة نموذج.")+'</p><div class="actions"><button class="primary" id="start">'+t("start")+'</button></div></section>'; $("start").onclick=()=>{stage=1;render()};return}
+ if(stage===1){const opts=["flower","leaf"];$("main").innerHTML=header(t("abTitle"),t("abSub"))+'<div class="model"><div class="model-title">'+t("model")+'</div><div class="model-row">'+["leaf","flower","leaf"].map(x=>'<div class="model-item">'+item(x)+'</div>').join("")+'<div class="model-item" style="border:2px dashed #d2a34b">?</div></div></div><h3 style="text-align:center">'+t("whatNext")+'</h3><div class="choice-grid">'+opts.map(x=>'<button class="choice" data-answer="'+x+'"><span style="font-size:42px">'+item(x)+'</span><strong>'+itemName(x)+'</strong></button>').join("")+'</div><div class="feedback" id="feedback"></div><div class="actions"><button class="primary" id="next" disabled>'+t("continue")+'</button></div></section>';
+ document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-answer]").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");const good=b.dataset.answer==="flower";setFeedback(good?t("right"):t("wrong"),good);$("next").disabled=!good;$("next").style.opacity=good?"1":".45";});$("next").onclick=()=>{stage=2;slots=Array(6).fill(null);unit=["leaf","leaf","flower"];undoStack=[];render()};return}
+ if(stage===2){renderBuild("aabTitle","aabSub",["leaf","flower"],["leaf","leaf","flower"],"guided");return}
+ if(stage===3){
+ if(!chosen){$("main").innerHTML=header(t("choiceTitle"),t("choiceSub"))+'<div class="choice-grid"><button class="choice" data-unit="AAB"><div class="pattern-preview">'+["leaf","leaf","flower"].map(x=>'<i>'+item(x)+'</i>').join("")+'</div><strong>'+t("aab")+'</strong></button><button class="choice" data-unit="ABB"><div class="pattern-preview">'+["circle","triangle","triangle"].map(x=>'<i>'+item(x)+'</i>').join("")+'</div><strong>'+t("abb")+'</strong></button></div><div class="feedback" id="feedback"></div></section>';
+ document.querySelectorAll("[data-unit]").forEach(b=>b.onclick=()=>{chosen=b.dataset.unit;unit=chosen==="AAB"?["leaf","leaf","flower"]:["circle","triangle","triangle"];slots=Array(6).fill(null);selected=null;undoStack=[];render()});return}
+ renderBuild("buildTitle","buildSub",unit,"transfer");return
+ }
+ if(stage===4){$("main").innerHTML=header(t("finishTitle"),t("finishSub"))+'<div class="rail-wrap"><div class="rail-label"><span>'+t("rail")+'</span><span>✓</span></div><div class="rail">'+slots.map((x,i)=>'<div class="cell filled '+(i<3?'unit':'')+'">'+item(x)+'</div>').join("")+'</div></div><div class="model"><div class="model-title">'+t("modelUnit")+'</div><div class="model-row">'+unit.map(x=>'<div class="model-item">'+item(x)+'</div>').join("")+'</div></div><div class="actions"><button class="primary" id="restart">'+t("restart")+'</button></div></section>';$("restart").onclick=reset;return}
+}
+function renderBuild(titleKey,subKey,pattern,mode){
+ const choices=[...new Set(pattern)];
+ const filled=slots.every(Boolean);
+ $("main").innerHTML=header(t(titleKey),t(subKey))+
+ '<div class="model"><div class="model-title">'+t("model")+'</div><div class="model-row">'+pattern.map(x=>'<div class="model-item">'+item(x)+'</div>').join("")+'</div><div class="note">'+t("neutral")+'</div></div>'+
+ '<div class="rail-wrap"><div class="rail-label"><span>'+t("rail")+'</span><span>6</span></div><div class="rail">'+slots.map((x,i)=>'<button class="cell '+(x?'filled':'')+' '+(selected&& !x?'active':'')+'" data-slot="'+i+'" aria-label="position '+(i+1)+'">'+(x?item(x):'<span style="font-size:20px;color:#9aaa9b">+</span>')+'</button>').join("")+'</div></div>'+
+ '<div class="tray">'+choices.map(x=>'<button class="token '+(selected===x?'selected':'')+'" data-token="'+x+'">'+item(x)+'<span>'+itemName(x)+'</span></button>').join("")+'</div>'+
+ '<div class="feedback" id="feedback">'+t("selectHint")+'</div><div class="actions"><button class="secondary" id="undo">'+t("undo")+'</button><button class="primary" id="check" '+(!filled?'disabled':'')+' style="'+(!filled?'opacity:.45':'')+'">'+(mode==="guided"?t("continue"):t("check"))+'</button></div><p class="note">'+t("neutral")+'</p></section>';
+ document.querySelectorAll("[data-token]").forEach(b=>b.onclick=()=>{selected=b.dataset.token;setFeedback(t("selectHint"));renderBuild(titleKey,subKey,pattern,mode)});
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.slot);if(!selected){setFeedback(slots[i]?t("filled"):t("selectHint"));return}undoStack.push([...slots]);slots[i]=selected;selected=null;renderBuild(titleKey,subKey,pattern,mode)});
+ $("undo").onclick=()=>{if(undoStack.length){slots=undoStack.pop();selected=null;renderBuild(titleKey,subKey,pattern,mode)}};
+ $("check").onclick=()=>{
+  if(!slots.every(Boolean)){setFeedback(t("notYet"));return}
+  const expected=[...pattern,...pattern];const ok=slots.every((x,i)=>x===expected[i]);
+  if(!ok){setFeedback(t("wrong"));return}
+  if(mode==="guided"){stage=3;chosen=null;slots=Array(6).fill(null);selected=null;undoStack=[];render();return}
+  stage=4;render();
+ };
+}
+function reset(){stage=0;slots=Array(6).fill(null);unit=null;chosen=null;selected=null;undoStack=[];render()}
+$("lang").onclick=()=>{lang=lang==="en"?"ar":"en";render()};
+$("replay").onclick=()=>{if(stage===2)renderBuild("aabTitle","aabSub",["leaf","leaf","flower"],"guided");else if(stage===3&&chosen)renderBuild("buildTitle","buildSub",unit,"transfer");else if(stage===1)render();};
+render();
+})();
+</script>
+</body>
+</html>
