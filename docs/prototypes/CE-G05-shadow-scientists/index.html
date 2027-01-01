@@ -16,7 +16,7 @@ main{width:min(920px,calc(100% - 28px));margin:22px auto 42px}.panel{background:
 .kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.14em;color:var(--leaf);font-weight:850;margin:0 0 8px}
 h1{font-size:clamp(1.7rem,4vw,2.45rem);line-height:1.08;margin:0;color:var(--ink)}.prompt{font-size:clamp(1rem,2.3vw,1.22rem);line-height:1.5;color:#465b51;margin:12px 0 16px;min-height:1.6em}
 .scene-wrap{background:linear-gradient(180deg,#edf4ef,#f7f5ed);border:1px solid #dce8df;border-radius:22px;padding:12px;overflow:hidden}
-.scene{display:block;width:100%;height:auto;max-height:350px}.scene-caption{font-size:.82rem;color:var(--muted);text-align:center;margin:8px 0 0}
+.scene{display:block;width:100%;height:auto;max-height:350px}.compare{display:flex;gap:12px;justify-content:center;padding:12px 8px 4px}.compare-card{flex:1;max-width:260px;background:#fffdf8;border:1px solid #dce3d8;border-radius:14px;padding:12px;text-align:center;color:#596c60;font-size:.82rem;font-weight:750}.compare-object{height:28px;width:28px;border-radius:50%;background:#719b85;margin:0 auto 10px;position:relative}.compare-shadow{height:13px;width:36px;border-radius:50%;background:#6d7280;opacity:.72;margin:0 auto 8px}.compare-shadow.large{width:72px;height:20px}.scene-caption{font-size:.82rem;color:var(--muted);text-align:center;margin:8px 0 0}
 .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px}
 .primary,.secondary,.choice{border-radius:16px;padding:14px 22px;font-weight:800;min-height:52px}
 .primary{background:var(--leaf);color:white;box-shadow:0 4px 0 var(--leaf-dark)}.primary:active{transform:translateY(2px);box-shadow:0 2px 0 var(--leaf-dark)}
@@ -80,7 +80,7 @@ h1{font-size:clamp(1.7rem,4vw,2.45rem);line-height:1.08;margin:0;color:var(--ink
   <circle cx="420" cy="300" r="7" fill="#91a994"/><circle cx="300" cy="300" r="7" fill="#91a994"/>
   <text x="450" y="350" text-anchor="middle" fill="#6b7d70" font-size="14" id="laneLabel">The light and screen stay still</text>
  </svg>
- <p class="scene-caption" id="sceneCaption">The lantern and screen stay in the same place.</p>
+ <div id="staticCompare" class="compare hidden" aria-label="Static before and after comparison"><div class="compare-card"><div class="compare-object"></div><div class="compare-shadow"></div><span id="beforeLabel">Before</span></div><div class="compare-card"><div class="compare-object"></div><div class="compare-shadow large"></div><span id="afterLabel">After</span></div></div><p class="scene-caption" id="sceneCaption">The lantern and screen stay in the same place.</p>
  </div>
  <div class="actions" id="actions"><button class="primary" id="mainBtn" type="button">Let's look</button></div>
  <p class="note" id="note">You can replay the demonstration. There is no timer.</p>
@@ -136,7 +136,7 @@ function setLang(){
  $("footerLeft").textContent=lang==="en"?"A calm discovery, at your pace":"اكتشاف هادئ، وفق وتيرتك";
 }
 function render(){
- clearTimeout(animTimer);const c=t();setLang();setDots();
+ clearTimeout(animTimer);$("staticCompare").classList.add("hidden");const c=t();setLang();setDots();
  $("title").textContent=c.titles[stage];$("prompt").textContent=c.prompts[stage];
  $("sceneCaption").textContent=c.captions[stage];$("kicker").textContent=c.kickers[stage];
  $("note").textContent=c.notes[stage];
@@ -162,10 +162,12 @@ function render(){
 function animate(object="can"){
  setScene("start",object);
  if(reduced){
-  setScene("near",object);
-  $("sceneCaption").textContent=lang==="en"?"Before and after: the object is closer to the light, and the shadow is larger.":"قبل وبعد: أصبح الجسم أقرب إلى الضوء، وأصبح الظل أكبر.";
+  setScene("near",object);$("staticCompare").classList.remove("hidden");
+  $("beforeLabel").textContent=lang==="en"?"Before":"قبل";$("afterLabel").textContent=lang==="en"?"After":"بعد";
+  $("sceneCaption").textContent=lang==="en"?"Static comparison: the object moves closer to the light, and its shadow becomes larger.":"مقارنة ثابتة: يقترب الجسم من الضوء، فيصبح ظلّه أكبر.";
   return;
  }
+ $("staticCompare").classList.add("hidden");
  const el=$("can"),sh=$("shadow");
  el.style.transition="transform 1500ms ease-in-out";
  sh.style.transition="rx 1500ms ease, ry 1500ms ease";
