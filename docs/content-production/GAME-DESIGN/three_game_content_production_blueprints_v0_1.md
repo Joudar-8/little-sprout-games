@@ -1,8 +1,8 @@
 # MontiSprout — Three-Game Content Production Blueprints (v0.1)
 
 **Branch:** `content-production-ce-u01-v0-1`  
-**Status:** E0 content-design draft for owner review. Not approved implementation content, not educator-approved, not native-reviewed and not child-tested.  
-**Scope:** LS-C01 The Gentle Shadow Garden; CE-C01 The Measuring Garden; LB-C01 Map Makers — The Helpful Route.  
+**Status:** Content-design blueprint; specialist review completed (owner-confirmed 2027-01-01). Not child-tested, not device-validated, and not an implementation or release approval.  
+**Scope and traceability:** Gentle Shadow Garden (legacy draft label LS-C01) is mapped to launch game CE-G05 Shadow Scientists; The Measuring Garden (CE-C01) is mapped to launch game CE-G03 Measure With Footprints; Map Makers (LB-C01) is retained as a reserve/future concept outside the 30-game launch scope and is not authorised for prototype work.  
 **Companion documents:** [Interaction specifications](three_game_interaction_specifications_v0_1.md) and [Bilingual language and voice direction](three_game_language_and_voice_direction_v0_1.md).
 
 ---
@@ -55,7 +55,7 @@ Every authored round should eventually have:
 
 ---
 
-# 2. LS-C01 — The Gentle Shadow Garden
+# 2. Gentle Shadow Garden — CE-G05 Shadow Scientists (legacy draft label: LS-C01)
 
 **Age hypothesis:** 3–4  
 **Primary learning action:** Observe a projected shadow change as an object moves between a fixed light and a fixed screen.  
@@ -144,7 +144,7 @@ Do not increase difficulty by shrinking controls, hiding the demonstration, incr
 
 ---
 
-# 3. CE-C01 — The Measuring Garden
+# 3. The Measuring Garden — CE-G03 Measure With Footprints (legacy draft label: CE-C01)
 
 **Age hypothesis:** 4–5  
 **Primary learning action:** Iterate equal informal units end-to-end to measure a path, then compare paths measured with the same unit.  
@@ -250,7 +250,7 @@ Do not randomise path lengths. Every generated layout must be validated against 
 
 ---
 
-# 4. LB-C01 — Map Makers: The Helpful Route
+# 4. Map Makers — The Helpful Route (reserve/future; outside launch scope; legacy draft label: LB-C01)
 
 **Age hypothesis:** 5–6  
 **Primary learning action:** Read a small top-down fictional map, plan a connected route, follow it, then revise it around a blocked segment.  
