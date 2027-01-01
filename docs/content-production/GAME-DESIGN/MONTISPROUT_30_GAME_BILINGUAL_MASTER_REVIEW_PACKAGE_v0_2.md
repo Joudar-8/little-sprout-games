@@ -819,7 +819,7 @@ Use child-friendly natural alternatives in each game. Do not copy one generic li
 5. Match it to a picture or use it in a simple phrase.
 6. Transfer to a second word using a shared unit.
 
-**Content bank:** English examples selected for simple, regular correspondences (e.g., sun, map, sit only after phonics scope validation). Arabic examples selected by Arabic literacy specialist, with letter forms and short-vowel representation defined; do not mechanically translate English words. Avoid shadda/hamza/long-vowel complexities until the sequence is explicitly taught.
+**Content bank:** Use English examples from the controlled, specialist-reviewed phonics scope for the selected variety (e.g., sun, map, sit only where those correspondences are in the reviewed sequence). Use the independently authored, specialist-reviewed Arabic bank, with the reviewed letter-form and short-vowel policy; do not mechanically translate English words. Avoid shadda/hamza/long-vowel complexities until the reviewed sequence explicitly teaches them.
 
 **English strings:** “Let's build a word.” / “Listen to the word.” / “Choose the letters you hear.” / “Put the sounds together.” / “This word names the picture.”
 
