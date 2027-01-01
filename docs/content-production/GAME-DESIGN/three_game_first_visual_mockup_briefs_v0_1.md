@@ -1,16 +1,17 @@
 # MontiSprout — First Three Visual Mockup Briefs (v0.1)
 
 **Branch:** `content-production-ce-u01-v0-1`  
-**Status:** E0 handoff brief for later visual mockup production. These are authored layout/illustration briefs, not rendered mockups or approved artwork.
+**Status:** Historical authored layout/illustration briefs, not rendered mockups or approved artwork. Current launch-design relevance is limited to CE-G05 and CE-G03; Map Makers is a reserve/future concept outside the 30-game launch scope.
 
 ## 1. Purpose
 
-Translate the shared visual design system into three representative screen briefs: one screen from each candidate game. The purpose is to test whether the visual language is clear, age-appropriate and sufficiently distinct before extending it to the remaining screens.
+Preserve the early visual-direction work while distinguishing current launch candidates from reserve concepts. These briefs are not approval to create artwork or clickable prototypes.
 
-Selected screens:
-- **LS-S01 — Gentle Shadow Garden:** introduction and first guided noticing.
-- **MG-S02 — Measuring Garden:** first path measurement with equal tiles.
-- **MM-S02 — Map Makers:** first route-planning task on the canonical map.
+Current launch-design references:
+- **CE-G05-S01 — Gentle Shadow Garden:** introduction and first guided noticing (historical label LS-S01).
+- **CE-G03-S02 — The Measuring Garden:** first path measurement with equal tiles (historical label MG-S02).
+
+**Reserve-only archive:** MM-S02 — Map Makers remains documented below for traceability, but is not part of current launch design or prototype work.
 
 These screens are selected because each exposes the central learning object and the core interaction. They are not necessarily the final onboarding screens.
 
@@ -38,7 +39,7 @@ Do not force these dimensions if the Arabic text requires more room. The canvas 
 - Keep visible focus/pressed states and non-colour state cues.
 - No scores, stars, countdowns, confetti or reward bursts.
 
-## 3. Mockup A — LS-S01: The Gentle Shadow Garden
+## 3. Screen brief A — CE-G05-S01: Gentle Shadow Garden (legacy label LS-S01)
 
 ### Screen purpose
 
@@ -131,7 +132,9 @@ Use tap-to-place. The tile tray should make the selectable unit obvious. The pat
 - Is the endpoint easy to find?
 - Does Arabic reflow leave the measuring path physically unchanged?
 
-## 5. Mockup C — MM-S02: Map Makers — The Helpful Route
+## 5. Archived reserve concept — MM-S02: Map Makers — The Helpful Route
+
+**Status:** Reference material only. Not a current launch mockup or authorised prototype.
 
 ### Screen purpose
 
