@@ -1,7 +1,7 @@
 # MontiSprout — 30-Game Prototype and Acceptance Coverage Matrix (v0.1)
 
 **Branch:** `content-production-ce-u01-v0-1`  
-**Status:** Proposed validation map for owner review. No clickable prototype has been built or authorised by this matrix.  
+**Status:** Product-owner approved validation map (2027-01-01). The 15 representative slices and their sequence are approved; low-fidelity clickable prototyping is authorised one slice at a time. This does not authorise runtime implementation or production release.  
 **Launch scope:** 30 games, 10 per level. No game IDs, titles, age bands or launch slots are changed.  
 **Related documents:** 30-game interaction-family inventory; proposed 15-representative prototype coverage plan; cross-level handoff review.
 
@@ -96,6 +96,6 @@ The eight remaining families have mandatory focused checks:
 
 ## 7. Approval boundary and next step
 
-The product owner is asked to confirm or amend this mapping and the proposed 15-slice portfolio before clickable prototyping. Until then, all coverage assignments remain proposed planning artefacts.
+**Product-owner decision (2027-01-01): APPROVED.** The owner approved the 15-slice mapping and sequence and authorised low-fidelity clickable prototyping, one representative interaction at a time, beginning with CE-G05.
 
-No clickable prototypes, artwork, final audio recordings, runtime changes, catalogue/database updates, Firebase changes, production data changes or merge to `master` are authorised by this matrix. After approval, prototype one representative interaction at a time and record evidence before moving to the next.
+This approval does not authorise production artwork, final audio recordings, runtime changes, catalogue/database updates, Firebase changes, production data changes, child testing, release work or a merge to `master`. Record evidence and review open risks after each slice before proceeding.
