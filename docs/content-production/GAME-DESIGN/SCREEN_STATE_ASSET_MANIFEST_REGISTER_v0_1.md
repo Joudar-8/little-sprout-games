@@ -10,9 +10,9 @@
 
 | Launch game | Interaction family represented | Screen-state and asset specification | Current status |
 |---|---|---|---|
-| CE-G05 Shadow Scientists | Controlled observation, prediction and cause/effect reveal | [CE-G05 screen-state and asset manifest](CE-G05_SHADOW_SCIENTISTS_SCREEN_STATE_AND_ASSET_MANIFEST_v0_1.md) | Prepared; awaiting design review |
-| CE-G03 Measure With Footprints | Informal-unit iteration, tap placement, measurement comparison and repair | [CE-G03 screen-state and asset manifest](CE-G03_MEASURE_WITH_FOOTPRINTS_SCREEN_STATE_AND_ASSET_MANIFEST_v0_1.md) | Prepared; awaiting design review |
-| LB-G04 Design a Playground | Constraint-based spatial layout, placement, evaluation and revision | [LB-G04 screen-state and asset manifest](LB-G04_DESIGN_A_PLAYGROUND_SCREEN_STATE_AND_ASSET_MANIFEST_v0_1.md) | Prepared; awaiting design review |
+| CE-G05 Shadow Scientists | Controlled observation, prediction and cause/effect reveal | [CE-G05 screen-state and asset manifest](CE-G05_SHADOW_SCIENTISTS_SCREEN_STATE_AND_ASSET_MANIFEST_v0_1.md) | P1 screen-state clarifications recorded; first prototype candidate |
+| CE-G03 Measure With Footprints | Informal-unit iteration, tap placement and measurement comparison | [CE-G03 screen-state and asset manifest](CE-G03_MEASURE_WITH_FOOTPRINTS_SCREEN_STATE_AND_ASSET_MANIFEST_v0_1.md) | Dataset and main interaction details reconciled; final desk consistency check |
+| LB-G04 Design a Playground | Constraint-based spatial layout, placement, evaluation and revision | [LB-G04 screen-state and asset manifest](LB-G04_DESIGN_A_PLAYGROUND_SCREEN_STATE_AND_ASSET_MANIFEST_v0_1.md) | Requires deterministic spatial-rule clarification before prototype |
 
 These three are a first pilot set covering three distinct reasoning/interaction patterns. They do **not** represent every interaction family in the 30-game catalogue. Before expanding prototype production, classify the remaining launch games by their core interaction families and identify any additional representative mechanics that require their own prototype.
 
@@ -22,11 +22,11 @@ These three are a first pilot set covering three distinct reasoning/interaction 
 
 ## 2.1 Design review of the first three specifications
 
-[Open the three-specification design review](MONTISPROUT_THREE_SCREEN_SPECIFICATIONS_DESIGN_REVIEW_v0_1.md). CE-G05 needs minor P1 clarifications before prototyping; CE-G03 needs placement, tile-supply and repair-scope decisions; LB-G04 needs deterministic spatial constraint rules. This is a desk review, not prototype or child-testing evidence.
+[Open the three-specification design review](MONTISPROUT_THREE_SCREEN_SPECIFICATIONS_DESIGN_REVIEW_v0_1.md). CE-G05's P1 clarifications are recorded; CE-G03's content sequence and main interaction details are reconciled; LB-G04 still needs deterministic spatial constraint rules. This is a desk review, not prototype or child-testing evidence.
 
 ## 2.2 CE-G03 content-to-screen reconciliation
 
-[Open the CE-G03 reconciliation note](CE-G03_CONTENT_TO_SCREEN_RECONCILIATION_NOTE_v0_1.md). The screen-state specification currently uses a 4/6/5 dataset, while the bilingual master package and Curious Explorer handoff specify comparison pairs 3 vs 5 and 4 vs 4. Reconcile this source mismatch before CE-G03 prototyping.
+[Open the CE-G03 reconciliation note](CE-G03_CONTENT_TO_SCREEN_RECONCILIATION_NOTE_v0_1.md). The original 4/6/5 screen dataset has been replaced with the source-aligned first-prototype sequence: 3 vs 5, then 4 vs 4. The 6-unit path remains in the wider content bank.
 
 ## 2. Scope controls
 
@@ -52,8 +52,8 @@ For each specification, review:
 
 ## 4. Next sequence
 
-1. Review and reconcile the three screen-state/asset specifications.
-2. Complete an interaction-family inventory across all 30 launch games; do not assume three prototypes cover the whole catalogue.
+1. Complete a final desk consistency check of the reconciled CE-G03 specification and resolve LB-G04's deterministic spatial rules; CE-G05's main screen clarifications are recorded.
+2. Use the 30-game interaction-family inventory to confirm representative coverage; do not assume three prototypes cover the whole catalogue.
 3. After the screen specifications are accepted, prepare one low-fidelity clickable prototype at a time, beginning with CE-G05.
 4. Test the prototype with appropriate adult/educator review before considering child formative testing under consent and privacy safeguards.
 5. Make a separate engineering decision before any runtime implementation.
