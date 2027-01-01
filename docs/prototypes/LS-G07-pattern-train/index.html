@@ -51,14 +51,20 @@ let lang="en",round=0,variant=0,phase="welcome",locked=false,voiceToken=0;
 const t=k=>words[lang][k];
 function speak(message,onEnd){
  const token=++voiceToken;
- if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){if(onEnd)setTimeout(()=>{if(token===voiceToken)onEnd()},700);return}
- window.speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(message);u.lang=lang==="ar"?"ar-SA":"en-US";u.rate=.88;u.pitch=1.05;
- const voices=window.speechSynthesis.getVoices();const wanted=voices.find(v=>lang==="ar"?v.lang.toLowerCase().startsWith("ar"):v.lang.toLowerCase().startsWith("en"));
- if(wanted)u.voice=wanted;
- u.onend=()=>{if(token===voiceToken&&onEnd)onEnd()};
- u.onerror=()=>{if(token===voiceToken&&onEnd)setTimeout(onEnd,500)};
- window.speechSynthesis.speak(u);
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){if(onEnd)setTimeout(()=>{if(token===voiceToken)onEnd()},1800);return}
+ try{
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(message);
+  u.lang=lang==="ar"?"ar":"en-US";
+  u.rate=lang==="ar"?.68:.72;
+  u.pitch=1.02;u.volume=1;
+  const voices=window.speechSynthesis.getVoices();
+  const wanted=voices.find(v=>lang==="ar"?/^ar([-_]|$)/i.test(v.lang):/^en([-_]|$)/i.test(v.lang));
+  if(wanted)u.voice=wanted;
+  u.onend=()=>{if(token===voiceToken&&onEnd)setTimeout(onEnd,1100)};
+  u.onerror=()=>{if(token===voiceToken&&onEnd)setTimeout(onEnd,1800)};
+  window.speechSynthesis.speak(u);
+ }catch(e){if(onEnd)setTimeout(onEnd,1800)}
 }
 function applause(){
  try{
