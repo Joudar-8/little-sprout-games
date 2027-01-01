@@ -30,7 +30,7 @@ The game content and subject matter have been specialist-reviewed according to t
 2. Observe an explicit model of an AAB unit.
 3. Build two repetitions of the modelled unit.
 4. Choose a new unit (AAB or ABB) from clearly modelled choices and build two repetitions.
-5. Identify the repeated unit by selecting its first occurrence; the interface then groups both repetitions visually.
+5. Identify the repeated unit by selecting either occurrence; both groups represent the same repeating unit.
 
 **Later distinction:** LB-G03 asks the child to infer a rule from examples, apply it to a new case and revise when the rule changes. CE-G02 states and models the unit; it does not test hidden-rule inference.
 
