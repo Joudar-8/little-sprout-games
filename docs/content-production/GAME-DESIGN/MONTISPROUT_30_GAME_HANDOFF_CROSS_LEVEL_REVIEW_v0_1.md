@@ -147,14 +147,14 @@ These requirements apply to all 30 games:
 
 ### English
 - Specify en-US/en-GB where spelling, pronunciation or vocabulary differs.
-- Native children's-language editor reviews grammar, naturalness, age suitability and pronunciation scripts.
-- Sound/rhyme/phonics examples must be validated in the target variety, not only spell-checked.
+- English/Arabic manuscript content and subject areas have received specialist review per owner confirmation; preserve the reviewed corrections.
+- Final recorded voice and phone QA verify grammar in context, age suitability, pronunciation and target-variety clarity; new sound/rhyme/phonics examples require review.
 
 ### Modern Standard Arabic
 - Arabic must be independently authored as a child-directed language track.
 - Define letter forms, joining, short-vowel/diacritic policy, hamza, shadda and long-vowel progression.
-- Arabic rhyme, syllable and word-building examples must be authored by Arabic specialists, not translated from English.
-- Review grammar, gendered address, vocabulary, naturalness, punctuation, RTL layout and pronunciation.
+- Arabic rhyme, syllable and word-building examples use the independently authored, specialist-reviewed MSA pathway; do not translate English examples.
+- Preserve reviewed grammar, gendered-address, vocabulary and orthographic decisions. Final voice recording, pronunciation, punctuation and RTL/device behaviour are checked separately.
 - TTS may support prototype checks only; it is not release-quality final voice.
 
 ### Other languages
@@ -166,7 +166,7 @@ The current production handoffs specify EN and MSA. Any later German, Dutch, Slo
 
 | ID | Decision/review item | Why it matters | Required owner/reviewer action | Status |
 |---|---|---|---|---|
-| DR-01 | CE-G09 redesign scope | Master package labels redesign proposed and says owner decision required | Product owner explicitly confirms revised primary scope | **Closed — owner approved 2027-01-01** |
+| DR-01 | CE-G09 redesign scope | Earlier package versions described the redesign as proposed | Preserve the PO-01 staged scope in all controlled content files | **Closed — PO-01 approved 2027-01-01** |
 | DR-02 | Arabic early-literacy pathway | Cannot mirror English phonics sequence | Arabic early-literacy/phonology specialist review | **Specialist review completed — owner-confirmed 2027-01-01** |
 | DR-03 | Geometry bridge | Current games do not yet define the full concept sequence | Specialist review of LS→CE→LB geometry/spatial vocabulary; retain map findings and no game added by default | **Specialist review completed — owner-confirmed 2027-01-01; map findings retained** |
 | DR-04 | Colour coverage | Matching and pigment mixing are different learning outcomes | Specialist review defines launch coverage and genuine gaps | **Specialist review completed — owner-confirmed 2027-01-01; coverage limits retained** |
@@ -185,14 +185,14 @@ Do not close a review item merely because a document mentions it. Close it only 
 
 ## 8. Required next sequence
 
-1. Product owner reviews the three level handoffs and this cross-level synthesis.
-2. Record the owner's approval of CE-G09's staged scope; preserve the specialist-reviewed geometry and colour findings without automatically adding games.
-3. Retain the completed specialist-review status; pursue any targeted follow-up only where the reviewers' notes identify a specific unresolved issue.
-4. Reconcile prototype references and stable game IDs.
-5. Produce screen-by-screen wireframes and asset manifests for one game at a time.
-6. Review and approve those design artifacts.
-7. Only then make a separate implementation plan and obtain explicit permission before code/runtime changes.
-8. Test the implemented games on target phones, including grammar, sentence naturalness, pronunciation, audio controls, RTL/LTR, interruptions and progress restoration.
+1. The owner-reviewed 30-game catalogue, bilingual manuscripts and three level handoffs remain the approved content baseline; reopen them only if a concrete mismatch is found.
+2. PO-01 staged CE-G09 scope is recorded as approved; preserve the specialist-reviewed geometry and colour findings without automatically adding games.
+3. Subject-area specialist review is owner-confirmed complete; pursue targeted follow-up only if the reviewers' notes identify a specific unresolved issue.
+4. PO-02 to PO-05 prototype/content-reference decisions are recorded; keep Gentle Shadow Garden→CE-G05, The Measuring Garden→CE-G03, Map Makers outside launch and do not reuse Shadow Safari unchanged.
+5. Three screen-state and asset-manifest specifications are prepared and have passed the current desk consistency checks; review the proposed 15-slice representative coverage plan before clickable prototyping.
+6. Obtain separate product-owner authorisation before building the first clickable prototype; prototype one representative interaction at a time.
+7. Only after prototype review, make a separate implementation plan and obtain explicit permission before code/runtime changes.
+8. Test implemented games on target phones, including grammar, sentence naturalness, pronunciation, audio controls, RTL/LTR, interruptions and progress restoration.
 
 **Current decision:** Product-owner decisions PO-01 to PO-05 are recorded as approved on 2027-01-01. Specialist review of all subject areas is owner-confirmed as completed. Screen specifications and design review may proceed; clickable prototypes, final asset/audio production, catalogue mutation, implementation and release remain separate approval gates.
 
