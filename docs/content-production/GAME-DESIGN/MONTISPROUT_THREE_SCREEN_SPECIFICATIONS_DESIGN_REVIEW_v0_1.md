@@ -69,17 +69,17 @@ This is a design-specification review only. It does not imply implementation app
 
 ### C. LB-G04 — Design a Playground
 
-**Assessment:** The distinction from map reading is clear and valuable. However, the current spatial constraints are not all sufficiently operational for deterministic feedback.
+**Assessment:** The first-prototype spatial rules are now operational without inventing a numeric distance threshold. The path uses shared-edge connectivity; the quiet bench must fit inside the authored Quiet Area, separate from the Noisy Play Area. The optional open-area constraint is deferred. Undo/reset scope and multi-layout validation are also defined.
 
 | Priority | Finding | Why it matters | Required clarification |
 |---|---|---|---|
-| P0 | “Away from the noisy play zone” has no explicit distance, adjacency or zone rule. | The game cannot reliably decide whether a bench placement satisfies the constraint; different implementations may disagree. | Translate the already specialist-reviewed spatial requirement into one deterministic board rule and show how the child can see it. Do not invent a threshold. |
-| P1 | “Connected path” does not define whether diagonal contact counts, whether paths may turn, or what constitutes a connected entrance/play-area boundary. | The same layout could be accepted by one implementation and rejected by another. | Define connectivity using the board's underlying cells/edges and provide at least one accepted and one rejected example. |
-| P1 | The optional “open play area” is not operationally defined. | It could mean an empty cell, a contiguous region, a minimum area or simply unused space. | Either remove it from the first prototype or define its observable board rule. |
-| P1 | “All authored valid arrangements” is a broad requirement without a finite validation strategy. | A prototype may only accept a few hand-authored layouts and incorrectly reject valid child-created plans. | Define the allowed board geometry and constraint evaluator; test representative valid and invalid arrangements, including alternate valid layouts. |
-| P2 | “Reset current layout” and “undo” coexist without defining their scope. | Children may accidentally lose work. | Define undo as one action reversal and reset as a separately confirmed reset of the current round only. |
+| RESOLVED | “Away from the noisy play zone” had no operational rule. | Implementations could disagree about bench placement. | The board now has non-overlapping authored Quiet Area and Noisy Play Area regions; the bench must fit wholly inside Quiet Area. No numeric distance threshold is invented. |
+| RESOLVED | Path connectivity did not define diagonal contact or turns. | The same layout could be accepted or rejected inconsistently. | Path pieces connect by shared cell edges only; diagonal-only contact is disconnected. Paths may turn and need not be shortest. |
+| RESOLVED | The optional open-play-area constraint was not operationally defined. | It could expand scope and create ambiguous acceptance criteria. | Deferred from the first prototype; only two constraints are active. |
+| RESOLVED | Acceptance of multiple valid layouts lacked an evaluation strategy. | A prototype could reject valid child-created plans. | Evaluate the authored board rules rather than matching a short list of finished layouts; test alternate valid and representative invalid arrangements. |
+| RESOLVED | Undo and reset scope were undefined. | Children could lose work unexpectedly. | Undo reverses one action; reset requires confirmation and clears only the active round. |
 
-**Recommendation:** Keep this as a spatial layout challenge, not a route-optimisation game. The missing deterministic spatial rules are a prototype gate, not a reason to reopen specialist subject review.
+**Recommendation:** Keep this as a spatial layout challenge, not a route-optimisation game. The deterministic first-prototype rules are now recorded; the specification can proceed to a final desk consistency check. This does not reopen specialist subject review or authorise a prototype by itself.
 
 ## 4. Prototype readiness decision
 
@@ -87,7 +87,7 @@ This is a design-specification review only. It does not imply implementation app
 |---|---|---|
 | CE-G05 | P1 and prompt-traceability clarifications recorded | Prototype candidate; separate owner go-ahead still required |
 | CE-G03 | Dataset and core interaction clarifications recorded; final desk consistency check remains | Prototype candidate after final consistency check and separate owner go-ahead |
-| LB-G04 | Core spatial constraint rules not fully operational | No; resolve P0/P1 rule definitions first |
+| LB-G04 | Core spatial rules and state safeguards recorded; final desk consistency check remains | Prototype candidate after final consistency check and separate owner go-ahead |
 
 No game should be treated as implementation-ready on the basis of this review.
 
@@ -95,7 +95,7 @@ No game should be treated as implementation-ready on the basis of this review.
 
 1. CE-G05 prediction and transfer states have now been clarified. It is the first prototype candidate, but prototype work should begin only after the product owner explicitly authorises it.
 2. CE-G03's dataset and main interaction details have been reconciled. Run a final cross-document consistency check before considering prototype authorisation.
-3. Resolve LB-G04's deterministic spatial rules using the already reviewed content; then prepare its prototype.
+3. LB-G04's deterministic spatial rules are now recorded using the already reviewed content. Complete a final desk consistency check before considering prototype authorisation.
 4. Re-run the same review checklist on each revised specification before starting broader prototype coverage.
 
 ## 6. Scope and approval boundaries
@@ -109,4 +109,4 @@ No game should be treated as implementation-ready on the basis of this review.
 
 ## 7. Conclusion
 
-The three screen specifications are a good foundation, but a professional prototype should test a defined learning interaction, not expose gaps that the prototype designer has to fill by guesswork. Resolve the specific points above first. CE-G05's P1 screen-state clarifications are now recorded, making it the natural first prototype candidate. CE-G03's principal screen-specification issues have been resolved; LB-G04 still needs deterministic spatial rules before its prototype can produce reliable evidence. Prototype creation remains a separate owner-authorisation step.
+The three screen specifications are a good foundation, but a professional prototype should test a defined learning interaction, not expose gaps that the prototype designer has to fill by guesswork. Resolve the specific points above first. CE-G05's P1 screen-state clarifications are now recorded, making it the natural first prototype candidate. CE-G03 and LB-G04's principal screen-specification issues have been resolved; both need final desk consistency checks before any prototype authorisation. Prototype creation remains a separate owner-authorisation step.
