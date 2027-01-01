@@ -106,7 +106,7 @@ This section was checked against the CE-S07 English and MSA manuscript and the 1
 | Spread 3 — Holiday guess | Spike addresses the ordinary watering can. | Keep the humour visual and gentle; do not anthropomorphise the can as a character. |
 | Spread 4–6 — Ask and listen | Aunt Sara listens with Spike; the story distinguishes what he heard from what he guessed. | Adult supports observation; no teacher-like lecture or written labels embedded in the art. |
 | Spread 7 — Drip | A drop falls from a leaf into a small puddle. | No snail reveal yet. Use a single soft drip cue, then a quieter repeat. |
-| Spread 8–9 — Snail and tummy joke | Snail is revealed beneath the leaf; Spike responds warmly to the tummy rumble. | No jump-scare reveal, body-shaming, or exaggerated/st startling rumble. |
+| Spread 8–9 — Snail and tummy joke | Snail is revealed beneath the leaf; Spike responds warmly to the tummy rumble. | No jump-scare reveal, body-shaming, or exaggerated or startling rumble. |
 | Spread 10 — More sounds | Bird is distant; bee is resting beneath a broad leaf. | **Do not play a bee buzz here.** The bee is resting; only the distant bird cue is heard. No ladybug substitution. |
 | Spread 11 — Understanding | Spike recognises that sounds may be softer, farther away or resting. | Show the sound sources clearly without adding text labels or implying that silence means danger. |
 | Spread 12 — Closing | Drip, rustle, distant tweet and snail tummy rumble form the closing sequence. | Do not add a bee buzz to the closing four-cue sequence; keep each cue separated and restrained. |
