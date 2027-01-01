@@ -1,24 +1,28 @@
-# LS-S02 — Story illustration uploads
+# LS-S02 — Story illustration assets
 
-Story: **The Little Seed That Needed a Turn**  
-Arabic: **البذرة الصغيرة التي انتظرت دورها**  
-Level: Little Sprout (ages 3–4)
+**Story:** The Little Seed That Needed a Turn  
+**Arabic:** البذرة الصغيرة التي انتظرت دورها  
+**Level:** Little Sprout (ages 3–4)  
+**Branch:** `content-production-ce-u01-v0-1`
 
-## Upload instructions
-Upload the eight final illustration files directly into this folder. Keep the filenames exactly as listed:
+## Confirmed image-to-scene order
 
-1. `ls-s02-01-the-busy-garden.png`
-2. `ls-s02-02-the-seed-feels-small.png`
-3. `ls-s02-03-the-gardener-listens.png`
-4. `ls-s02-04-notice-what-each-plant-needs.png`
-5. `ls-s02-05-a-little-patch-beside-the-path.png`
-6. `ls-s02-06-may-i-have-a-turn-here.png`
-7. `ls-s02-07-everyone-has-room.png`
-8. `ls-s02-08-the-seed-begins-to-grow.png`
+The eight JPG files below were individually opened and visually matched to the LS-S02 manuscript scenes. Use the same image order for English and Modern Standard Arabic; render localized story text separately.
 
-## Important
-- Upload one separate PNG per scene; do not upload a contact sheet.
-- Preserve the same character designs, garden setting, palette, and illustration style across all eight images.
-- The seed must remain small in the final scene; do not show it as a mature plant or add harvested fruit.
-- These are source assets awaiting content review and runtime integration. Do not treat this upload as approval of the manuscript or as a request to modify application code.
-- Keep the manuscript-to-image alignment provisional until the LS-S02 story wording is finalized.
+| Order | File | Scene |
+|---:|---|---|
+| 1 | `1.jpg` | The Busy Garden |
+| 2 | `2.jpg` | The Seed Feels Small |
+| 3 | `3.jpg` | The Gardener Listens |
+| 4 | `4.jpg` | Notice What Each Plant Needs |
+| 5 | `5.jpg` | A Little Patch Beside the Path |
+| 6 | `6.jpg` | May I Have a Turn Here? |
+| 7 | `7.jpg` | Everyone Has Room |
+| 8 | `8.jpg` | The Seed Begins to Grow |
+
+## Review boundary
+
+- Current assets are JPGs named `1.jpg` through `8.jpg`; earlier planned descriptive PNG names are not present.
+- Keep the manuscript-to-image mapping provisional until the owner approves the final bilingual wording. In particular, the “turn” concept may be revised to “a suitable place to grow.”
+- Do not attach these images to the existing `story_little_seed` entry in `src/stories.js`; that is a different three-page story.
+- Runtime integration requires a distinct LS-S02 story entry and separate approval. This README records the verified mapping only; it does not enable the story in the app.
