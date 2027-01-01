@@ -4,7 +4,7 @@
 **Scope:** Little Sprout (ages 3–4), all 10 approved launch games  
 **Source:** `MONTISPROUT_30_GAME_BILINGUAL_MASTER_REVIEW_PACKAGE_v0_2.md`  
 **Owner review:** The 30-game catalogue and bilingual content have owner approval. This handoff translates the approved concepts into production-ready interaction requirements; it does not change the catalogue or approve implementation.  
-**Evidence status:** E1 — structured production-design handoff and desk-test criteria. Educator, subject-specialist, native-language/audio, accessibility, caregiver/child formative and release reviews remain pending.
+**Evidence status:** E1 — structured production-design handoff and desk-test criteria. The product owner confirms that subject-area content across the programme has been reviewed by specialists. This handoff does not itself constitute implementation or release approval. Final audio recording/pronunciation playback, accessibility and device validation, and child/caregiver formative testing are separate evidence activities and are not claimed as complete here.
 
 ---
 
