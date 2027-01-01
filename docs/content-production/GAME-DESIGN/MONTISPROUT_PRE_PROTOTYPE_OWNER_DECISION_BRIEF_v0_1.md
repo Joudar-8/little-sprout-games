@@ -121,6 +121,6 @@ This records the owner's confirmation that specialist reviews took place. It doe
 
 ## 8. Next authorised planning step
 
-Reconcile the affected planning documents and prepare screen-state and asset-list specifications for one representative game per interaction family. Review those specifications before creating clickable prototypes. Prototype and test one representative game at a time; do not build all 30 in parallel.
+The first screen-state and asset-list specifications are now prepared for CE-G05, CE-G03 and LB-G04. Review and reconcile these documents, then classify all 30 launch games by interaction family to identify any additional representative mechanics before beginning clickable prototypes. Prototype and test one representative game at a time; do not build all 30 in parallel.
 
 Clickable prototypes, artwork/audio production, runtime changes and implementation remain gated by the relevant subsequent reviews and approvals.
