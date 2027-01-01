@@ -174,7 +174,7 @@ Character designs are not created or approved by this specification.
 1. Light source.
 2. One familiar object between light source and receiving surface.
 3. Clearly visible shadow on the surface.
-4. Two large prediction choices (larger / smaller shadow), with an optional separate neutral “Not sure” control.
+4. Two large prediction choices (larger / smaller shadow), plus a separate neutral “Not sure” control as part of the baseline interaction.
 
 **Geometry and science constraints:**
 - Keep the light source and receiving surface fixed during the core comparison.
@@ -185,7 +185,7 @@ Character designs are not created or approved by this specification.
 - Keep the object and shadow visually linked; use consistent orientation and scale cues.
 - Any final illustration must be checked against the actual geometry before use in child-facing teaching.
 
-**Screen treatment:** use one large central stage. Show two large, equally weighted prediction cards for larger and smaller shadow. If included, “Not sure” is a separate neutral text control, not a third scored card. Do not introduce a slider in v0.1.
+**Screen treatment:** use one large central stage. Show two large, equally weighted prediction cards for larger and smaller shadow, plus a separate neutral “Not sure” text control as part of the baseline. It is not a third scored card. Do not introduce a slider in v0.1.
 
 **Motion:** a short, smooth object movement followed by the shadow changing. Avoid flashing or exaggerated elastic motion. Provide a reduced-motion transition (crossfade or static before/after state).
 
