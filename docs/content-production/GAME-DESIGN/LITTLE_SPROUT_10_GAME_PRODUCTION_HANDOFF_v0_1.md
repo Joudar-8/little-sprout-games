@@ -117,7 +117,7 @@ Each game should use the same high-level shell but retain a distinct play identi
 - Recordings must be recognisable on ordinary phone speakers and at low volume.
 - EN/AR labels must be authored separately where natural naming differs.
 - Spoken prompt should be brief; audio must not be the only clue.
-- Arabic UI/audio lines from the manuscript are draft copy. Native MSA children's-language and pronunciation review is required before final recording. Gendered forms should be checked and neutral constructions preferred where natural.
+- Arabic UI/audio manuscript lines have received specialist review per owner confirmation. Final recording and phone QA should verify pronunciation, naturalness, gendered forms and RTL rendering; preserve reviewed neutral constructions and do not rewrite without review.
 
 ### Edge cases
 - If audio is muted, show a clear visual demonstration and let the child match the visible source to a simple visual sound cue; do not make the round impossible.
@@ -267,7 +267,7 @@ Each game should use the same high-level shell but retain a distinct play identi
 - Optional size labels use both spoken language and visual size contrast.
 
 ### Audio/localization
-- EN comparative forms (“bigger”, “smaller”) and MSA forms («أكبر»، «أصغر») require native-language review in full prompt context.
+- Preserve the reviewed EN comparative forms (“bigger”, “smaller”) and MSA forms («أكبر»، «أصغر»); verify full prompt context and recorded pronunciation during phone QA.
 - Avoid a literal translation if it sounds unnatural to a caregiver speaking to a young child.
 
 ### Edge cases
@@ -556,7 +556,7 @@ Each game should use the same high-level shell but retain a distinct play identi
 - Gentle Shadow Garden prototype may inform the interaction, but it must be mapped to this approved game and scope before visual production.
 
 ### Audio/localization
-- “Which object made this shadow?” and the equivalent MSA line require native child-language review.
+- Use the reviewed EN prompt “Which object made this shadow?” and its MSA equivalent; confirm the rendered sentence and recorded pronunciation during phone QA.
 - Keep the scene understandable when muted through object/shadow visuals.
 - Do not use spooky music or dramatic sound.
 
@@ -633,7 +633,7 @@ The Little Sprout handoff may be considered ready for a separate implementation 
 1. Product owner approves this handoff.
 2. An early-childhood educator reviews developmental fit and play duration.
 3. Relevant subject facts are reviewed (especially LS-G12 animal habitats and LS-G15 shadow geometry).
-4. EN and MSA child-facing text and audio scripts receive native-language review.
+4. EN and MSA manuscript content has received specialist review per owner confirmation; final recordings and phone QA verify the spoken prompts and pronunciation.
 5. Accessibility and RTL/LTR design checks are documented.
 6. Screen-by-screen wireframes and asset manifests are prepared for each game.
 7. Acceptance tests are agreed and can be run on target phones.
