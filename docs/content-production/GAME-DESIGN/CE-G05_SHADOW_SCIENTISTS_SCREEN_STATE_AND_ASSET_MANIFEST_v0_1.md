@@ -28,7 +28,7 @@ This document consolidates the screen states and asset requirements for the firs
 |---|---|---|---|---|
 | SH-S01 — Welcome | Establish the scene and vocabulary | Fixed lantern/light, one watering can, fixed projection surface and visible shadow | Start or replay prompt | Child starts demonstration or exits |
 | SH-S02 — Guided observation | Teach the causal relationship before prediction | Same scene; two stable object positions; shadow grows as object approaches light | Watch; optionally replay; continue | Demonstration completes |
-| SH-S03 — Prediction | Invite a supported prediction | Scene reset to initial position; two large silhouette outcomes: larger / smaller | Choose either outcome or replay | First valid choice is stored for this round |
+| SH-S03 — Prediction | Invite a supported prediction | Scene reset to initial position; two large silhouette outcomes (larger / smaller) plus a separate neutral “Not sure” control | Choose larger, smaller or “Not sure”; replay remains available | One response is held temporarily; “Not sure” is neutral and not scored |
 | SH-S04 — Observe and compare | Reveal the physical result without judging the child | Same geometry and movement as SH-S02; observed shadow becomes larger | Watch; replay; continue | Reveal completes |
 | SH-S05A — Transfer demonstration | Introduce the second object without changing the physical model | Ball replaces watering can; same light, surface, lane and two positions | Watch or replay the ball demonstration | Demonstration completes |
 | SH-S05B — Transfer prediction | Invite a second, unscored prediction | Ball at the same initial position; larger / smaller choices plus separate “Not sure” | Choose a prediction, choose “Not sure”, or replay | One response is recorded for this round; “Not sure” is neutral |
@@ -112,7 +112,7 @@ This document consolidates the screen states and asset requirements for the firs
 | CE05-SHD-02 | Ball shadow | Initial and enlarged states | Correct silhouette alignment; same size relationship as first object |
 | CE05-LNE-01 | Movement lane / position markers | Two stable positions | Non-colour-only distinction; avoid implying a second variable |
 | CE05-CHO-01 | Prediction choice illustrations | Larger / smaller | Distinguishable by silhouette and size, not colour alone; equal visual weight |
-| CE05-CHO-02 | Optional neutral response control | “Not sure” | Separate from the two visual answer cards; no score or penalty; proceeds to observation |
+| CE05-CHO-02 | Neutral response control | “Not sure” | Baseline control, separate from the two visual answer cards; no score or penalty; proceeds to observation |
 | CE05-UI-01 | Primary and secondary controls | Start, replay, continue, finish, explore again | Large touch targets, clear labels/icons, stable placement |
 | CE05-UI-02 | Caregiver exit control | Persistent protected placement | Separate from child response area |
 | CE05-AUD-01 | Narration and prompt audio | EN-US, EN-GB and MSA as applicable | Native-speaker recording after script lock; clear child-directed delivery; replayable |
