@@ -57,7 +57,7 @@ Every authored round should eventually have:
 
 # 2. Gentle Shadow Garden — CE-G05 Shadow Scientists (legacy draft label: LS-C01)
 
-**Age hypothesis:** 3–4  
+**Age band:** Curious Explorer (4–5); aligned to CE-G05 Shadow Scientists  
 **Primary learning action:** Observe a projected shadow change as an object moves between a fixed light and a fixed screen.  
 **Core concept:** With the light and screen fixed, moving the object closer to the light makes its projected shadow larger; moving it closer to the screen makes the shadow smaller.  
 **Core content path:** One guided demonstration, one prediction, one second-object transfer.  
@@ -78,11 +78,11 @@ Every authored round should eventually have:
 
 | Round ID | Role | Child action | Content setup | Completion condition |
 |---|---|---|---|---|
-| LS_SH_R01 | Guided noticing | Watch the watering can move closer to the light | Fixed lantern and screen; can moves from near-screen position toward light; shadow grows | Demonstration completes and child can continue |
-| LS_SH_R02 | Supported prediction | Choose what may happen to the shadow | Reset to start; two large visual outcomes: bigger or smaller | Child selects either option; both lead to calm reveal |
-| LS_SH_R03 | Compare and notice | Watch the same movement and compare with the prediction | Repeat the exact physical relationship; feedback names the observed change | Reveal completes |
-| LS_SH_R04 | Transfer | Predict what happens to a ball's shadow | Swap can for ball; same light, surface and movement relationship | Child makes a choice and sees the result |
-| LS_SH_R05 | Optional exploration | Repeat the can or ball example | Child chooses one familiar object; demonstration remains available | Child finishes or repeats |
+| SH_R01 (legacy round key LS_SH_R01) | Guided noticing | Watch the watering can move closer to the light | Fixed lantern and screen; can moves from near-screen position toward light; shadow grows | Demonstration completes and child can continue |
+| SH_R02 (legacy round key LS_SH_R02) | Supported prediction | Choose what may happen to the shadow | Reset to start; two large visual outcomes: bigger or smaller | Child selects either option; both lead to calm reveal |
+| SH_R03 (legacy round key LS_SH_R03) | Compare and notice | Watch the same movement and compare with the prediction | Repeat the exact physical relationship; feedback names the observed change | Reveal completes |
+| SH_R04 (legacy round key LS_SH_R04) | Transfer | Predict what happens to a ball's shadow | Swap can for ball; same light, surface and movement relationship | Child makes a choice and sees the result |
+| SH_R05 (legacy round key LS_SH_R05) | Optional exploration | Repeat the can or ball example | Child chooses one familiar object; demonstration remains available | Child finishes or repeats |
 
 **Core completion:** R01–R04.  
 **Optional:** R05.  
@@ -136,11 +136,11 @@ Do not increase difficulty by shrinking controls, hiding the demonstration, incr
 - The game does not claim the child understands light or optics based on one response.
 - A child can complete the core path without reading or speaking.
 
-## 2.7 Open questions before prototype
+## 2.7 Design details to confirm during screen-spec review
 - Confirm the exact illustrated object name in English and Arabic.
 - Confirm whether the shadow projection surface is a wall, screen or ground plane; art and narration must use one coherent depiction.
 - Decide whether R05 belongs in the first clickable prototype or is deferred.
-- Educator review should confirm that the prediction step is appropriate for the full 3–4 age range, especially younger children.
+- The game is now assigned to CE age 4–5; screen-spec review should confirm that prediction choices and language are appropriate across this age band.
 
 ---
 
