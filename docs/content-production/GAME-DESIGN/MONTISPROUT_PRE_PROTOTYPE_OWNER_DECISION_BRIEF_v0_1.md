@@ -98,4 +98,29 @@ Record each decision with:
 - any conditions;
 - documents updated afterward.
 
-**This brief is not an approval record. No decision is assumed from silence or from a general request to continue work.**
+## 6. Product-owner decision record
+
+**Decision date:** 2027-01-01  
+**Owner response:** The product owner approved the five recommended directions in this brief.
+
+| ID | Recorded decision | Conditions / boundaries |
+|---|---|---|
+| PO-01 | Approved — CE-G09 uses a staged scope: rhyme as the initial core task; syllable awareness as a separate supported stage; initial-sound noticing remains optional and language-specific. | Specialist review remains part of the content governance record; this decision does not itself authorise implementation. |
+| PO-02 | Approved — Gentle Shadow Garden maps to CE-G05 Shadow Scientists. | Reconcile conflicting planning references; do not alter game IDs or runtime catalogue. |
+| PO-03 | Approved — The Measuring Garden is a working prototype name/direction for CE-G03 Measure With Footprints. | It is not an additional game and remains a measurement activity. |
+| PO-04 | Approved — Map Makers — The Helpful Route stays outside the 30-game launch catalogue as a reserve/future candidate. | No launch slot or implementation is authorised. |
+| PO-05 | Approved — the legacy Shadow Safari silhouette-matching interaction must not be reused unchanged. | Any reuse of assets requires separate content, rights and technical review. |
+
+**Approval boundary:** This records product-owner planning decisions only. It does not constitute child testing, accessibility/device validation, prototype approval, implementation approval or release approval.
+
+## 7. Specialist review status — owner clarification
+
+**Owner-confirmed status (2027-01-01):** The product owner confirms that all subject areas in the content files have been reviewed by specialists, including Arabic language, science and geometry/spatial topics.
+
+This records the owner's confirmation that specialist reviews took place. It does not invent reviewer identities, dates, written sign-off evidence, or claim that every possible observation was closed. Any outstanding corrections, reviewer notes or evidence should be tracked against the relevant content files rather than treating these subject areas as not yet reviewed.
+
+## 8. Next authorised planning step
+
+Reconcile the affected planning documents and prepare screen-state and asset-list specifications for one representative game per interaction family. Review those specifications before creating clickable prototypes. Prototype and test one representative game at a time; do not build all 30 in parallel.
+
+Clickable prototypes, artwork/audio production, runtime changes and implementation remain gated by the relevant subsequent reviews and approvals.
