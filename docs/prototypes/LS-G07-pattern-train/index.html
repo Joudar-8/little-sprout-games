@@ -31,7 +31,7 @@ h1{font-size:clamp(27px,6vw,42px);line-height:1.1;margin:0 0 10px}.intro{font-si
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style></head>
 <body><main id="app">
-<header class="top"><div class="brand">MONTISPROUT · LS-G07</div><button class="tool" id="language" type="button">العربية</button></header>
+<header class="top"><div class="brand">MONTISPROUT · LS-G07</div></header>
 <section class="hero"><h1 id="title">Pattern Path</h1><p class="intro" id="intro">Look at the pictures. Listen, then choose what comes next.</p></section>
 <section class="panel"><div class="progress" id="progress"></div><div id="game"></div></section>
 </main>
@@ -47,7 +47,7 @@ const pairs=[
  [{a:"⚪",b:"🔺",name:"geometry"},{a:"🐟",b:"🐚",name:"sea"},{a:"🌙",b:"⭐",name:"night"}],
  [{a:"🍃",b:"🌼",name:"nature"},{a:"🍄",b:"🌰",name:"forest"},{a:"🦋",b:"🐞",name:"garden"}]
 ];
-let lang="en",round=0,variant=0,phase="welcome",locked=false,voiceToken=0;
+let lang=new URLSearchParams(location.search).get("lang")==="ar"?"ar":"en",round=0,variant=0,phase="welcome",locked=false,voiceToken=0;
 const t=k=>words[lang][k];
 function speak(message,onEnd){
  const token=++voiceToken;
@@ -104,7 +104,7 @@ function answer(value){
   else{phase="finish";render();speak(t("finishVoice"))}
  });
 }
-$("language").onclick=()=>{if("speechSynthesis" in window)window.speechSynthesis.cancel();lang=lang==="en"?"ar":"en";render();if(phase==="play")speak(t("roundVoice")+" "+t("guide"))};
+
 render();
 })();
 </script></body></html>
