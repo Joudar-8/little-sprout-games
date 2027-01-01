@@ -72,7 +72,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 - English LTR and Arabic RTL must preserve logical order and clear visual hierarchy. Do not mirror diagrams, letters, routes or object artwork automatically.
 - Arabic must shape correctly and be tested with punctuation, diacritics and mixed numerals. Avoid splitting connected Arabic words across lines.
 - EN and MSA manuscript content has received specialist review per owner confirmation. Final recordings and phone QA verify grammar in full context, naturalness and pronunciation; any new wording requires review.
-- Arabic literacy is a separate authored track: letter forms, short vowels, hamza, shadda, long vowels, syllable structure and word examples require Arabic early-literacy specialist decisions.
+- Arabic literacy is a separate authored track. Use the specialist-reviewed decisions for letter forms, short vowels, hamza, shadda, long vowels, syllable structure and word examples; do not extend beyond that reviewed scope without further review.
 - English phonics examples require review for the chosen English variety; do not imply a one-letter-one-sound rule.
 - Audio controls must be reachable and labelled. Muted play must remain possible.
 - Reduced-motion mode must preserve all learning information through static states and clear before/after comparisons.
@@ -116,7 +116,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 ### Audio/localization
 - Native speakers must record clear, age-appropriate target sounds in meaningful words; avoid exaggerated isolated phonemes.
 - English variety must be specified (en-US/en-GB where content differs).
-- Arabic examples must be authored and reviewed by an Arabic literacy/phonology specialist; do not mechanically translate English words.
+- Use independently authored, specialist-reviewed Arabic examples; do not mechanically translate English words. Any new examples must follow the same review process.
 - TTS may be used for internal placeholder testing only, not final child-facing audio.
 
 ### Edge cases
@@ -132,7 +132,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 - **LSW-04:** Arabic forms/diacritics match the approved sequence.
 - **LSW-05:** Child can respond without speaking or handwriting.
 - **LSW-06:** LB-G09 uses these taught units to build words rather than repeating isolated matching.
-- **Pass condition:** Literacy specialists approve each language sequence, word list, grapheme rendering and audio before content lock.
+- **Pass condition:** Each language sequence, word list and grapheme rendering matches its specialist-reviewed content bank; final recorded audio is checked for pronunciation and clarity on target phones.
 
 ---
 
@@ -476,7 +476,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 
 ### Content and asset inventory
 - English candidate words: sun, map, sit, only after the phonics sequence and target variety are approved.
-- Arabic words: independently selected by Arabic literacy specialist; do not mechanically translate English examples.
+- Arabic words: independently selected in the specialist-reviewed Arabic bank; do not mechanically translate English examples.
 - Assets: letter/unit tiles, word-building rail, target picture, audio model, selected/placed states, blend playback and undo.
 - Store each word with its exact taught-unit dependency map and locale-specific orthography metadata.
 
@@ -500,7 +500,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 - **WB-04:** EN and AR word banks are independently specialist-approved.
 - **WB-05:** Arabic forms/joining/diacritics render correctly.
 - **WB-06:** Distinct from LB-G01 isolated sound-symbol matching.
-- **Pass condition:** Every word has a verified unit dependency map, orthography, meaning, audio and native-language approval.
+- **Pass condition:** Every word has a verified unit dependency map, orthography and meaning, matches the specialist-reviewed bank, and passes final recorded-audio QA.
 
 ---
 
@@ -681,7 +681,7 @@ Desk tests do not replace testing with families. Any child observation must be c
 The Little Builder handoff may be considered ready for a separate implementation decision only when:
 1. Product owner approves this handoff.
 2. An early-childhood educator reviews developmental fit, complexity and session duration.
-3. Literacy specialists approve the independent EN and AR learning sequences, word banks, grapheme rendering and pronunciation.
+3. Use the independently authored, specialist-reviewed EN and AR learning sequences, word banks and grapheme rendering; final recorded pronunciation is checked during phone QA.
 4. Math reviewers verify number decompositions and equal-part geometry.
 5. Science reviewers validate evidence maps, controlled trials, pigment-model limitations and material claims.
 6. Safety/cultural reviewers approve community-helper and recycling scenarios for each launch market.
