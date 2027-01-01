@@ -197,3 +197,33 @@ The numeric filenames are mapped by this table, not by an assumption that all fu
 - A page-by-page bilingual read-aloud script is documented at `docs/content-production/LS-STORIES/LS-S02_read_aloud_audio_script_v0_1.md`.
 - The existing user-initiated Listen control remains; no autoplay has been introduced.
 - Still required before release: execute automated tests/build, browser and real-phone visual checks, native-language read-aloud review, and final recorded-audio review. A full-length generated voiceover was not produced because the connected voiceover service restricts long recordings on the current plan.
+
+
+## E. CE-S07 — owner-approved 12-image production set and runtime integration
+
+**Update date:** 2027-01-01  
+**Production sequence:** `public/assets/stories/CE-S07/1.png` … `12.png`  
+**Runtime entry:** `story_ce_s07_garden_quiet` in `src/stories.js`
+
+The owner has reviewed the twelve uploaded PNGs against the twelve storyboard spreads and confirmed the scene-to-image mapping in exact numerical order. This approved set supersedes the earlier candidate-coverage assessment above for runtime story sequencing. The twenty historical JPGs under `docs/design-source/CE-S07/` remain preserved as reference/source material; they are not part of the production page sequence.
+
+| Spread | Production image | Story beat | Mapping |
+|---:|---|---|---|
+| 1 | `1.png` | Morning chorus | Owner-confirmed match |
+| 2 | `2.png` | Quiet garden / the change | Owner-confirmed match |
+| 3 | `3.png` | Spike's funny guess and watering can | Owner-confirmed match |
+| 4 | `4.png` | Spike asks Aunt Sara for help | Owner-confirmed match |
+| 5 | `5.png` | What was heard vs. guessed | Owner-confirmed match |
+| 6 | `6.png` | Listening together | Owner-confirmed match |
+| 7 | `7.png` | Raindrop into puddle; no snail reveal | Owner-confirmed match |
+| 8 | `8.png` | First snail reveal beneath leaf | Owner-confirmed match |
+| 9 | `9.png` | Snail tummy joke | Owner-confirmed match |
+| 10 | `10.png` | Distant bird and resting bee | Owner-confirmed match |
+| 11 | `11.png` | Spike understands the changed sounds | Owner-confirmed match |
+| 12 | `12.png` | Warm closing garden | Owner-confirmed match |
+
+**Optional image polish only:** image 12 has the snail's leaf hat sitting on its shell rather than its head in the wide shot; image 11's resting bee wing appears slightly merged on close inspection. These observations do not invalidate the owner-confirmed scene matches and are not blockers for connecting the current images to the story.
+
+**Runtime integration completed on the content-production branch:** a distinct bilingual CE-S07 entry now contains twelve pages, each with its corresponding numbered PNG, English and MSA story text, and localized image alt text. The existing reader renders each page image and text; its listen button remains user-initiated and uses the app's existing speech facility. Automated coverage was added for story availability, page count/order, localized text/alt text, end matter, and presence of all twelve non-empty image assets.
+
+**Still open:** professional English and native MSA children's editorial review; educator, accessibility and safeguarding review; studio narration and sound-effects production; browser/mobile QA; release approval. Browser/device QA and recorded narration are not claimed as complete.
