@@ -64,7 +64,8 @@ The optional open-play-area constraint is deferred from the first prototype. Mor
 - Allow the child to reposition elements without losing the rest of the plan.
 - Path segments occupy authored board cells and connect only through shared edges; diagonal-only contact is disconnected.
 - The bench must fit fully within the Quiet Area region; partial overlap with the Noisy Play Area or placement outside the Quiet Area does not satisfy the constraint.
-- Provide undo and reset-current-layout; do not erase all progress after one change.
+- **Undo** reverses only the child's most recent placement or move and restores the immediately previous board state.
+- **Reset current layout** clears all child-placed elements in the current round only, after a simple confirmation; it does not reset the reviewed constraints, demonstrations or completed earlier rounds.
 - No decorative score, star rating or shortest-route score.
 
 ### DP-S05 — Check the plan
@@ -78,7 +79,8 @@ The optional open-play-area constraint is deferred from the first prototype. Mor
 - Preserve all unaffected placements.
 - Let the child move one item at a time.
 - Recheck only the constraints affected by that move, then refresh the full checklist.
-- Undo must restore the previous valid board state.
+- Undo must restore the immediately previous board state and reverse only one action.
+- Reset current layout must be separately confirmed and clear only the active round's child placements; it must not erase completed earlier rounds.
 - A child may stop without being told the design is a failure.
 
 ### DP-S07 — Finish and reflect
@@ -129,7 +131,8 @@ The optional open-play-area constraint is deferred from the first prototype. Mor
 | Element placed | Element selected | DP-S04 | Preserve all other placements |
 | Check requested | DP-S04 | DP-S05 | Evaluate each constraint independently |
 | Revise selected | DP-S05 | DP-S06 | Preserve the current board and affected item |
-| Undo | DP-S04 / DP-S06 | Previous valid board | Restore only the last action |
+| Undo | DP-S04 / DP-S06 | Previous board state | Restore only the last child action |
+| Reset current layout | DP-S04 / DP-S06 | Confirm reset, then empty active board | Clear only the active round's child placements; preserve constraints and completed earlier rounds |
 | Requirements met | DP-S05 / DP-S06 | DP-S07 | Accept any authored valid arrangement |
 | App interrupted | Any active state | Paused | Restore last safe board state without moving items |
 | Asset/layout failure | Active state | Recoverable fallback | Do not display a false constraint result |
@@ -142,9 +145,10 @@ The optional open-play-area constraint is deferred from the first prototype. Mor
 - [ ] Quiet-zone separation is checked by authored region membership: the bench fits fully inside Quiet Area and does not overlap Noisy Play Area; no arbitrary numeric distance is used.
 - [ ] Path connectivity uses shared-edge adjacency; diagonal-only contact is rejected.
 - [ ] The optional open-play-area constraint is deferred from the first prototype.
-- [ ] More than one valid layout can be accepted.
+- [ ] More than one valid layout can be accepted by evaluating the board rules, not by matching a small list of pre-authored finished layouts.
+- [ ] Validation includes a bent edge-connected path with a bench in Quiet Area, an alternate valid path, a diagonal-only disconnected path, and a bench that overlaps or sits outside Quiet Area.
 - [ ] The child can revise one item without losing the rest of the plan.
-- [ ] Undo and reset-current-layout behave predictably.
+- [ ] Undo reverses one action; reset requires confirmation and clears only the active round.
 - [ ] Feedback points to the specific unmet requirement without punitive cues.
 - [ ] Tap-select/tap-place works without dragging.
 - [ ] RTL/LTR preserves the plan's semantic relationships.
