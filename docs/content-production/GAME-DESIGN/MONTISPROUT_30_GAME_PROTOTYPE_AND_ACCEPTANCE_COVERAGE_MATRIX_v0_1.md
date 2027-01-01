@@ -37,9 +37,9 @@ This is a proposed test plan, not evidence that any prototype, child test, devic
 |---|---|---|---|
 | CE-G01 — The Sorting Studio | Focused acceptance | AC-F09-A | Sort by one explicit property, then reorganise under a changed stated rule |
 | CE-G02 — Pattern Makers' Meadow | Representative prototype slice | PT-07 / F05 | Move from AB retrieval to constructing AAB/ABB with modelling; distinct from LS continuation |
-| CE-G03 — Measure With Footprints | Representative prototype slice | PT-02 / F10 | Iterate equal units end-to-end; 3 vs 5 then 4 vs 4; no gaps/overlaps or fixed slots |
+| CE-G03 — Measure With Footprints | Representative prototype slice | PT-02 / F11 | Iterate equal units end-to-end; 3 vs 5 then 4 vs 4; no gaps/overlaps or fixed slots |
 | CE-G04 — Number Trail to Ten | Focused acceptance | AC-F03-B | Extend counting from LS-G03's 1–5 to 10 and connect quantity with numeral |
-| CE-G05 — Shadow Scientists | Representative prototype slice | PT-01 / F11 | Predict and observe one controlled shadow change; neutral “Not sure” path |
+| CE-G05 — Shadow Scientists | Representative prototype slice | PT-01 / F10 | Predict and observe one controlled shadow change; neutral “Not sure” path |
 | CE-G06 — Weather Watchers | Focused acceptance | AC-F12-A | Choose context-appropriate preparation from weather clues; accept reasonable alternatives |
 | CE-G07 — Story Clue Detectives | Focused acceptance | AC-F08-B | Combine two story clues; distinguish this evidence load from LS-G12's one-clue match |
 | CE-G09 — Rhyme, Syllable & Sound Detectives | Representative prototype slice | PT-08 / F13 | Rhyme core first; separate supported syllable stage; optional language-specific initial-sound extension |
