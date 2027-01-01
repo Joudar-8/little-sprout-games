@@ -51,13 +51,13 @@ This is a proposed test plan, not evidence that any prototype, child test, devic
 | Game | Coverage mode | Coverage reference | Required focus |
 |---|---|---|---|
 | LB-G01 — Letter–Sound Workshop | Representative prototype slice | PT-10 / F15 | Locale-specific grapheme–sound association using reviewed English and MSA banks |
-| LB-G02 — Number Garden: Parts and Wholes | Representative prototype slice | PT-11 / F16 | Compose/decompose quantities to 10 and show more than one way to make a total |
+| LB-G02 — Number Garden: Parts and Wholes | Representative prototype slice | PT-12 / F16 | Compose/decompose quantities to 10 and show more than one way to make a total |
 | LB-G03 — The Logic Rule Machine | Focused acceptance | AC-F17-A | Infer a rule, apply it to a new case and revise when the rule changes; not covered by CE-G02 |
 | LB-G04 — Design a Playground | Representative prototype slice | PT-03 / F18 | Plan under constraints; edge-connected path; bench wholly in Quiet Area; accept multiple valid layouts |
-| LB-G05 — Equal Parts Pizza Studio | Representative prototype slice | PT-12 / F19 | Create/recognise equal partitions; do not confuse equal area with equal path length |
-| LB-G06 — Nature Evidence Quest | Representative prototype slice | PT-13 / F20 | Combine multiple observable clues and distinguish observation from inference |
-| LB-G08 — The Fair Test Lab | Representative prototype slice | PT-14 / F21 | Compare trials by changing one factor while keeping relevant conditions constant |
-| LB-G09 — Word Builders' Workshop | Representative prototype slice | PT-15 / F22 | Build meaningful words from already taught language-specific units; distinct from isolated grapheme matching |
+| LB-G05 — Equal Parts Pizza Studio | Representative prototype slice | PT-13 / F19 | Create/recognise equal partitions; do not confuse equal area with equal path length |
+| LB-G06 — Nature Evidence Quest | Representative prototype slice | PT-14 / F20 | Combine multiple observable clues and distinguish observation from inference |
+| LB-G08 — The Fair Test Lab | Representative prototype slice | PT-15 / F21 | Compare trials by changing one factor while keeping relevant conditions constant |
+| LB-G09 — Word Builders' Workshop | Representative prototype slice | PT-11 / F22 | Build meaningful words from already taught language-specific units; distinct from isolated grapheme matching |
 | LB-G11 — Community Choices | Focused acceptance | AC-F12-B | Match a community need with an appropriate helper/trusted adult; accept contextually valid alternatives |
 | LB-G12 — Materials and Recycling Detective | Focused acceptance | AC-F09-B | Apply a stated local material/reuse classification rule; keep local rules explicit and configurable |
 
@@ -66,7 +66,7 @@ This is a proposed test plan, not evidence that any prototype, child test, devic
 | Coverage group | Games | Count |
 |---|---|---:|
 | Representative prototype slices | PT-01 to PT-15 | 15 |
-| Focused acceptance checks | AC-F02-A to AC-F17-A | 15 |
+| Focused acceptance checks | 15 listed game-specific checks | 15 |
 | **Total launch games mapped** | All current LS, CE and LB launch IDs | **30** |
 
 The 15 representative slices cover 14 interaction families:
