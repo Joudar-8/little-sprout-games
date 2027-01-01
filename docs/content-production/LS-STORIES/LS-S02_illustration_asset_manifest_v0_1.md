@@ -8,7 +8,7 @@
 **Manuscript source:** `docs/content-production/LS-STORIES/LS_bilingual_story_manuscripts_v0_1.md` — LS-S02 section  
 **Figma file:** [MontiSprout — LS-S02 Story Illustrations](https://www.figma.com/design/niadyYOao5sTPFaTszPW0n/Untitled?node-id=3-2)  
 **Figma page:** `3:2 — LS-S02 — Story Illustrations`  
-**Status:** Eight illustrations generated in Figma; scene mapping prepared. Binary exports are not yet present in GitHub. Not approved for production/runtime use.
+**Status:** Eight JPG scene illustrations are present in `public/assets/stories/LS-S02/` and have been visually checked against the eight manuscript beats. Scene mapping is confirmed provisionally. Manuscript and runtime approval remain open.
 
 ## 1. Scene-to-manuscript mapping
 
@@ -66,3 +66,23 @@ After manuscript revision and owner approval:
 - [ ] Verify EN and MSA story reading with all eight images.
 
 No runtime source, production asset folder, catalogue, audio or release configuration has been changed by this manifest.
+
+
+## 6. Verified GitHub image-to-story connection (1 January 2027)
+
+The eight uploaded JPG files were opened individually from the production asset folder and matched to the following manuscript scenes. These paths are the authoritative current asset references; the earlier planned PNG filenames above are superseded by the actual JPG uploads.
+
+| Story order | Current asset path | Connected manuscript scene | Visual match |
+|---:|---|---|---|
+| 1 | `public/assets/stories/LS-S02/1.jpg` | The Busy Garden | Busy shared garden; sunflower, broad pumpkin leaf, bean plant and seed are visible |
+| 2 | `public/assets/stories/LS-S02/2.jpg` | The Seed Feels Small | Seed appears small among the established plants |
+| 3 | `public/assets/stories/LS-S02/3.jpg` | The Gardener Listens | Gardener kneels at the seed's level and listens |
+| 4 | `public/assets/stories/LS-S02/4.jpg` | Notice What Each Plant Needs | Gardener gestures toward the different plants and their growing spaces |
+| 5 | `public/assets/stories/LS-S02/5.jpg` | A Little Patch Beside the Path | Gardener marks/prepares a small patch beside the path |
+| 6 | `public/assets/stories/LS-S02/6.jpg` | May I Have a Turn Here? | Seed and gardener face one another in a welcoming exchange; wording remains subject to editorial revision |
+| 7 | `public/assets/stories/LS-S02/7.jpg` | Everyone Has Room | The seed has a separate patch while the other plants remain in place |
+| 8 | `public/assets/stories/LS-S02/8.jpg` | The Seed Begins to Grow | Seed has a modestly taller shoot; gardener and garden remain present |
+
+**Language behaviour:** use the same eight image paths and scene order for English and MSA Arabic. The image is language-neutral; render the corresponding localized text separately.
+
+**Important boundary:** this is a confirmed documentation/asset mapping, not a runtime connection. The current `src/stories.js` entry `story_little_seed` is the different three-page “The Little Seed’s Morning” story. Do not attach these images to it. Create a separate LS-S02 runtime entry only after the owner approves the final bilingual LS-S02 manuscript and its title/story logic.
