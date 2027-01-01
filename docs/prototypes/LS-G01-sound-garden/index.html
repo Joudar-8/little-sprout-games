@@ -27,7 +27,7 @@ const rounds=[
 let lang=new URLSearchParams(location.search).get("lang")==="ar"?"ar":"en",visual=false,index=0,answered=false,ctx=null,round3Done=false;
 const t=k=>copy[lang][k]||copy.en[k]||k;
 function screen(id){["welcome","demo","round","finish"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
-function setText(){document.documentElement.lang=lang==="ar"?"ar":"en";document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(copy[lang][k])el.textContent=copy[lang][k]});$("language").textContent=lang==="en"?"العربية":"English";$("visualMode").checked=visual;$("visualIntro").classList.toggle("hidden",!visual)}
+function setText(){document.documentElement.lang=lang==="ar"?"ar":"en";document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(copy[lang][k])el.textContent=copy[lang][k]});$("visualMode").checked=visual;$("visualIntro").classList.toggle("hidden",!visual)}
 function wave(id,on){$(id).classList.toggle("playing",on)}
 let voiceEnabled=true;
 function audioContext(){try{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(C)ctx=new C()}if(ctx&&ctx.state==="suspended")ctx.resume().catch(()=>{});return ctx}catch(e){return null}}
