@@ -16,6 +16,10 @@
 
 These three are a first pilot set covering three distinct reasoning/interaction patterns. They do **not** represent every interaction family in the 30-game catalogue. Before expanding prototype production, classify the remaining launch games by their core interaction families and identify any additional representative mechanics that require their own prototype.
 
+## 2. Full-catalogue interaction inventory
+
+[Open the 30-game interaction-family inventory](MONTISPROUT_30_GAME_INTERACTION_FAMILY_INVENTORY_v0_1.md). It classifies all 30 launch games into 22 interaction families and identifies additional representative interaction slices beyond the first three screen specifications. The inventory is a desk classification, not prototype validation or child-testing evidence.
+
 ## 2. Scope controls
 
 - Gentle Shadow Garden is mapped to CE-G05, not LS-G15. Historical LS-C01 / LS_SH_* labels are retained only for traceability.
