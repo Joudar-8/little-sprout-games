@@ -1,7 +1,7 @@
 # MontiSprout — Story Illustration Asset Map (v0.2)
 
 **Branch:** `content-production-ce-u01-v0-1`  
-**Status:** Working map only. Source assets preserved. No production app integration or final art approval is implied.
+**Status:** Working asset map. CE-S07 remains in visual production review. LS-S02 scene matching is owner-confirmed and its distinct story entry is integrated on the content-production branch; this does not imply final art, audio or release approval.
 
 This map separates the two story collections and prevents assets from being assigned by filename order alone.
 
@@ -90,7 +90,7 @@ The eight generated scene frames are in story order:
 4. Use the same scene order for English and Arabic. Do not mirror artwork where it reverses meaningful actions or spatial relationships.
 5. Keep all story text out of the image files; render text separately in the app for LTR/RTL layout.
 6. Before runtime integration, confirm final crop/aspect ratio, export dimensions, file size, character continuity, scene/story match and phone-size readability.
-7. This document is a working production map, not a sign-off. No runtime source, app catalogue, audio, or release configuration has been changed.
+7. This document remains a working production map, not a final art or release sign-off. LS-S02 runtime source and catalogue data have since been updated on the content-production branch only. No final audio recording or production release configuration has been changed.
 
 **Next visual work:** finish CE-S07 spreads 1–12 using the existing Style B references and valid candidates, then export both story sets and connect them to their manuscripts in the runtime only after review.
 
@@ -184,3 +184,16 @@ The eight current production-folder JPGs were visually inspected individually. C
 | 8 | `public/assets/stories/LS-S02/8.jpg` | A Place for One More |
 
 The numeric filenames are mapped by this table, not by an assumption that all future story folders use numeric ordering. The eight images have been visually inspected, including replacement versions of 7.jpg and 8.jpg, and are provisionally accepted for this revised scene sequence. Final editorial/native-language and art-direction sign-off remain open. This documentation update does not modify runtime code or the child-facing catalogue.
+
+
+## E. LS-S02 runtime connection record (1 January 2027)
+
+- The owner explicitly confirmed that all eight LS-S02 illustrations match their corresponding story scenes.
+- A separate runtime story entry, `story_ls_s02_seed_found_spot`, is present in `src/stories.js`; the legacy `story_little_seed` remains unchanged.
+- The eight JPGs are connected in the same order for English (en-US) and MSA Arabic (ar).
+- Localized image alternative text is supplied for both supported languages.
+- The story reader now renders the image above its corresponding page text, with responsive sizing and the existing emoji fallback for other stories.
+- LS-S02 is intentionally available only in en-US and ar until other translations are completed and reviewed.
+- A page-by-page bilingual read-aloud script is documented at `docs/content-production/LS-STORIES/LS-S02_read_aloud_audio_script_v0_1.md`.
+- The existing user-initiated Listen control remains; no autoplay has been introduced.
+- Still required before release: execute automated tests/build, browser and real-phone visual checks, native-language read-aloud review, and final recorded-audio review. A full-length generated voiceover was not produced because the connected voiceover service restricts long recordings on the current plan.
