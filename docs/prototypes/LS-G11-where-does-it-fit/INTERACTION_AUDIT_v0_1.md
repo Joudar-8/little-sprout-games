@@ -25,7 +25,7 @@
 - No physical Android device, touch-target or viewport test has been performed.
 - Arabic shaping, font fallback and punctuation require phone QA.
 - No child/caregiver formative study or educator observation has been performed.
-- The turn action uses 90-degree steps; the intended triangle orientation is therefore a 180-degree change after two taps in this prototype, not a single 90-degree turn. The UI demonstrates the discrete action and should be observed for comprehension; if the triangle's required orientation is not clear, revise the round rather than adding fine motor complexity.
+- The triangle and rectangle each require one 90-degree turn in the prototype. Confirm that the rotated outline is visually unambiguous in browser and device review; revise the round rather than adding fine-motor complexity if it is not.
 - Runtime interruption, checkpoint persistence and parent timer behaviour are not implemented in this standalone prototype.
 
 ## Scope controls
