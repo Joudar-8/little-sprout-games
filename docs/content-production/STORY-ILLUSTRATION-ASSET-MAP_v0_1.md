@@ -21,40 +21,40 @@ The storyboard defines 12 story spreads. The 20 JPGs are a mixture of character/
 | 1.jpg | Spike model sheet, earlier Style A | Character reference only | Keep as source; do not use in final spread sequence |
 | 2.jpg | Aunt Sara model sheet, earlier Style A | Character reference only | Keep as source; do not use in final spread sequence |
 | 3.jpg | Snail model sheet, earlier Style A | Character reference only | Keep as source; do not use in final spread sequence |
-| 4.jpg | Garden environment, earlier Style A | Environment reference only | Keep as source; do not use in final spread sequence |
-| 5.jpg | Spread 1 candidate, earlier Style A | Spread 1 — Morning chorus | Do not mix into the selected Style B sequence |
-| 6.jpg | Spread 4 candidate, earlier Style A | Spread 4 — Ask for help | Do not mix into the selected Style B sequence |
-| 7.jpg | Spread 8 snail reveal candidate, earlier Style A | Spread 8 — Another clue | Do not mix into the selected Style B sequence |
+| 4.jpg | Garden doorway/patio environment with watering can and puddle; earlier Style A | Environment reference only | Confirmed visually; useful composition reference, but not part of final Style B sequence |
+| 5.jpg | Spike in garden with bird on branch and flying bee; earlier Style A | Spread 1 — Morning chorus candidate | Story beat is broadly present, but Spike lacks the preferred scarf and the art style conflicts with Style B; reference only, not final |
+| 6.jpg | Aunt Sara crouches at doorway speaking with Spike; earlier Style A | Spread 4 — Ask for help candidate | Story beat is present, but both characters use Style A; reference only, not final |
+| 7.jpg | Spike discovers snail beneath a broad leaf; earlier Style A | Spread 8 — Another clue candidate | Snail is revealed, but the characters are Style A and Spike-to-snail scale is exaggerated; reference only, not final |
 | 8.jpg | Spike model sheet, preferred Style B; forest-green scarf and leaf emblem | Character reference | Preferred Spike continuity reference |
 | 9.jpg | Aunt Sara model sheet, preferred Style B | Character reference | Preferred Aunt Sara continuity reference; verify against approved design |
 | 10.jpg | Snail model sheet, preferred Style B | Character reference | Preferred snail continuity reference |
 | 11.jpg | Garden environment, preferred Style B | Shared environment reference | Preferred garden palette/layout reference |
-| 12.jpg | Scene candidate labelled for Spread 2 / 6 | Spread 2 — The change OR Spread 6 — Listen together | Ambiguous dual-use; inspect composition and select one spread only |
-| 13.jpg | Scene candidate labelled for Spread 3 / 6 | Spread 3 — A funny guess OR Spread 6 — Listen together | Ambiguous dual-use; inspect composition and select one spread only |
-| 14.jpg | Spread 7 drip scene; snail appears prematurely and scarf continuity is wrong | Spread 7 — First discovery | Reject current version; regenerate/correct without early snail reveal and restore scarf |
-| 15.jpg | Alternate Spread 7 candidate with scale discontinuity | Spread 7 — First discovery | Reject current version; regenerate with consistent character scale |
-| 16.jpg | Partial Spread 8 scene; snail not visible | Spread 8 — Another clue | Possible base only; incomplete as the required snail reveal |
-| 17.jpg | Aunt Sara rendered as an anthropomorphic otter/bear | None | Reject; character identity is wrong |
-| 18.jpg | Ladybug scene where the story requires a resting bee | Spread 10 — More sounds | Reject; replace ladybug with the bee resting beneath a broad leaf |
-| 19.jpg | Bird scene candidate, but resting bee is missing | Spread 10 or 11 | Incomplete; can be reused only after adding the resting bee and confirming beat |
-| 20.jpg | Closing scene candidate | Spread 12 — A quiet answer | Candidate; verify Spike, Aunt Sara, snail and garden continuity before approval |
+| 12.jpg | Aunt Sara crouches beside scarf-wearing Spike in the garden; both look upward/outward | Possible Spread 6 — Listen together | Fresh visual check: calm, coherent Style B scene; no clear visual evidence of the missing sounds or a distinct sound source. Use only as a possible listening pause, not Spread 2 by default |
+| 13.jpg | Aunt Sara and scarf-wearing Spike crouch beside a plant, looking toward the garden | Possible Spread 6 — Listen together | Fresh visual check: no watering can is visible, so it does not illustrate Spread 3's holiday guess. Could serve as a second listening composition, but do not use both 12 and 13 in the sequence without a distinct narrative need |
+| 14.jpg | Aunt Sara and Spike watch a drop fall from a leaf; snail is already visible in the distant background | Spread 7 — First discovery candidate | Fresh visual check confirms the snail reveal is premature for Spread 7. Reject for the final sequence; preserve as source reference |
+| 15.jpg | Aunt Sara and Spike watch a water drop on a broad leaf; no snail visible | Spread 7 — First discovery candidate | Better continuity than 14, but the required puddle/landing moment is not clearly shown. Not production-ready; may guide a corrected image |
+| 16.jpg | Aunt Sara and scarf-wearing Spike sit together in the garden; no snail visible | Possible Spread 6 or 11 | Fresh visual check: a calm two-shot, but it does not show the snail reveal or a clear sound-source discovery. Candidate only after story-beat decision |
+| 17.jpg | Snail and Spike in foreground; background Aunt Sara is rendered with an animal-like muzzle/ears rather than the approved human design | None | Fresh visual check confirms character-identity failure; reject |
+| 18.jpg | Human Aunt Sara and Spike examine a small ladybug on a leaf | None | Fresh visual check confirms the ladybug substitution; Spread 10 requires a resting bee. Reject for this story beat |
+| 19.jpg | Aunt Sara and Spike look toward a distant blue bird on the fence; a water drop is also visible; no bee is present | Possible Spread 10 or 11 | Fresh visual check: bird is clear and distant, but the required resting bee under a broad leaf is absent. Incomplete; not final |
+| 20.jpg | Warm closing composition with human Aunt Sara, scarf-wearing Spike and leaf-hat snail in the garden | Spread 12 — A quiet answer | Fresh visual check: strongest current closing candidate; characters and style are coherent. The four closing sound cues are not all depicted literally, so approve only as a warm closing illustration, with cues carried by narration/audio |
 
 ### CE-S07 storyboard-to-art coverage
 
 | Spread | Required story beat | Current source coverage | Action |
 |---:|---|---|---|
-| 1 | Morning chorus: bird, leaves, bee, Spike | 5.jpg (Style A) | Create/choose a Style B final; use 8.jpg and 11.jpg as references |
-| 2 | Garden seems quiet; Spike tilts one ear | 12.jpg possible | Inspect; ensure calm daylight and no ominous mood |
-| 3 | Spike's holiday guess and watering can | 13.jpg possible | Inspect; watering can and comic detective beat must be clear |
-| 4 | Spike asks Aunt Sara for help at doorway | 6.jpg (Style A) | Create/choose Style B final using 9.jpg reference |
-| 5 | Heard vs guessed | No confirmed match | Create a clear two-shot; no written labels embedded in art |
-| 6 | Spike and Aunt Sara listen together | 12.jpg or 13.jpg possible | Do not reuse an image already assigned to another spread; create if ambiguous |
-| 7 | Water drip from leaf into puddle | 14.jpg / 15.jpg defective | Regenerate; no snail visible yet |
-| 8 | Leaf rustles; snail revealed beneath leaf hat | 7.jpg Style A / 16.jpg incomplete | Create/choose Style B final with snail visible and correct scale |
-| 9 | Snail tummy joke; Spike giggles | No confirmed match | Create |
-| 10 | Distant bird; bee resting beneath broad leaf | 18.jpg incorrect / 19.jpg incomplete | Regenerate with bird and resting bee; no ladybug |
-| 11 | Spike understands softer/farther/resting sounds | No confirmed match | Create clear composition with Spike indicating sound sources and Aunt Sara sharing the moment |
-| 12 | Warm closing chorus: drip, rustle, tweet, tummy rumble | 20.jpg candidate | Inspect and approve only if all required characters and cues are present |
+| 1 | Morning chorus: bird, leaves, bee, Spike | 5.jpg has the correct broad beat but is Style A | Create a Style B final using 8.jpg and 11.jpg as references; do not use 5.jpg in final sequence |
+| 2 | Garden seems quiet; Spike tilts one ear | No confirmed match | Create a dedicated calm scene with Spike noticing the quiet; 12.jpg is not specific enough to carry this beat |
+| 3 | Spike's holiday guess and watering can | No confirmed match; 13.jpg has no visible watering can | Create a Style B scene with the ordinary watering can clearly present; no anthropomorphic can |
+| 4 | Spike asks Aunt Sara for help at doorway | 6.jpg has the right action but is Style A | Create a Style B final using 8.jpg and 9.jpg as character references |
+| 5 | Heard vs guessed | No confirmed match | Create a Style B two-shot with a clear visual distinction between heard observation and imagined guess; no written labels embedded in art |
+| 6 | Spike and Aunt Sara listen together | 12.jpg, 13.jpg or 16.jpg are possible calm two-shots | Select at most one only if its crop and character gaze support the text; otherwise create a clearer listening scene with visible sound-source direction |
+| 7 | Water drip from leaf into puddle | 14.jpg has premature snail; 15.jpg has drop but no clear puddle | Create a corrected Style B scene showing the droplet falling into a small puddle, with no snail visible anywhere |
+| 8 | Leaf rustles; snail revealed beneath leaf hat | 7.jpg has correct reveal but Style A and scale issue; 14.jpg reveals snail too early; 16.jpg has no snail | Create a Style B reveal scene with snail clearly under the leaf, at believable scale, and Spike noticing it |
+| 9 | Snail tummy joke; Spike giggles | No confirmed match | Create a Style B scene with the snail matter-of-fact and Spike warmly amused; keep the humour gentle |
+| 10 | Distant bird; bee resting beneath broad leaf | 19.jpg has distant bird but no bee; 18.jpg has ladybug | Create a Style B scene showing the distant bird and a clearly resting bee beneath a broad leaf; no ladybug and no buzzing visual effect |
+| 11 | Spike understands softer/farther/resting sounds | No confirmed match; 19.jpg could suggest distant bird but lacks the resting bee and clear synthesis | Create a clear Style B composition where Spike notices distinct sources and Aunt Sara shares the discovery without lecturing |
+| 12 | Warm closing chorus: drip, rustle, tweet, tummy rumble | 20.jpg | Keep as the strongest closing illustration candidate; show the four sound cues through separate narration/audio beats, not necessarily extra visual clutter |
 
 **Art direction:** use Style B as the continuity target (images 8–20 where valid). Do not combine Style A and Style B in the final reading sequence. Keep Spike's forest-green scarf with leaf emblem consistent. Aunt Sara must remain human and match her approved character reference. The snail has a beige body, chestnut spiral shell and green leaf hat. Spread 10 requires a bee resting beneath a broad leaf, not a ladybug.
 
@@ -97,7 +97,7 @@ The eight generated scene frames are in story order:
 
 ## D. CE-S07 manuscript-to-audio consistency check (v0.2)
 
-This section was checked against the CE-S07 English and MSA manuscript and the 12-spread storyboard. It does not certify the visual contents of the JPGs; the image inventory above remains a provisional mapping based on the earlier audit and must receive a fresh visual check before approval.
+This section was checked against the CE-S07 English and MSA manuscript and the 12-spread storyboard. The source-image inventory has now also received a fresh visual check of all 20 JPG files on the GitHub branch; the decisions below distinguish visual observations from final art approval.
 
 | Story moment | Required visual/audio treatment | Production guardrail |
 |---|---|---|
@@ -121,8 +121,35 @@ This section was checked against the CE-S07 English and MSA manuscript and the 1
 
 ### Verification still required
 
-1. Re-open all 20 JPGs from the GitHub source folder and visually verify each filename against the inventory.
-2. Select no more than one final image per spread; do not assign 12 and 13 to two spreads unless each has a distinct, approved crop/scene.
-3. Reject or replace 14, 15, 17 and 18 unless corrected versions are supplied; treat 16 and 19 as incomplete until the missing story beat is visible.
-4. Confirm image 20 contains the required closing characters and visual cues before using it.
-5. Obtain art-direction approval for one coherent Style B sequence before export to `public/assets/stories/CE-S07/`.
+1. All 20 source JPGs were opened and visually checked against their filenames on the current branch.
+2. Images 1–7 are the earlier Style A set; images 8–20 are the preferred Style B set, but Style B does not mean every image is story-ready.
+3. Images 12, 13 and 16 are similar listening/two-shot candidates; choose at most one for Spread 6 unless a distinct sequence role is justified.
+4. Image 14 is rejected for Spread 7 because the snail is already visible; image 15 is not final because the drop-to-puddle action is unclear.
+5. Image 17 is rejected because Aunt Sara appears animal-like; image 18 is rejected for Spread 10 because it shows a ladybug rather than the required resting bee.
+6. Image 19 is incomplete for Spread 10 because the resting bee is absent. Image 20 is the strongest closing candidate but does not literally show every closing sound cue.
+7. Obtain art-direction approval for a coherent Style B sequence and create the missing/corrected spreads before export to `public/assets/stories/CE-S07/`.
+
+
+## E. Fresh visual audit — 20 GitHub source images
+
+**Audit date:** 1 January 2027  
+**Scope:** direct visual inspection of each file from `docs/design-source/CE-S07/1.jpg` through `20.jpg` on branch `content-production-ce-u01-v0-1`.  
+**Outcome:** source inventory corrected; no source JPG was changed, exported or promoted to production.
+
+### Confirmed findings
+
+- Images 1–3 are model sheets in the earlier, more realistic Style A: Spike without scarf, human Aunt Sara in a mustard cardigan, and the leaf-hat snail.
+- Image 4 is a garden/doorway environment reference with a watering can and puddle, also in Style A.
+- Images 5–7 are Style A story candidates: 5 has Spike, bird and flying bee; 6 shows Aunt Sara speaking with Spike at the doorway; 7 reveals the snail under a leaf but has a noticeably oversized Spike relative to the snail.
+- Images 8–11 establish the preferred Style B references: scarf-wearing Spike, human Aunt Sara, leaf-hat snail and garden environment.
+- Images 12, 13 and 16 are calm Aunt Sara/Spike garden two-shots. They are visually similar in narrative function and should not be used redundantly without a clear scene progression.
+- Image 14 shows a water drop and a puddle, but the snail is already visible in the background. This breaks the reveal order because the snail should not appear until Spread 8.
+- Image 15 shows a drop on a broad leaf and has no visible snail, but the required drop-into-puddle action is not clearly represented.
+- Image 17 includes the snail and Spike, but the background figure intended as Aunt Sara is animal-like rather than the established human character. Reject.
+- Image 18 clearly depicts a ladybug; the manuscript requires a bee resting beneath a broad leaf in Spread 10. Reject for this story.
+- Image 19 shows a distant bird and a water drop, but no resting bee. Incomplete for Spread 10.
+- Image 20 is a coherent, warm Style B closing composition with human Aunt Sara, scarf-wearing Spike and the snail. It is the strongest closing candidate; the four sound cues can be carried by narration/audio rather than crowding the illustration.
+
+### Production decision
+
+The 20 images are a mixture of references, alternate candidates and defective/incomplete scenes. They do **not** yet form a complete 12-spread illustrated story. Keep all originals untouched. Commission or generate corrected Style B scenes for the uncovered beats, then perform a sequence-level review for character continuity, scale, focal clarity, child readability and story order. Only after that review should selected images be copied into `public/assets/stories/CE-S07/`.
