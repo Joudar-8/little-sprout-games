@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LS-G07 — Pattern Train</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#29382f;background:#f4f7f0}*{box-sizing:border-box}body{margin:0;padding:12px}main{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.sub{color:#66776a;font-size:.9rem}h1{font-size:clamp(1.4rem,4vw,2rem);margin:.3rem 0}.panel{background:white;border:1px solid #dce5da;border-radius:22px;padding:clamp(14px,4vw,24px);margin-top:14px}.progress{display:flex;gap:7px;margin:12px 0}.dot{width:11px;height:11px;border-radius:50%;background:#d6ded5}.dot.on{background:#548967}.prompt{text-align:center;font-size:clamp(1.1rem,3vw,1.35rem);font-weight:700;margin:12px 0}.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;align-items:center;margin:20px 0}.slot{min-width:0;aspect-ratio:1/1;border:2px solid #d9e3d8;border-radius:15px;background:#f8faf6;display:grid;place-items:center;position:relative}.slot.missing{border:3px dashed #7b9b81;background:#f1f7f0}.slot span{font-size:clamp(1.8rem,8vw,3.2rem);line-height:1}.slot small{position:absolute;bottom:3px;color:#718073;font-size:.65rem}.choices{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:15px 0}.choice{width:min(34vw,130px);aspect-ratio:1;border:3px solid #d9e3d8;background:#fbfcfa;border-radius:18px;display:grid;place-items:center;font-size:clamp(2rem,10vw,3.5rem);min-height:90px}.choice:focus-visible,button:focus-visible{outline:3px solid #2e6946;outline-offset:3px}.choice[aria-pressed=true]{border-color:#548967;background:#edf5ed}button{font:inherit;border:0;border-radius:15px;padding:12px 18px;min-height:48px;background:#dce9df;color:#20382c;font-weight:650;cursor:pointer}.primary{background:#35694b;color:white}.status{text-align:center;min-height:48px;padding:8px;color:#4b6552;font-weight:600}.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.note{text-align:center;color:#6b786e;font-size:.82rem;margin-top:12px}[dir=rtl] .top{flex-direction:row-reverse}@media(max-width:420px){body{padding:8px}.track{gap:4px}.slot{border-radius:10px}.slot span{font-size:clamp(1.5rem,7vw,2.4rem)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style></head><body><main><div class="top"><div><div class="sub">MontiSprout · PT-06</div><h1 id="title">Pattern Train</h1></div><button id="language">العربية</button></div><section class="panel"><div class="progress" id="progress"></div><div class="prompt" id="prompt">Can you help the train continue its pattern?</div><div class="track" id="track"></div><div class="status" id="status" aria-live="polite">Look at the repeating pair.</div><div class="choices" id="choices"></div><div class="controls" id="controls"><button class="primary" id="start">Let's play</button></div><div class="note" id="note">Look, notice the pair, and choose what comes next.</div></section></main>
+<script>
+(()=>{
+const rounds=[
+ {a:'🟥',b:'🔵',name:'shapes'},
+ {a:'⚪',b:'🔺',name:'geometry'},
+ {a:'🍃',b:'🌼',name:'nature'}
+];
+const words={
+ en:{title:'Pattern Train',prompt:'What comes next?',ready:'Look at the repeating pair.',start:"Let's play",model:'Watch: A, B, A, B. The pair repeats.',choose:'Choose the next carriage.',wrong:'Not this one. Look at the pair again.',right:'Yes! The pair repeats: A, B.',next:'Next pattern',finish:'You continued every pattern!',replay:'Play again',a:'First',b:'Next',lang:'العربية',optional:'',shape:'Shapes',geo:'Shapes',nature:'Nature'},
+ ar:{title:'قطار الأنماط',prompt:'ماذا يأتي بعد ذلك؟',ready:'انظر إلى الزوج المتكرر.',start:'لنلعب',model:'شاهد: أ، ب، أ، ب. يتكرر الزوج.',choose:'اختر العربة التالية.',wrong:'ليست هذه. انظر إلى الزوج مرة أخرى.',right:'أحسنت! يتكرر الزوج: أ، ب.',next:'النمط التالي',finish:'أكملتَ جميع الأنماط!',replay:'العب مرة أخرى',a:'الأول',b:'التالي',lang:'English',shape:'أشكال',geo:'أشكال',nature:'الطبيعة'}
+};
+let lang='en',idx=-1,phase='welcome',chosen=null;
+const $=id=>document.getElementById(id),t=k=>words[lang][k];
+function render(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ $('title').textContent=t('title');$('language').textContent=t('lang');
+ $('prompt').textContent=phase==='welcome'?t('prompt'):phase==='finish'?t('finish'):phase==='demo'?t('model'):t('choose');
+ $('status').textContent=phase==='welcome'?t('ready'):phase==='demo'?t('model'):phase==='finish'?t('finish'):t('choose');
+ $('progress').innerHTML=rounds.map((_,i)=>'<span class="dot '+(i<=idx?'on':'')+'"></span>').join('');
+ const track=$('track');track.innerHTML='';
+ if(idx>=0&&idx<3){const r=rounds[idx];[r.a,r.b,r.a,r.b,'?'].forEach((v,i)=>{const s=document.createElement('div');s.className='slot'+(i===4?' missing':'');const sp=document.createElement('span');sp.textContent=v;s.appendChild(sp);if(i===4){const sm=document.createElement('small');sm.textContent='?';s.appendChild(sm)}track.appendChild(s)})}
+ $('choices').innerHTML='';$('controls').innerHTML='';
+ if(phase==='welcome')button('start',t('start'),()=>{idx=0;phase='demo';render()},true);
+ if(phase==='demo')button('demoNext',t('start'),()=>{phase='play';render()},true);
+ if(phase==='play'){
+  const r=rounds[idx];
+  const options=idx===1?[['b',r.b],['a',r.a]]:[['a',r.a],['b',r.b]];options.forEach(([key,v])=>{const b=document.createElement('button');b.className='choice';b.textContent=v;b.setAttribute('aria-label',key==='a'?t('a'):t('b'));b.onclick=()=>answer(key);$('choices').appendChild(b)});
+ }
+ if(phase==='answered')button('continue',idx===2?t('finish'):t('next'),advance,true);
+ if(phase==='finish')button('replay',t('replay'),()=>{idx=-1;phase='welcome';render()},true);
+}
+function button(id,label,fn,primary){const b=document.createElement('button');b.id=id;b.textContent=label;if(primary)b.className='primary';b.onclick=fn;$('controls').appendChild(b)}
+function answer(v){const r=rounds[idx],correct=idx===0?'a':'a';if(v!==correct){$('status').textContent=t('wrong');return}
+ $('status').textContent=t('right');phase='answered';render();$('status').textContent=t('right');
+}
+function advance(){if(idx===2){phase='finish'}else{idx++;phase='demo'}render()}
+$('language').onclick=()=>{lang=lang==='en'?'ar':'en';render()};
+render();
+})();
+</script></body></html>
