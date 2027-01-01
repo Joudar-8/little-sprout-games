@@ -7,15 +7,15 @@
 
 ## 1. Finding
 
-The current screen-state specification and the approved bilingual master content package do not describe the same first measurement dataset.
+The original v0.1 screen-state specification used Path A = 4 units, Path B = 6 units and a deferred Path C = 5 units. That conflicted with the controlled content sources:
 
 | Source | Dataset / sequence |
 |---|---|
 | Bilingual master package v0.2 | Path lengths 3, 4, 5 and 6; comparison pairs 3 vs 5, then 4 vs 4 |
 | Curious Explorer production handoff | Same content bank: 3, 4, 5 and 6; comparison pairs 3 vs 5 and 4 vs 4 |
-| Current CE-G03 screen-state specification | Path A = 4 units; Path B = 6 units; Path C = 5 units, with C deferred |
+| Original CE-G03 screen-state specification v0.1 | Path A = 4 units; Path B = 6 units; Path C = 5 units, with C deferred |
 
-The current screen-state specification therefore does not faithfully represent the comparison sequence in the master package and production handoff. This is a content-to-screen traceability issue, not a subject-review gap.
+The discrepancy was in the screen specification, not in the master content package or production handoff. It was corrected in screen-state specification v0.2.
 
 ## 2. Why it matters
 
@@ -46,9 +46,9 @@ The 4-versus-6-only screen dataset was not retained. The 6-unit path remains in 
 
 ## 5. Placement interaction recommendation
 
-The current documents contain a second ambiguity: the handoff says to snap footprints to the next valid position, while the screen specification says the child chooses a placement region and snapping must not hide the child's decision.
+The original documents contained a second ambiguity: the handoff said to snap footprints to the next valid position, while the screen specification did not fully define how the child's placement choice would be preserved. The updated handoff and screen specification now use the same tap-first rule.
 
-Recommended tap-first behaviour:
+Tap-first behaviour now specified in both the handoff and screen-state document:
 
 - The child selects a footprint from the tray.
 - The child taps the intended next position along the path.
@@ -63,7 +63,7 @@ This keeps the child's placement decision while allowing alignment assistance.
 
 The current screen specification includes MG-S06 in the first-prototype core but also says its inclusion depends on sequence testing. The interaction specification gives the repair round its own screen and purpose.
 
-Recommended first-prototype scope: **defer the repair round from the first prototype**. First validate the core measurement loop and comparison using the approved 3-vs-5 and 4-vs-4 pairs. Add the repair round as a separate optional extension only if the core task is understood and the extra round does not make the session too long.
+Applied first-prototype scope: **defer the deliberate repair round from the first prototype**. First validate the core measurement loop and comparison using the approved 3-vs-5 and 4-vs-4 pairs. Add the repair round as a separate optional extension only if the core task is understood and the extra round does not make the session too long.
 
 This does not remove gap/overlap feedback from ordinary placement. It only defers the deliberately pre-constructed flawed-row challenge.
 
