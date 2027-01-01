@@ -1,15 +1,15 @@
 # MontiSprout — Three-Game Visual Design System (v0.1)
 
 **Branch:** `content-production-ce-u01-v0-1`  
-**Status:** E0 visual-direction proposal for owner review. This is a specification, not approved brand artwork, a visual mockup, a Figma file, a clickable prototype or production UI.
+**Status:** Visual-direction reference for design review. This is a specification, not approved brand artwork, a visual mockup, a Figma file, a clickable prototype or production UI. Specialist review of subject areas is owner-confirmed as completed.
 
 ## 1. Purpose and design position
 
-This system establishes a coherent visual language for three different learning experiences:
+This system preserves visual-direction work for two current launch-game design directions and one reserve concept:
 
-- **The Gentle Shadow Garden** — noticing light, object position and shadow size.
+- **The Gentle Shadow Garden / CE-G05 Shadow Scientists** — noticing light, object position and shadow size.
 - **The Measuring Garden** — measuring and comparing lengths with equal informal units.
-- **Map Makers — The Helpful Route** — reading a simple map and planning a route.
+- **Map Makers — The Helpful Route** — reserve/future concept only; outside the 30-game launch scope.
 
 The games should feel like parts of one thoughtful children's product, but they must not look like the same game with different backgrounds. Each visual identity should communicate its learning task at a glance.
 
@@ -164,7 +164,7 @@ Character designs are not created or approved by this specification.
 
 ## 7. Game-specific visual identities
 
-### 7.1 The Gentle Shadow Garden — light, object and shadow
+### 7.1 Gentle Shadow Garden — CE-G05 Shadow Scientists: light, object and shadow
 
 **Visual mood:** quiet morning garden, warm daylight, uncluttered and observational.
 
@@ -174,7 +174,7 @@ Character designs are not created or approved by this specification.
 1. Light source.
 2. One familiar object between light source and receiving surface.
 3. Clearly visible shadow on the surface.
-4. Three large position choices when the child is asked to act.
+4. Two large prediction choices (larger / smaller shadow), with an optional separate neutral “Not sure” control.
 
 **Geometry and science constraints:**
 - Keep the light source and receiving surface fixed during the core comparison.
@@ -185,7 +185,7 @@ Character designs are not created or approved by this specification.
 - Keep the object and shadow visually linked; use consistent orientation and scale cues.
 - Any final illustration must be checked against the actual geometry before use in child-facing teaching.
 
-**Screen treatment:** use one large central stage. Position choices should be three large, evenly spaced touch zones. Do not introduce a slider in v0.1.
+**Screen treatment:** use one large central stage. Show two large, equally weighted prediction cards for larger and smaller shadow. If included, “Not sure” is a separate neutral text control, not a third scored card. Do not introduce a slider in v0.1.
 
 **Motion:** a short, smooth object movement followed by the shadow changing. Avoid flashing or exaggerated elastic motion. Provide a reduced-motion transition (crossfade or static before/after state).
 
@@ -213,7 +213,7 @@ Character designs are not created or approved by this specification.
 
 **Motion:** tile placement is short and deliberate. A misplaced tile can return gently to the tray or remain available for correction. No snapping animation that hides a gap/overlap before the child can notice it.
 
-### 7.3 Map Makers — The Helpful Route
+### 7.3 Map Makers — The Helpful Route (reserve/future concept; outside launch scope)
 
 **Visual mood:** friendly illustrated park/mini-village map, viewed from directly above; exploration without urgency.
 
