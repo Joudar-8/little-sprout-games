@@ -10,15 +10,15 @@
 
 | Order | Candidate | Why this order | Prototype scope |
 |---:|---|---|---|
-| 1 | The Gentle Shadow Garden (LS 3–4) | Existing isolated concept work and control comparison already exist | One object, one fixed surface, one shadow feature |
-| 2 | The Measuring Garden (CE 4–5) | Clear, observable measurement gap; low technical complexity | One path, then fair comparison of two paths |
-| 3 | Map Makers — The Helpful Route (LB 5–6) | Valuable spatial-planning gap, but map comprehension and multiple valid paths need careful validation | One destination, then one obstacle and route revision |
+| 1 | The Gentle Shadow Garden — CE-G05 Shadow Scientists (4–5) | Existing isolated concept work and control comparison already exist; owner mapping approved 2027-01-01 | One object, one fixed surface, one shadow feature; legacy draft label LS-C01 retained only for traceability |
+| 2 | The Measuring Garden — CE-G03 Measure With Footprints (4–5) | Owner confirmed this as the working prototype direction for CE-G03 on 2027-01-01 | One path, then fair comparison of two paths; not a geometry game |
+| 3 | Map Makers — The Helpful Route (reserve/future; not launch scope) | Owner confirmed reserve status on 2027-01-01; no prototype work is authorised by that decision | Preserve concept notes only; any future prototype requires separate scope approval |
 
 Do not prototype all stages at once. The first prototype should test the core learning action, not the full game catalogue.
 
 ---
 
-# 2. Prototype LS-C01 — The Gentle Shadow Garden
+# 2. Gentle Shadow Garden — CE-G05-linked prototype (legacy draft label: LS-C01)
 
 ## Learning question
 
@@ -97,7 +97,7 @@ A correct choice alone is not evidence of learning.
 
 ---
 
-# 3. Prototype CE-C01 — The Measuring Garden
+# 3. The Measuring Garden — CE-G03-linked prototype (legacy draft label: CE-C01)
 
 ## Learning question
 
@@ -183,7 +183,7 @@ These values are internal prototype parameters. The child sees the path and tile
 
 ---
 
-# 4. Prototype LB-C01 — Map Makers: The Helpful Route
+# 4. Map Makers — The Helpful Route (reserve/future concept; legacy draft label: LB-C01)
 
 ## Learning question
 
