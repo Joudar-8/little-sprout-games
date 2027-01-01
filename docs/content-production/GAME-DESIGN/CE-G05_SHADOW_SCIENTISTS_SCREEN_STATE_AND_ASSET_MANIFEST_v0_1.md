@@ -30,7 +30,9 @@ This document consolidates the screen states and asset requirements for the firs
 | SH-S02 — Guided observation | Teach the causal relationship before prediction | Same scene; two stable object positions; shadow grows as object approaches light | Watch; optionally replay; continue | Demonstration completes |
 | SH-S03 — Prediction | Invite a supported prediction | Scene reset to initial position; two large silhouette outcomes: larger / smaller | Choose either outcome or replay | First valid choice is stored for this round |
 | SH-S04 — Observe and compare | Reveal the physical result without judging the child | Same geometry and movement as SH-S02; observed shadow becomes larger | Watch; replay; continue | Reveal completes |
-| SH-S05 — Transfer | Check whether the relationship is noticed with a second familiar object | Ball replaces watering can; light and surface remain fixed | Watch a short demonstration, predict, observe | Transfer round completes; no mastery claim |
+| SH-S05A — Transfer demonstration | Introduce the second object without changing the physical model | Ball replaces watering can; same light, surface, lane and two positions | Watch or replay the ball demonstration | Demonstration completes |
+| SH-S05B — Transfer prediction | Invite a second, unscored prediction | Ball at the same initial position; larger / smaller choices plus separate “Not sure” | Choose a prediction, choose “Not sure”, or replay | One response is recorded for this round; “Not sure” is neutral |
+| SH-S05C — Transfer reveal | Show the observed result with the ball | Same geometry; ball moves closer to light and its shadow grows | Watch, replay, then continue | Reveal completes; no mastery claim |
 | SH-S06 — Finish | Provide a natural stopping point | Calm completion illustration and short recap | Finish for now or explore again | Exit safely or restart |
 
 ### 2.1 Global system states
@@ -62,9 +64,9 @@ This document consolidates the screen states and asset requirements for the firs
 ### SH-S03 — Prediction
 - Reset to the exact initial geometry used in the demonstration.
 - Present two large choices: **larger shadow** and **smaller shadow**.
-- If included, show **Not sure** as a separate neutral text control, not as a third scored answer.
+- Show **Not sure** as a separate neutral text control, not as a third scored answer. This is part of the baseline interaction, not an optional asset.
 - Do not use colour as the only distinguishing cue.
-- “Not sure” may be offered as a non-scored continuation choice if supported by the final content design.
+- Either prediction proceeds to observation; “Not sure” proceeds without storing a scored prediction.
 - Either prediction proceeds to the observation; neither is treated as failure.
 
 ### SH-S04 — Observe and compare
@@ -73,11 +75,23 @@ This document consolidates the screen states and asset requirements for the firs
 - Avoid “wrong”, red crosses, sad faces, negative sounds or forced retry.
 - The child may continue without repeating the prediction.
 
-### SH-S05 — Transfer
+### SH-S05A — Transfer demonstration
 - Replace the watering can with a ball silhouette.
 - Keep the same light, surface, lane and two stable positions.
-- Treat the response as a transfer opportunity, not a scored assessment.
-- A single answer must not unlock/lock content or label mastery.
+- Demonstrate the ball moving closer to the light and its shadow growing.
+- Allow replay; do not ask for a prediction during the demonstration.
+
+### SH-S05B — Transfer prediction
+- Return the ball to the exact initial position used in its demonstration.
+- Present two large visual choices: **larger shadow** and **smaller shadow**.
+- Include **Not sure** as a separate neutral continuation control, consistent with the CE-G05 handoff and interaction specification.
+- A prediction is stored only for this temporary round; “Not sure” is not a scored response.
+- Replay remains available.
+
+### SH-S05C — Transfer reveal
+- Repeat the same ball movement and geometry shown in SH-S05A.
+- Describe the observed change neutrally, without a mastery label or penalty.
+- A single response must not unlock/lock content or label mastery.
 
 ### SH-S06 — Finish
 - Recap the observation in one short sentence.
@@ -135,11 +149,13 @@ This document consolidates the screen states and asset requirements for the firs
 | Start | SH-S01 | SH-S02 | Start only once; prevent duplicate transitions |
 | Demonstration completes | SH-S02 | SH-S03 | Store no mastery inference |
 | Replay | SH-S02 / SH-S03 / SH-S04 | Same state | Restore deterministic starting geometry |
-| Prediction selected | SH-S03 | SH-S04 | Store one response for the round; no score or penalty |
-| Reveal completes | SH-S04 | SH-S05 | Keep the same physics parameters |
-| Transfer completes | SH-S05 | SH-S06 | Offer a natural stopping point |
+| Prediction selected | SH-S03 | SH-S04 | Store one temporary response for the round; “Not sure” stores no scored prediction |
+| Reveal completes | SH-S04 | SH-S05A | Keep the same physics parameters |
+| Transfer demonstration completes | SH-S05A | SH-S05B | Reset the ball to the authored initial position |
+| Transfer prediction selected | SH-S05B | SH-S05C | Store one temporary response; “Not sure” remains neutral |
+| Transfer reveal completes | SH-S05C | SH-S06 | Offer a natural stopping point |
 | Explore again | SH-S06 | SH-S01 | Reset temporary round state safely |
-| App interrupted | Any active state | Paused | Resume at the last safe boundary |
+| App interrupted | Any active state | Paused | Resume at the last safe screen boundary. If interruption occurs during a movement animation, restart that animation from its authored start; if it occurs after a prediction but before reveal, retain the temporary response and resume at the reveal. Do not write child-level response data to persistent storage. |
 | Asset/animation failure | Active state | Recoverable fallback | Never display physically contradictory geometry |
 
 ## 8. Acceptance checklist for design review
@@ -153,9 +169,15 @@ This document consolidates the screen states and asset requirements for the firs
 - [ ] Reduced-motion and muted modes preserve the task's meaning.
 - [ ] LTR and RTL layouts preserve the physical scene and logical controls.
 - [ ] The second object is a genuine transfer example, not a trick question.
+- [ ] The “Not sure” control is present as a neutral, non-scored choice in both prediction rounds.
+- [ ] The first prototype uses large fixed tap choices (larger / smaller / Not sure); the slider alternative is not included in the same prototype or child session.
 - [ ] No child analytics, timers, scores or punitive mechanics are introduced.
 - [ ] Asset list and screen-state table match the existing CE-G05 handoff and interaction specification.
 
-## 9. Review boundary and next step
+## 9. Prototype interaction variant
+
+The first low-fidelity prototype should use the recommended **large fixed tap choices**: larger, smaller and a separate neutral “Not sure” control. Do not include the slider variant in the same prototype or child session. The slider may be considered later as a separate comparative prototype only if the fixed-tap interaction reveals a genuine usability issue.
+
+## 10. Review boundary and next step
 
 This is a screen-state and asset-list specification, not a visual design, clickable prototype or implementation. The next step is a design review of this document against the CE-G05 production handoff and specialist-reviewed content. Only after that review should a separate low-fidelity clickable prototype be prepared. No runtime catalogue, game ID, database, Firebase, artwork, recording or release changes are authorised here.
