@@ -72,7 +72,7 @@ Owner approval is not being used as a substitute: the owner confirms the subject
 
 PO-01 to PO-05 are recorded as approved. The next planning sequence is:
 1. Keep the 30-game launch scope and existing specialist-reviewed content intact.
-2. Complete final consistency checks on the reconciled CE-G03 specification and resolve LB-G04's deterministic spatial rules.
+2. Complete final consistency checks on the reconciled CE-G03 and LB-G04 specifications.
 3. Confirm representative prototype coverage using the 30-game interaction-family inventory; do not assume three prototypes cover every mechanic.
 4. Obtain separate product-owner authorisation before clickable prototyping.
 5. Prototype and test one representative interaction at a time; do not build all 30 in parallel.
@@ -121,6 +121,6 @@ This records the owner's confirmation that specialist reviews took place. It doe
 
 ## 8. Next authorised planning step
 
-The first screen-state and asset-list specifications are prepared for CE-G05, CE-G03 and LB-G04. CE-G05's main screen clarifications are recorded; CE-G03's dataset and interaction details have been reconciled to the approved 3-vs-5 then 4-vs-4 sequence; LB-G04 still needs deterministic spatial rules. The 30-game interaction-family inventory identifies 22 families and recommends a staged portfolio of up to 14 representative game slices. Complete the remaining desk checks, then confirm representative coverage and obtain separate authorisation before clickable prototyping. Prototype one representative interaction at a time; do not build all 30 in parallel.
+The first screen-state and asset-list specifications are prepared for CE-G05, CE-G03 and LB-G04. CE-G05's main screen clarifications are recorded; CE-G03's dataset and interaction details have been reconciled to the approved 3-vs-5 then 4-vs-4 sequence; LB-G04's deterministic spatial rules are recorded, including edge-connected paths and the separate Quiet/Noisy Play Areas. The 30-game interaction-family inventory identifies 22 families and recommends a staged portfolio of up to 14 representative game slices. Complete the remaining desk checks, then confirm representative coverage and obtain separate authorisation before clickable prototyping. Prototype one representative interaction at a time; do not build all 30 in parallel.
 
 Clickable prototypes, artwork/audio production, runtime changes and implementation remain gated by the relevant subsequent reviews and approvals.
