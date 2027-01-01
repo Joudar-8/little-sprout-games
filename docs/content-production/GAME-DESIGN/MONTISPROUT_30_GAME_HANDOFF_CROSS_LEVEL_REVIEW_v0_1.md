@@ -200,4 +200,4 @@ Do not close a review item merely because a document mentions it. Close it only 
 
 **Document status:** E1 cross-level desk-review synthesis.  
 **Launch scope remains:** 30 games, 10 per level.  
-**Next gate:** Screen-state and asset-list specifications for representative launch games, followed by design review. DR-08 accessibility/device validation, DR-09 child/caregiver formative review and DR-10 engineering readiness remain open.
+**Next gate:** Review the prepared screen-state and asset-list specifications for CE-G05, CE-G03 and LB-G04, then classify the full 30-game launch catalogue by interaction family. DR-08 accessibility/device validation, DR-09 child/caregiver formative review and DR-10 engineering readiness remain open.
