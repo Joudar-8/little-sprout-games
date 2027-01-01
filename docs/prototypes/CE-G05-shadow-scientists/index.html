@@ -181,7 +181,7 @@ function next(){
  if(stage===3){stage=4;choice=null;render();animate("ball");return}
  if(stage===4){stage=5;render();return}
  if(stage===6){stage=7;render();return}
- if(stage===7){stage=0;choice=null;render()}
+ if(stage===7){const done=document.createElement("p");done.className="note";done.textContent=lang==="en"?"Finished for now. You can close this page.":"انتهيت الآن. يمكنك إغلاق هذه الصفحة."; $("actions").innerHTML=""; $("actions").append(done)}
 }
 $("replayBtn").onclick=()=>{
  if(stage===1||stage===2||stage===3)animate("can");
