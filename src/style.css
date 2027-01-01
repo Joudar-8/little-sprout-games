@@ -1693,6 +1693,19 @@ dialog::backdrop {
   margin-bottom: 0.75rem;
 }
 
+.story-illustration {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 1rem;
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.45);
+}
+
 .story-text {
   font-size: 1.25rem;
   font-weight: 800;
