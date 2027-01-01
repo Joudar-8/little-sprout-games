@@ -1,8 +1,8 @@
 # MontiSprout — Three-Game Screen-by-Screen Wireframes (v0.1)
 
 **Branch:** `content-production-ce-u01-v0-1`  
-**Status:** E0 low-fidelity layout draft for owner review. Textual wireframes only; not visual artwork, Figma frames, clickable prototype or approved implementation.  
-**Scope:** LS-C01 The Gentle Shadow Garden; CE-C01 The Measuring Garden; LB-C01 Map Makers — The Helpful Route.  
+**Status:** E1 textual screen-layout draft for design review. Not visual artwork, Figma frames, clickable prototype or approved implementation. Specialist review of subject areas is owner-confirmed as completed.  
+**Scope and traceability:** Gentle Shadow Garden (legacy LS-C01) maps to CE-G05; The Measuring Garden (CE-C01) maps to CE-G03; Map Makers (LB-C01) is a reserve/future concept outside the 30-game launch scope.  
 **Companions:** Interaction specifications, content production blueprints, language/voice direction, and asset/scene specifications in this folder.
 
 ---
@@ -80,9 +80,9 @@ No countdown, score, streak, ranking, lives, punitive error treatment or child b
 
 ---
 
-# 2. LS-C01 — The Gentle Shadow Garden
+# 2. Gentle Shadow Garden — CE-G05 Shadow Scientists (legacy draft label: LS-C01)
 
-**Age hypothesis:** 3–4.  
+**Age band:** Curious Explorer, 4–5.  
 **Core experience:** observe one demonstration, make a simple prediction, see the result and try a second familiar object.  
 **Interaction choice for first wireframe:** three large fixed tap positions for object movement/prediction support; no slider in the first layout.
 
@@ -466,7 +466,7 @@ Layout notes:
 
 ---
 
-# 4. LB-C01 — Map Makers: The Helpful Route
+# 4. Map Makers — The Helpful Route (reserve/future concept; outside launch scope)
 
 **Age hypothesis:** 5–6.  
 **Core experience:** inspect a top-down map, create a connected route from H to D, then find another valid route when P—D is blocked.  
