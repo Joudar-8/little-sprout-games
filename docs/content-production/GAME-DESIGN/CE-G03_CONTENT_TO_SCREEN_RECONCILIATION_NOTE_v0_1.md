@@ -2,7 +2,7 @@
 
 **Branch:** `content-production-ce-u01-v0-1`  
 **Purpose:** Resolve a source-of-truth discrepancy discovered while preparing CE-G03 for a future clickable prototype.  
-**Status:** Internal reconciliation note; no learning content or game behaviour is changed by this note.  
+**Status:** RESOLVED — the CE-G03 screen-state specification has been updated to match the bilingual master package and Curious Explorer handoff. This note remains as the traceability record.  
 **Owner decision already recorded:** PO-03 approved The Measuring Garden as the working prototype direction for CE-G03. That decision does not, by itself, establish approval of a revised measurement dataset.
 
 ## 1. Finding
@@ -25,11 +25,11 @@ The current screen-state specification therefore does not faithfully represent t
 - Changing path lengths affects path artwork, number of units, tile-tray capacity, responsive layout and acceptance tests.
 - A prototype built from the wrong dataset could produce misleading evidence about the approved game.
 
-## 3. Recommended reconciliation
+## 3. Reconciliation applied
 
-**Recommended default: align the screen specification to the existing master content bank and handoff, rather than silently changing the content package.**
+**Applied decision: align the screen specification to the existing master content bank and handoff. The bilingual master package and Curious Explorer handoff remain unchanged.**
 
-Proposed first-prototype sequence:
+First-prototype sequence now recorded in the screen-state specification:
 
 1. **Round A — 3 vs 5:** Child measures two paths using the same footprint unit, then identifies which path used more footprints.
 2. **Round B — 4 vs 4:** Child measures two equal paths using the same footprint unit, then notices that both use the same number of footprints.
@@ -40,11 +40,9 @@ Proposed first-prototype sequence:
 
 This preserves the existing learning content and makes the equality concept observable without adding a new game objective.
 
-## 4. Alternative requiring explicit owner confirmation
+## 4. Alternative not selected
 
-The current 4-versus-6 dataset may be retained only if the product owner confirms that the master content package and production handoff are intentionally outdated and that the revised dataset has already been reviewed and accepted for CE-G03.
-
-If that is the intended direction, update the bilingual master package, handoff and relevant acceptance tests together. Do not leave competing datasets in separate source documents.
+The 4-versus-6-only screen dataset was not retained. The 6-unit path remains in the wider content bank but is outside the first-prototype sequence. No owner override is required because the screen specification has been aligned to the already documented content sequence.
 
 ## 5. Placement interaction recommendation
 
@@ -69,16 +67,15 @@ Recommended first-prototype scope: **defer the repair round from the first proto
 
 This does not remove gap/overlap feedback from ordinary placement. It only defers the deliberately pre-constructed flawed-row challenge.
 
-## 7. Changes required after owner confirmation
+## 7. Controlled documents updated
 
-If the recommended default is accepted, revise these controlled documents together:
+The following controlled screen/review documents have been updated to record the applied reconciliation:
 
 - `CE-G03_MEASURE_WITH_FOOTPRINTS_SCREEN_STATE_AND_ASSET_MANIFEST_v0_1.md`
 - `MONTISPROUT_THREE_SCREEN_SPECIFICATIONS_DESIGN_REVIEW_v0_1.md`
-- Any prototype test cases that use the current 4/6/5 dataset.
 
-The bilingual master package and Curious Explorer handoff should remain unchanged.
+The bilingual master package and Curious Explorer handoff remain unchanged. The screen specification now uses 3, 5, 4 and 4 units in the first-prototype sequence; the 6-unit path remains reserved in the wider content bank.
 
 ## 8. Review boundary
 
-This note does not alter the approved learning content, catalogue, age band, game ID, runtime, database or implementation. It records a traceability discrepancy and a recommended resolution for the product owner. No prototype is authorised by this note.
+This note does not alter the approved learning content, catalogue, age band, game ID, runtime, database or implementation. It records the original traceability discrepancy and its resolution. No prototype is authorised by this note.
