@@ -54,10 +54,11 @@ This is a design-specification review only. It does not imply implementation app
 
 ### B. CE-G03 — Measure With Footprints
 
-**Assessment:** The learning model is soundly expressed, but placement and repair need more deterministic detail before the prototype can validate the intended measurement action.
+**Assessment:** The learning model is clear, but a more important content-to-screen discrepancy has been found: the screen specification uses 4/6/5 while the bilingual master package and Curious Explorer handoff use a 3/5 comparison followed by 4/4. The prototype dataset must be reconciled before interaction details are finalised. This is a traceability issue; it does not reopen specialist subject review.
 
 | Priority | Finding | Why it matters | Required clarification |
 |---|---|---|---|
+| P0 | The screen specification uses Path A = 4, Path B = 6 and deferred Path C = 5, while the master content package and handoff specify 3 vs 5 followed by 4 vs 4. | The prototype would test a different content sequence and its comparison choices would not match the reviewed content. | Reconcile the screen dataset to the controlled content source, or obtain explicit owner confirmation that the content source is intentionally being revised. See the reconciliation note. |
 | P1 | The tile tray does not specify whether tiles are replenished automatically, supplied in a finite set or returned after placement. | The child may run out of units or the interface may accidentally imply counting pre-filled slots. | Define tray behaviour and the maximum visible/available units for the 4-unit and 6-unit paths. |
 | P1 | “Next valid placement region” and “snap assistance” are not defined. | Automatic placement could conceal gaps/overlaps and remove the child's measurement decision. | Define a placement rule that preserves child agency: the child chooses the next position; snapping may align an accepted tile but must not silently correct a wrong interval. |
 | P1 | MG-S06 repair is included in the prototype core but its trigger is conditional on sequence testing. | The first prototype scope is contradictory. | Decide whether repair is part of the first prototype or a later optional round. If included, state how the intentionally imperfect row is introduced without implying the child caused an error. |
@@ -85,7 +86,7 @@ This is a design-specification review only. It does not imply implementation app
 | Game | Design-specification status | Can proceed to clickable prototype now? |
 |---|---|---|
 | CE-G05 | P1 and prompt-traceability clarifications recorded | Prototype candidate; separate owner go-ahead still required |
-| CE-G03 | Interaction details and scope clarification required | Not yet |
+| CE-G03 | Content dataset mismatch plus interaction details unresolved | No; reconcile against the approved content source first |
 | LB-G04 | Core spatial constraint rules not fully operational | No; resolve P0/P1 rule definitions first |
 
 No game should be treated as implementation-ready on the basis of this review.
@@ -93,7 +94,7 @@ No game should be treated as implementation-ready on the basis of this review.
 ## 5. Suggested sequence
 
 1. CE-G05 prediction and transfer states have now been clarified. It is the first prototype candidate, but prototype work should begin only after the product owner explicitly authorises it.
-2. Resolve CE-G03 tile supply, placement/snap behaviour, repair-round inclusion and comparison choices; then prepare its prototype.
+2. Resolve CE-G03's content dataset mismatch first, then tile supply, placement/snap behaviour and repair-round inclusion; only then prepare its prototype.
 3. Resolve LB-G04's deterministic spatial rules using the already reviewed content; then prepare its prototype.
 4. Re-run the same review checklist on each revised specification before starting broader prototype coverage.
 
