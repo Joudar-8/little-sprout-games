@@ -4,7 +4,7 @@
 **Scope:** Little Builder (ages 5–6), 10 launch games  
 **Source:** `MONTISPROUT_30_GAME_BILINGUAL_MASTER_REVIEW_PACKAGE_v0_2.md` and the internal editorial audit  
 **Owner review:** The 30-game launch catalogue and bilingual manuscript package received product-owner review. This handoff translates the Little Builder concepts into production-design requirements; it does not authorise implementation.  
-**Evidence status:** E1 — structured production-design handoff and desk-test criteria. External educator, literacy/science/math subject, native-language/audio, accessibility and child/caregiver formative reviews remain pending.
+**Evidence status:** E1 — structured production-design handoff and desk-test criteria. The product owner confirms that subject-area content, including literacy, science, mathematics and geometry/spatial topics, has been reviewed by specialists. This handoff does not itself constitute implementation or release approval. Final audio recording/pronunciation playback, accessibility and device validation, and child/caregiver formative testing are separate evidence activities and are not claimed as complete here.
 
 ---
 
