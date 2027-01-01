@@ -1,106 +1,32 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LS-G11 — Where Does It Fit? | PT-05</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f7f0"><title>LS-G11 — Shape Turn & Fit</title>
 <style>
-:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#24342d;background:#f4f7f0}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:14px}
-main{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-h1{font-size:clamp(1.35rem,4vw,2rem);margin:.35rem 0}.sub{color:#53665b;font-size:.95rem}
-button{font:inherit;border:0;border-radius:16px;padding:13px 18px;min-height:50px;background:#dce9df;color:#20382c;font-weight:650;cursor:pointer}
-button:focus-visible{outline:3px solid #264f3a;outline-offset:3px}button.primary{background:#35694b;color:white}
-button:disabled{opacity:.45;cursor:default}.panel{background:#fff;border:1px solid #dce5da;border-radius:24px;padding:clamp(14px,4vw,24px);margin-top:14px;box-shadow:0 6px 24px #263b2910}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.progress{display:flex;gap:7px;margin:12px 0}.dot{width:11px;height:11px;border-radius:50%;background:#d6ded5}.dot.on{background:#548967}
-.prompt{font-size:clamp(1.1rem,3vw,1.35rem);font-weight:700;text-align:center;margin:10px 0}
-.stage{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;margin:16px 0}
-.zone{min-height:210px;border:2px dashed #b7c8b9;border-radius:22px;background:#f8faf6;display:grid;place-items:center;position:relative;padding:10px}
-.zone small{position:absolute;top:8px;color:#66786b;font-weight:600}
-.shape{width:min(42vw,145px);height:min(42vw,145px);max-width:145px;max-height:145px;display:block;transition:transform .25s ease}
-.target{opacity:.25}.piece{filter:drop-shadow(0 5px 3px #1f382522)}
-.status{min-height:48px;text-align:center;color:#47624f;font-weight:600;padding:8px}
-.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.note{font-size:.84rem;color:#6b786e;text-align:center;margin-top:12px}
-[dir=rtl] .top{flex-direction:row-reverse}[dir=rtl] .stage{direction:ltr}
-@media(max-width:480px){body{padding:9px}.zone{min-height:165px}.shape{width:min(34vw,118px);height:min(34vw,118px)}button{padding:11px 14px}}
-@media(prefers-reduced-motion:reduce){.shape{transition:none}}
+:root{font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:#26382d;background:#f3f7ef}*{box-sizing:border-box}body{margin:0;padding:12px;min-height:100vh}main{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:8px 4px}.brand{font-size:12px;font-weight:850;letter-spacing:.08em;color:#52765a}.sound{border:1px solid #d6e2d2;background:white;border-radius:999px;min-height:46px;min-width:50px;font-size:22px}.panel{background:#fff;border:1px solid #dce5da;border-radius:25px;padding:clamp(14px,4vw,25px);margin-top:12px;box-shadow:0 7px 25px #263b2910}.progress{display:flex;justify-content:center;gap:8px;margin:2px 0 16px}.dot{width:10px;height:10px;border-radius:50%;background:#dce5d8}.dot.on{background:#548967}.stage{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}.zone{min-height:clamp(170px,35vw,245px);border:2px dashed #bfd0c0;border-radius:22px;background:#f8faf6;display:grid;place-items:center;position:relative;padding:12px}.zone.target{background:#f1f7ed;border-color:#a9c5aa}.shape{width:min(34vw,150px);height:min(34vw,150px);max-width:150px;max-height:150px;display:block;transition:transform .35s ease}.piece{filter:drop-shadow(0 6px 4px #1f382522)}.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}.control{border:0;border-radius:20px;min-width:100px;min-height:76px;padding:12px 20px;background:#e6efe4;color:#244a33;font-size:32px;font-weight:800;box-shadow:0 3px 0 #c6d6c5}.control.primary{background:#477b59;color:#fff;box-shadow:0 3px 0 #315b40}.control:disabled{opacity:.45}.control:focus-visible,.sound:focus-visible{outline:3px solid #b47732;outline-offset:3px}.status{min-height:22px;text-align:center;padding:8px;color:#52705a}.hidden{display:none!important}.rtl .stage{direction:rtl}.rtl .top{direction:rtl}@media(max-width:440px){body{padding:8px}.zone{min-height:160px;border-radius:17px}.control{min-width:90px;min-height:70px}.panel{padding:12px}}@media(prefers-reduced-motion:reduce){.shape{transition:none}}
 </style></head>
-<body><main>
-<div class="top"><div><div class="sub">MontiSprout · PT-05</div><h1 id="heading">Where Does It Fit?</h1></div>
-<div class="row"><button id="lang" aria-label="Switch language">العربية</button></div></div>
-<section class="panel" id="app">
-<div class="progress" id="progress"></div>
-<div class="prompt" id="prompt">Can you help the shape fit?</div>
-<div class="stage">
-<div class="zone"><small id="pieceLabel">Shape</small><div id="pieceHost"></div></div>
-<div class="zone"><small id="openingLabel">Opening</small><div id="targetHost"></div></div>
-</div>
-<div class="status" id="status" aria-live="polite">Look at the shape and the opening.</div>
-<div class="controls" id="controls"><button class="primary" id="start">Let's play</button></div>
-<div class="note" id="note">A small prototype for exploring shape fit and orientation.</div>
-</section>
-</main>
+<body><main id="app"><header class="top"><div class="brand">MONTISPROUT · LS-G11</div><button class="sound" id="sound" type="button" aria-label="Mute or enable voice">🔊</button></header>
+<section class="panel"><div class="progress" id="progress"></div><div class="stage"><div class="zone"><div id="pieceHost"></div></div><div class="zone target"><div id="targetHost"></div></div></div><div class="controls" id="controls"></div><div class="status" id="status" aria-live="polite"></div></section></main>
 <script>
 (()=>{
-const rounds=[
- {shape:'circle',rotation:0,turns:0},
- {shape:'square',rotation:0,turns:0},
- {shape:'triangle',rotation:90,turns:1},
- {shape:'rect',rotation:90,turns:1}
-];
-const copy={
- en:{title:'Where Does It Fit?',prompt:'Can you help the shape fit?',start:"Let's play",demo:'Watch. The shape fits when its edges line up.',piece:'Shape',opening:'Opening',turn:'Turn',place:'Place shape',hint:'Look at the edges. Try one gentle turn.',placed:'It fits! The edges line up.',notYet:'Not quite. Look at the opening and try again.',ready:'Look at the shape and the opening.',next:'Next shape',finish:'You helped every shape find its place.',optional:'You can finish here, or try one more shape.',finishBtn:'Finish',replay:'Play again',step:'Shape',lang:'العربية',intro:'First, look at the shape and its opening.'},
- ar:{title:'أين يناسب الشكل؟',prompt:'هل تساعد الشكل ليدخل في مكانه؟',start:'لنلعب',demo:'انظر. يناسب الشكل مكانه عندما تتطابق الحواف.',piece:'الشكل',opening:'الفتحة',turn:'أدر الشكل',place:'ضع الشكل',hint:'انظر إلى الحواف. جرّب تدويرة واحدة.',placed:'أحسنت المحاولة! تطابقت الحواف.',notYet:'ليس بعد. انظر إلى الفتحة وحاول مرة أخرى.',ready:'انظر إلى الشكل والفتحة.',next:'الشكل التالي',finish:'ساعدتَ كل شكل ليجد مكانه.',optional:'يمكنك الانتهاء الآن أو تجربة شكل آخر.',finishBtn:'إنهاء',replay:'العب مرة أخرى',step:'الشكل',lang:'English',intro:'أولاً، انظر إلى الشكل وفتحته.'}
+const rounds=[{shape:"circle",target:0,turn:false},{shape:"square",target:0,turn:false},{shape:"triangle",target:90,turn:true},{shape:"rect",target:90,turn:true}];
+const voice={
+en:{intro:"Let's help the shapes find their places. Look at the shape on the left and the opening on the right. Turn the shape if it needs a turn, then tap the check button.",turn:"Tap the turning arrow to turn the shape. Keep turning until its edges match the opening.",check:"Does it fit? Tap the check button when you are ready.",wrong:"Not yet. Look carefully at the edges. You can turn the shape again.",right:"It fits! Well done. Let's try the next shape.",finish:"You helped all the shapes find their places. Wonderful work!",start:"Begin",turnAgain:"Turn the shape",tryFit:"Check the shape",next:"Next shape",finishBtn:"Finish",again:"Play again",soundOn:"Voice on",soundOff:"Voice off"},
+ar:{intro:"هيا نساعد الأشكال في العثور على أماكنها. انظر إلى الشكل على اليسار والفتحة على اليمين. أدر الشكل إذا احتاج إلى تدوير، ثم اضغط زر التحقق.",turn:"اضغط سهم التدوير لتدوير الشكل. واصل التدوير حتى تتطابق حوافه مع الفتحة.",check:"هل يناسب الشكل الفتحة؟ اضغط زر التحقق عندما تكون مستعدًا.",wrong:"ليس بعد. انظر إلى الحواف جيدًا. يمكنك تدوير الشكل مرة أخرى.",right:"لقد تطابق الشكل! أحسنت. هيا نجرب الشكل التالي.",finish:"ساعدت جميع الأشكال في العثور على أماكنها. عمل رائع!",start:"ابدأ",turnAgain:"تدوير الشكل",tryFit:"تحقق من الشكل",next:"الشكل التالي",finishBtn:"إنهاء",again:"العب مجددًا",soundOn:"الصوت يعمل",soundOff:"الصوت متوقف"}
 };
-let lang='en',index=-1,turns=0,phase='welcome';
-const $=id=>document.getElementById(id);
-function t(k){return copy[lang][k]}
-function shapeSVG(type,cls,rotation){
- let d='';
- if(type==='circle')d='<circle cx="60" cy="60" r="43"/>';
- if(type==='square')d='<rect x="18" y="18" width="84" height="84" rx="3"/>';
- if(type==='triangle')d='<path d="M60 13 L108 101 H12 Z"/>';
- if(type==='rect')d='<rect x="25" y="10" width="70" height="100" rx="3"/>';
- return '<svg class="shape '+cls+'" viewBox="0 0 120 120" role="img" aria-label="'+type+'"><g transform="rotate('+rotation+' 60 60)" fill="none" stroke="#3c7855" stroke-width="7" stroke-linejoin="round">'+d+'</g></svg>';
+let lang=new URLSearchParams(location.search).get("lang")==="ar"?"ar":"en",index=-1,rotation=0,phase="welcome",muted=false,token=0;
+const $=id=>document.getElementById(id),t=k=>voice[lang][k];
+function speak(message,done){const id=++token;if(muted||!("speechSynthesis"in window)){if(done)setTimeout(()=>{if(id===token)done()},1400);return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);u.lang=lang==="ar"?"ar":"en-US";u.rate=.72;u.pitch=1.03;u.volume=1;const list=speechSynthesis.getVoices();const v=list.find(x=>lang==="ar"?/^ar([-_]|$)/i.test(x.lang):/^en([-_]|$)/i.test(x.lang));if(v)u.voice=v;u.onend=()=>{if(id===token&&done)setTimeout(done,950)};u.onerror=()=>{if(id===token&&done)setTimeout(done,1500)};speechSynthesis.speak(u)}catch(e){if(done)setTimeout(done,1500)}}
+function applause(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C();for(let i=0;i<3;i++){const start=c.currentTime+i*.48,len=.13,b=c.createBuffer(1,Math.floor(c.sampleRate*len),c.sampleRate),d=b.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(1-j/d.length);const s=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();s.buffer=b;f.type="highpass";f.frequency.value=850;g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(.09,start+.02);g.gain.exponentialRampToValueAtTime(.0001,start+len);s.connect(f);f.connect(g);g.connect(c.destination);s.start(start);s.stop(start+len)}setTimeout(()=>c.close(),2300)}catch(e){}}
+function svg(type,rotation,opacity){let d=type==="circle"?'<circle cx="60" cy="60" r="43"/>':type==="square"?'<rect x="18" y="18" width="84" height="84"/>':type==="triangle"?'<path d="M60 13 L108 101 H12 Z"/>':'<rect x="25" y="10" width="70" height="100"/>';return '<svg class="shape '+(opacity?"target":"piece")+'" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate('+rotation+' 60 60)" fill="none" stroke="#3c7855" stroke-width="7" stroke-linejoin="round">'+d+'</g></svg>'}
+function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";$("app").classList.toggle("rtl",lang==="ar");$("progress").innerHTML=rounds.map((_,i)=>'<span class="dot '+(i<=index?"on":"")+'"></span>').join("");$("pieceHost").innerHTML=index>=0&&index<rounds.length?svg(rounds[index].shape,rotation,false):"";$("targetHost").innerHTML=index>=0&&index<rounds.length?svg(rounds[index].shape,rounds[index].target,true):"";const c=$("controls");c.innerHTML="";
+const add=(symbol,label,fn,primary=false)=>{const b=document.createElement("button");b.type="button";b.className="control"+(primary?" primary":"");b.textContent=symbol;b.setAttribute("aria-label",label);b.title=label;b.onclick=fn;c.appendChild(b)};
+if(phase==="welcome"){add("▶",t("start"),()=>{index=0;rotation=0;phase="play";render();speak(t("intro")+" "+t("turn")+" "+t("check"))},true);$("status").textContent="";return}
+if(phase==="play"){if(rounds[index].turn)add("↻",t("turnAgain"),()=>{rotation=(rotation+90)%360;$("pieceHost").innerHTML=svg(rounds[index].shape,rotation,false);speak(t("turn"))});add("✓",t("tryFit"),check,true);$("status").textContent="";return}
+if(phase==="finish"){add("↻",t("again"),()=>{index=-1;phase="welcome";render()},true);$("status").textContent="";return}
+if(phase==="placed"){add("→",index===rounds.length-1?t("finishBtn"):t("next"),advance,true);$("status").textContent="";return}
 }
-function render(){
- document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
- $('heading').textContent=t('title');$('lang').textContent=t('lang');
- $('prompt').textContent=phase==='welcome'?t('prompt'):phase==='finish'?t('finish'):t('intro');
- $('pieceLabel').textContent=t('piece');$('openingLabel').textContent=t('opening');
- $('progress').innerHTML=rounds.map((_,i)=>'<span class="dot '+(i<=index?'on':'')+'"></span>').join('');
- $('pieceHost').innerHTML='';$('targetHost').innerHTML='';
- if(index>=0&&index<rounds.length){
-  const r=rounds[index];$('pieceHost').innerHTML=shapeSVG(r.shape,'piece',turns*90);
-  $('targetHost').innerHTML=shapeSVG(r.shape,'target',r.rotation);
- }
- $('status').textContent=phase==='welcome'?t('ready'):phase==='finish'?t('finish'):phase==='demo'?t('demo'):phase==='optional'?t('optional'):t('ready');
- const c=$('controls');c.innerHTML='';
- const add=(label,fn,primary=false)=>{const b=document.createElement('button');b.textContent=label;if(primary)b.className='primary';b.onclick=fn;c.appendChild(b)};
- if(phase==='welcome')add(t('start'),()=>{index=0;turns=0;phase='demo';render()},true);
- else if(phase==='demo'){add(t('next'),()=>{phase='play';render()},true)}
- else if(phase==='play'){
-  if(rounds[index].turns>0)add(t('turn'),()=>{turns=(turns+1)%4;render()},false);
-  add(t('place'),place,true);
-  add(t('hint'),()=>{$('status').textContent=t('hint')},false);
- }else if(phase==='optional'){
-  add(t('finishBtn'),()=>{phase='finish';render()},false);
-  add(t('next'),()=>{index=3;turns=0;phase='demo';render()},true);
- }else if(phase==='finish'){add(t('replay'),()=>{index=-1;turns=0;phase='welcome';render()},true)}
-}
-function place(){
- const r=rounds[index];
- if(turns===r.turns){
-  $('status').textContent=t('placed');
-  phase='placed';$('controls').innerHTML='';
-  const b=document.createElement('button');b.className='primary';b.textContent=index===2?t('next'):t('next');b.onclick=advance;$('controls').appendChild(b);
- }else $('status').textContent=t('notYet');
-}
-function advance(){
- if(index===2){phase='optional'}else if(index===3){phase='finish'}else{index++;turns=0;phase='demo'}
- render();
-}
-$('lang').onclick=()=>{lang=lang==='en'?'ar':'en';render()};
+function check(){if(rotation===rounds[index].target){phase="placed";applause();render();speak(t("right"),()=>{if(index===rounds.length-1){phase="finish";render();speak(t("finish"))}})}else{$("status").textContent="";speak(t("wrong"))}}
+function advance(){if(index===rounds.length-1){phase="finish";render();speak(t("finish"))}else{index++;rotation=0;phase="play";render();speak(t("turn")+" "+t("check"))}}
+$("sound").onclick=()=>{muted=!muted;$("sound").textContent=muted?"🔇":"🔊";$("sound").setAttribute("aria-label",muted?t("soundOff"):t("soundOn"));if(muted&&"speechSynthesis"in window)speechSynthesis.cancel();else speak(t("intro"))};
 render();
 })();
 </script></body></html>
