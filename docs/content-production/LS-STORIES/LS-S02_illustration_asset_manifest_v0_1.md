@@ -8,7 +8,7 @@
 **Manuscript source:** `docs/content-production/LS-STORIES/LS_bilingual_story_manuscripts_v0_1.md` — LS-S02 section  
 **Figma file:** [MontiSprout — LS-S02 Story Illustrations](https://www.figma.com/design/niadyYOao5sTPFaTszPW0n/Untitled?node-id=3-2)  
 **Figma page:** `3:2 — LS-S02 — Story Illustrations`  
-**Status:** Eight JPG scene illustrations are present in `public/assets/stories/LS-S02/` and have been visually checked against the revised eight-beat manuscript. The owner has approved the story-direction revision and the bilingual manuscript has been updated. Visual assets are provisionally accepted; final editorial/art approval and runtime integration remain open.
+**Status:** Eight JPG scene illustrations are present and their story-to-image matches were explicitly confirmed by the owner on 1 January 2027. A distinct bilingual LS-S02 runtime entry has been added on the content-production branch with the eight images in order. Native-language editorial review, final voice recording/listening QA and release approval remain open.
 
 ## 1. Scene-to-manuscript mapping
 
@@ -62,9 +62,9 @@ After manuscript revision and owner approval:
 - [x] Owner approval of the revised story direction and request to update the bilingual manuscript.
 - [x] Bilingual manuscript updated in the master story manuscript file.
 - [x] Eight JPG assets uploaded to GitHub and visually checked (revised 7.jpg and 8.jpg included).
-- [ ] Add a distinct LS-S02 runtime story entry.
+- [x] Add a distinct LS-S02 runtime story entry with eight mapped illustrations.
 - [ ] Complete final editorial/native-language read-aloud review and art-direction sign-off.
-- [ ] Verify EN and MSA story reading with all eight images.
+- [x] Add English and MSA page text, localized image descriptions and the same eight images in story order.\n- [x] Add responsive illustration rendering to the story reader.\n- [x] Add localization and image-presence regression checks.\n- [ ] Verify EN and MSA story reading with all eight images in a real browser on phone and desktop.
 
 No runtime source, production asset folder, catalogue, audio or release configuration has been changed by this manifest.
 
@@ -87,3 +87,16 @@ The eight uploaded JPG files were opened individually from the production asset 
 **Language behaviour:** use the same eight image paths and scene order for English and MSA Arabic. The image is language-neutral; render the corresponding localized text separately.
 
 **Important boundary:** this is a confirmed documentation/asset mapping, not a runtime connection. The current `src/stories.js` entry `story_little_seed` is the different three-page “The Little Seed’s Morning” story. Do not attach these images to it. Create a separate LS-S02 runtime entry only after the owner approves the final bilingual LS-S02 manuscript and its title/story logic.
+
+
+## 7. Runtime integration record (1 January 2027)
+
+- Runtime story ID: `story_ls_s02_seed_found_spot` (distinct from legacy `story_little_seed`).
+- Age level: Little Sprout (3–4).
+- Locales available: `en-US` and `ar` (MSA) only. Other locales intentionally do not show this story until separately translated and reviewed.
+- Eight pages use `1.jpg` through `8.jpg` in the confirmed visual order.
+- Each image has localized alternative text; story copy remains separate from the artwork.
+- The existing reader's Listen control remains user-initiated and reads the current page; existing stop/replay/mute behaviour is retained.
+- The new images are rendered responsively in the story stage; pages without an image retain their existing emoji presentation.
+- Regression tests now assert bilingual availability, intentional unavailability in untranslated locales, eight non-empty image files, localized alt text and no autoplay.
+- Verification status: source and tests committed on the content-production branch. Automated execution and real-device visual/audio playback still need to be run before calling this release-ready.
