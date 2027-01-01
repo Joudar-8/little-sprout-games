@@ -1,45 +1,104 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LS-G07 — Pattern Train</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f7ed"><title>LS-G07 — Pattern Garden</title>
 <style>
-:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#29382f;background:#f4f7f0}*{box-sizing:border-box}body{margin:0;padding:12px}main{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.sub{color:#66776a;font-size:.9rem}h1{font-size:clamp(1.4rem,4vw,2rem);margin:.3rem 0}.panel{background:white;border:1px solid #dce5da;border-radius:22px;padding:clamp(14px,4vw,24px);margin-top:14px}.progress{display:flex;gap:7px;margin:12px 0}.dot{width:11px;height:11px;border-radius:50%;background:#d6ded5}.dot.on{background:#548967}.prompt{text-align:center;font-size:clamp(1.1rem,3vw,1.35rem);font-weight:700;margin:12px 0}.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;align-items:center;margin:20px 0}.slot{min-width:0;aspect-ratio:1/1;border:2px solid #d9e3d8;border-radius:15px;background:#f8faf6;display:grid;place-items:center;position:relative}.slot.missing{border:3px dashed #7b9b81;background:#f1f7f0}.slot span{font-size:clamp(1.8rem,8vw,3.2rem);line-height:1}.slot small{position:absolute;bottom:3px;color:#718073;font-size:.65rem}.choices{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:15px 0}.choice{width:min(34vw,130px);aspect-ratio:1;border:3px solid #d9e3d8;background:#fbfcfa;border-radius:18px;display:grid;place-items:center;font-size:clamp(2rem,10vw,3.5rem);min-height:90px}.choice:focus-visible,button:focus-visible{outline:3px solid #2e6946;outline-offset:3px}.choice[aria-pressed=true]{border-color:#548967;background:#edf5ed}button{font:inherit;border:0;border-radius:15px;padding:12px 18px;min-height:48px;background:#dce9df;color:#20382c;font-weight:650;cursor:pointer}.primary{background:#35694b;color:white}.status{text-align:center;min-height:48px;padding:8px;color:#4b6552;font-weight:600}.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.note{text-align:center;color:#6b786e;font-size:.82rem;margin-top:12px}[dir=rtl] .top{flex-direction:row-reverse}@media(max-width:420px){body{padding:8px}.track{gap:4px}.slot{border-radius:10px}.slot span{font-size:clamp(1.5rem,7vw,2.4rem)}}
+:root{font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:#26382d;background:#f2f6ed}
+*{box-sizing:border-box}body{margin:0;padding:14px;min-height:100vh}button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid #b47732;outline-offset:3px}
+main{width:min(760px,100%);margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:12px;font-weight:800;letter-spacing:.1em;color:#52765a}.tool{border:1px solid #d6e2d2;background:white;border-radius:999px;padding:9px 14px;font-weight:700}
+.hero{background:linear-gradient(135deg,#e7f0dc,#faf4df);border:1px solid #d9e5d2;border-radius:24px;padding:clamp(20px,5vw,34px);margin-top:12px;text-align:center}
+h1{font-size:clamp(27px,6vw,42px);line-height:1.1;margin:0 0 10px}.intro{font-size:clamp(15px,3vw,18px);line-height:1.5;color:#52675a;margin:0 auto;max-width:530px}
+.panel{background:#fff;border:1px solid #dce6d8;border-radius:22px;padding:clamp(16px,4vw,26px);margin-top:14px}
+.progress{display:flex;justify-content:center;gap:8px;margin:2px 0 18px}.dot{width:10px;height:10px;border-radius:50%;background:#dce5d8}.dot.on{background:#568361}
+.prompt{text-align:center;font-size:clamp(18px,4vw,24px);font-weight:800;margin:10px 0 18px}
+.pattern{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,2vw,12px);direction:ltr;margin:14px 0 20px}
+.slot{min-width:0;aspect-ratio:1;border:2px solid #dce6d8;border-radius:17px;background:#f8faf5;display:grid;place-items:center;position:relative}
+.slot .pic{font-size:clamp(29px,8vw,57px);line-height:1}.slot.missing{border:3px dashed #c99c4c;background:#fff9e9}
+.slot.missing .pic{font-size:clamp(24px,6vw,38px);color:#9a7a3d}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:430px;margin:0 auto}
+.choice{min-height:120px;border:3px solid #dce6d8;background:#fbfcf9;border-radius:20px;display:grid;place-items:center;padding:10px}
+.choice .pic{font-size:clamp(42px,11vw,70px);line-height:1}.choice:active{transform:scale(.98)}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary{border:0;border-radius:999px;background:#477b59;color:white;padding:13px 28px;min-height:52px;font-weight:800;box-shadow:0 3px 0 #315b40}
+.change{border:1px solid #dce6d8;background:#f2f6ee;border-radius:999px;padding:10px 17px;min-height:46px;font-weight:700}
+.status{min-height:28px;text-align:center;margin-top:12px;color:#52705a;font-size:14px}
+.finish{text-align:center;padding:18px 4px}.finish .pic{font-size:58px;margin-bottom:12px}
+.hidden{display:none!important}.rtl{text-align:right;direction:rtl}.rtl .top{direction:rtl}
+@media(max-width:420px){body{padding:9px}.hero{border-radius:19px}.panel{border-radius:18px;padding:13px}.slot{border-radius:12px}.choice{min-height:100px;border-radius:16px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-</style></head><body><main><div class="top"><div><div class="sub">MontiSprout · PT-06</div><h1 id="title">Pattern Train</h1></div><button id="language">العربية</button></div><section class="panel"><div class="progress" id="progress"></div><div class="prompt" id="prompt">Can you help the train continue its pattern?</div><div class="track" id="track"></div><div class="status" id="status" aria-live="polite">Look at the repeating pair.</div><div class="choices" id="choices"></div><div class="controls" id="controls"><button class="primary" id="start">Let's play</button></div><div class="note" id="note">Look, notice the pair, and choose what comes next.</div></section></main>
+</style></head>
+<body><main id="app">
+<header class="top"><div class="brand">MONTISPROUT · LS-G07</div><button class="tool" id="language" type="button">العربية</button></header>
+<section class="hero"><h1 id="title">Pattern Garden</h1><p class="intro" id="intro">Look at the pictures. Listen, then choose what comes next.</p></section>
+<section class="panel"><div class="progress" id="progress"></div><div id="game"></div></section>
+</main>
 <script>
-(()=>{
-const rounds=[
- {a:'🟥',b:'🔵',name:'shapes'},
- {a:'⚪',b:'🔺',name:'geometry'},
- {a:'🍃',b:'🌼',name:'nature'}
-];
+(()=> {
+const $=id=>document.getElementById(id);
 const words={
- en:{title:'Pattern Train',prompt:'What comes next?',ready:'Look at the repeating pair.',start:"Let's play",model:'Watch: A, B, A, B. The pair repeats.',choose:'Choose the next carriage.',wrong:'Not this one. Look at the pair again.',right:'Yes! The pair repeats: A, B.',next:'Next pattern',finish:'You continued every pattern!',replay:'Play again',a:'First',b:'Next',lang:'العربية',optional:'',shape:'Shapes',geo:'Shapes',nature:'Nature'},
- ar:{title:'قطار الأنماط',prompt:'ماذا يأتي بعد ذلك؟',ready:'انظر إلى الزوج المتكرر.',start:'لنلعب',model:'شاهد: أ، ب، أ، ب. يتكرر الزوج.',choose:'اختر العربة التالية.',wrong:'ليست هذه. انظر إلى الزوج مرة أخرى.',right:'أحسنت! يتكرر الزوج: أ، ب.',next:'النمط التالي',finish:'أكملتَ جميع الأنماط!',replay:'العب مرة أخرى',a:'الأول',b:'التالي',lang:'English',shape:'أشكال',geo:'أشكال',nature:'الطبيعة'}
+ en:{title:"Pattern Garden",intro:"Look at the pictures. Listen, then choose what comes next.",start:"Let's play",prompt:"What comes next?",change:"Change pictures",wrong:"Let's look and listen again.",right:"Yes! That's right!",finish:"You found all the patterns!",again:"Play again",guide:"Look at the pictures. Listen, then tap the picture that comes next.",changeVoice:"Let's try different pictures. The pattern stays the same.",finishVoice:"Wonderful! You found all the patterns.",roundVoice:"Listen and look. What comes next?",wrongVoice:"Not quite. Let's look again. Listen to the pattern.",rightVoice:"Yes! That's right. Well done!",items:["square and circle","circle and triangle","leaf and flower"]},
+ ar:{title:"حديقة الأنماط",intro:"انظر إلى الصور واستمع، ثم اختر ما يأتي بعد ذلك.",start:"لنلعب",prompt:"ماذا يأتي بعد ذلك؟",change:"غيّر الصور",wrong:"لننظر ونستمع مرة أخرى.",right:"نعم! إجابة صحيحة!",finish:"لقد اكتشفت جميع الأنماط!",again:"لنلعب من جديد",guide:"انظر إلى الصور واستمع، ثم المس الصورة التي تأتي بعد ذلك.",changeVoice:"لنجرب صورًا مختلفة. سيبقى النمط كما هو.",finishVoice:"أحسنت! لقد اكتشفت جميع الأنماط.",roundVoice:"انظر واستمع. ماذا يأتي بعد ذلك؟",wrongVoice:"ليس تمامًا. لننظر مرة أخرى ونستمع إلى النمط.",rightVoice:"نعم! إجابة صحيحة. أحسنت!",items:["مربع ودائرة","دائرة ومثلث","ورقة وزهرة"]}
 };
-let lang='en',idx=-1,phase='welcome',chosen=null;
-const $=id=>document.getElementById(id),t=k=>words[lang][k];
+const pairs=[
+ [{a:"🟥",b:"🔵",name:"shapes"},{a:"🍎",b:"🍐",name:"fruit"},{a:"☀️",b:"☁️",name:"sky"}],
+ [{a:"⚪",b:"🔺",name:"geometry"},{a:"🐟",b:"🐚",name:"sea"},{a:"🌙",b:"⭐",name:"night"}],
+ [{a:"🍃",b:"🌼",name:"nature"},{a:"🍄",b:"🌰",name:"forest"},{a:"🦋",b:"🐞",name:"garden"}]
+];
+let lang="en",round=0,variant=0,phase="welcome",locked=false,voiceToken=0;
+const t=k=>words[lang][k];
+function speak(message,onEnd){
+ const token=++voiceToken;
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){if(onEnd)setTimeout(()=>{if(token===voiceToken)onEnd()},700);return}
+ window.speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(message);u.lang=lang==="ar"?"ar-SA":"en-US";u.rate=.88;u.pitch=1.05;
+ const voices=window.speechSynthesis.getVoices();const wanted=voices.find(v=>lang==="ar"?v.lang.toLowerCase().startsWith("ar"):v.lang.toLowerCase().startsWith("en"));
+ if(wanted)u.voice=wanted;
+ u.onend=()=>{if(token===voiceToken&&onEnd)onEnd()};
+ u.onerror=()=>{if(token===voiceToken&&onEnd)setTimeout(onEnd,500)};
+ window.speechSynthesis.speak(u);
+}
+function applause(){
+ try{
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  const c=new C();let n=0;
+  for(let i=0;i<5;i++){const start=c.currentTime+i*.12;const len=.045;const buffer=c.createBuffer(1,Math.floor(c.sampleRate*len),c.sampleRate);const data=buffer.getChannelData(0);for(let j=0;j<data.length;j++)data[j]=(Math.random()*2-1)*(1-j/data.length);
+   const src=c.createBufferSource(),gain=c.createGain(),filter=c.createBiquadFilter();src.buffer=buffer;filter.type="highpass";filter.frequency.value=900;gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.22,start+.006);gain.gain.exponentialRampToValueAtTime(.0001,start+len);src.connect(filter);filter.connect(gain);gain.connect(c.destination);src.start(start);src.stop(start+len)}
+  setTimeout(()=>c.close(),1100);
+ }catch(e){}
+}
+function progress(){ $("progress").innerHTML=Array.from({length:3},(_,i)=>'<span class="dot '+(i<=round&&phase!=="welcome"?'on':'')+'"></span>').join("");}
 function render(){
- document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
- $('title').textContent=t('title');$('language').textContent=t('lang');
- $('prompt').textContent=phase==='welcome'?t('prompt'):phase==='finish'?t('finish'):phase==='demo'?t('model'):t('choose');
- $('status').textContent=phase==='welcome'?t('ready'):phase==='demo'?t('model'):phase==='finish'?t('finish'):t('choose');
- $('progress').innerHTML=rounds.map((_,i)=>'<span class="dot '+(i<=idx?'on':'')+'"></span>').join('');
- const track=$('track');track.innerHTML='';
- if(idx>=0&&idx<3){const r=rounds[idx];[r.a,r.b,r.a,r.b,'?'].forEach((v,i)=>{const s=document.createElement('div');s.className='slot'+(i===4?' missing':'');const sp=document.createElement('span');sp.textContent=v;s.appendChild(sp);if(i===4){const sm=document.createElement('small');sm.textContent='?';s.appendChild(sm)}track.appendChild(s)})}
- $('choices').innerHTML='';$('controls').innerHTML='';
- if(phase==='welcome')button('start',t('start'),()=>{idx=0;phase='demo';render()},true);
- if(phase==='demo')button('demoNext',t('start'),()=>{phase='play';render()},true);
- if(phase==='play'){
-  const r=rounds[idx];
-  const options=idx===1?[['b',r.b],['a',r.a]]:[['a',r.a],['b',r.b]];options.forEach(([key,v])=>{const b=document.createElement('button');b.className='choice';b.textContent=v;b.setAttribute('aria-label',key==='a'?t('a'):t('b'));b.onclick=()=>answer(key);$('choices').appendChild(b)});
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";$("app").classList.toggle("rtl",lang==="ar");
+ $("title").textContent=t("title");$("intro").textContent=t("intro");$("language").textContent=lang==="en"?"العربية":"English";progress();
+ if(phase==="welcome"){
+  $("game").innerHTML='<div class="prompt">'+t("guide")+'</div><div class="actions"><button class="primary" id="start">'+t("start")+'</button></div>';
+  $("start").onclick=()=>{phase="play";render();speak(t("roundVoice")+" "+t("guide"))};return;
  }
- if(phase==='answered')button('continue',idx===2?t('finish'):t('next'),advance,true);
- if(phase==='finish')button('replay',t('replay'),()=>{idx=-1;phase='welcome';render()},true);
+ if(phase==="finish"){
+  $("game").innerHTML='<div class="finish"><div class="pic">🌟</div><div class="prompt">'+t("finish")+'</div><div class="actions"><button class="primary" id="again">'+t("again")+'</button></div></div>';
+  $("again").onclick=()=>{round=0;variant=0;phase="welcome";render()};return;
+ }
+ const p=pairs[round][variant],sequence=[p.a,p.b,p.a,p.b];
+ $("game").innerHTML='<div class="prompt">'+t("prompt")+'</div><div class="pattern">'+sequence.map(x=>'<div class="slot"><span class="pic">'+x+'</span></div>').join("")+'<div class="slot missing"><span class="pic">?</span></div></div><div class="choices"><button class="choice" data-answer="a" aria-label="choice one"><span class="pic">'+p.a+'</span></button><button class="choice" data-answer="b" aria-label="choice two"><span class="pic">'+p.b+'</span></button></div><div class="actions"><button class="change" id="change" type="button">↻ '+t("change")+'</button></div><div class="status" id="status" aria-live="polite"></div>';
+ document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>answer(b.dataset.answer));
+ $("change").onclick=()=>{if(locked)return;variant=(variant+1)%pairs[round].length;render();speak(t("changeVoice")+" "+t("roundVoice"))};
 }
-function button(id,label,fn,primary){const b=document.createElement('button');b.id=id;b.textContent=label;if(primary)b.className='primary';b.onclick=fn;$('controls').appendChild(b)}
-function answer(v){const r=rounds[idx],correct=idx===0?'a':'a';if(v!==correct){$('status').textContent=t('wrong');return}
- $('status').textContent=t('right');phase='answered';render();$('status').textContent=t('right');
+function answer(value){
+ if(locked)return;
+ const correct=value==="a";
+ if(!correct){$("status").textContent="";speak(t("wrongVoice")+" "+t("roundVoice"));return}
+ locked=true;document.querySelectorAll("[data-answer]").forEach(b=>b.disabled=true);
+ $("status").textContent="";applause();
+ speak(t("rightVoice"),()=>{
+  locked=false;
+  if(round<2){round++;variant=0;render();speak(t("roundVoice")+" "+t("guide"))}
+  else{phase="finish";render();speak(t("finishVoice"))}
+ });
 }
-function advance(){if(idx===2){phase='finish'}else{idx++;phase='demo'}render()}
-$('language').onclick=()=>{lang=lang==='en'?'ar':'en';render()};
+$("language").onclick=()=>{lang=lang==="en"?"ar":"en";render();if(phase==="play")speak(t("roundVoice")+" "+t("guide"))};
 render();
 })();
 </script></body></html>
