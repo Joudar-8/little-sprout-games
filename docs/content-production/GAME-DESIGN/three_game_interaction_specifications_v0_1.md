@@ -134,8 +134,8 @@ For a prototype, progress may be held locally in temporary session state. If the
 **Layout:**
 - Scene returns to its starting position.
 - Two large visual answer cards:
-  - shadow becomes larger/longer;
-  - shadow becomes smaller/shorter.
+  - shadow becomes larger;
+  - shadow becomes smaller.
 - Both choices use clear silhouette examples, not colour alone.
 
 **Prompt:** “What might happen to the shadow when the can moves closer to the light?”
