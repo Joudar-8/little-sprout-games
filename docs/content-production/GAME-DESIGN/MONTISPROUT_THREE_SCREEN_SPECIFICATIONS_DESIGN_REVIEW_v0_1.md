@@ -1,0 +1,111 @@
+# MontiSprout — Three Screen Specifications: Design Review (v0.1)
+
+**Branch:** `content-production-ce-u01-v0-1`  
+**Review type:** Internal desk review of screen-state and asset-list specifications against their stated learning objectives, interaction rules, accessibility and implementation boundaries.  
+**Reviewed:** CE-G05 Shadow Scientists; CE-G03 Measure With Footprints; LB-G04 Design a Playground.  
+**Not reviewed:** Visual artwork, clickable prototypes, runtime behaviour, child usability or device performance.  
+**Specialist review status:** The product owner confirms that all subject areas, including Arabic language, science and geometry/spatial topics, have already been reviewed by specialists. This review does not reopen those subject reviews; it checks whether the design specifications translate the approved content into sufficiently precise screen behaviour.
+
+## 1. Executive conclusion
+
+The three documents have a consistent overall structure and respect the 30-game launch scope. They also share important safeguards: tap-first interaction, non-punitive feedback, natural stopping points, small-screen design, RTL/LTR preservation, muted/reduced-motion access and interruption recovery.
+
+They are **not yet equally ready for clickable prototyping**. The principal issue is not missing educational subject review; it is unresolved interaction detail that would force a prototype designer or developer to invent rules.
+
+- **CE-G05:** closest to prototype-ready, with a small number of interaction and state clarifications.
+- **CE-G03:** the measurement model is clear, but the placement mechanics and repair-round sequence need more deterministic definition.
+- **LB-G04:** the concept is clear, but at least one core spatial constraint lacks an operational rule. It should not be prototyped until the approved spatial rule is expressed in a testable way.
+
+This is a design-specification review only. It does not imply implementation approval.
+
+## 2. Cross-game findings
+
+### Strengths to preserve
+
+1. The three games exercise materially different child actions: controlled prediction, repeated-unit measurement, and constraint-based spatial design.
+2. Tap-select/tap-place is prioritised over drag, which reduces fine-motor and device-specific barriers.
+3. The specifications avoid timers, scores, punitive error treatment and forced verbal responses.
+4. The design documents explicitly preserve LTR/RTL meaning rather than blindly mirroring physical or spatial logic.
+5. Recovery, replay and natural stopping points are considered rather than treating the happy path as the whole design.
+
+### Common improvements required before prototypes
+
+- Give every child action one unambiguous state transition and define when the next action becomes available.
+- Distinguish a child-facing prompt from a system state; “continue when ready” needs a visible control and a defined enable condition.
+- Define what happens when the child taps an invalid area, selects the same item twice, or attempts to place an item while another is selected.
+- Ensure every visual correctness cue has an equivalent non-colour cue and a meaningful muted-mode equivalent.
+- Define one minimum viewport/device reference for the first prototype so layouts can be assessed consistently.
+- Keep caregiver exit and child interaction controls separate, with a clear parent-gate handoff boundary.
+
+## 3. Game-specific review
+
+### A. CE-G05 — Shadow Scientists
+
+**Assessment:** Strongest of the three specifications; suitable to move to a low-fidelity interaction prototype after the small clarifications below.
+
+| Priority | Finding | Why it matters | Required clarification |
+|---|---|---|---|
+| P1 | The “Not sure” response is described twice in the prediction behaviour and also listed as an optional asset. | It is unclear whether this control is part of the baseline or optional. | Choose one baseline: either two prediction cards only, or two cards plus a separate neutral continuation control. Do not treat neutral as a scored answer. |
+| P1 | The transfer state says the child watches a demonstration, predicts and observes, but the state table groups this as one transfer state. | The prototype cannot tell whether there are separate response and reveal states. | Define the transfer sub-states or explicitly define the state as a sequence with internal phases and a single response point. |
+| P2 | Prediction response storage is mentioned, but persistence across interruption is not specified. | A child may return to a stale prediction or be asked twice. | Define whether the current round response is temporary and whether resume returns to the prediction or reveal boundary. |
+| P2 | The “larger/smaller” options are described visually but not in the exact child-facing prompt. | The child needs to understand which movement is being predicted. | Link the reviewed prompt ID/script to this screen; do not author new science wording inside the prototype. |
+
+**Recommendation:** Retain the fixed light, fixed surface and one-variable-at-a-time physical model. Do not add a slider, multiple lights or free movement to make the prototype appear more interactive.
+
+### B. CE-G03 — Measure With Footprints
+
+**Assessment:** The learning model is soundly expressed, but placement and repair need more deterministic detail before the prototype can validate the intended measurement action.
+
+| Priority | Finding | Why it matters | Required clarification |
+|---|---|---|---|
+| P1 | The tile tray does not specify whether tiles are replenished automatically, supplied in a finite set or returned after placement. | The child may run out of units or the interface may accidentally imply counting pre-filled slots. | Define tray behaviour and the maximum visible/available units for the 4-unit and 6-unit paths. |
+| P1 | “Next valid placement region” and “snap assistance” are not defined. | Automatic placement could conceal gaps/overlaps and remove the child's measurement decision. | Define a placement rule that preserves child agency: the child chooses the next position; snapping may align an accepted tile but must not silently correct a wrong interval. |
+| P1 | MG-S06 repair is included in the prototype core but its trigger is conditional on sequence testing. | The first prototype scope is contradictory. | Decide whether repair is part of the first prototype or a later optional round. If included, state how the intentionally imperfect row is introduced without implying the child caused an error. |
+| P2 | Path A is 4 units and Path B is 6 units, but no visual scaling/layout rule is specified. | A small phone may not fit both full rows at readable size. | Specify responsive presentation (e.g. sequential measurement with a compact reference row) while preserving exact tile scale and visible alignment. |
+| P2 | The comparison prompt permits “more/fewer/same”, but the authored first dataset only has unequal lengths. | “Same” may appear as a meaningless or impossible answer. | Use only the appropriate comparison choices for this dataset, or author a separate equal dataset if “same” is intentionally taught. |
+
+**Recommendation:** Do not use fixed empty slots or auto-stretching. Preserve equal units and actual end-to-end iteration as the core of the task.
+
+### C. LB-G04 — Design a Playground
+
+**Assessment:** The distinction from map reading is clear and valuable. However, the current spatial constraints are not all sufficiently operational for deterministic feedback.
+
+| Priority | Finding | Why it matters | Required clarification |
+|---|---|---|---|
+| P0 | “Away from the noisy play zone” has no explicit distance, adjacency or zone rule. | The game cannot reliably decide whether a bench placement satisfies the constraint; different implementations may disagree. | Translate the already specialist-reviewed spatial requirement into one deterministic board rule and show how the child can see it. Do not invent a threshold. |
+| P1 | “Connected path” does not define whether diagonal contact counts, whether paths may turn, or what constitutes a connected entrance/play-area boundary. | The same layout could be accepted by one implementation and rejected by another. | Define connectivity using the board's underlying cells/edges and provide at least one accepted and one rejected example. |
+| P1 | The optional “open play area” is not operationally defined. | It could mean an empty cell, a contiguous region, a minimum area or simply unused space. | Either remove it from the first prototype or define its observable board rule. |
+| P1 | “All authored valid arrangements” is a broad requirement without a finite validation strategy. | A prototype may only accept a few hand-authored layouts and incorrectly reject valid child-created plans. | Define the allowed board geometry and constraint evaluator; test representative valid and invalid arrangements, including alternate valid layouts. |
+| P2 | “Reset current layout” and “undo” coexist without defining their scope. | Children may accidentally lose work. | Define undo as one action reversal and reset as a separately confirmed reset of the current round only. |
+
+**Recommendation:** Keep this as a spatial layout challenge, not a route-optimisation game. The missing deterministic spatial rules are a prototype gate, not a reason to reopen specialist subject review.
+
+## 4. Prototype readiness decision
+
+| Game | Design-specification status | Can proceed to clickable prototype now? |
+|---|---|---|
+| CE-G05 | Minor clarifications required | Yes, after P1 clarifications are recorded |
+| CE-G03 | Interaction details and scope clarification required | Not yet |
+| LB-G04 | Core spatial constraint rules not fully operational | No; resolve P0/P1 rule definitions first |
+
+No game should be treated as implementation-ready on the basis of this review.
+
+## 5. Suggested sequence
+
+1. Clarify CE-G05 prediction and transfer states; then prototype its core interaction.
+2. Resolve CE-G03 tile supply, placement/snap behaviour, repair-round inclusion and comparison choices; then prepare its prototype.
+3. Resolve LB-G04's deterministic spatial rules using the already reviewed content; then prepare its prototype.
+4. Re-run the same review checklist on each revised specification before starting broader prototype coverage.
+
+## 6. Scope and approval boundaries
+
+- Preserve the 30 approved launch games and all current game IDs.
+- Do not add a new game or change age bands.
+- Do not reopen Arabic, science or geometry specialist review; the owner confirms it is complete.
+- Do not invent educational or spatial thresholds where the approved content does not specify them.
+- No production artwork, final audio recording, runtime code, database, Firebase, Play Store or release changes are authorised by this review.
+- This review does not approve the remaining representative prototype set; that selection remains a separate product-owner decision.
+
+## 7. Conclusion
+
+The three screen specifications are a good foundation, but a professional prototype should test a defined learning interaction, not expose gaps that the prototype designer has to fill by guesswork. Resolve the specific points above first. CE-G05 is the natural first prototype once its minor clarifications are recorded; CE-G03 and LB-G04 need more definition before their prototypes can produce reliable evidence.
