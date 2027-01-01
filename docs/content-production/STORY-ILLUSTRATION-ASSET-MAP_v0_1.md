@@ -166,3 +166,21 @@ The eight Figma frame IDs are `3:3` through `3:10` on page `3:2` in file `niadyY
 **Editorial hold:** the current LS-S02 manuscript remains an E0 owner-review draft. The internal review flags the “seed needs a turn” metaphor as a gardening-logic issue and recommends revising it toward finding a suitable place to grow. The eight images remain visual drafts until that wording and the scene-to-text match are approved.
 
 **Runtime hold:** `src/stories.js` currently contains a separate three-page story named “The Little Seed’s Morning” under `story_little_seed`. Do not attach the LS-S02 images to that story. LS-S02 needs its own runtime entry after manuscript approval and image export.
+
+
+## D. LS-S02 — verified uploaded image mapping (1 January 2027)
+
+The eight current production-folder JPGs were visually inspected individually. Connect them to the eight LS-S02 manuscript scenes in this exact order, for both English and MSA Arabic:
+
+| Order | GitHub asset | Story scene |
+|---:|---|---|
+| 1 | `public/assets/stories/LS-S02/1.jpg` | The Busy Garden |
+| 2 | `public/assets/stories/LS-S02/2.jpg` | The Seed Feels Small |
+| 3 | `public/assets/stories/LS-S02/3.jpg` | The Gardener Listens |
+| 4 | `public/assets/stories/LS-S02/4.jpg` | Notice What Each Plant Needs |
+| 5 | `public/assets/stories/LS-S02/5.jpg` | A Little Patch Beside the Path |
+| 6 | `public/assets/stories/LS-S02/6.jpg` | May I Have a Turn Here? |
+| 7 | `public/assets/stories/LS-S02/7.jpg` | Everyone Has Room |
+| 8 | `public/assets/stories/LS-S02/8.jpg` | The Seed Begins to Grow |
+
+The numeric filenames are mapped by this table, not by an assumption that all future story folders use numeric ordering. These are provisional story assets pending final manuscript/art approval. This documentation update does not modify runtime code or the child-facing catalogue.
