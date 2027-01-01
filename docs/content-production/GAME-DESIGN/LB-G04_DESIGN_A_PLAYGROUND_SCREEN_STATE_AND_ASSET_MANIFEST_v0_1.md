@@ -8,7 +8,7 @@
 
 ## 1. Purpose and learning boundary
 
-**Primary learning objective:** Plan a simple playground layout under two or three meaningful constraints, then revise the plan when one requirement is not met.
+**Primary learning objective:** Plan a simple playground layout under two initial meaningful constraints, then revise the plan when one requirement is not met. An optional third constraint may be introduced in a later extension.
 
 **Secondary opportunity:** Use spatial language and practise iterative design.
 
