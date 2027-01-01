@@ -23,6 +23,7 @@
 | Repeated taps | A slot stores one token; taps do not create duplicates. |
 | Model replay | Re-renders the model/current task without advancing the stage. |
 | Validation | Six slots must match the selected three-item unit repeated twice. |
+| Unit identification | Either three-item group can be selected as the repeating unit; speech is optional. |
 | Language | EN and MSA Arabic UI labels; surrounding Arabic copy RTL. |
 | Pattern direction | Rail remains LTR in both languages to preserve sequence semantics. |
 | Progression | No hidden-rule inference, ABC or long pattern. |
