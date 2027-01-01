@@ -72,7 +72,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 - English LTR and Arabic RTL must preserve logical reading/order and correct alignment. Do not mirror object artwork or universally understood symbols automatically.
 - Arabic must shape correctly and be tested with punctuation, diacritics and mixed numerals. Avoid splitting connected Arabic words across lines.
 - Text must expand without clipping. Instructions should be short, spoken optionally and visible.
-- EN and MSA examples are manuscript-level draft copy, not final approved recordings. Native child-language review is required for grammar, vocabulary, naturalness and pronunciation.
+- EN and MSA manuscript content has received specialist review per owner confirmation. Final recordings and phone QA must verify the spoken prompts, pronunciation, naturalness and replay behaviour; any new wording requires review.
 - For CE-G09, English and Arabic phonological content must be independently designed and reviewed; translated rhyme pairs are not acceptable.
 - Audio controls must be reachable and labelled. Muted play must remain possible.
 - Reduced-motion mode must preserve all learning information.
@@ -227,7 +227,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 ### Audio/localization
 - “Measure”, “same unit”, “without gaps” and “more footprints” require natural EN/MSA child-directed wording.
 - Spoken counting is optional; visible footprints and count markers carry the information.
-- Arabic dual/plural forms and counting sequence require native review.
+- Preserve the specialist-reviewed Arabic dual/plural forms and counting sequence; verify the full prompts and recorded pronunciation during phone QA.
 
 ### Edge cases
 - If a footprint overlaps or is placed outside the path, snap to a valid next location or offer a simple undo.
@@ -383,7 +383,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 
 ### Audio/localization
 - EN/MSA wording must preserve “could/might” rather than universal instructions.
-- Arabic weather vocabulary and clothing terms require native-market review.
+- Use the specialist-reviewed Arabic weather vocabulary and clothing terms; verify full-prompt naturalness and recorded pronunciation during phone QA.
 - Spoken prompt is optional; visible clues and picture choices carry the task.
 
 ### Edge cases
@@ -595,7 +595,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 
 ### Audio/localization
 - EN/MSA copy must preserve “model” and “may differ” qualifications.
-- Arabic colour adjectives and demonstratives need native review in full phrases.
+- Preserve the specialist-reviewed Arabic colour adjectives and demonstratives; verify their full-phrase use and recorded pronunciation during phone QA.
 - Audio is optional; labels and before/after visual states must remain understandable.
 
 ### Edge cases
@@ -689,7 +689,7 @@ The Curious Explorer handoff may be considered ready for a separate implementati
 1. Product owner approves this handoff.
 2. An early-childhood educator reviews developmental fit, complexity and session duration.
 3. Subject reviewers validate shadow geometry, weather safety/context, story inference evidence and pigment-model limits.
-4. EN and MSA child-facing copy and audio scripts receive native-language review.
+4. EN and MSA manuscript content has received specialist review per owner confirmation; final recordings and phone QA verify the spoken prompts and pronunciation.
 5. CE-G09 staged scope is owner-approved (2027-01-01); specialist review of all subject areas, including language content, is owner-confirmed as completed.
 6. Accessibility and RTL/LTR design checks are documented.
 7. Screen-by-screen wireframes and asset manifests are prepared for each game.
