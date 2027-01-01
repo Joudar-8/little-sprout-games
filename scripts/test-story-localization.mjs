@@ -1,11 +1,15 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import { STORIES, getStoryTitle, getStoryPageText, getStoryEndMatter, isStoryAvailable } from '../src/stories.js';
+import { readFile, stat } from 'node:fs/promises';
+import { STORIES, getStoryTitle, getStoryPageText, getStoryPageImageAlt, getStoryEndMatter, isStoryAvailable } from '../src/stories.js';
 import { LANGUAGES } from '../src/i18nPlatform.js';
 
 for (const language of LANGUAGES) {
   for (const story of STORIES) {
-    assert.ok(getStoryTitle(story, language.code), `Missing title: ${story.id} / ${language.code}`);
+    const title = getStoryTitle(story, language.code);
+    if (!title) {
+      assert.equal(isStoryAvailable(story, language.code), false, `Untranslated story must stay unavailable: ${story.id} / ${language.code}`);
+      continue;
+    }
     assert.ok(isStoryAvailable(story, language.code), `Story should be complete: ${story.id} / ${language.code}`);
     const endMatter = getStoryEndMatter(story, language.code);
     assert.ok(endMatter?.learningObjective, `Missing learning objective: ${story.id} / ${language.code}`);
@@ -13,8 +17,26 @@ for (const language of LANGUAGES) {
     assert.ok(endMatter?.caregiverQuestion, `Missing caregiver question: ${story.id} / ${language.code}`);
     for (const [index, page] of story.pages.entries()) {
       assert.ok(getStoryPageText(page, language.code), `Missing page: ${story.id} / ${index} / ${language.code}`);
+      if (page.image) {
+        assert.ok(getStoryPageImageAlt(page, language.code), `Missing localized image alt: ${story.id} / ${index} / ${language.code}`);
+      }
     }
   }
+}
+
+const lsS02 = STORIES.find((story) => story.id === 'story_ls_s02_seed_found_spot');
+assert.ok(lsS02, 'The distinct LS-S02 story entry must exist');
+assert.equal(lsS02.pages.length, 8, 'LS-S02 must contain eight illustrated story pages');
+assert.equal(isStoryAvailable(lsS02, 'en-US'), true, 'LS-S02 must be available in US English');
+assert.equal(isStoryAvailable(lsS02, 'ar'), true, 'LS-S02 must be available in MSA Arabic');
+for (const language of LANGUAGES.filter((item) => !['en-US', 'ar'].includes(item.code))) {
+  assert.equal(isStoryAvailable(lsS02, language.code), false, `LS-S02 must not appear before translation: ${language.code}`);
+}
+for (const [index, page] of lsS02.pages.entries()) {
+  assert.ok(page.image, `LS-S02 page ${index + 1} needs an illustration`);
+  const imagePath = new URL(`../public${page.image}`, import.meta.url);
+  const imageInfo = await stat(imagePath);
+  assert.ok(imageInfo.size > 0, `LS-S02 image must be non-empty: ${page.image}`);
 }
 
 const incompleteStory = {
@@ -46,4 +68,4 @@ assert.doesNotMatch(mainSource, /setTimeout\(\(\)\s*=>\s*sound\.speak/, 'Opening
 assert.match(mainSource, /btn-story-bedtime/, 'Bedtime mode control must be present');
 assert.match(mainSource, /sound\.stopSpeech\(\);\s*state\.storyMode = 'bedtime'/, 'Switching to bedtime must stop narration');
 assert.match(mainSource, /btn-story-anytime/, 'Anytime mode control must be present');
-console.log(`Story locale tests passed: ${STORIES.length} stories × ${LANGUAGES.length} supported locales, end-matter coverage, and no-autoplay guards.`);
+console.log(`Story locale tests passed: ${STORIES.length} stories; translated locales, LS-S02 bilingual coverage, eight illustration assets, end matter, and no-autoplay guards verified.`);
