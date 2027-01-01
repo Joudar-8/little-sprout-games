@@ -2,9 +2,10 @@
 
 **Branch:** `content-production-ce-u01-v0-1`  
 **Scope:** Arabic (Modern Standard Arabic) early listening, phonological awareness, letter–sound knowledge and early word construction across the three launch levels.  
-**Status:** E1 — internal curriculum-design proposal for product-owner and specialist review.  
+**Status:** E1 — Arabic early-literacy pathway desk document; subject-area specialist review is owner-confirmed as completed.  
 **Catalogue control:** This document does not add, remove, rename or approve any launch game. The launch catalogue remains 30 games (10 per level).  
-**Evidence boundary:** This is a design proposal, not an externally validated Arabic literacy curriculum, educator approval, native-speaker approval, child-tested evidence, implementation authorisation or release approval.
+**Evidence boundary:** The product owner confirms that Arabic language content and all subject areas in the MontiSprout files have been reviewed by specialists. This document does not identify individual reviewers or claim that every possible observation is closed. It is not child-tested evidence, final audio approval, device/accessibility validation, implementation authorisation or release approval.  
+**Owner clarification (1 January 2027):** Specialist review of the Arabic language pathway is complete per the product owner's confirmation. The open items below distinguish owner-level scope decisions, integration of reviewer corrections, final audio production and device QA; they must not be read as saying that specialist review has not taken place.
 
 ---
 
@@ -34,7 +35,7 @@ The shared programme goals may be comparable across languages (listening, notici
 7. **MSA is the written/content register, not a claim about every child's home speech.** Use clear, natural MSA prompts while recognising that children may use local spoken varieties. Do not mark a familiar dialect word as wrong merely because it differs from the selected MSA picture label.
 8. **Audio carries essential phonological information.** Do not infer rhyme, syllables or pronunciation from spelling alone.
 9. **No punitive progression.** Incorrect attempts trigger a calm model, a simpler example or another response mode; never a failure animation, countdown or loss of progress.
-10. **Specialist gate.** Arabic examples, sound analysis, letter sequence, diacritics and recordings require review by an Arabic early-literacy/phonology specialist and a native children's-language reviewer.
+10. **Specialist-reviewed scope.** The product owner confirms that Arabic language content has been reviewed by specialists. Preserve the reviewed examples, sound analysis, letter sequence and diacritic corrections in the controlled content bank. Any newly introduced example or change of scope must follow the same review process; final voice recording and device checks remain separate.
 
 ## 3. Proposed progression by level
 
@@ -64,7 +65,7 @@ Appropriate experiences:
 
 **Primary intent:** Notice selected sound patterns in familiar spoken words through playful listening.
 
-Proposed sequence within CE-G09, subject to the still-open redesign decision:
+Approved staged sequence within CE-G09 under PO-01 (2027-01-01):
 1. **Rhyme listening:** identify two familiar spoken words that share a clear ending sound pattern, using audio and picture support. Avoid examples whose rhyme depends on spelling alone.
 2. **Syllable awareness:** notice and play with the beats/parts of familiar spoken words, using carefully validated Arabic syllabification and a consistent audio model.
 3. **Initial-sound noticing (optional extension):** compare the first sound in selected familiar words only after the specialist confirms that the examples are phonetically clear and suitable for the age group.
@@ -73,9 +74,9 @@ Important boundaries:
 - Keep rhyme, syllable and initial-sound tasks as distinct steps, not simultaneous demands.
 - Do not require formal phoneme segmentation or make a particular sound task a universal gate to the next level.
 - Arabic examples must be independently selected; English rhymes must never be translated to manufacture Arabic rhymes.
-- Candidate examples such as «قَمَر» and «مَدْرَسَة» in the master package are candidates for validation, not approved teaching items.
+- Candidate examples such as «قَمَر» and «مَدْرَسَة» must be used only if they appear in the controlled specialist-reviewed bank for the intended task; otherwise keep them out rather than assuming they are approved teaching items.
 
-**Existing catalogue relationship:** CE-G09 is the only proposed direct phonological-awareness bridge. Its redesign remains decision-gated (DR-01); this pathway does not close that decision or authorise CE-G09 content lock.
+**Existing catalogue relationship:** CE-G09 is the direct phonological-awareness bridge in the launch set. Its staged scope is owner-approved under PO-01: rhyme first, syllable awareness as a separate supported stage, and initial-sound noticing only as an optional language-specific extension. This does not by itself authorise final audio, child testing or implementation.
 
 ### Little Builder — ages 5–6: selected letter–sound links and meaningful word construction
 
@@ -99,7 +100,9 @@ Important boundaries:
 
 **Important boundary:** The current 30-game catalogue does not establish a complete independent-reading curriculum. Do not claim that completion of LB-G01 and LB-G09 means a child can read general Arabic text, sentences or books.
 
-## 4. Arabic orthography and content decisions requiring specialist approval
+The product owner confirms that specialists have reviewed the Arabic literacy subject area. The following table records design choices that must be reflected consistently in the games; it is not a statement that specialist review is still pending.
+
+## 4. Arabic orthography and content decisions to preserve in the implementation
 
 The following are design decisions to resolve before final Arabic literacy content is locked. The table is not an instruction to teach all features in the launch.
 
@@ -139,16 +142,16 @@ Reject a candidate if:
 - the word contains a letter form, vowel mark or orthographic feature not yet taught;
 - the recording pronounces a different form from the displayed word.
 
-Do not publish candidate examples from internal design notes as final content before review.
+Use only examples included in the controlled specialist-reviewed word bank. New or changed examples must be reviewed before they are added.
 
 ## 6. Mapping to the current launch catalogue
 
 | Existing game | Arabic pathway role | Boundary / current gap |
 |---|---|---|
 | LS-G01 Sound Garden | Listening and familiar sound discrimination | Not an alphabet or formal phonics game. |
-| CE-G09 Rhyme, Syllable & Sound Detectives | Proposed spoken-word sound-pattern bridge | Redesign scope remains open under DR-01; Arabic bank needs independent specialist authorship. |
-| LB-G01 Letter–Sound Workshop | Selected Arabic grapheme–sound relationships | Needs a separately approved Arabic sequence and word bank. |
-| LB-G09 Word Builders' Workshop | Construct meaningful words from previously taught units | Cannot be content-locked before the LB-G01 Arabic sequence is defined. |
+| CE-G09 Rhyme, Syllable & Sound Detectives | Spoken-word sound-pattern bridge | PO-01 staged scope approved; use the independently authored, specialist-reviewed MSA bank and preserve the separate rhyme/syllable stages. |
+| LB-G01 Letter–Sound Workshop | Selected Arabic grapheme–sound relationships | Use the specialist-reviewed Arabic sequence and positional-form decisions; preserve reviewer corrections. |
+| LB-G09 Word Builders' Workshop | Construct meaningful words from previously taught units | Use only units already taught in the specialist-reviewed LB-G01 Arabic sequence; do not introduce untaught orthographic complexity. |
 | Stories across all levels | Vocabulary, listening comprehension, dialogic reading and exposure to print | Stories support literacy but do not replace systematic early-literacy progression. |
 
 ### Gaps to acknowledge honestly
@@ -161,8 +164,8 @@ Do not publish candidate examples from internal design notes as final content be
 
 ## 7. Game-specific acceptance checks
 
-### CE-G09 Arabic checks (only after DR-01 is resolved)
-- Rhyme examples are authored in Arabic and validated by an Arabic phonology specialist.
+### CE-G09 Arabic checks
+- Rhyme examples come from the independently authored, specialist-reviewed MSA bank; final recorded pronunciation is checked during audio/device QA.
 - Audio, not spelling alone, makes the target sound relationship clear.
 - Rhyme and syllable tasks are separate and have an observable primary action.
 - Initial-sound tasks, if retained, are an optional, separately validated extension.
@@ -190,30 +193,31 @@ Do not publish candidate examples from internal design notes as final content be
 - Pause, resume and interruption preserve the intended task state.
 - Parent timer behaviour does not interrupt a child mid-task or impose a countdown.
 
-## 8. Required specialist review
+## 8. Review status and remaining validation
 
-Before Arabic literacy content lock, obtain review from:
-1. an Arabic early-literacy educator experienced with ages 3–6;
-2. an Arabic phonology/phonological-awareness specialist;
-3. a native MSA children's-language editor;
-4. a native Arabic voice reviewer for every final audio script and recording;
-5. an accessibility/localization reviewer for Arabic shaping, RTL layout and supported device fonts.
+**Completed per owner confirmation:** Arabic language and early-literacy subject content in the MontiSprout files has been reviewed by specialists. Preserve the corrections and decisions in the controlled content banks; do not reopen this as a pending specialist-review gate.
 
-Reviewers should approve the actual word lists, audio scripts, displayed forms, sequence and task behaviour—not only this overview document.
+**Still separate from that content review:**
+1. Final child-directed MSA voice recording and pronunciation checks for each recorded script.
+2. Confirmation that the displayed diacritics match the recorded pronunciation.
+3. Accessibility/localization checks for Arabic shaping, RTL layout, mixed-direction strings and supported device fonts.
+4. Child/caregiver formative testing and target-device validation.
+
+These remaining activities do not imply that the subject-area specialist review has not occurred.
 
 ## 9. Decisions and status
 
 | ID | Decision / review | Current status |
 |---|---|---|
-| AR-01 | Approve the age-banded Arabic literacy scope and prerequisites | Open — product-owner and educator review |
-| AR-02 | Approve the CE-G09 redesign scope before Arabic content lock | Open — linked to DR-01 |
-| AR-03 | Approve Arabic letter/sound sequence and positional-form policy for LB-G01 | Open — Arabic literacy specialist |
-| AR-04 | Approve the prerequisite-controlled Arabic word bank for LB-G09 | Open — Arabic literacy specialist |
-| AR-05 | Approve MSA vocabulary, audio scripts and pronunciation | Open — native children's-language review |
-| AR-06 | Validate Arabic shaping, RTL, diacritics and fonts on target Android devices | Open — device QA |
+| AR-01 | Age-banded Arabic literacy scope and prerequisites | Subject specialist review completed per owner confirmation; separate owner approval of this pathway as a standalone curriculum document is not recorded here. |
+| AR-02 | CE-G09 staged redesign scope | Closed — PO-01 approved on 2027-01-01; final audio/device validation remains separate. |
+| AR-03 | Arabic letter/sound sequence and positional-form policy for LB-G01 | Subject specialist review completed per owner confirmation; preserve the reviewed sequence and corrections. |
+| AR-04 | Prerequisite-controlled Arabic word bank for LB-G09 | Subject specialist review completed per owner confirmation; use only units in the reviewed LB-G01 sequence and preserve corrections. |
+| AR-05 | MSA vocabulary and language content | Subject specialist review completed per owner confirmation; final voice recording and in-device pronunciation checks remain separate. |
+| AR-06 | Arabic shaping, RTL, diacritics and fonts on target Android devices | Open — target-device and accessibility QA. |
 
 **No implementation is authorised by this document.** No game IDs, catalogue entries, manuscripts, runtime code, assets, audio recordings, Firebase data or release configuration are changed by this proposal.
 
 ## 10. Recommended next step
 
-Review this pathway as a curriculum proposal, then commission a specialist-approved Arabic word-and-sound scope for CE-G09, LB-G01 and LB-G09. Only after that should the team revise the three game-specific content banks and acceptance tests. Keep the 30-game launch limit unchanged unless the product owner separately approves a scope change.
+Use the specialist-reviewed Arabic pathway and preserve its corrections in the CE-G09, LB-G01 and LB-G09 controlled content banks. Confirm traceability from LB-G01 taught units into LB-G09 word construction, then complete final audio pronunciation, diacritic, RTL and target-device QA. Any change to the 30-game launch scope still requires a separate product-owner decision.
