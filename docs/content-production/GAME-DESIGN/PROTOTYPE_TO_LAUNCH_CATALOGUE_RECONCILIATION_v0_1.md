@@ -86,7 +86,7 @@ The five owner decisions are recorded as approved. This document corrects planni
 | PRO-02 | Product owner confirms The Measuring Garden is a working prototype name for CE-G03 | **Closed — owner approved 2027-01-01** |
 | PRO-03 | Confirm Map Makers remains outside the 30-game launch catalogue | **Closed — owner approved 2027-01-01; future work requires separate scope approval** |
 | PRO-04 | Decide whether and how legacy Shadow Safari assets/mechanics may be reused | **Partially resolved — owner approved no unchanged mechanic carry-over; asset reuse still requires content, rights and technical review** |
-| PRO-05 | Reconcile the cross-level DR-05 wording after owner decisions | **In progress — cross-level DR-05 updated; remaining index/blueprint references must be reconciled** |
+| PRO-05 | Reconcile the cross-level DR-05 wording after owner decisions | **Closed — owner mappings are reflected in the cross-level register, blueprints, interaction specifications, validation pack, asset/scene specification, language/voice direction, wireframes and visual briefs; legacy IDs retained only for traceability** |
 
 ## 7. Non-authorisation
 
