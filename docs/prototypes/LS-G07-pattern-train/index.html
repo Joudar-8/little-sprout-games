@@ -29,7 +29,7 @@ function render(){
  if(phase==='demo')button('demoNext',t('start'),()=>{phase='play';render()},true);
  if(phase==='play'){
   const r=rounds[idx];
-  [r.a,r.b].forEach((v,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=v;b.setAttribute('aria-label',i===0?t('a'):t('b'));b.onclick=()=>answer(i===0?'a':'b');$('choices').appendChild(b)});
+  const options=idx===1?[['b',r.b],['a',r.a]]:[['a',r.a],['b',r.b]];options.forEach(([key,v])=>{const b=document.createElement('button');b.className='choice';b.textContent=v;b.setAttribute('aria-label',key==='a'?t('a'):t('b'));b.onclick=()=>answer(key);$('choices').appendChild(b)});
  }
  if(phase==='answered')button('continue',idx===2?t('finish'):t('next'),advance,true);
  if(phase==='finish')button('replay',t('replay'),()=>{idx=-1;phase='welcome';render()},true);
