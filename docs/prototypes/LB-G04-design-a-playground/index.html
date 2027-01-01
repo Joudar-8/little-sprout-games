@@ -27,11 +27,17 @@ function snap(){undoStack.push(JSON.stringify({paths,bench}));if(undoStack.lengt
 function adjacent(a,b){return Math.abs(a.x-b.x)+Math.abs(a.y-b.y)===1}
 function pathConnected(){
  const start={x:0,y:2},seen=new Set(["0,2"]),queue=[start];
- while(queue.length){const p=queue.shift();if(noisy(p.x,p.y))return true;
-  for(const q of paths){const key=q.x+","+q.y;if(!seen.has(key)&&adjacent(p,q)){seen.add(key);queue.push(q)}}
-  if(paths.some(q=>adjacent(p,q))){for(const q of paths){const key=q.x+","+q.y;if(!seen.has(key)&&adjacent(p,q)){seen.add(key);queue.push(q)}}}
+ while(queue.length){
+  const current=queue.shift();
+  for(const piece of paths){
+   const key=piece.x+","+piece.y;
+   if(!seen.has(key)&&adjacent(current,piece)){seen.add(key);queue.push(piece)}
+  }
  }
- return paths.some(p=>p.x===4&&p.y>=1&&p.y<=3);
+ return paths.some(piece=>{
+  const key=piece.x+","+piece.y;
+  return seen.has(key)&&((piece.x===4&&piece.y>=1&&piece.y<=3)||(piece.x===5&&(piece.y===0||piece.y===4)));
+ });
 }
 function benchState(){if(!bench)return "none";if(bench.x<0||bench.x+1>=cols||bench.y<0||bench.y>=rows)return "outside";const cells=[{x:bench.x,y:bench.y},{x:bench.x+1,y:bench.y}];if(cells.some(c=>!quiet(c.x,c.y)))return "outside";if(cells.some(c=>noisy(c.x,c.y)))return "overlap";return "good"}
 function results(){return {path:pathConnected(),bench:benchState()}}
