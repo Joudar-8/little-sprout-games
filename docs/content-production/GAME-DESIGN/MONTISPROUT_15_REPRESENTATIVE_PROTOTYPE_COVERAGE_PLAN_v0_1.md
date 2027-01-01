@@ -13,7 +13,7 @@ The proposed portfolio contains **15 representative game slices**:
 - 3 already documented screen-specification candidates: CE-G05, CE-G03 and LB-G04.
 - 12 additional representatives selected to cover input diversity, cross-level progression, language-sensitive interactions, and distinct science/mathematics reasoning actions.
 
-A representative slice may be a focused, low-fidelity interaction rather than a complete game. The count refers to represented game interactions, not 15 full production builds.
+These 15 slices cover 14 of the 22 interaction families because the pattern progression deliberately has two representatives (LS-G07 and CE-G02). The remaining eight families receive mandatory game-specific acceptance checks listed in Section 4; they are not assumed to be validated by adjacent prototypes. A representative slice may be a focused, low-fidelity interaction rather than a complete game. The count refers to represented game interactions, not 15 full production builds.
 
 ## 2. Proposed 15-game coverage set
 
@@ -74,7 +74,24 @@ English and Arabic require independently appropriate examples and audio paths. D
 
 The order within this stage may be adjusted after the earlier prototypes expose shared interaction components, but the distinct learning actions must remain separately testable.
 
-## 4. What this portfolio does not mean
+## 4. Focused acceptance coverage for the other eight families
+
+The 15-slice prototype portfolio is not a claim that all 22 families have been prototyped. The following eight families do not receive a dedicated clickable prototype in the proposed set, but each must have a documented game-specific acceptance test before implementation:
+
+| Family | Games requiring focused checks | Required evidence |
+|---|---|---|
+| F02 Visual recognition and matching | LS-G02, LS-G05, LS-G15 | Shape, colour and silhouette matching are checked separately; no colour-only cue and no ambiguous silhouette. |
+| F03 Concrete quantity and counting | LS-G03, CE-G04 | One-to-one correspondence, cardinality and the progression from 1–5 to 1–10 are checked. |
+| F04 Comparative judgement | LS-G04 | Child compares same-category objects by relative size; prompts and visual differences are unambiguous. |
+| F06 Social-emotional interpretation | LS-G09, CE-G11 | Feeling interpretation is distinct from action choice; boundaries, consent and multiple reasonable responses are respected. |
+| F08 Clue-based matching/inference | LS-G12, CE-G07 | One-clue matching and two-clue story inference are checked as separate evidence loads. |
+| F09 Explicit-rule sorting/reclassification | CE-G01, LB-G12 | A stated rule can be applied, then changed; sorting feedback does not imply a hidden rule. |
+| F12 Contextual decision from evidence | CE-G06, LB-G11 | Weather preparation and community-helper decisions are tested in their own contexts; accept reasonable alternatives. |
+| F17 Rule inference and testing | LB-G03 | Child infers a rule from examples, applies it to a new case and revises when the rule changes. This is not covered by CE-G02 pattern construction. |
+
+These checks may use a paper walkthrough, static screen-state review or a small interaction test. If any reveals substantial input/state complexity or child-comprehension risk, promote it to a dedicated clickable slice before implementation. The eight families are not waived and are not declared validated by this plan.
+
+## 5. What this portfolio does not mean
 
 - It does not mean every representative needs a complete game build.
 - It does not mean the other 15 launch games can skip game-specific acceptance tests.
@@ -85,7 +102,7 @@ The order within this stage may be adjusted after the earlier prototypes expose 
 
 Every one of the 30 launch games still requires its own content, language, asset, accessibility and technical acceptance checks. Representative slices reduce uncertainty about shared interaction mechanics; they do not waive per-game quality control.
 
-## 5. Prototype exit criteria
+## 6. Prototype exit criteria
 
 A representative slice should not be considered successful merely because it can be clicked through. Before it informs implementation, record:
 
@@ -101,7 +118,7 @@ A representative slice should not be considered successful merely because it can
 
 A clickable prototype is a design/interaction instrument, not evidence that children have learned the target concept.
 
-## 6. Approval and next gate
+## 7. Approval and next gate
 
 **Requested owner review:** Confirm, amend or reduce the proposed 15 representative slices and their order before any clickable prototype is built.
 
