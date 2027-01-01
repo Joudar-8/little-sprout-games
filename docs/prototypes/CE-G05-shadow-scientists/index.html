@@ -43,7 +43,7 @@ h1{font-size:clamp(1.7rem,4vw,2.45rem);line-height:1.08;margin:0;color:var(--ink
 </header>
 <main id="app">
 <section class="panel" aria-live="polite">
- <div class="stage"><span class="stage-label" id="stageLabel">Explore · 1 of 6</span><div class="stage-dots" id="dots"><i class="dot active"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div></div>
+ <div class="stage"><span class="stage-label" id="stageLabel">Explore · 1 of 6</span><div class="stage-dots" id="dots"><i class="dot active"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div></div>
  <p class="kicker" id="kicker">A little science discovery</p>
  <h1 id="title">Welcome to the Shadow Garden</h1>
  <p class="prompt" id="prompt">Look at the lantern, the watering can and its shadow.</p>
@@ -90,82 +90,101 @@ h1{font-size:clamp(1.7rem,4vw,2.45rem);line-height:1.08;margin:0;color:var(--ink
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
+const canMarkup=$("can").innerHTML;
+const ballMarkup='<circle cx="0" cy="0" r="35" fill="#d58a68" stroke="#965a46" stroke-width="6"/><path d="M-25 -22 Q0 0 25 22 M-25 22 Q0 0 25 -22" fill="none" stroke="#f5d2bd" stroke-width="5"/>';
 let lang="en",stage=0,choice=null,reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,animTimer=null;
 const copy={
 en:{
-stages:["Explore","Watch","Think","Observe","Try with a ball","Finish"],
-titles:["Welcome to the Shadow Garden","Watch what happens","What might happen to the shadow?","Look at the change","Now let's try with a ball","A little discovery"],
-prompts:["Look at the lantern, the watering can and its shadow.","Watch the watering can move closer to the light.","What might happen to the shadow when the can moves closer to the light?","The can moved closer to the light. Look at its shadow.","The ball will move closer to the same light. Watch what happens.","We watched a shadow change when an object moved closer to the light."],
-captions:["The lantern and screen stay in the same place.","Only the watering can moves. The shadow grows.","Choose what you think, or choose “Not sure”.","The light and screen stayed still. The shadow became larger.","The ball is a new object. The light and screen do not move.","You can explore again whenever you like."],
-main:["Let's look","Continue","Observe","Continue","Watch the ball","Finish for now"],
-notes:["You can replay the demonstration. There is no timer.","Watch carefully. You can replay it.","Both choices are okay. “Not sure” is always available.","We describe what happened, not whether an answer was right or wrong.","This is a new example, not a test.","No stars, scores or rush. Take your time."],
-larger:"Larger shadow",smaller:"Smaller shadow",unsure:"Not sure",replay:"↻ Replay",explore:"Explore again",finish:"Finish for now",selected:["You predicted a larger shadow. Let's observe.","You predicted a smaller shadow. Let's observe.","You chose not sure. Let's observe together."],
-kickers:["A little science discovery","Watch and notice","Your idea","Let's observe","A new example","Well explored"],
-labels:["LIGHT","SCREEN","OBJECT"],lane:"The light and screen stay still",reduced:"Reduce motion: ",on:"on",off:"off",done:"You watched, wondered and observed.",start:"Start again"
+stages:["Explore","Watch","Think","Observe","Watch the ball","Think again","Observe","Finish"],
+titles:["Welcome to the Shadow Garden","Watch what happens","What might happen to the shadow?","Look at the change","Now watch the ball","What might happen to the ball's shadow?","Look at the ball's shadow","A little discovery"],
+prompts:["Look at the lantern, the watering can and its shadow.","Watch the watering can move closer to the light.","What might happen to the shadow when the can moves closer to the light?","The can moved closer to the light. Look at its shadow.","The ball is in the same place the can was. Watch it move closer to the light.","What might happen to the shadow when the ball moves closer to the light?","The ball moved closer to the light. Look at its shadow.","We watched a shadow change when an object moved closer to the light."],
+captions:["The lantern and screen stay in the same place.","Only the watering can moves. The shadow grows.","Choose what you think, or choose “Not sure”.","The light and screen stayed still. The shadow became larger.","The ball is a new object. The light and screen do not move.","Choose what you think, or choose “Not sure”.","The same change happened with the ball: its shadow became larger.","You can explore again whenever you like."],
+main:["Let's look","Continue","Observe","Continue","Continue","Observe","Continue","Finish for now"],
+notes:["You can replay the demonstration. There is no timer.","Watch carefully. You can replay it.","Both choices are okay. “Not sure” is always available.","We describe what happened, not whether an answer was right or wrong.","This is a new example, not a test.","Both choices are okay. “Not sure” is always available.","We describe what happened, not whether an answer was right or wrong.","No stars, scores or rush. Take your time."],
+larger:"Larger shadow",smaller:"Smaller shadow",unsure:"Not sure",replay:"↻ Replay",explore:"Explore again",selected:["You predicted a larger shadow. Let's observe.","You predicted a smaller shadow. Let's observe.","You chose not sure. Let's observe together."],
+kickers:["A little science discovery","Watch and notice","Your idea","Let's observe","A new example","Your idea","Let's observe","Well explored"],
+labels:["LIGHT","SCREEN","OBJECT"],lane:"The light and screen stay still",reduced:"Reduce motion: ",on:"on",off:"off",finish:"Finish for now"
 },
 ar:{
-stages:["اكتشف","شاهد","فكّر","لاحظ","جرّب مع الكرة","النهاية"],
-titles:["مرحباً بك في حديقة الظلال","شاهد ما يحدث","ماذا قد يحدث للظل؟","لاحظ التغيّر","لنجرب الآن باستخدام كرة","اكتشاف صغير"],
-prompts:["انظر إلى المصباح وإبريق السقي وظلّه.","شاهد إبريق السقي وهو يقترب من الضوء.","ماذا قد يحدث للظل عندما يقترب الإبريق من الضوء؟","اقترب الإبريق من الضوء. انظر إلى ظلّه.","ستقترب الكرة من الضوء نفسه. شاهد ما يحدث.","لاحظنا كيف يتغيّر الظل عندما يقترب الجسم من الضوء."],
-captions:["يبقى المصباح والسطح في المكان نفسه.","يتحرك إبريق السقي وحده، ويكبر الظل.","اختر ما تتوقعه، أو اختر «لست متأكداً».","بقي الضوء والسطح ثابتين، وأصبح الظل أكبر.","هذا جسم جديد. لا يتحرك المصباح ولا السطح.","يمكنك الاستكشاف مرة أخرى متى شئت."],
-main:["هيا نلاحظ","متابعة","لنشاهد","متابعة","شاهد الكرة","انتهِ الآن"],
-notes:["يمكنك إعادة العرض. لا يوجد مؤقّت.","لاحظ جيداً، ويمكنك إعادة العرض.","كلا الخيارين مقبول. خيار «لست متأكداً» متاح دائماً.","نصف ما حدث، ولا نحكم على إجابتك بالصواب أو الخطأ.","هذا مثال جديد وليس اختباراً.","لا توجد نقاط أو درجات أو استعجال. خذ وقتك."],
-larger:"ظل أكبر",smaller:"ظل أصغر",unsure:"لست متأكداً",replay:"↻ إعادة العرض",explore:"استكشف مرة أخرى",finish:"انتهِ الآن",selected:["توقعت أن يصبح الظل أكبر. لِنلاحظ ما يحدث.","توقعت أن يصبح الظل أصغر. لِنلاحظ ما يحدث.","اخترت «لست متأكداً». لِنلاحظ معاً."],
-kickers:["اكتشاف علمي صغير","شاهد ولاحظ","ما رأيك؟","هيا نلاحظ","مثال جديد","أحسنت الاستكشاف"],
-labels:["الضوء","السطح","الجسم"],lane:"يبقى الضوء والسطح ثابتين",reduced:"تقليل الحركة: ",on:"مفعّل",off:"متوقف",done:"شاهدتَ وتساءلتَ ولاحظتَ.",start:"ابدأ من جديد"
+stages:["اكتشف","شاهد","فكّر","لاحظ","شاهد الكرة","فكّر مجدداً","لاحظ","النهاية"],
+titles:["مرحباً بك في حديقة الظلال","شاهد ما يحدث","ماذا قد يحدث للظل؟","لاحظ التغيّر","شاهد الكرة الآن","ماذا قد يحدث لظل الكرة؟","لاحظ ظل الكرة","اكتشاف صغير"],
+prompts:["انظر إلى المصباح وإبريق السقي وظلّه.","شاهد إبريق السقي وهو يقترب من الضوء.","ماذا قد يحدث للظل عندما يقترب الإبريق من الضوء؟","اقترب الإبريق من الضوء. انظر إلى ظلّه.","الكرة في المكان نفسه الذي كان فيه الإبريق. شاهدها وهي تقترب من الضوء.","ماذا قد يحدث للظل عندما تقترب الكرة من الضوء؟","اقتربت الكرة من الضوء. انظر إلى ظلّها.","لاحظنا كيف يتغيّر الظل عندما يقترب الجسم من الضوء."],
+captions:["يبقى المصباح والسطح في المكان نفسه.","يتحرك إبريق السقي وحده، ويكبر الظل.","اختر ما تتوقعه، أو اختر «لست متأكداً».","بقي الضوء والسطح ثابتين، وأصبح الظل أكبر.","هذا جسم جديد. لا يتحرك المصباح ولا السطح.","اختر ما تتوقعه، أو اختر «لست متأكداً».","حدث التغيّر نفسه مع الكرة: أصبح ظلّها أكبر.","يمكنك الاستكشاف مرة أخرى متى شئت."],
+main:["هيا نلاحظ","متابعة","لنشاهد","متابعة","متابعة","لنشاهد","متابعة","انتهِ الآن"],
+notes:["يمكنك إعادة العرض. لا يوجد مؤقّت.","لاحظ جيداً، ويمكنك إعادة العرض.","كلا الخيارين مقبول. خيار «لست متأكداً» متاح دائماً.","نصف ما حدث، ولا نحكم على إجابتك بالصواب أو الخطأ.","هذا مثال جديد وليس اختباراً.","كلا الخيارين مقبول. خيار «لست متأكداً» متاح دائماً.","نصف ما حدث، ولا نحكم على إجابتك بالصواب أو الخطأ.","لا توجد نقاط أو درجات أو استعجال. خذ وقتك."],
+larger:"ظل أكبر",smaller:"ظل أصغر",unsure:"لست متأكداً",replay:"↻ إعادة العرض",explore:"استكشف مرة أخرى",selected:["توقعت أن يصبح الظل أكبر. لِنلاحظ ما يحدث.","توقعت أن يصبح الظل أصغر. لِنلاحظ ما يحدث.","اخترت «لست متأكداً». لِنلاحظ معاً."],
+kickers:["اكتشاف علمي صغير","شاهد ولاحظ","ما رأيك؟","هيا نلاحظ","مثال جديد","ما رأيك؟","هيا نلاحظ","أحسنت الاستكشاف"],
+labels:["الضوء","السطح","الجسم"],lane:"يبقى الضوء والسطح ثابتين",reduced:"تقليل الحركة: ",on:"مفعّل",off:"متوقف",finish:"انتهِ الآن"
 }};
-function t(){return copy[lang]}
+const t=()=>copy[lang];
 function setScene(mode="start",object="can"){
- const can=$("can"),sh=$("shadow");
- if(object==="ball"){
-  can.innerHTML='<circle cx="0" cy="0" r="35" fill="#d58a68" stroke="#965a46" stroke-width="6"/><path d="M-25 -22 Q0 0 25 22 M-25 22 Q0 0 25 -22" fill="none" stroke="#f5d2bd" stroke-width="5"/>';
- }
+ const can=$("can"),sh=$("shadow");can.innerHTML=object==="ball"?ballMarkup:canMarkup;
  can.setAttribute("transform",mode==="near"?"translate(300 235)":"translate(420 235)");
  sh.setAttribute("rx",mode==="near"?"76":"48");sh.setAttribute("ry",mode==="near"?"42":"27");
  $("objectLabel").textContent=object==="ball"?(lang==="ar"?"الكرة":"BALL"):t().labels[2];
  $("lightLabel").textContent=t().labels[0];$("screenLabel").textContent=t().labels[1];$("laneLabel").textContent=t().lane;
 }
-function setDots(){const n=stage+1;$("stageLabel").textContent=t().stages[stage]+" · "+n+" of 6";[...$("dots").children].forEach((d,i)=>d.classList.toggle("active",i===stage))}
+function setDots(){
+ $("stageLabel").textContent=t().stages[stage]+" · "+(stage+1)+" of 8";
+ [...$("dots").children].forEach((d,i)=>d.classList.toggle("active",i===stage));
+}
 function setLang(){
- document.documentElement.lang=lang;$("app").classList.toggle("rtl",lang==="ar");$("langBtn").textContent=lang==="en"?"العربية":"English";$("motionBtn").textContent=t().reduced+(reduced?t().on:t().off);
- $("replayBtn").textContent=t().replay;$("footerLeft").textContent=lang==="en"?"A calm discovery, at your pace":"اكتشاف هادئ، وفق وتيرتك";
+ document.documentElement.lang=lang;$("app").classList.toggle("rtl",lang==="ar");
+ $("langBtn").textContent=lang==="en"?"العربية":"English";
+ $("motionBtn").textContent=t().reduced+(reduced?t().on:t().off);
+ $("replayBtn").textContent=t().replay;
+ $("footerLeft").textContent=lang==="en"?"A calm discovery, at your pace":"اكتشاف هادئ، وفق وتيرتك";
 }
 function render(){
  clearTimeout(animTimer);const c=t();setLang();setDots();
- $("title").textContent=c.titles[stage];$("prompt").textContent=c.prompts[stage];$("sceneCaption").textContent=c.captions[stage];$("kicker").textContent=c.kickers[stage];$("note").textContent=c.notes[stage];
- $("mainBtn").textContent=c.main[stage];$("mainBtn").onclick=next;
+ $("title").textContent=c.titles[stage];$("prompt").textContent=c.prompts[stage];
+ $("sceneCaption").textContent=c.captions[stage];$("kicker").textContent=c.kickers[stage];
+ $("note").textContent=c.notes[stage];
  $("actions").innerHTML="";
- if(stage===2||stage===4){
-  const obj=stage===2?"can":"ball";setScene("start",obj);
-  const a=document.createElement("button");a.className="choice";a.innerHTML='<span class="choice-shape big"></span><span>'+c.larger+'</span>';a.onclick=()=>pick("larger");$("actions").append(a);
-  const b=document.createElement("button");b.className="choice";b.innerHTML='<span class="choice-shape small"></span><span>'+c.smaller+'</span>';b.onclick=()=>pick("smaller");$("actions").append(b);
+ if(stage===2||stage===5){
+  const a=document.createElement("button");a.className="choice";
+  a.innerHTML='<span class="choice-shape big"></span><span>'+c.larger+'</span>';a.onclick=()=>pick("larger");$("actions").append(a);
+  const b=document.createElement("button");b.className="choice";
+  b.innerHTML='<span class="choice-shape small"></span><span>'+c.smaller+'</span>';b.onclick=()=>pick("smaller");$("actions").append(b);
   const u=document.createElement("button");u.className="neutral";u.textContent=c.unsure;u.onclick=()=>pick("unsure");$("actions").append(u);
-  $("mainBtn").classList.add("hidden");
  }else{
-  $("mainBtn").classList.remove("hidden");$("actions").append($("mainBtn"));
-  if(stage===1||stage===3||stage===4||stage===5){$("replayBtn").classList.remove("hidden")}else{$("replayBtn").classList.add("hidden")}
-  if(stage===5){const again=document.createElement("button");again.className="secondary";again.textContent=c.explore;again.onclick=()=>{stage=0;choice=null;setScene("start","can");render()};$("actions").append(again)}
+  const primary=document.createElement("button");primary.className="primary";
+  primary.textContent=c.main[stage];primary.onclick=next;$("actions").append(primary);
+  if(stage===7){const again=document.createElement("button");again.className="secondary";again.textContent=c.explore;again.onclick=()=>{stage=0;choice=null;render()};$("actions").append(again)}
  }
- if(stage===0||stage===1||stage===2||stage===3)setScene("start","can");
- if(stage===4||stage===5)setScene("start","ball");
- if(stage===3||stage===5){$("note").textContent=stage===3?c.selected[choice==="larger"?0:choice==="smaller"?1:2]:c.notes[stage]}
+ $("replayBtn").classList.toggle("hidden",![1,2,3,4,5,6].includes(stage));
+ setScene("start",stage>=4?"ball":"can");
+ if(stage===3||stage===6){
+  const ix=choice==="larger"?0:choice==="smaller"?1:2;
+  $("note").textContent=c.selected[ix];
+ }
 }
 function animate(object="can"){
  setScene("start",object);
- if(reduced){setScene("near",object);$("sceneCaption").textContent=lang==="en"?"Before and after: the object is closer to the light, and the shadow is larger.":"قبل وبعد: أصبح الجسم أقرب إلى الضوء، وأصبح الظل أكبر.";return}
- const el=$("can"),sh=$("shadow");el.style.transition="transform 1500ms ease-in-out";sh.style.transition="rx 1500ms ease, ry 1500ms ease";
+ if(reduced){
+  setScene("near",object);
+  $("sceneCaption").textContent=lang==="en"?"Before and after: the object is closer to the light, and the shadow is larger.":"قبل وبعد: أصبح الجسم أقرب إلى الضوء، وأصبح الظل أكبر.";
+  return;
+ }
+ const el=$("can"),sh=$("shadow");
+ el.style.transition="transform 1500ms ease-in-out";
+ sh.style.transition="rx 1500ms ease, ry 1500ms ease";
  requestAnimationFrame(()=>{el.setAttribute("transform","translate(300 235)");sh.setAttribute("rx","76");sh.setAttribute("ry","42")});
- animTimer=setTimeout(()=>{el.style.transition="";sh.style.transition=""},1650)
+ animTimer=setTimeout(()=>{el.style.transition="";sh.style.transition=""},1650);
 }
-function pick(v){choice=v;stage=stage===2?3:5;render();animate(stage===3?"can":"ball")}
+function pick(v){choice=v;stage=stage===2?3:6;render();animate(stage===3?"can":"ball")}
 function next(){
  if(stage===0){stage=1;render();animate("can");return}
  if(stage===1){stage=2;choice=null;render();return}
  if(stage===3){stage=4;choice=null;render();animate("ball");return}
- if(stage===4){stage=5;render();animate("ball");return}
- if(stage===5){stage=0;choice=null;render();return}
+ if(stage===4){stage=5;render();return}
+ if(stage===6){stage=7;render();return}
+ if(stage===7){stage=0;choice=null;render()}
 }
-$("replayBtn").onclick=()=>{if(stage===1)animate("can");else if(stage===3)animate("can");else if(stage===4||stage===5)animate("ball");else render()};
+$("replayBtn").onclick=()=>{
+ if(stage===1||stage===2||stage===3)animate("can");
+ else if(stage===4||stage===5||stage===6)animate("ball");
+};
 $("langBtn").onclick=()=>{lang=lang==="en"?"ar":"en";render()};
 $("motionBtn").onclick=()=>{reduced=!reduced;render()};
 render();
