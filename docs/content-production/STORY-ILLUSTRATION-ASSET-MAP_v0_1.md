@@ -153,3 +153,16 @@ This section was checked against the CE-S07 English and MSA manuscript and the 1
 ### Production decision
 
 The 20 images are a mixture of references, alternate candidates and defective/incomplete scenes. They do **not** yet form a complete 12-spread illustrated story. Keep all originals untouched. Commission or generate corrected Style B scenes for the uncovered beats, then perform a sequence-level review for character continuity, scale, focal clarity, child readability and story order. Only after that review should selected images be copied into `public/assets/stories/CE-S07/`.
+
+
+## F. LS-S02 Figma scene mapping — 8 generated frames
+
+A dedicated scene manifest now records the eight LS-S02 frames, manuscript beats, planned export filenames, continuity locks, editorial hold and runtime integration boundary:
+
+- `docs/content-production/LS-STORIES/LS-S02_illustration_asset_manifest_v0_1.md`
+
+The eight Figma frame IDs are `3:3` through `3:10` on page `3:2` in file `niadyYOao5sTPFaTszPW0n`. They are mapped in order to the eight LS-S02 manuscript beats. The PNG exports have **not** yet been added to GitHub.
+
+**Editorial hold:** the current LS-S02 manuscript remains an E0 owner-review draft. The internal review flags the “seed needs a turn” metaphor as a gardening-logic issue and recommends revising it toward finding a suitable place to grow. The eight images remain visual drafts until that wording and the scene-to-text match are approved.
+
+**Runtime hold:** `src/stories.js` currently contains a separate three-page story named “The Little Seed’s Morning” under `story_little_seed`. Do not attach the LS-S02 images to that story. LS-S02 needs its own runtime entry after manuscript approval and image export.
