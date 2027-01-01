@@ -10,7 +10,7 @@ Open `index.html` in a modern browser. No build step or external dependency is r
 2. AB retrieval: continue leaf–flower–leaf–?.
 3. Guided construction: build two repetitions of leaf–leaf–flower (AAB) from a visible model.
 4. Transfer: choose a modelled AAB or ABB unit, then build it twice.
-5. Identify/see the repeating unit and finish.
+5. Point to either repeated three-item group to identify the unit, then finish.
 
 ## Interaction
 - Tap a token in the tray, then tap one of six sequence positions.
