@@ -457,7 +457,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 **Prerequisites:** Familiar spoken vocabulary and a clear demonstration; no reading prerequisite.  
 **Progression:** Prepares for later language-specific literacy learning. It must not be presented as a universal phoneme-segmentation gate or as equivalent to LB-G01 grapheme mapping.
 
-**Important decision status:** The master package labels this as a proposed redesign and says an owner decision is required before the redesign is treated as approved. This handoff documents a safe design direction, but CE-G09 must remain blocked from implementation/content lock until the product owner explicitly confirms the revised scope and the English and Arabic specialists approve their independent word banks.
+**Owner decision (2027-01-01): APPROVED.** The product owner approved the staged scope: rhyme as the initial core task, syllable awareness as a separate supported stage, and initial-sound noticing only as an optional language-specific extension. The owner also confirms that all subject areas in the content files, including Arabic language and science, have been reviewed by specialists. This closes the owner-scope decision; it does not by itself authorise implementation, audio recording or release.
 
 ### Child journey and loop
 1. Hear two familiar spoken words and model whether their endings sound alike.
@@ -487,7 +487,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 - This is an audio-sensitive game. Use native speakers with clear child-directed articulation; avoid exaggerated or inaccurate pronunciation.
 - Provide a visual replay cue and muted alternative using pre-modelled sound pattern tokens, while recognising that the primary learning evidence remains listening.
 - Separate EN-US/EN-GB and MSA scripts/audio where pronunciation or vocabulary differs.
-- All sound units and word lists require specialist review; automated TTS is prototype-only.
+- Specialist review of the language-specific sound units and word lists is owner-confirmed as completed. Preserve the reviewers' corrections/notes in the controlled content record; automated TTS remains prototype-only.
 
 ### Edge cases
 - If an audio clip is unclear, unavailable or regionally unfamiliar, remove that item from the content rotation.
@@ -503,7 +503,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 - **RS-05:** Child can respond without speaking or reading.
 - **RS-06:** Initial-sound extension remains optional and language-specific.
 - **RS-07:** Audio can be replayed, muted and recovered after interruption.
-- **Pass condition:** Content specialists sign off both independent language banks and the product owner explicitly approves the redesign scope. Until then, this game is not implementation-ready.
+- **Content review status:** Specialist review is owner-confirmed as completed, and the product owner approved the staged redesign scope on 2027-01-01. Any outstanding reviewer corrections must be reflected in the controlled language banks before content lock. Child/device testing, screen design review and engineering feasibility remain separate gates.
 
 ---
 
@@ -686,15 +686,15 @@ The Curious Explorer handoff may be considered ready for a separate implementati
 2. An early-childhood educator reviews developmental fit, complexity and session duration.
 3. Subject reviewers validate shadow geometry, weather safety/context, story inference evidence and pigment-model limits.
 4. EN and MSA child-facing copy and audio scripts receive native-language review.
-5. CE-G09 redesign scope is explicitly confirmed by the product owner and its independent EN/AR word banks are approved by specialists.
+5. CE-G09 staged scope is owner-approved (2027-01-01); specialist review of all subject areas, including language content, is owner-confirmed as completed.
 6. Accessibility and RTL/LTR design checks are documented.
 7. Screen-by-screen wireframes and asset manifests are prepared for each game.
 8. Acceptance tests are agreed and can be run on target phones.
 9. Engineering separately reviews technical feasibility, state restoration and data persistence.
 
-Approval of this document does not itself authorise code changes, catalogue updates, artwork commissioning, audio recording or release. CE-G09 remains a decision-gated redesign until its scope is explicitly confirmed.
+Approval of this document does not itself authorise code changes, catalogue updates, artwork commissioning, audio recording or release. CE-G09's owner-scope decision is closed; it remains subject to screen design review, child/device testing and separate engineering approval.
 
 ---
 
 **Document status:** E1 production-design handoff draft for product-owner review.  
-**Next planned work:** Prepare the Little Builder handoff, then review the three level handoffs together before any implementation decision. Keep all work on this content branch until separately approved.
+**Next planned work:** Reconcile the remaining prototype index/blueprint references, then prepare screen-state and asset-list specifications for representative interaction families. Keep all work on this content branch; clickable prototypes and implementation require their own review and approval.
