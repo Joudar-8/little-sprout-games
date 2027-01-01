@@ -48,7 +48,7 @@ This is a design-specification review only. It does not imply implementation app
 | RESOLVED | “Not sure” baseline was ambiguous. | Prototype scope could vary. | The screen specification now includes a separate neutral “Not sure” control in both prediction rounds; it is not scored. |
 | RESOLVED | Transfer flow was grouped into one state. | Demonstration, prediction and reveal could be implemented inconsistently. | The screen specification now defines SH-S05A demonstration, SH-S05B prediction and SH-S05C reveal. |
 | RESOLVED | Interruption handling did not define a prediction-to-reveal boundary. | A child could be asked twice or see a stale state. | Temporary response and safe-boundary resume behaviour are now specified; no child-level response persistence is authorised. |
-| P2 | The prediction prompt was not repeated in the screen-state specification. | Designers could paraphrase the reviewed prompt. | Use the exact prompt already in the interaction specification: “What might happen to the shadow when the can moves closer to the light?” Do not invent new science wording. |
+| RESOLVED | The prediction prompt was not repeated in the screen-state specification. | Designers could paraphrase the reviewed prompt. | The exact reviewed prompt is now included in SH-S03. |
 
 **Recommendation:** Retain the fixed light, fixed surface and one-variable-at-a-time physical model. Do not add a slider, multiple lights or free movement to make the prototype appear more interactive.
 
@@ -84,7 +84,7 @@ This is a design-specification review only. It does not imply implementation app
 
 | Game | Design-specification status | Can proceed to clickable prototype now? |
 |---|---|---|
-| CE-G05 | P1 clarifications recorded; P2 prompt traceability retained | Prototype candidate; separate owner go-ahead still required |
+| CE-G05 | P1 and prompt-traceability clarifications recorded | Prototype candidate; separate owner go-ahead still required |
 | CE-G03 | Interaction details and scope clarification required | Not yet |
 | LB-G04 | Core spatial constraint rules not fully operational | No; resolve P0/P1 rule definitions first |
 
