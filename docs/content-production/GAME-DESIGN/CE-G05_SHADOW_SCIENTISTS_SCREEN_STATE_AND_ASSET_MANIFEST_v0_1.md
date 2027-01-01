@@ -62,6 +62,7 @@ This document consolidates the screen states and asset requirements for the firs
 ### SH-S03 — Prediction
 - Reset to the exact initial geometry used in the demonstration.
 - Present two large choices: **larger shadow** and **smaller shadow**.
+- If included, show **Not sure** as a separate neutral text control, not as a third scored answer.
 - Do not use colour as the only distinguishing cue.
 - “Not sure” may be offered as a non-scored continuation choice if supported by the final content design.
 - Either prediction proceeds to the observation; neither is treated as failure.
@@ -96,6 +97,7 @@ This document consolidates the screen states and asset requirements for the firs
 | CE05-SHD-02 | Ball shadow | Initial and enlarged states | Correct silhouette alignment; same size relationship as first object |
 | CE05-LNE-01 | Movement lane / position markers | Two stable positions | Non-colour-only distinction; avoid implying a second variable |
 | CE05-CHO-01 | Prediction choice illustrations | Larger / smaller | Distinguishable by silhouette and size, not colour alone; equal visual weight |
+| CE05-CHO-02 | Optional neutral response control | “Not sure” | Separate from the two visual answer cards; no score or penalty; proceeds to observation |
 | CE05-UI-01 | Primary and secondary controls | Start, replay, continue, finish, explore again | Large touch targets, clear labels/icons, stable placement |
 | CE05-UI-02 | Caregiver exit control | Persistent protected placement | Separate from child response area |
 | CE05-AUD-01 | Narration and prompt audio | EN-US, EN-GB and MSA as applicable | Native-speaker recording after script lock; clear child-directed delivery; replayable |
