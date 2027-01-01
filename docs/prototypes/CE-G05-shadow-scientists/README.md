@@ -11,6 +11,8 @@ Open `index.html` in a modern desktop or mobile browser. It has no build step, e
 
 ## Included in this slice
 
+- Core English and MSA prompt/observation strings follow the reviewed CE-G05 entries in `MONTISPROUT_30_GAME_BILINGUAL_MASTER_REVIEW_PACKAGE_v0_2.md`; supplementary interface labels remain prototype copy for later phone-language review.
+
 - Eight-state flow: welcome, watering-can demonstration, prediction, reveal, ball transfer demonstration, transfer prediction, transfer reveal and finish.
 - Three response paths for each prediction: larger, smaller and a separate neutral **Not sure** control.
 - The prediction is temporary and is not scored; both predictions continue to the observation.
