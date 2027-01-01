@@ -188,7 +188,130 @@ export const STORIES = [
           "ar": "كيف عرف الثعلب أن القنفذ ربما يحتاج إلى المساعدة؟"
         }
       }
-  }
+  },
+  {
+    id: 'story_ls_s02_seed_found_spot',
+    ageLevel: 1,
+    icon: '🌱',
+    bg: '#E8F4D8',
+    pages: [
+      {
+        emoji: '🌻',
+        image: '/assets/stories/LS-S02/1.jpg',
+        imageAlt: {
+          'en-US': 'A little seed stands in a sunny garden among a sunflower, a broad pumpkin leaf and a bean plant by the fence.',
+          ar: 'بذرة صغيرة في حديقة مشمسة، تحيط بها زهرة دوّار الشمس وورقة يقطين عريضة ونبتة فاصولياء قرب السياج.'
+        },
+        text: {
+          'en-US': 'In a sunny garden, a little seed had a small green shoot. “I would like a place to grow,” it whispered. But the garden looked busy. A tall sunflower stood in the sunshine. A wide pumpkin leaf spread across the soft soil. And a little bean plant was reaching up beside the fence. “Is there a spot for me?” asked the seed.',
+          ar: 'في حديقة مشمسة، كانت هناك بذرة صغيرة لها برعم أخضر. همست البذرة: «أريد مكاناً أنمو فيه». لكن الحديقة بدت مزدحمة. كانت زهرة دوّار الشمس تقف تحت أشعة الشمس. وكانت ورقة يقطين كبيرة تمتد فوق التراب الناعم. وكانت نبتة فاصولياء صغيرة تتسلّق قرب السياج. سألت البذرة: «هل يوجد مكان لي؟»'
+        }
+      },
+      {
+        emoji: '🌱',
+        image: '/assets/stories/LS-S02/2.jpg',
+        imageAlt: {
+          'en-US': 'The little seed looks small beside the established garden plants.',
+          ar: 'تبدو البذرة الصغيرة ضئيلة بجانب النباتات التي تنمو في الحديقة.'
+        },
+        text: {
+          'en-US': 'The sunflower turned its bright face. “I need sunshine,” it said. The pumpkin leaf rustled. “I need room for my big leaves.” The seed felt small. It did not want to push anyone.',
+          ar: 'أدارت زهرة دوّار الشمس وجهها المشرق وقالت: «أنا أحتاج إلى الشمس». وتحركت ورقة اليقطين وقالت: «وأنا أحتاج إلى مساحة لأوراقي الكبيرة». شعرت البذرة بأنها صغيرة، ولم ترد أن تدفع أحداً.'
+        }
+      },
+      {
+        emoji: '🧑‍🌾',
+        image: '/assets/stories/LS-S02/3.jpg',
+        imageAlt: {
+          'en-US': 'The kind gardener kneels beside the little seed and listens.',
+          ar: 'تنحني البستانيّة اللطيفة قرب البذرة الصغيرة وتصغي إليها.'
+        },
+        text: {
+          'en-US': 'A gardener came by with a little blue watering can. “What’s the matter, little seed?” she asked. “I want a place to grow,” said the seed.',
+          ar: 'مرّت بستانيّة تحمل إبريق ماء أزرق صغيراً. سألتها: «ماذا بكِ يا بذرة صغيرة؟» قالت البذرة: «أريد مكاناً أنمو فيه».'
+        }
+      },
+      {
+        emoji: '🌻',
+        image: '/assets/stories/LS-S02/4.jpg',
+        imageAlt: {
+          'en-US': 'The gardener looks around the sunflower, pumpkin leaf and bean plant to see what each one needs.',
+          ar: 'تنظر البستانيّة إلى زهرة دوّار الشمس وورقة اليقطين ونبتة الفاصولياء لتعرف ما تحتاج إليه كل نبتة.'
+        },
+        text: {
+          'en-US': 'The gardener looked around. “Let’s see what each plant needs.” The sunflower needed sunshine. The pumpkin needed room for its wide leaves. The bean plant was climbing beside the fence.',
+          ar: 'نظرت البستانيّة حولها وقالت: «هيا نرى ماذا تحتاج كل نبتة». كانت زهرة دوّار الشمس تحتاج إلى الشمس. وكان اليقطين يحتاج إلى مساحة لأوراقه الكبيرة. أما الفاصولياء فكانت تتسلّق قرب السياج.'
+        }
+      },
+      {
+        emoji: '🪵',
+        image: '/assets/stories/LS-S02/5.jpg',
+        imageAlt: {
+          'en-US': 'The gardener moves a small wooden stick beside the path and prepares a sunny patch of soil.',
+          ar: 'تُبعد البستانيّة عوداً خشبياً صغيراً قرب الممر وتُظهر بقعة مشمسة من التراب.'
+        },
+        text: {
+          'en-US': 'The gardener moved a little wooden stick and showed the seed a sunny spot beside the path.',
+          ar: 'أبعدت البستانيّة عوداً خشبياً صغيراً، وأرت البذرة بقعة مشمسة قرب الممر.'
+        }
+      },
+      {
+        emoji: '☀️',
+        image: '/assets/stories/LS-S02/6.jpg',
+        imageAlt: {
+          'en-US': 'The gardener gently shows the seed the sunny place and waits for its answer.',
+          ar: 'تُري البستانيّة البذرة المكان المشمس بلطف وتنتظر إجابتها.'
+        },
+        text: {
+          'en-US': '“Would this place be good for you?” she asked. The seed looked at the warm soil. “Yes, please!” it said.',
+          ar: 'سألتها: «هل يناسبك هذا المكان؟» نظرت البذرة إلى التراب الدافئ وقالت: «نعم، من فضلك!»'
+        }
+      },
+      {
+        emoji: '💧',
+        image: '/assets/stories/LS-S02/7.jpg',
+        imageAlt: {
+          'en-US': 'The little seed is in its new sunny patch as the gardener waters it gently.',
+          ar: 'تستقر البذرة الصغيرة في بقعتها المشمسة الجديدة بينما تسقيها البستانيّة برفق.'
+        },
+        text: {
+          'en-US': 'The gardener poured a little water. “Drip, drop! Drip, drop!” The seed lifted its little green shoot.',
+          ar: 'سكبت البستانيّة قليلاً من الماء. «قطرة، قطرة! قطرة، قطرة!» ورفعت البذرة برعمها الأخضر الصغير.'
+        }
+      },
+      {
+        emoji: '🌱',
+        image: '/assets/stories/LS-S02/8.jpg',
+        imageAlt: {
+          'en-US': 'The sunflower, pumpkin and bean plant keep their places while the little seed grows in its own sunny spot.',
+          ar: 'تبقى زهرة دوّار الشمس واليقطين والفاصولياء في أماكنها، وتنمو البذرة الصغيرة في بقعتها المشمسة.'
+        },
+        text: {
+          'en-US': 'The sunflower kept its sunny spot. The pumpkin stretched its leaves. The bean plant climbed beside the fence. And the little seed had a lovely place of its own. The garden was not bigger. It just had room for one more.',
+          ar: 'بقيت زهرة دوّار الشمس في مكانها المشمس، ومدّ اليقطين أوراقه، وتسلّقت الفاصولياء قرب السياج. وأصبح للبذرة الصغيرة مكان جميل تنمو فيه. لم تصبح الحديقة أكبر، لكن بقي فيها مكان لبذرة صغيرة أخرى.'
+        }
+      }
+    ],
+    titles: {
+      'en-US': 'The Little Seed That Found a Spot',
+      ar: 'البذرة الصغيرة التي وجدت مكانها'
+    },
+    endMatter: {
+      learningObjective: {
+        'en-US': 'Notice that different plants need suitable space, light and care to grow.',
+        ar: 'ملاحظة أن النباتات المختلفة تحتاج إلى مساحة مناسبة وضوء وعناية لكي تنمو.'
+      },
+      takeaway: {
+        'en-US': 'There can be room for everyone when we notice what each one needs.',
+        ar: 'يمكن أن يكون هناك مكان للجميع عندما ننتبه إلى ما يحتاج إليه كل واحد.'
+      },
+      caregiverQuestion: {
+        'en-US': 'What did each plant need, and how did the gardener find a place for the little seed?',
+        ar: 'ماذا احتاجت كل نبتة؟ وكيف وجدت البستانيّة مكاناً للبذرة الصغيرة؟'
+      }
+    }
+  },
+
 ];
 
 export function getStoryTitle(story, lang) {
@@ -201,6 +324,11 @@ export function getStoryPageText(page, lang) {
   return norm ? page.text?.[norm] || null : null;
 }
 
+
+export function getStoryPageImageAlt(page, lang) {
+  const norm = resolveStoryLocale(lang);
+  return norm ? page?.imageAlt?.[norm] || null : null;
+}
 
 export function getStoryEndMatter(story, lang) {
   const norm = resolveStoryLocale(lang);
