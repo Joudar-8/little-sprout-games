@@ -41,14 +41,14 @@ This is a design-specification review only. It does not imply implementation app
 
 ### A. CE-G05 — Shadow Scientists
 
-**Assessment:** Strongest of the three specifications; suitable to move to a low-fidelity interaction prototype after the small clarifications below.
+**Assessment:** The required P1 interaction clarifications have now been recorded in the CE-G05 screen-state specification. The first prototype interaction is defined as large fixed tap choices (larger / smaller, plus a separate neutral “Not sure” control); the transfer round now has explicit demonstration, prediction and reveal phases. CE-G05 is the first prototype candidate, subject to a separate owner go-ahead to begin prototype work.
 
 | Priority | Finding | Why it matters | Required clarification |
 |---|---|---|---|
-| P1 | The “Not sure” response is described twice in the prediction behaviour and also listed as an optional asset. | It is unclear whether this control is part of the baseline or optional. | Choose one baseline: either two prediction cards only, or two cards plus a separate neutral continuation control. Do not treat neutral as a scored answer. |
-| P1 | The transfer state says the child watches a demonstration, predicts and observes, but the state table groups this as one transfer state. | The prototype cannot tell whether there are separate response and reveal states. | Define the transfer sub-states or explicitly define the state as a sequence with internal phases and a single response point. |
-| P2 | Prediction response storage is mentioned, but persistence across interruption is not specified. | A child may return to a stale prediction or be asked twice. | Define whether the current round response is temporary and whether resume returns to the prediction or reveal boundary. |
-| P2 | The “larger/smaller” options are described visually but not in the exact child-facing prompt. | The child needs to understand which movement is being predicted. | Link the reviewed prompt ID/script to this screen; do not author new science wording inside the prototype. |
+| RESOLVED | “Not sure” baseline was ambiguous. | Prototype scope could vary. | The screen specification now includes a separate neutral “Not sure” control in both prediction rounds; it is not scored. |
+| RESOLVED | Transfer flow was grouped into one state. | Demonstration, prediction and reveal could be implemented inconsistently. | The screen specification now defines SH-S05A demonstration, SH-S05B prediction and SH-S05C reveal. |
+| RESOLVED | Interruption handling did not define a prediction-to-reveal boundary. | A child could be asked twice or see a stale state. | Temporary response and safe-boundary resume behaviour are now specified; no child-level response persistence is authorised. |
+| P2 | The prediction prompt was not repeated in the screen-state specification. | Designers could paraphrase the reviewed prompt. | Use the exact prompt already in the interaction specification: “What might happen to the shadow when the can moves closer to the light?” Do not invent new science wording. |
 
 **Recommendation:** Retain the fixed light, fixed surface and one-variable-at-a-time physical model. Do not add a slider, multiple lights or free movement to make the prototype appear more interactive.
 
@@ -84,7 +84,7 @@ This is a design-specification review only. It does not imply implementation app
 
 | Game | Design-specification status | Can proceed to clickable prototype now? |
 |---|---|---|
-| CE-G05 | Minor clarifications required | Yes, after P1 clarifications are recorded |
+| CE-G05 | P1 clarifications recorded; P2 prompt traceability retained | Prototype candidate; separate owner go-ahead still required |
 | CE-G03 | Interaction details and scope clarification required | Not yet |
 | LB-G04 | Core spatial constraint rules not fully operational | No; resolve P0/P1 rule definitions first |
 
@@ -92,7 +92,7 @@ No game should be treated as implementation-ready on the basis of this review.
 
 ## 5. Suggested sequence
 
-1. Clarify CE-G05 prediction and transfer states; then prototype its core interaction.
+1. CE-G05 prediction and transfer states have now been clarified. It is the first prototype candidate, but prototype work should begin only after the product owner explicitly authorises it.
 2. Resolve CE-G03 tile supply, placement/snap behaviour, repair-round inclusion and comparison choices; then prepare its prototype.
 3. Resolve LB-G04's deterministic spatial rules using the already reviewed content; then prepare its prototype.
 4. Re-run the same review checklist on each revised specification before starting broader prototype coverage.
@@ -108,4 +108,4 @@ No game should be treated as implementation-ready on the basis of this review.
 
 ## 7. Conclusion
 
-The three screen specifications are a good foundation, but a professional prototype should test a defined learning interaction, not expose gaps that the prototype designer has to fill by guesswork. Resolve the specific points above first. CE-G05 is the natural first prototype once its minor clarifications are recorded; CE-G03 and LB-G04 need more definition before their prototypes can produce reliable evidence.
+The three screen specifications are a good foundation, but a professional prototype should test a defined learning interaction, not expose gaps that the prototype designer has to fill by guesswork. Resolve the specific points above first. CE-G05's P1 screen-state clarifications are now recorded, making it the natural first prototype candidate. CE-G03 and LB-G04 still need more definition before their prototypes can produce reliable evidence. Prototype creation remains a separate owner-authorisation step.
