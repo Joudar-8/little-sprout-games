@@ -273,7 +273,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 - Illustrations should be culturally broad and accessible; do not score mobility-aware route representation or imply accessibility certification without a separately reviewed rule.
 
 ### Audio/localization
-- EN/MSA spatial terms (near, away, connect, quiet, path) require natural child-directed review.
+- Use the specialist-reviewed EN/MSA spatial terms (near, away, connect, quiet, path); final audio and phone QA confirm naturalness and pronunciation in the complete prompt.
 - Arabic directional terms and RTL plan navigation must be tested separately; do not mirror the spatial plan if it changes its meaning.
 - Visual constraints remain available in muted mode.
 
