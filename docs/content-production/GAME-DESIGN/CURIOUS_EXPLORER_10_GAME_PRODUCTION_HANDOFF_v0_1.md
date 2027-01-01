@@ -320,7 +320,7 @@ It does **not** authorise runtime code, catalogue/database changes, Firebase cha
 - Only one variable changes in a round: object distance from the light.
 - Light position, surface position and object orientation remain fixed.
 - The object stays between the light and projection surface.
-- Prediction choices should be “larger”, “smaller” or “not sure” where appropriate; do not score confidence.
+- Present larger/smaller as the two scored prediction choices and a separate neutral “Not sure” control as baseline; do not score confidence.
 - Reveal the result through a gradual, reduced-motion-compatible change.
 - No formal measurement, multiple light sources or complex optics.
 
