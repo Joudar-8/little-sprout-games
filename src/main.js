@@ -436,7 +436,7 @@ function renderHub(child) {
       state.storyPage = pageIndex;
       const pageObj = activeStory.pages[pageIndex];
       const pageText = getStoryPageText(pageObj, learnLang);
-      const storyImageSrc = pageObj.image ? `${import.meta.env.BASE_URL}${pageObj.image.replace(/^\\//, '')}` : null;
+      const storyImageSrc = pageObj.image ? `${import.meta.env.BASE_URL}${pageObj.image.replace(/^\//, '')}` : null;
       const storyImageAlt = getStoryPageImageAlt(pageObj, learnLang) || '';
       const storyAudioLang = child?.audio_language || learnLang;
       const audioText = getStoryPageText(pageObj, storyAudioLang);
