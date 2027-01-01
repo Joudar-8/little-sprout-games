@@ -2,7 +2,7 @@
 
 **Branch:** `content-production-ce-u01-v0-1`  
 **Status:** E0 interaction specification draft for owner review. Not approved production tickets and not runtime implementation.  
-**Scope:** LS-C01 The Gentle Shadow Garden; CE-C01 The Measuring Garden; LB-C01 Map Makers — The Helpful Route.  
+**Scope and traceability:** Gentle Shadow Garden (legacy draft label LS-C01) maps to launch game CE-G05 Shadow Scientists; The Measuring Garden (CE-C01) maps to launch game CE-G03 Measure With Footprints; Map Makers (LB-C01) is a reserve/future concept outside the 30-game launch scope and is not authorised for prototype work.  
 **Purpose:** Define the child-facing flow, screen states, controls, feedback, progression and edge cases before any implementation work is authorized.
 
 ---
@@ -64,7 +64,7 @@ For a prototype, progress may be held locally in temporary session state. If the
 
 ---
 
-# 2. LS-C01 — The Gentle Shadow Garden (Little Sprout, age hypothesis 3–4)
+# 2. Gentle Shadow Garden — CE-G05 Shadow Scientists (legacy draft label: LS-C01; age 4–5)
 
 ## 2.1 Learning intent and limits
 
@@ -241,7 +241,7 @@ Do not log child-level behavioural analytics in this prototype. If aggregate usa
 
 ---
 
-# 3. CE-C01 — The Measuring Garden (Curious Explorer, age hypothesis 4–5)
+# 3. The Measuring Garden — CE-G03 Measure With Footprints (legacy draft label: CE-C01; age 4–5)
 
 ## 3.1 Learning intent and limits
 
@@ -425,7 +425,7 @@ Do not log child-level behavioural analytics in this prototype. If aggregate usa
 
 ---
 
-# 4. LB-C01 — Map Makers: The Helpful Route (Little Builder, age hypothesis 5–6)
+# 4. Map Makers — The Helpful Route (reserve/future concept; outside launch scope; legacy draft label: LB-C01)
 
 ## 4.1 Learning intent and limits
 
