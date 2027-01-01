@@ -1,7 +1,7 @@
 # MontiSprout — 15 Representative Prototype Coverage Plan (v0.1)
 
 **Branch:** `content-production-ce-u01-v0-1`  
-**Status:** Proposed coverage plan for product-owner review. Not approved prototype scope, prototype build instructions, implementation authorisation or child-testing evidence.  
+**Status:** Product-owner approved prototype coverage plan (2027-01-01). Approval covers the 15 representative slices and their proposed sequence, and authorises one low-fidelity clickable prototype at a time. It does not authorise runtime implementation, production assets, child testing, catalogue/database changes or release.  
 **Launch boundary:** Exactly 30 launch games remain in scope, 10 per age level. The 15 reserve games remain outside launch.  
 **Basis:** The 30-game interaction-family inventory, the [30-game prototype and acceptance coverage matrix](MONTISPROUT_30_GAME_PROTOTYPE_AND_ACCEPTANCE_COVERAGE_MATRIX_v0_1.md), the bilingual master content package, the three prepared screen-state specifications and the cross-level progression review.
 
@@ -41,11 +41,11 @@ These 15 slices cover 14 of the 22 interaction families because the pattern prog
 
 ### Stage A — Existing screen specifications
 
-1. **CE-G05** is the recommended first clickable prototype candidate because its screen states and physical model are already specified.
+1. **CE-G05** is the approved first clickable prototype because its screen states and physical model are already specified.
 2. **CE-G03** follows to validate repeated-unit placement and comparison on a small phone.
 3. **LB-G04** follows to validate board manipulation, constraint feedback and acceptance of multiple valid layouts.
 
-The three candidates have passed the current desk consistency checks. Clickable work still requires explicit product-owner authorisation.
+The three candidates have passed the current desk consistency checks. The product owner approved the 15-slice portfolio and sequence on 2027-01-01. Prototype work proceeds one slice at a time, beginning with CE-G05.
 
 ### Stage B — Input diversity and progression
 
@@ -120,12 +120,8 @@ A clickable prototype is a design/interaction instrument, not evidence that chil
 
 ## 7. Approval and next gate
 
-**Requested owner review:** Confirm, amend or reduce the proposed 15 representative slices and their order before any clickable prototype is built.
+**Product-owner decision (2027-01-01): APPROVED.** The owner approved all 15 representative slices in the listed order and authorised low-fidelity clickable prototyping, one interaction slice at a time, beginning with CE-G05.
 
-Until that decision is recorded:
-- retain the 30-game launch catalogue unchanged;
-- keep the 15-game portfolio as a proposal only;
-- do not create clickable prototypes or production assets;
-- continue desk-level consistency checks and documentation only.
+The 30-game launch catalogue remains unchanged. This approval does not authorise production artwork, final audio, runtime implementation, catalogue/database changes, Firebase changes, child testing, release work or a merge to `master`.
 
-After owner approval, prototype one representative interaction at a time, beginning with CE-G05 unless the owner changes the sequence. Review evidence before moving to the next slice.
+After each prototype, review the interaction evidence and outstanding risks before moving to the next slice.
