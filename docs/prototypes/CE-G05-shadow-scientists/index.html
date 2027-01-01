@@ -144,9 +144,9 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:10p
    moveBall(280,false);
   }else if(stage===2){
    const near=button("←",copy.closeAria,()=>moveBall(Math.max(220,x-95)), "move near");
-   near.innerHTML='<span aria-hidden="true">☀ ←</span><small>'+copy.closer+'</small>';
+   near.innerHTML='<span aria-hidden="true">☀ ←</span>';
    const far=button("→",copy.farAria,()=>moveBall(Math.min(680,x+95)), "move far");
-   far.innerHTML='<span aria-hidden="true">→ ●</span><small>'+copy.farther+'</small>';
+   far.innerHTML='<span aria-hidden="true">→ ●</span>';
    $("controls").append(near,far);
    moveBall(430,false);speak(copy.explore);
    const done=button("✓",copy.done,()=>{stage=3;render();speak(copy.finish)});done.style.margin="8px auto 0";done.style.minWidth="90px";$("controls").append(done);
