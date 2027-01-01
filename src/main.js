@@ -18,7 +18,7 @@ import { mountGame } from './engines.js';
 import { store } from './store.js';
 import { PRODUCTS, executePurchase } from './billing.js';
 import { BEYOND_SCREEN_ACTIVITIES, getBeyondActivityText } from './beyondScreen.js';
-import { STORIES, getStoryTitle, getStoryPageText, getStoryEndMatter, isStoryAvailable } from './stories.js';
+import { STORIES, getStoryTitle, getStoryPageText, getStoryPageImageAlt, getStoryEndMatter, isStoryAvailable } from './stories.js';
 import { renderParentDashboard, bindParentDashboardEvents } from './parentDashboard.js';
 import { escapeHtml } from './utils.js';
 import { registerParentCredentials, signInParentCredentials, resendParentVerificationEmail, requestParentPasswordReset, getSafeAuthErrorMessage } from './auth.js';
@@ -436,6 +436,8 @@ function renderHub(child) {
       state.storyPage = pageIndex;
       const pageObj = activeStory.pages[pageIndex];
       const pageText = getStoryPageText(pageObj, learnLang);
+      const storyImageSrc = pageObj.image ? `${import.meta.env.BASE_URL}${pageObj.image.replace(/^\\//, '')}` : null;
+      const storyImageAlt = getStoryPageImageAlt(pageObj, learnLang) || '';
       const storyAudioLang = child?.audio_language || learnLang;
       const audioText = getStoryPageText(pageObj, storyAudioLang);
       const endMatter = getStoryEndMatter(activeStory, learnLang);
@@ -453,7 +455,7 @@ function renderHub(child) {
             <button type="button" id="btn-story-bedtime" class="pill-btn ${state.storyMode === 'bedtime' ? 'is-gold' : ''}" aria-pressed="${state.storyMode === 'bedtime'}">🌙 ${labels.bedtime}</button>
           </div>
           <div class="story-stage" style="background:${activeStory.bg}">
-            <div class="story-emoji">${pageObj.emoji}</div>
+            ${storyImageSrc ? `<img class="story-illustration" src="${storyImageSrc}" alt="${storyImageAlt}" loading="lazy" decoding="async">` : `<div class="story-emoji">${pageObj.emoji}</div>`}
             <p class="story-text">${pageText}</p>
           </div>
           ${isFinalPage ? `
