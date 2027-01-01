@@ -79,16 +79,18 @@ Recommended minimum representative set before committing to broad implementation
 
 1. **LS-G01 — Sound Garden (F01):** audio-first matching, replay, mute and choice accessibility.
 2. **LS-G11 — Where Does It Fit? (F07):** orientation, placement, hit areas and fit feedback.
-3. **LS-G07 — Pattern Train (F05):** establish copying/continuing; pair with a CE-G02 progression test rather than assuming one test validates both.
-4. **CE-G09 — Rhyme, Syllable & Sound Detectives (F13):** separate language-specific audio/content validation for English and Arabic.
-5. **CE-G13 — Mix, Observe, Describe (F14):** input combination and deterministic visual simulation.
-6. **LB-G01 / LB-G09 — Letter–Sound and Word Builders (F15/F22):** test as a linked sequence, but keep the two child actions distinct; prototype language banks separately.
-7. **LB-G02 — Number Garden: Parts and Wholes (F16):** part–whole manipulation.
-8. **LB-G05 — Equal Parts Pizza Studio (F19):** equal partitioning.
-9. **LB-G06 — Nature Evidence Quest (F20):** multiple-evidence synthesis.
-10. **LB-G08 — The Fair Test Lab (F21):** controlled-variable comparison.
+3. **LS-G07 — Pattern Train (F05):** copying and continuing an AB pattern.
+4. **CE-G02 — Pattern Makers' Meadow (F05):** constructing a repeating unit; this is a separate progression check, not covered by the LS-G07 test alone.
+5. **CE-G09 — Rhyme, Syllable & Sound Detectives (F13):** separate language-specific audio/content validation for English and Arabic.
+6. **CE-G13 — Mix, Observe, Describe (F14):** input combination and deterministic visual simulation.
+7. **LB-G01 — Letter–Sound Workshop (F15):** locale-specific grapheme–sound association.
+8. **LB-G09 — Word Builders' Workshop (F22):** ordered construction of meaningful words from taught units; keep this distinct from LB-G01 and test as a linked learning sequence.
+9. **LB-G02 — Number Garden: Parts and Wholes (F16):** part–whole manipulation.
+10. **LB-G05 — Equal Parts Pizza Studio (F19):** equal partitioning.
+11. **LB-G06 — Nature Evidence Quest (F20):** multiple-evidence synthesis.
+12. **LB-G08 — The Fair Test Lab (F21):** controlled-variable comparison.
 
-The existing CE-G05, CE-G03 and LB-G04 specifications remain part of the coverage set. This creates a staged portfolio of up to 14 game representatives, not 13 full production builds. Some may be validated through focused interaction slices rather than complete games.
+The existing CE-G05, CE-G03 and LB-G04 specifications remain part of the coverage set. Together, these are **15 representative game slices**: the 12 additional representatives above plus the three prepared screen specifications. This is not a commitment to build 15 complete games; some mechanics can be validated through focused interaction slices rather than full-game prototypes.
 
 ## 5. Staged validation strategy
 
