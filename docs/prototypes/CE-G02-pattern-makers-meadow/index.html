@@ -35,6 +35,26 @@ h2{font-size:clamp(20px,4vw,27px);margin:0 0 7px}.sub{color:var(--muted);margin:
 .hidden{display:none!important}.rtl{direction:rtl;text-align:right}.rtl .top,.rtl .tools,.rtl .actions,.rtl .rail-label{direction:rtl}.rtl .hero:after{right:auto;left:-55px}.rtl .cell .small{right:auto;left:5px}.rail,.model-row,.pattern-preview{direction:inherit}\n/* Child-facing directions are spoken; pictorial choices carry the task. */\n#kicker,#heroTitle,#heroText,.hero p,.sub,.model-title,.rail-label,.note,.feedback,.choice strong,.token span{display:none!important}\n.primary,.secondary,.tool{font-size:0;min-width:52px;min-height:52px;padding:10px}.primary:after{content:"▶";font-size:22px}.secondary:after{content:"↶";font-size:22px}#changePattern:after{content:"⇄";font-size:22px}.tool{font-size:20px}
 @media(max-width:480px){.app{padding:10px 10px 22px}.top{margin-bottom:8px}.panel{border-radius:18px}.hero{border-radius:19px;min-height:145px}.rail-wrap{padding:9px}.rail{gap:4px}.cell{border-radius:11px}.token{min-width:94px;padding:9px 10px}.choice{min-height:112px}.tool{padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* MontiSprout visual polish — presentation only; game logic unchanged */
+:root{--ms-ink:#263b32;--ms-green:#477b59;--ms-line:#dce8dc;--ms-shadow:0 12px 30px rgba(42,73,53,.10)}
+body{color:var(--ms-ink);background-image:radial-gradient(circle at 8% 8%,rgba(255,255,255,.92) 0 5%,transparent 25%),radial-gradient(circle at 94% 18%,rgba(255,224,151,.22),transparent 25%),linear-gradient(145deg,#f8f8ed 0%,#edf6ef 54%,#eef6fa 100%)}
+button{transition:transform .16s ease,box-shadow .16s ease,filter .16s ease,border-color .16s ease}
+button:hover:not(:disabled){filter:brightness(1.025);transform:translateY(-2px)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{cursor:default}
+.panel,.hero,.scene,.scene-wrap,.garden,.zone,.rail-wrap,.model,.row-card,.choices .choice,.choice-grid .choice{box-shadow:var(--ms-shadow)}
+.panel{border-color:rgba(207,222,207,.9)}
+.brand{letter-spacing:.035em}
+.progress .dot,.dots .dot{transition:background .2s ease,transform .2s ease}
+.progress .dot.on,.progress .dot.active,.dots .dot.on{transform:scale(1.12)}
+.choice,.token,.slot,.cell,.zone,.spot,.control,.move,.round,.tool,.tool,.sound{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background-color .16s ease}
+.choice:hover:not(:disabled),.token:hover:not(:disabled),.cell:hover:not(:disabled),.slot:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 7px 16px rgba(45,76,53,.10)}
+.choice:focus-visible,.token:focus-visible,.cell:focus-visible,.slot:focus-visible,.control:focus-visible,.move:focus-visible,.round:focus-visible,.tool:focus-visible,.sound:focus-visible{outline:3px solid #e4ad4e;outline-offset:3px}
+h1,h2{letter-spacing:-.025em}
+@media(max-width:600px){body{background-attachment:scroll}.panel{box-shadow:0 8px 22px rgba(42,73,53,.09)}}
+@media(prefers-reduced-motion:reduce){button,.choice,.token,.slot,.cell,.zone,.spot,.control,.move,.round,.tool,.sound{transition:none!important}}
+
 </style>
 </head>
 <body>
