@@ -58,8 +58,8 @@ The storyboard defines 12 story spreads. The 20 JPGs are a mixture of character/
 
 **Art direction:** use Style B as the continuity target (images 8–20 where valid). Do not combine Style A and Style B in the final reading sequence. Keep Spike's forest-green scarf with leaf emblem consistent. Aunt Sara must remain human and match her approved character reference. The snail has a beige body, chestnut spiral shell and green leaf hat. Spread 10 requires a bee resting beneath a broad leaf, not a ladybug.
 
-## B. LS-S02 — The Little Seed That Needed a Turn
-**Arabic:** البذرة الصغيرة التي انتظرت دورها  
+## B. LS-S02 — The Little Seed That Found a Spot
+**Arabic:** البذرة الصغيرة التي وجدت مكانها  
 **Age:** Little Sprout (3–4)  
 **Story source:** `docs/content-production/LS-STORIES/LS_bilingual_story_manuscripts_v0_1.md`  
 **Figma source file:** `niadyYOao5sTPFaTszPW0n`  
@@ -74,9 +74,9 @@ The eight generated scene frames are in story order:
 | 3:5 | 03 — The Gardener Listens | Gardener kneels and listens kindly to the seed | Generated |
 | 3:6 | 04 — Notice What Each Plant Needs | Show sunshine for sunflower, room for pumpkin leaf, fence for bean plant | Generated |
 | 3:7 | 05 — A Little Patch Beside the Path | Gardener moves a loose garden marker and reveals a small patch of soil | Generated |
-| 3:8 | 06 — May I Have a Turn Here? | Seed politely asks for a turn; gardener welcomes it | Generated |
-| 3:9 | 07 — Everyone Has Room | Each plant has a fair place without crowding | Generated |
-| 3:10 | 08 — The Seed Begins to Grow | Seed remains small with a slightly taller shoot; garden does not magically expand | Generated; last scene revised |
+| 3:8 | 06 — A Sunny Spot for the Seed | Gardener offers the seed a suitable sunny patch | Generated; mapped to revised beat |
+| 3:9 | 07 — The Seed in Its New Spot | Seed has its own sunny patch while the other plants remain in place | Revised image uploaded and visually checked |
+| 3:10 | 08 — A Place for One More | Warm closing garden; seedling has a slightly taller shoot and a place of its own | Revised image uploaded and visually checked |
 
 **LS-S02 continuity notes:** preserve the same little chestnut-brown seed with cream side stripe and two-leaf green shoot; sunflower with yellow petals and golden-brown centre; pumpkin is represented by its broad leaf (not a pumpkin fruit); bean plant climbs beside the wooden fence (no bean pods); gardener remains the same kind adult woman. The story is about noticing needs and finding a fair arrangement, not forcing a child to surrender their own space.
 
@@ -159,11 +159,11 @@ The 20 images are a mixture of references, alternate candidates and defective/in
 
 A dedicated scene manifest now records the eight LS-S02 frames, manuscript beats, planned export filenames, continuity locks, editorial hold and runtime integration boundary:
 
-- `docs/content-production/LS-STORIES/LS-S02_illustration_asset_manifest_v0_1.md`
+- `docs/content-production/LS-STORIES/LS-S02_illustration_asset_manifest_v0_1.md` (v0.2; updated for revised story title, beats and visual status)
 
 The eight Figma frame IDs are `3:3` through `3:10` on page `3:2` in file `niadyYOao5sTPFaTszPW0n`. They are mapped in order to the eight LS-S02 manuscript beats. The PNG exports have **not** yet been added to GitHub.
 
-**Editorial hold:** the current LS-S02 manuscript remains an E0 owner-review draft. The internal review flags the “seed needs a turn” metaphor as a gardening-logic issue and recommends revising it toward finding a suitable place to grow. The eight images remain visual drafts until that wording and the scene-to-text match are approved.
+**Editorial update:** the owner approved changing the story from waiting for a turn to finding a suitable place to grow. The bilingual manuscript was updated under “The Little Seed That Found a Spot” / “البذرة الصغيرة التي وجدت مكانها”. The revised text simplifies language for ages 3–4, replaces the garden marker with a little wooden stick, adds “Drip, drop!” / «قطرة، قطرة!», and keeps the seed's small green shoot present from the opening. The owner has approved the direction and requested the manuscript update; final independent language/art sign-off and runtime approval remain open.
 
 **Runtime hold:** `src/stories.js` currently contains a separate three-page story named “The Little Seed’s Morning” under `story_little_seed`. Do not attach the LS-S02 images to that story. LS-S02 needs its own runtime entry after manuscript approval and image export.
 
@@ -179,8 +179,8 @@ The eight current production-folder JPGs were visually inspected individually. C
 | 3 | `public/assets/stories/LS-S02/3.jpg` | The Gardener Listens |
 | 4 | `public/assets/stories/LS-S02/4.jpg` | Notice What Each Plant Needs |
 | 5 | `public/assets/stories/LS-S02/5.jpg` | A Little Patch Beside the Path |
-| 6 | `public/assets/stories/LS-S02/6.jpg` | May I Have a Turn Here? |
-| 7 | `public/assets/stories/LS-S02/7.jpg` | Everyone Has Room |
-| 8 | `public/assets/stories/LS-S02/8.jpg` | The Seed Begins to Grow |
+| 6 | `public/assets/stories/LS-S02/6.jpg` | A Sunny Spot for the Seed |
+| 7 | `public/assets/stories/LS-S02/7.jpg` | The Seed in Its New Spot |
+| 8 | `public/assets/stories/LS-S02/8.jpg` | A Place for One More |
 
-The numeric filenames are mapped by this table, not by an assumption that all future story folders use numeric ordering. These are provisional story assets pending final manuscript/art approval. This documentation update does not modify runtime code or the child-facing catalogue.
+The numeric filenames are mapped by this table, not by an assumption that all future story folders use numeric ordering. The eight images have been visually inspected, including replacement versions of 7.jpg and 8.jpg, and are provisionally accepted for this revised scene sequence. Final editorial/native-language and art-direction sign-off remain open. This documentation update does not modify runtime code or the child-facing catalogue.
