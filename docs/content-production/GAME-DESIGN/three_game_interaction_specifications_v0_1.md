@@ -252,179 +252,134 @@ Do not log child-level behavioural analytics in this prototype. If aggregate usa
 
 ## 3.2 Screen-by-screen specification
 
-### MG-S01 — Meet the path
+**First-prototype dataset — aligned to the CE-G03 screen-state and asset manifest:**
 
-**Purpose:** Establish the path, start, finish and measuring tile.
+| Round | Path | Authored length | Purpose |
+|---|---|---:|---|
+| A | Garden path A | 3 equal units | First measured path |
+| A | Garden path B | 5 equal units | Compare unequal measured lengths |
+| B | Garden path C | 4 equal units | First path in equal comparison |
+| B | Garden path D | 4 equal units | Compare equal measured lengths |
 
-**Layout:**
-- One straight garden path.
-- Start marker at the left endpoint and finish marker at the right endpoint (layout orientation may be adapted, but the semantic start/end cues remain clear).
-- One large stepping tile outside the path.
-- A garden keeper character may appear in a non-instructional corner.
+The 6-unit path remains in the wider content bank and is not part of the first prototype. Paths C and D are two distinct path instances with the same authored length.
 
-**Prompt:** “Let's measure this path with stepping tiles.”
+### MG-S01 — Meet the unit
 
-**Controls:**
-- Tap tile to select.
-- Tap first placement area to place.
-- Prompt replay.
+**Purpose:** Establish the path, start, finish and measuring unit.
 
-**Behaviour:**
-- Demonstrate the first tile placement.
-- The first tile aligns exactly with the start marker.
-- Do not show the total tile count or a number label.
+**Layout:** One straight path, clear start/finish markers and one footprint tile.
 
-### MG-S02 — Continue the row
-
-**Purpose:** Practise iterating the same unit end to end.
-
-**Layout:**
-- Same path.
-- Remaining tiles appear in a small tray.
-- The current row is clearly visible.
-
-**Interaction model:**
-- Preferred prototype: tap a tile, then tap the next placement area.
-- Alternative: drag tile to a large placement zone, with snap assistance.
-- Provide undo-last-tile.
-
-**Feedback states:**
-- Correct adjacency: tile joins the row; gentle tactile/visual confirmation.
-- Gap: show the empty space and prompt “Can the tiles touch?”
-- Overlap: show the covered edge and prompt “Let's make room for each tile.”
-- Wrong target: tile returns to tray; no negative sound.
-
-**Rules:**
-- Tiles are identical in size within the round.
-- No auto-stretching or hidden adjustment.
-- Do not show fixed empty slots that reduce the task to slot matching.
-
-### MG-S03 — Path measured
-
-**Purpose:** Make the completed measurement visible.
-
-**Layout:**
-- Full row from start to finish.
-- Tiles touch end to end.
-- Start and finish markers remain visible.
-
-**Prompt:** “The tiles reach from the start to the finish.”
-
-**Controls:** Continue or replay.
+**Prompt:** “Let's measure this path with footprints.”
 
 **Behaviour:**
-- Do not require the child to read a number.
-- If a count is spoken, it is secondary and should not become the main learning target.
-- The child can inspect the row before continuing.
+- Demonstrate one tile placed exactly at the start marker.
+- Explain that the same tile is repeated along the path.
+- Do not reveal the total tile count before the child measures.
 
-### MG-S04 — Measure the second path
+### MG-S02 — Measure path A (3 units)
 
-**Purpose:** Prepare a fair comparison.
+**Purpose:** Practise iterating one identical informal unit.
 
-**Layout:**
-- Path A remains visible in a compact reference row.
-- Path B appears below or beside it.
-- Exactly the same tile size is available.
+**Interaction:**
+- Provide five identical reusable footprint tiles in the tray.
+- The child selects a tile, then taps the intended next position along the path.
+- Valid adjacent placements align edge-to-edge.
+- Do not show fixed empty slots or automatically place tiles.
+- Do not silently relocate an invalid tap. Show the gap/overlap/out-of-path relationship and let the child choose again or undo.
+- Provide undo-last-placement for the active path only.
 
-**Sequence:**
-1. Measure Path B using the same unit.
-2. Show both completed rows aligned at their start markers.
-3. Ask which path used more tiles, fewer tiles or the same number.
+**Completion:** Exactly three units reach the finish marker with no gaps or overlaps.
 
-**Controls:**
-- Tap Path A or Path B.
-- Replay measurement demonstration.
-- Undo last placement before submitting comparison.
+### MG-S03 — See path A
 
-**Feedback:**
-- If more tiles were used, point to the longer row and say “This path used more of the same tiles.”
-- If fewer, equivalent explanation.
-- If equal, show the matching rows.
-- Do not rely on numerals alone.
+**Purpose:** Make the first measurement visible.
 
-### MG-S05 — Repair the row
+- Keep the completed three-unit row aligned to its start marker.
+- Reveal the count only after the row is complete.
+- Keep the row available as a compact reference during the next path.
+- Counting is supporting evidence; reading a numeral is not required.
 
-**Purpose:** Notice why gaps and overlaps make measurement unfair.
+### MG-S04 — Measure path B (5 units)
 
-**Layout:**
-- One completed-looking row with one deliberate gap or overlap.
-- The defect is visible but not highlighted immediately.
+**Purpose:** Measure a longer path with the same unit.
 
-**Prompt:** “Do the tiles cover the path fairly?”
+- Use the same tile dimensions and five-tile tray.
+- Keep path A visible as a compact reference at the same tile scale.
+- Return the used tiles to the tray before the next path; retain the completed reference row.
+- Completion requires exactly five units, edge-to-edge, from start to finish.
 
-**Controls:**
-- Tap the tile to select.
-- Tap a new position to move it.
-- Undo.
+### MG-S05 — Compare 3 and 5
 
-**Feedback:**
-- Gap: show uncovered space.
-- Overlap: show doubled/covered area.
-- Corrected row: explain that tiles should touch without spaces or overlaps.
+**Purpose:** Compare unequal lengths measured with the same unit.
 
-**Rules:**
-- Only one defect at a time in the first version.
-- Do not introduce a gap and overlap simultaneously.
-- The child may replay a correct example.
+- Display both rows with aligned start markers and identical tile scale.
+- Ask which path used more footprints.
+- Do not offer “same” as a valid result in this unequal pair.
+- Explain the comparison by pointing to the measured rows, not numerals alone.
 
-### MG-S06 — Same tile challenge (optional)
+### MG-S06 — Measure path C (4 units)
 
-**Purpose:** Introduce unit consistency only after the child has understood one-unit measurement and comparison.
+**Purpose:** Begin the equal-length comparison.
 
-**Layout:**
-- Two visibly different tile sizes.
-- Two short paths.
-- A clear choice to select one tile size for the comparison.
+- Reset the active placement row and return tiles to the tray.
+- Use the same tile dimensions.
+- Completion requires exactly four units from start to finish, without gaps or overlaps.
 
-**Sequence:**
-1. Child selects one tile size.
-2. Measures Path A.
-3. Measures Path B using the same selected size.
-4. If the child switches size, the game pauses the comparison and shows the two different units side by side.
-5. Prompt: “For a fair comparison, let's use the same tile.”
+### MG-S07 — Measure path D (4 units)
 
-**Rules:**
-- No unit conversion.
-- Do not imply that a larger tile means a longer path.
-- This challenge remains optional and may be removed if the educator review finds it too demanding.
+**Purpose:** Complete the equal-length pair.
 
-### MG-S07 — Garden paths compared
+- Use a distinct path instance with the same four-unit authored length.
+- Keep path C available as a compact reference at the same scale.
+- Return tiles to the tray before measuring; do not infer path D's count from path C.
 
-**Purpose:** Offer a calm end point.
+### MG-S08 — Compare 4 and 4
 
-**Content:**
-- Two measured paths displayed together.
-- Short recap: “We used the same tiles to compare the paths.”
-- Choices: Finish for now / Try another path.
+**Purpose:** Notice that equal paths measured with the same unit use the same number of units.
 
-**No:** badges, coins, speed rewards or forced extra rounds.
+- Display both completed rows with aligned start markers and identical tile scale.
+- Invite the child to identify whether one path used more or both used the same number.
+- Reveal that both rows use four equal footprints.
+
+### MG-S09 — Finish
+
+Offer a calm recap and “Finish for now”. Do not require another round or a spoken explanation.
+
+### Placement and recovery rules
+
+- Tiles are identical in size and shape across all four path instances.
+- A path is complete only when the row reaches the finish marker with the exact authored unit count and no gaps or overlaps.
+- Gap/overlap feedback is part of normal placement. It does not require a separate deliberately flawed repair round.
+- The deliberately flawed repair round and the table/bridge transfer illustration are deferred from the first prototype.
+- The optional challenge that changes tile size is also outside the first-prototype scope; all first-prototype comparisons use the same unit.
 
 ## 3.3 State and event logic
 
 | Event | State transition | Required result |
 |---|---|---|
-| Tile selected | Ready → Tile selected | Show selected state clearly |
-| Valid placement | Tile selected → In progress | Place identical tile at valid next position |
-| Gap/overlap detected | In progress → Feedback | Show defect and allow adjustment |
-| Undo tapped | In progress → Previous valid state | Remove/move only the last affected tile |
-| Path completed | In progress → Path measured | Verify exact endpoint alignment |
-| Compare choice tapped | Ready → Feedback | Evaluate against measured unit counts |
-| Finish tapped | Complete → Exit/parent area | Leave safely |
+| Tile selected | Measure state → tile selected | Show selected state; do not duplicate the selection |
+| Valid adjacent placement | Tile selected → active measure state | Place one identical unit at the intended next position |
+| Gap/overlap/out-of-path tap | Active measure state → explanatory feedback | Show the specific relationship; do not silently relocate the tile |
+| Undo tapped | Active measure state → previous valid state | Reverse only the last placement |
+| Exact path completed | Measure state → corresponding “See path” state | Verify authored count and exact endpoint alignment |
+| Continue from path A | MG-S03 → MG-S04 | Keep A as a compact reference; return tiles to tray |
+| First comparison completed | MG-S05 → MG-S06 | Begin the separate equal-length pair |
+| Continue from path C | MG-S06 → MG-S07 | Keep C as a compact reference; return tiles to tray |
+| Equal comparison completed | MG-S08 → MG-S09 | Offer a natural stopping point |
+| App interrupted | Any active state → Paused | Restore last safe state and exact tile positions; do not auto-complete a path |
 
 ## 3.4 Acceptance criteria
 
-- Tile size is identical within a measurement round.
-- Path length exactly matches the expected whole number of tiles.
-- The first tile aligns with start; final tile aligns with finish.
-- Gaps and overlaps are detectable and recoverable.
-- Both paths use the same tile size in fair comparison.
-- A changed unit cannot silently produce a “fair” comparison.
-- The task requires measurement reasoning, not only filling slots or counting decorations.
-- Tap-based placement is available.
-- No reading, timer, speed or score is required.
-- A natural stop exists after one comparison.
-
----
+- The first-prototype sequence is exactly 3 vs 5, followed by 4 vs 4.
+- The 6-unit path remains in the wider content bank and is not substituted into the first-prototype sequence.
+- Five identical reusable tiles are sufficient; they return to the tray between path instances.
+- The child chooses the placement position; invalid placements are not silently moved to another position.
+- Tiles meet edge-to-edge; gaps and overlaps are visible and recoverable.
+- No fixed empty slots, automatic stretching, mandatory dragging, ruler, centimetres, fractions, timer or speed score.
+- The 3/5 comparison asks which path used more; the 4/4 comparison supports the “same number” conclusion.
+- The deliberately flawed repair round, changing-unit challenge and transfer illustration remain outside the first prototype.
+- Interruption recovery preserves the last safe state and does not count unplaced tiles.
+- The task ends naturally without requiring speech or independent reading.
 
 # 4. Map Makers — The Helpful Route (reserve/future concept; outside launch scope; legacy draft label: LB-C01)
 
