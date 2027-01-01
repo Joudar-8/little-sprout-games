@@ -62,6 +62,7 @@ This document consolidates the screen states and asset requirements for the firs
 - Replay must reproduce the same starting and ending states.
 
 ### SH-S03 — Prediction
+- Use the reviewed prompt from the interaction specification: “What might happen to the shadow when the can moves closer to the light?”
 - Reset to the exact initial geometry used in the demonstration.
 - Present two large choices: **larger shadow** and **smaller shadow**.
 - Show **Not sure** as a separate neutral text control, not as a third scored answer. This is part of the baseline interaction, not an optional asset.
