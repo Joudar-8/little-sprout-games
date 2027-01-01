@@ -10,13 +10,13 @@
 
 The three documents have a consistent overall structure and respect the 30-game launch scope. They also share important safeguards: tap-first interaction, non-punitive feedback, natural stopping points, small-screen design, RTL/LTR preservation, muted/reduced-motion access and interruption recovery.
 
-They are **not yet equally ready for clickable prototyping**. The principal issue is not missing educational subject review; it is unresolved interaction detail that would force a prototype designer or developer to invent rules.
+The current versions of all three screen specifications now record the principal design clarifications identified during the earlier review. A cross-document desk check confirms that the learning interactions are expressed consistently with the relevant production handoffs and approved content direction. The remaining boundary is authorisation and validation, not an unresolved specialist-content question.
 
-- **CE-G05:** closest to prototype-ready, with a small number of interaction and state clarifications.
-- **CE-G03:** the measurement model is clear, but the placement mechanics and repair-round sequence need more deterministic definition.
-- **LB-G04:** the concept is clear, but at least one core spatial constraint lacks an operational rule. It should not be prototyped until the approved spatial rule is expressed in a testable way.
+- **CE-G05:** the fixed-light/fixed-surface prediction model is defined, including a separate neutral “Not sure” control in both prediction rounds and explicit demonstration, prediction and reveal states.
+- **CE-G03:** the first-prototype sequence is reconciled to 3 versus 5, followed by 4 versus 4; equal units, tile reuse and child-directed placement are specified.
+- **LB-G04:** the first-prototype constraints are operationally represented through edge-connected paths and separate authored Quiet/Noisy Areas, without inventing a numeric distance threshold.
 
-This is a design-specification review only. It does not imply implementation approval.
+This remains a design-specification review. It does not imply child testing, device validation, prototype approval or implementation approval.
 
 ## 2. Cross-game findings
 
@@ -65,7 +65,7 @@ This is a design-specification review only. It does not imply implementation app
 | RESOLVED | Responsive comparison layout was undefined. | Phone layouts could distort the measured units. | Active path remains visible; compact reference rows retain the same tile scale and aligned start points. |
 | RESOLVED | Comparison choices did not match the first dataset. | “Same” could be offered in an unequal-only round. | The 3/5 round asks which used more; the 4/4 round supports “same”. |
 
-**Recommendation:** Preserve equal units and actual end-to-end iteration. The reconciled CE-G03 specification is ready for a final desk consistency pass; clickable prototype work still requires the separate product-owner authorisation.
+**Recommendation:** Preserve equal units and actual end-to-end iteration. The reconciled CE-G03 specification has passed its desk consistency check against the bilingual master package and Curious Explorer handoff. Clickable prototype work still requires separate product-owner authorisation.
 
 ### C. LB-G04 — Design a Playground
 
@@ -79,7 +79,7 @@ This is a design-specification review only. It does not imply implementation app
 | RESOLVED | Acceptance of multiple valid layouts lacked an evaluation strategy. | A prototype could reject valid child-created plans. | Evaluate the authored board rules rather than matching a short list of finished layouts; test alternate valid and representative invalid arrangements. |
 | RESOLVED | Undo and reset scope were undefined. | Children could lose work unexpectedly. | Undo reverses one action; reset requires confirmation and clears only the active round. |
 
-**Recommendation:** Keep this as a spatial layout challenge, not a route-optimisation game. The deterministic first-prototype rules are now recorded; the specification can proceed to a final desk consistency check. This does not reopen specialist subject review or authorise a prototype by itself.
+**Recommendation:** Keep this as a spatial layout challenge, not a route-optimisation game. The deterministic first-prototype rules have passed a desk consistency check against the Little Builder handoff. This does not reopen specialist subject review or authorise a prototype by itself.
 
 ## 4. Prototype readiness decision
 
@@ -109,4 +109,4 @@ No game should be treated as implementation-ready on the basis of this review.
 
 ## 7. Conclusion
 
-The three screen specifications are a good foundation, but a professional prototype should test a defined learning interaction, not expose gaps that the prototype designer has to fill by guesswork. Resolve the specific points above first. CE-G05's P1 screen-state clarifications are now recorded, making it the natural first prototype candidate. CE-G03 and LB-G04's principal screen-specification issues have been resolved and their cross-document consistency checks have passed. All three are prototype candidates, but clickable work still requires separate owner authorisation. Prototype creation remains a separate owner-authorisation step.
+The three screen specifications now define their core learning interactions sufficiently for the next planning gate. The earlier design-level findings are recorded as resolved in the current specifications, and the CE-G03 and LB-G04 cross-document consistency checks have passed. The next step is to confirm representative coverage across the 30-game catalogue, then obtain explicit owner authorisation before creating the first clickable prototype. CE-G05 remains the recommended first candidate. Child/caregiver formative review, accessibility/device validation and engineering readiness remain separate gates; none is claimed complete here.
