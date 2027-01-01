@@ -116,6 +116,8 @@ A representative prototype does not replace content validation for the other gam
 
 These are required focused acceptance checks, not an assertion that eight additional full-game prototypes must be built. If a paper walkthrough or desk test reveals meaningful input/state complexity or child-comprehension risk, promote that family to a dedicated interaction slice before implementation.
 
+For the complete per-game mapping, see the [30-game prototype and acceptance coverage matrix](MONTISPROUT_30_GAME_PROTOTYPE_AND_ACCEPTANCE_COVERAGE_MATRIX_v0_1.md).
+
 ## 6. Decisions and boundaries
 
 - Preserve all 30 approved launch game IDs and their age bands.
