@@ -194,10 +194,10 @@ Do not close a review item merely because a document mentions it. Close it only 
 7. Only then make a separate implementation plan and obtain explicit permission before code/runtime changes.
 8. Test the implemented games on target phones, including grammar, sentence naturalness, pronunciation, audio controls, RTL/LTR, interruptions and progress restoration.
 
-**Current decision:** The three production handoffs are drafts for owner review. No implementation, Figma production, final asset generation, voice recording, catalogue mutation or release is authorised by this document.
+**Current decision:** Product-owner decisions PO-01 to PO-05 are recorded as approved on 2027-01-01. Specialist review of all subject areas is owner-confirmed as completed. Screen specifications and design review may proceed; clickable prototypes, final asset/audio production, catalogue mutation, implementation and release remain separate approval gates.
 
 ---
 
 **Document status:** E1 cross-level desk-review synthesis.  
 **Launch scope remains:** 30 games, 10 per level.  
-**Next gate:** Product-owner review and resolution of the open decision register.
+**Next gate:** Screen-state and asset-list specifications for representative launch games, followed by design review. DR-08 accessibility/device validation, DR-09 child/caregiver formative review and DR-10 engineering readiness remain open.
