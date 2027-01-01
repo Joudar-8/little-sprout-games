@@ -86,16 +86,16 @@ This is a design-specification review only. It does not imply implementation app
 | Game | Design-specification status | Can proceed to clickable prototype now? |
 |---|---|---|
 | CE-G05 | P1 and prompt-traceability clarifications recorded | Prototype candidate; separate owner go-ahead still required |
-| CE-G03 | Dataset and core interaction clarifications recorded; final desk consistency check remains | Prototype candidate after final consistency check and separate owner go-ahead |
-| LB-G04 | Core spatial rules and state safeguards recorded; final desk consistency check remains | Prototype candidate after final consistency check and separate owner go-ahead |
+| CE-G03 | Dataset and core interaction clarifications recorded; cross-document consistency check passed | Prototype candidate; separate owner go-ahead still required |
+| LB-G04 | Core spatial rules and state safeguards recorded; cross-document consistency check passed | Prototype candidate; separate owner go-ahead still required |
 
 No game should be treated as implementation-ready on the basis of this review.
 
 ## 5. Suggested sequence
 
 1. CE-G05 prediction and transfer states have now been clarified. It is the first prototype candidate, but prototype work should begin only after the product owner explicitly authorises it.
-2. CE-G03's dataset and main interaction details have been reconciled. Run a final cross-document consistency check before considering prototype authorisation.
-3. LB-G04's deterministic spatial rules are now recorded using the already reviewed content. Complete a final desk consistency check before considering prototype authorisation.
+2. CE-G03's dataset and main interaction details have been reconciled, and the cross-document consistency check has passed.
+3. LB-G04's deterministic spatial rules are recorded using the already reviewed content, and the cross-document consistency check has passed.
 4. Re-run the same review checklist on each revised specification before starting broader prototype coverage.
 
 ## 6. Scope and approval boundaries
@@ -109,4 +109,4 @@ No game should be treated as implementation-ready on the basis of this review.
 
 ## 7. Conclusion
 
-The three screen specifications are a good foundation, but a professional prototype should test a defined learning interaction, not expose gaps that the prototype designer has to fill by guesswork. Resolve the specific points above first. CE-G05's P1 screen-state clarifications are now recorded, making it the natural first prototype candidate. CE-G03 and LB-G04's principal screen-specification issues have been resolved; both need final desk consistency checks before any prototype authorisation. Prototype creation remains a separate owner-authorisation step.
+The three screen specifications are a good foundation, but a professional prototype should test a defined learning interaction, not expose gaps that the prototype designer has to fill by guesswork. Resolve the specific points above first. CE-G05's P1 screen-state clarifications are now recorded, making it the natural first prototype candidate. CE-G03 and LB-G04's principal screen-specification issues have been resolved and their cross-document consistency checks have passed. All three are prototype candidates, but clickable work still requires separate owner authorisation. Prototype creation remains a separate owner-authorisation step.
