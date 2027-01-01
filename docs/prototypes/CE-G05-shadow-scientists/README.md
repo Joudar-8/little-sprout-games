@@ -1,7 +1,7 @@
 # CE-G05 Shadow Scientists — Clickable Prototype 0.1
 
 **Prototype type:** Low-fidelity, standalone HTML interaction prototype  
-**Status:** First clickable slice prepared for product-owner review  
+**Status:** First clickable slice prepared; static interaction audit completed, owner/device review outstanding  
 **Game:** CE-G05 Shadow Scientists (Curious Explorer, ages 4–5)  
 **Specification:** `docs/content-production/GAME-DESIGN/CE-G05_SHADOW_SCIENTISTS_SCREEN_STATE_AND_ASSET_MANIFEST_v0_1.md`
 
@@ -26,7 +26,9 @@ Open `index.html` in a modern desktop or mobile browser. It has no build step, e
 
 This is a low-fidelity interaction test, not final visual design or production code. Scene objects are simple vector placeholders, not approved artwork. Audio is not included; prompts remain visible. It does not include parent-gate integration, account/profile state, production persistence, app lifecycle recovery, or device-specific accessibility certification.
 
-The shadow scene is an intentionally simplified diagram: the light and projection surface remain fixed, the object moves between them, and the projected shadow becomes larger as the object moves closer to the light. The physical geometry and all final visual assets still require design/technical review.
+The shadow scene is an intentionally simplified diagram: the light and projection surface remain fixed, the object moves between them, and a matching silhouette is projected onto the screen. The projected shadow becomes larger as the object moves closer to the light. Final physical geometry and all visual assets still require design/technical review.
+
+A static interaction audit identified and corrected three issues: the shadow's projection plane, prediction replay returning to the initial position, and the missing finish recap. See [INTERACTION_AUDIT_v0_1.md](INTERACTION_AUDIT_v0_1.md).
 
 ## Review checklist
 
