@@ -1,8 +1,8 @@
 # MontiSprout — Three-Game Asset and Scene Specifications (v0.1)
 
 **Branch:** `content-production-ce-u01-v0-1`  
-**Status:** E0 visual-production brief for owner review. No artwork is created or approved by this document.  
-**Scope:** LS-C01 The Gentle Shadow Garden; CE-C01 The Measuring Garden; LB-C01 Map Makers — The Helpful Route.  
+**Status:** E1 asset/scene specification. Specialist review of subject areas is owner-confirmed as completed; no artwork is created or approved by this document.  
+**Scope and traceability:** Gentle Shadow Garden (legacy LS-C01) maps to CE-G05 Shadow Scientists; The Measuring Garden (CE-C01) maps to CE-G03 Measure With Footprints; Map Makers (LB-C01) is a reserve/future concept outside the 30-game launch scope and is not authorised for current asset production.  
 **Companions:** [Interaction specifications](three_game_interaction_specifications_v0_1.md), [language and voice direction](three_game_language_and_voice_direction_v0_1.md), [content production blueprints](three_game_content_production_blueprints_v0_1.md).
 
 ---
@@ -71,9 +71,9 @@ No child voice recording, face capture, behavioural analytics or identifiable ob
 
 ---
 
-# 2. LS-C01 — The Gentle Shadow Garden
+# 2. Gentle Shadow Garden — CE-G05 Shadow Scientists (legacy draft label: LS-C01)
 
-**Age hypothesis:** Little Sprout, 3–4.  
+**Age band:** Curious Explorer, 4–5 (approved CE-G05 mapping).  
 **Visual learning target:** Notice the shadow of one familiar object becoming larger when that object moves closer to a fixed light source.  
 **Visual physics constraint:** The lantern/light source and projection surface remain fixed. The object stays between them. Moving the object toward the light makes the projected shadow larger; moving it toward the surface makes the shadow smaller. The art and animation must show this coherently.
 
@@ -249,7 +249,7 @@ Use a clean neutral path with restrained garden details around the outside. Keep
 
 ---
 
-# 4. LB-C01 — Map Makers: The Helpful Route
+# 4. Map Makers — The Helpful Route (reserve/future concept; outside launch scope)
 
 **Age hypothesis:** Little Builder, 5–6.  
 **Visual learning target:** Read a simple top-down map as connected places and plan a valid route from a start to a destination, including an alternate route when one connection is blocked.  
