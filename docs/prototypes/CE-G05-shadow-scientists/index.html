@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f1e8">
+<title>MontiSprout · Shadow Scientists · Prototype 0.1</title>
+<style>
+:root{--ink:#24352f;--muted:#63736c;--paper:#f5f1e8;--card:#fffdf8;--leaf:#537d65;--leaf-dark:#365d48;--sun:#f0c66c;--line:#dce3d8;--lav:#e9e5f4;--blue:#dceaf0;--shadow:#6d7280}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#fff9e9,transparent 34%),var(--paper);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:4px solid #d59c37;outline-offset:3px}
+.top{max-width:980px;margin:auto;padding:18px 22px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:850;letter-spacing:.02em;color:var(--leaf-dark)}.brand small{display:block;color:var(--muted);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.tools{display:flex;gap:8px}.tool{background:#fffdf8;border:1px solid var(--line);border-radius:999px;padding:9px 13px;color:var(--ink);font-weight:700;font-size:.86rem}
+main{width:min(920px,calc(100% - 28px));margin:22px auto 42px}.panel{background:rgba(255,253,248,.94);border:1px solid #e6e5dc;border-radius:28px;box-shadow:0 16px 42px #304b3b12;padding:clamp(18px,4vw,34px);min-height:620px;display:flex;flex-direction:column}
+.kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.14em;color:var(--leaf);font-weight:850;margin:0 0 8px}
+h1{font-size:clamp(1.7rem,4vw,2.45rem);line-height:1.08;margin:0;color:var(--ink)}.prompt{font-size:clamp(1rem,2.3vw,1.22rem);line-height:1.5;color:#465b51;margin:12px 0 16px;min-height:1.6em}
+.scene-wrap{background:linear-gradient(180deg,#edf4ef,#f7f5ed);border:1px solid #dce8df;border-radius:22px;padding:12px;overflow:hidden}
+.scene{display:block;width:100%;height:auto;max-height:350px}.scene-caption{font-size:.82rem;color:var(--muted);text-align:center;margin:8px 0 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.primary,.secondary,.choice{border-radius:16px;padding:14px 22px;font-weight:800;min-height:52px}
+.primary{background:var(--leaf);color:white;box-shadow:0 4px 0 var(--leaf-dark)}.primary:active{transform:translateY(2px);box-shadow:0 2px 0 var(--leaf-dark)}
+.secondary{background:#f0f2ec;color:var(--leaf-dark);border:1px solid #d9e1d7}
+.choice{background:#fff;border:2px solid #dce4dc;color:var(--ink);min-width:min(220px,100%);display:flex;align-items:center;justify-content:center;gap:12px}
+.choice[aria-pressed=true]{border-color:var(--leaf);background:#eff6ef;box-shadow:0 0 0 3px #537d6520}
+.choice-shape{width:42px;height:42px;border-radius:50%;background:#c9d8c8;display:inline-block;position:relative;flex:none}
+.choice-shape.big:after{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:#7c8f80;inset:4px}
+.choice-shape.small:after{content:"";position:absolute;width:19px;height:19px;border-radius:50%;background:#7c8f80;inset:11.5px}
+.neutral{display:block;background:transparent;color:#53675d;text-decoration:underline;text-underline-offset:4px;padding:12px 18px;font-weight:700}
+.note{font-size:.82rem;color:var(--muted);text-align:center;margin-top:12px}
+.stage{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.stage-label{font-size:.78rem;color:var(--muted);font-weight:750}.stage-dots{display:flex;gap:6px}.dot{width:8px;height:8px;border-radius:50%;background:#d9dfd8}.dot.active{background:var(--leaf);width:22px;border-radius:9px}
+.footer{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:center;color:#839087;font-size:.75rem;gap:12px}
+.hidden{display:none!important}.rtl{direction:rtl;text-align:right}.rtl .stage,.rtl .footer,.rtl .top{direction:rtl}.rtl .actions{direction:rtl}
+@media(max-width:560px){.top{padding:14px 14px 0}.brand{font-size:.92rem}.tools{gap:5px}.tool{padding:8px 10px;font-size:.78rem}main{width:calc(100% - 18px);margin-top:14px}.panel{border-radius:22px;min-height:calc(100vh - 92px);padding:17px 14px}.scene-wrap{padding:6px}.scene{max-height:270px}.actions{gap:9px}.choice{width:100%;min-width:0}.primary,.secondary{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand">✿ MontiSprout <small>Curious Explorer · Ages 4–5</small></div>
+ <div class="tools"><button class="tool" id="langBtn" type="button">العربية</button><button class="tool" id="motionBtn" type="button">Reduce motion: off</button></div>
+</header>
+<main id="app">
+<section class="panel" aria-live="polite">
+ <div class="stage"><span class="stage-label" id="stageLabel">Explore · 1 of 6</span><div class="stage-dots" id="dots"><i class="dot active"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div></div>
+ <p class="kicker" id="kicker">A little science discovery</p>
+ <h1 id="title">Welcome to the Shadow Garden</h1>
+ <p class="prompt" id="prompt">Look at the lantern, the watering can and its shadow.</p>
+ <div class="scene-wrap" id="sceneWrap">
+ <svg class="scene" id="scene" viewBox="0 0 900 390" role="img" aria-label="A lantern shines toward a watering can and a shadow on a fixed screen">
+  <defs>
+   <linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#f8d77f" stop-opacity=".48"/><stop offset="1" stop-color="#f8d77f" stop-opacity=".08"/></linearGradient>
+   <linearGradient id="ground" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#dfe9df"/><stop offset="1" stop-color="#cdddcf"/></linearGradient>
+   <filter id="soft"><feGaussianBlur stdDeviation="1.5"/></filter>
+  </defs>
+  <rect x="18" y="18" width="864" height="354" rx="22" fill="#f8faf5"/>
+  <path d="M140 112 L810 90 L810 290 L140 278 Z" fill="url(#beam)"/>
+  <path d="M40 315 Q450 300 860 315 L860 365 L40 365Z" fill="url(#ground)"/>
+  <line x1="785" y1="70" x2="785" y2="315" stroke="#71877a" stroke-width="12" stroke-linecap="round"/>
+  <rect x="770" y="80" width="30" height="220" rx="12" fill="#d8e2d9"/>
+  <text x="785" y="48" text-anchor="middle" fill="#62766a" font-size="17" font-weight="700" id="screenLabel">SCREEN</text>
+  <g id="lantern" transform="translate(95 168)">
+   <path d="M-23 -52 Q0 -78 23 -52" fill="none" stroke="#62766a" stroke-width="7" stroke-linecap="round"/>
+   <rect x="-32" y="-48" width="64" height="102" rx="18" fill="#d8a94e" stroke="#9c783c" stroke-width="5"/>
+   <rect x="-22" y="-35" width="44" height="72" rx="12" fill="#ffe5a0"/>
+   <path d="M-17 0 Q0 -22 17 0 Q0 25 -17 0" fill="#f4bd55"/>
+   <rect x="-42" y="52" width="84" height="10" rx="5" fill="#7b8c7c"/>
+  </g>
+  <text x="95" y="260" text-anchor="middle" fill="#62766a" font-size="17" font-weight="700" id="lightLabel">LIGHT</text>
+  <ellipse id="shadow" cx="785" cy="278" rx="48" ry="27" fill="#6d7280" opacity=".66" filter="url(#soft)"/>
+  <g id="can" transform="translate(420 235)">
+   <path d="M-38 -18 Q-38 -38 -18 -38 L22 -38 Q40 -38 40 -18 L35 35 Q0 52 -35 35Z" fill="#719b85" stroke="#456b58" stroke-width="6"/>
+   <path d="M-38 -14 L-66 -28 L-73 -18 L-38 2" fill="#719b85" stroke="#456b58" stroke-width="6" stroke-linejoin="round"/>
+   <path d="M-17 -39 Q-14 -73 15 -66 Q40 -58 36 -35" fill="none" stroke="#456b58" stroke-width="7"/>
+   <path d="M-22 0 Q0 16 22 0" fill="none" stroke="#d7e8d9" stroke-width="5" opacity=".8"/>
+  </g>
+  <text x="420" y="320" text-anchor="middle" fill="#62766a" font-size="17" font-weight="700" id="objectLabel">OBJECT</text>
+  <line x1="150" y1="300" x2="760" y2="300" stroke="#a9b9aa" stroke-width="3" stroke-dasharray="8 10"/>
+  <circle cx="420" cy="300" r="7" fill="#91a994"/><circle cx="300" cy="300" r="7" fill="#91a994"/>
+  <text x="450" y="350" text-anchor="middle" fill="#6b7d70" font-size="14" id="laneLabel">The light and screen stay still</text>
+ </svg>
+ <p class="scene-caption" id="sceneCaption">The lantern and screen stay in the same place.</p>
+ </div>
+ <div class="actions" id="actions"><button class="primary" id="mainBtn" type="button">Let's look</button></div>
+ <p class="note" id="note">You can replay the demonstration. There is no timer.</p>
+ <div class="footer"><span id="footerLeft">A calm discovery, at your pace</span><button class="neutral" id="replayBtn" type="button">↻ Replay</button></div>
+</section>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let lang="en",stage=0,choice=null,reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,animTimer=null;
+const copy={
+en:{
+stages:["Explore","Watch","Think","Observe","Try with a ball","Finish"],
+titles:["Welcome to the Shadow Garden","Watch what happens","What might happen to the shadow?","Look at the change","Now let's try with a ball","A little discovery"],
+prompts:["Look at the lantern, the watering can and its shadow.","Watch the watering can move closer to the light.","What might happen to the shadow when the can moves closer to the light?","The can moved closer to the light. Look at its shadow.","The ball will move closer to the same light. Watch what happens.","We watched a shadow change when an object moved closer to the light."],
+captions:["The lantern and screen stay in the same place.","Only the watering can moves. The shadow grows.","Choose what you think, or choose “Not sure”.","The light and screen stayed still. The shadow became larger.","The ball is a new object. The light and screen do not move.","You can explore again whenever you like."],
+main:["Let's look","Continue","Observe","Continue","Watch the ball","Finish for now"],
+notes:["You can replay the demonstration. There is no timer.","Watch carefully. You can replay it.","Both choices are okay. “Not sure” is always available.","We describe what happened, not whether an answer was right or wrong.","This is a new example, not a test.","No stars, scores or rush. Take your time."],
+larger:"Larger shadow",smaller:"Smaller shadow",unsure:"Not sure",replay:"↻ Replay",explore:"Explore again",finish:"Finish for now",selected:["You predicted a larger shadow. Let's observe.","You predicted a smaller shadow. Let's observe.","You chose not sure. Let's observe together."],
+kickers:["A little science discovery","Watch and notice","Your idea","Let's observe","A new example","Well explored"],
+labels:["LIGHT","SCREEN","OBJECT"],lane:"The light and screen stay still",reduced:"Reduce motion: ",on:"on",off:"off",done:"You watched, wondered and observed.",start:"Start again"
+},
+ar:{
+stages:["اكتشف","شاهد","فكّر","لاحظ","جرّب مع الكرة","النهاية"],
+titles:["مرحباً بك في حديقة الظلال","شاهد ما يحدث","ماذا قد يحدث للظل؟","لاحظ التغيّر","لنجرب الآن باستخدام كرة","اكتشاف صغير"],
+prompts:["انظر إلى المصباح وإبريق السقي وظلّه.","شاهد إبريق السقي وهو يقترب من الضوء.","ماذا قد يحدث للظل عندما يقترب الإبريق من الضوء؟","اقترب الإبريق من الضوء. انظر إلى ظلّه.","ستقترب الكرة من الضوء نفسه. شاهد ما يحدث.","لاحظنا كيف يتغيّر الظل عندما يقترب الجسم من الضوء."],
+captions:["يبقى المصباح والسطح في المكان نفسه.","يتحرك إبريق السقي وحده، ويكبر الظل.","اختر ما تتوقعه، أو اختر «لست متأكداً».","بقي الضوء والسطح ثابتين، وأصبح الظل أكبر.","هذا جسم جديد. لا يتحرك المصباح ولا السطح.","يمكنك الاستكشاف مرة أخرى متى شئت."],
+main:["هيا نلاحظ","متابعة","لنشاهد","متابعة","شاهد الكرة","انتهِ الآن"],
+notes:["يمكنك إعادة العرض. لا يوجد مؤقّت.","لاحظ جيداً، ويمكنك إعادة العرض.","كلا الخيارين مقبول. خيار «لست متأكداً» متاح دائماً.","نصف ما حدث، ولا نحكم على إجابتك بالصواب أو الخطأ.","هذا مثال جديد وليس اختباراً.","لا توجد نقاط أو درجات أو استعجال. خذ وقتك."],
+larger:"ظل أكبر",smaller:"ظل أصغر",unsure:"لست متأكداً",replay:"↻ إعادة العرض",explore:"استكشف مرة أخرى",finish:"انتهِ الآن",selected:["توقعت أن يصبح الظل أكبر. لِنلاحظ ما يحدث.","توقعت أن يصبح الظل أصغر. لِنلاحظ ما يحدث.","اخترت «لست متأكداً». لِنلاحظ معاً."],
+kickers:["اكتشاف علمي صغير","شاهد ولاحظ","ما رأيك؟","هيا نلاحظ","مثال جديد","أحسنت الاستكشاف"],
+labels:["الضوء","السطح","الجسم"],lane:"يبقى الضوء والسطح ثابتين",reduced:"تقليل الحركة: ",on:"مفعّل",off:"متوقف",done:"شاهدتَ وتساءلتَ ولاحظتَ.",start:"ابدأ من جديد"
+}};
+function t(){return copy[lang]}
+function setScene(mode="start",object="can"){
+ const can=$("can"),sh=$("shadow");
+ if(object==="ball"){
+  can.innerHTML='<circle cx="0" cy="0" r="35" fill="#d58a68" stroke="#965a46" stroke-width="6"/><path d="M-25 -22 Q0 0 25 22 M-25 22 Q0 0 25 -22" fill="none" stroke="#f5d2bd" stroke-width="5"/>';
+ }
+ can.setAttribute("transform",mode==="near"?"translate(300 235)":"translate(420 235)");
+ sh.setAttribute("rx",mode==="near"?"76":"48");sh.setAttribute("ry",mode==="near"?"42":"27");
+ $("objectLabel").textContent=object==="ball"?(lang==="ar"?"الكرة":"BALL"):t().labels[2];
+ $("lightLabel").textContent=t().labels[0];$("screenLabel").textContent=t().labels[1];$("laneLabel").textContent=t().lane;
+}
+function setDots(){const n=stage+1;$("stageLabel").textContent=t().stages[stage]+" · "+n+" of 6";[...$("dots").children].forEach((d,i)=>d.classList.toggle("active",i===stage))}
+function setLang(){
+ document.documentElement.lang=lang;$("app").classList.toggle("rtl",lang==="ar");$("langBtn").textContent=lang==="en"?"العربية":"English";$("motionBtn").textContent=t().reduced+(reduced?t().on:t().off);
+ $("replayBtn").textContent=t().replay;$("footerLeft").textContent=lang==="en"?"A calm discovery, at your pace":"اكتشاف هادئ، وفق وتيرتك";
+}
+function render(){
+ clearTimeout(animTimer);const c=t();setLang();setDots();
+ $("title").textContent=c.titles[stage];$("prompt").textContent=c.prompts[stage];$("sceneCaption").textContent=c.captions[stage];$("kicker").textContent=c.kickers[stage];$("note").textContent=c.notes[stage];
+ $("mainBtn").textContent=c.main[stage];$("mainBtn").onclick=next;
+ $("actions").innerHTML="";
+ if(stage===2||stage===4){
+  const obj=stage===2?"can":"ball";setScene("start",obj);
+  const a=document.createElement("button");a.className="choice";a.innerHTML='<span class="choice-shape big"></span><span>'+c.larger+'</span>';a.onclick=()=>pick("larger");$("actions").append(a);
+  const b=document.createElement("button");b.className="choice";b.innerHTML='<span class="choice-shape small"></span><span>'+c.smaller+'</span>';b.onclick=()=>pick("smaller");$("actions").append(b);
+  const u=document.createElement("button");u.className="neutral";u.textContent=c.unsure;u.onclick=()=>pick("unsure");$("actions").append(u);
+  $("mainBtn").classList.add("hidden");
+ }else{
+  $("mainBtn").classList.remove("hidden");$("actions").append($("mainBtn"));
+  if(stage===1||stage===3||stage===4||stage===5){$("replayBtn").classList.remove("hidden")}else{$("replayBtn").classList.add("hidden")}
+  if(stage===5){const again=document.createElement("button");again.className="secondary";again.textContent=c.explore;again.onclick=()=>{stage=0;choice=null;setScene("start","can");render()};$("actions").append(again)}
+ }
+ if(stage===0||stage===1||stage===2||stage===3)setScene("start","can");
+ if(stage===4||stage===5)setScene("start","ball");
+ if(stage===3||stage===5){$("note").textContent=stage===3?c.selected[choice==="larger"?0:choice==="smaller"?1:2]:c.notes[stage]}
+}
+function animate(object="can"){
+ setScene("start",object);
+ if(reduced){setScene("near",object);$("sceneCaption").textContent=lang==="en"?"Before and after: the object is closer to the light, and the shadow is larger.":"قبل وبعد: أصبح الجسم أقرب إلى الضوء، وأصبح الظل أكبر.";return}
+ const el=$("can"),sh=$("shadow");el.style.transition="transform 1500ms ease-in-out";sh.style.transition="rx 1500ms ease, ry 1500ms ease";
+ requestAnimationFrame(()=>{el.setAttribute("transform","translate(300 235)");sh.setAttribute("rx","76");sh.setAttribute("ry","42")});
+ animTimer=setTimeout(()=>{el.style.transition="";sh.style.transition=""},1650)
+}
+function pick(v){choice=v;stage=stage===2?3:5;render();animate(stage===3?"can":"ball")}
+function next(){
+ if(stage===0){stage=1;render();animate("can");return}
+ if(stage===1){stage=2;choice=null;render();return}
+ if(stage===3){stage=4;choice=null;render();animate("ball");return}
+ if(stage===4){stage=5;render();animate("ball");return}
+ if(stage===5){stage=0;choice=null;render();return}
+}
+$("replayBtn").onclick=()=>{if(stage===1)animate("can");else if(stage===3)animate("can");else if(stage===4||stage===5)animate("ball");else render()};
+$("langBtn").onclick=()=>{lang=lang==="en"?"ar":"en";render()};
+$("motionBtn").onclick=()=>{reduced=!reduced;render()};
+render();
+})();
+</script>
+</body>
+</html>
