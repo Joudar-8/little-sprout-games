@@ -313,6 +313,130 @@ export const STORIES = [
   },
 
 
+
+  {
+    id: 'story_ls_s07_new_baby',
+    ageLevel: 1,
+    icon: '👶',
+    bg: '#FCE9E8',
+    pages: [
+      {
+        emoji: '👶',
+        image: '/assets/stories/LS-S07/1.png',
+        imageAlt: {
+          'en-US': 'A family welcomes a new little baby at home while Nora looks on.',
+          ar: 'تستقبل الأسرة طفلاً صغيراً جديداً في البيت، بينما تنظر نورا إليه.'
+        },
+        text: {
+          'en-US': 'There was a new little baby at home. The baby made tiny sounds. “Wah. Wah.” Everyone came to look. Nora looked too. The baby was very small.',
+          ar: 'كان هناك طفل صغير جديد في البيت. كان يصدر أصواتاً خفيفة: «آه... آه...». وجاء أفراد الأسرة ليروه. وجاءت نورا أيضاً. كان الطفل صغيراً جداً.'
+        }
+      },
+      {
+        emoji: '💭',
+        image: '/assets/stories/LS-S07/2.png',
+        imageAlt: {
+          'en-US': 'Nora wonders whether there will still be time for her after the baby arrives.',
+          ar: 'تتساءل نورا إن كان سيبقى لها وقت مع أسرتها بعد قدوم الطفل.'
+        },
+        text: {
+          'en-US': '“Will there still be time for me?” Nora wondered. Dad sat beside her. “There is time for you,” he said. “And there is love for you, too.” Nora leaned against Dad.',
+          ar: 'تساءلت نورا: «هل سيبقى لديّ وقت مع أمي وأبي؟» جلس الأب بجانبها وقال: «بالطبع. سيبقى لدينا وقت لك، ولدينا دائماً حبّ لك». اقتربت نورا من أبيها.'
+        }
+      },
+      {
+        emoji: '🌦️',
+        image: '/assets/stories/LS-S07/3.png',
+        imageAlt: {
+          'en-US': 'Nora experiences different feelings as she gets used to the new baby at home.',
+          ar: 'تشعر نورا بمشاعر مختلفة وهي تعتاد وجود الطفل الجديد في البيت.'
+        },
+        text: {
+          'en-US': 'Sometimes she felt curious about the baby. Sometimes she wanted the room to be quiet. And sometimes she wanted Mum all to herself.',
+          ar: 'أحياناً كانت تشعر بالفضول تجاه الطفل. وأحياناً كانت تريد أن يكون البيت هادئاً. وأحياناً كانت تتمنى أن تجلس مع أمّها وحدهما.'
+        }
+      },
+      {
+        emoji: '📖',
+        image: '/assets/stories/LS-S07/4.png',
+        imageAlt: {
+          'en-US': 'Nora brings her favourite picture book and asks Mum to read together.',
+          ar: 'تحضر نورا كتاب الصور المفضّل لديها وتسأل أمها إن كانتا ستقرآن معاً.'
+        },
+        text: {
+          'en-US': 'One afternoon, Mum was sitting with the baby. Nora brought her favourite picture book. “Can we read together?” she asked. Mum smiled. “Yes. Come and sit beside me.”',
+          ar: 'في أحد الأيام، كانت الأم تجلس وتحمل الطفل. أحضرت نورا كتاب الصور المفضّل لديها. سألت: «هل نقرأ معاً؟» ابتسمت الأم وقالت: «بكل سرور. تعالي واجلسي بجانبي».'
+        }
+      },
+      {
+        emoji: '📚',
+        image: '/assets/stories/LS-S07/5.png',
+        imageAlt: {
+          'en-US': 'Mum and Nora read the picture book together while the baby makes a tiny sound.',
+          ar: 'تقرأ الأم ونورا كتاب الصور معاً بينما يصدر الطفل صوتاً صغيراً.'
+        },
+        text: {
+          'en-US': 'They opened the book. The baby made a tiny squeak. Nora looked at the baby. “Did the baby like that page?” she asked. “Maybe,” said Mum. “The baby is listening with us.” Nora turned the page.',
+          ar: 'فتحوا الكتاب. وأصدر الطفل صوتاً صغيراً. نظرت نورا إليه وسألت: «هل أعجبته هذه الصفحة؟» قالت الأم: «ربما. يبدو أنه يستمع إلينا». قلّبت نورا الصفحة.'
+        }
+      },
+      {
+        emoji: '🎵',
+        image: '/assets/stories/LS-S07/6.png',
+        imageAlt: {
+          'en-US': 'Nora chooses a gentle family song while Dad sits beside her and Mum holds the baby.',
+          ar: 'تختار نورا أغنية هادئة للأسرة، بينما يجلس الأب بجانبها وتحمل الأم الطفل.'
+        },
+        text: {
+          'en-US': 'Later, Dad asked, “Would you like to choose a song for our family cuddle time?” Nora chose a gentle song. Mum held the baby. Dad sat beside Nora. They sang together.',
+          ar: 'وفي وقت لاحق، سألها الأب: «هل تحبين أن تختاري أغنية لنجلس معاً؟» اختارت نورا أغنية هادئة. حملت الأم الطفل، وجلس الأب بجانب نورا، وغنّى الجميع معاً.'
+        }
+      },
+      {
+        emoji: '🤗',
+        image: '/assets/stories/LS-S07/7.png',
+        imageAlt: {
+          'en-US': 'Nora receives a warm hug and reassurance that she can help in small ways or ask for time together.',
+          ar: 'تحتضن الأم نورا وتطمئنها إلى أنها تستطيع المشاركة أو طلب بعض الوقت معها.'
+        },
+        text: {
+          'en-US': 'Nora did not have to hold the baby or look after anything. She could help in small ways when she wanted, like choosing a book or singing a song. And she could also say, “I want some time with you.” Mum gave Nora a warm hug. “You are our Nora,” she said. “There is room in our family for every feeling.”',
+          ar: 'لم يكن على نورا أن تحمل الطفل أو تعتني به. كان بإمكانها أن تشارك عندما ترغب، مثل اختيار كتاب أو أغنية. وكان بإمكانها أيضاً أن تقول: «أريد أن أقضي بعض الوقت معك». احتضنتها أمّها وقالت: «أنتِ نورا، ولك مكانك الخاص في أسرتنا. وكل مشاعرك مرحّب بها».'
+        }
+      },
+      {
+        emoji: '🌙',
+        image: '/assets/stories/LS-S07/8.png',
+        imageAlt: {
+          'en-US': 'At bedtime, Dad reads Nora a book as before, and she feels secure in her special place in the family.',
+          ar: 'في وقت النوم، يقرأ الأب لنورا كتاباً كما كان يفعل من قبل، وتشعر أن لها مكانها الخاص في الأسرة.'
+        },
+        text: {
+          'en-US': 'That night, the baby slept. Nora chose a book for bedtime. Dad read it with her, just as he had before. The house had a new little sound. But Nora still had her own special place, and her family still had time for her.',
+          ar: 'وفي تلك الليلة، نام الطفل الصغير. واختارت نورا كتاباً لوقت النوم. قرأه الأب معها، كما كان يفعل من قبل. أصبح للبيت صوت صغير جديد. لكن نورا ظلّ لها مكانها الخاص، وظلّت أسرتها تجد وقتاً لها.'
+        }
+      }
+    ],
+    titles: {
+      'en-US': 'A New Little Baby at Home',
+      ar: 'طفل صغير جديد في البيت'
+    },
+    endMatter: {
+      learningObjective: {
+        'en-US': 'Recognise that mixed feelings can be part of welcoming a new baby, and that the older child still matters.',
+        ar: 'التعرّف إلى أن المشاعر المختلفة قد ترافق قدوم طفل جديد، وأن للطفل الأكبر مكانته واحتياجاته أيضاً.'
+      },
+      takeaway: {
+        'en-US': 'You can have many feelings, and you can ask for time and closeness with someone you love.',
+        ar: 'من الطبيعي أن تشعر بمشاعر مختلفة، ويمكنك أن تطلب وقتاً وقرباً ممن تحب.'
+      },
+      caregiverQuestion: {
+        'en-US': 'How did Nora feel at different times? What could Nora choose to do with her family?',
+        ar: 'كيف شعرت نورا في أوقات مختلفة؟ وما الأشياء التي اختارت نورا أن تفعلها مع أسرتها؟'
+      }
+    }
+  },
+
   {
     id: 'story_ce_s07_garden_quiet',
     ageLevel: 2,
