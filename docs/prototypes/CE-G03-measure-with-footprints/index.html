@@ -132,7 +132,7 @@ function choose(v){
 function bindActionButtons(){const a=$("continueBtn")||$("revealBtn");if(a)a.onclick=()=>{if(step===4)step=5;else if(step===8)step=9;render()}}
 function render(){
  selected=false;selectedTile=null;
- const c=t();document.documentElement.lang=lang;$("app").classList.toggle("rtl",isAr());
+ const c=t();document.documentElement.lang=lang;document.documentElement.dir=isAr()?"rtl":"ltr";$("app").classList.toggle("rtl",isAr());
 
  $("stageLabel").textContent=c.steps[step]+" · "+(step+1)+" / 10";
  $("dots").innerHTML=Array.from({length:10},(_,i)=>'<i class="dot '+(i===step?'active':'')+'"></i>').join("");
