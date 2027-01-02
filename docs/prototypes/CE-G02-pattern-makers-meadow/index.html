@@ -99,7 +99,7 @@ function setFeedback(msg,good=false){feedback=msg;const el=$("feedback");if(el){
 function header(title,sub){return '<section class="panel"><h2>'+title+'</h2><p class="sub">'+sub+'</p>'}
 function progress(n){$("progress").innerHTML=Array.from({length:4},(_,i)=>'<span class="dot '+(i<n?'done':'')+'"></span>').join("")}
 function render(){
- document.documentElement.lang=lang==="ar"?"ar":"en";$("app").classList.toggle("rtl",lang==="ar");
+ document.documentElement.lang=lang==="ar"?"ar":"en";document.documentElement.dir=lang==="ar"?"rtl":"ltr";$("app").classList.toggle("rtl",lang==="ar");
  $("kicker").textContent=t("kicker");$("heroTitle").textContent=t("hero");$("heroText").textContent=t("intro");
  $("replay").textContent="🔊";
  progress(stage===0?0:stage===1?1:stage===2?2:stage===3?3:stage===4?4:5);
